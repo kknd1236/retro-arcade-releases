@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#0b0712">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역전 전자 오락실 — 대전 격투 코너</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<!-- 본관 「대전 격투 코너」(2026-11-25): 격투 시리즈 방은 게임기 방(내집 오락실 진열장)과 섞지 않고 여기 대전대 줄에 모은다.
+     대전대 한 쌍 = 시리즈 방 하나. 코너에만 있는 것: 여섯 시리즈 통합 연표 · 크로스오버 · 기판 안내(각 방 데이터의 기판 글을 셈) · 다음 대전대 자리.
+     데이터: fight_corner.js(시리즈·크로스오버·기판·빈자리) + 각 방 데이터(sf.js·tekken.js·kof.js·samsho.js·vf.js·garou.js)를 불러 쓴다. -->
+<style>
+:root{--bg:#0b0712;--ink:#f3ead7;--dim:#a99bb8;--line:#ffffff1a;--gold:#ffd34d}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{min-height:100vh;background:
+  radial-gradient(1200px 500px at 50% -120px,#3a1450aa,transparent 70%),
+  repeating-linear-gradient(90deg,#ffffff05 0 2px,transparent 2px 80px),
+  linear-gradient(#120a1c,#0b0712 40%,#07040c)}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffe14d;outline-offset:3px}
+.wrap{max-width:1180px;margin:0 auto;padding:0 16px 60px}
+
+/* 위 단추줄 — 방들과 같은 자리(room_nav.js 가 「← 오락실」 옆에 「⇄ 다른 방」을 붙인다) */
+.hud{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:#0b0712e8;border-bottom:1px solid var(--line);backdrop-filter:blur(6px)}
+.hud>a,.hud>button{min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:0 14px;border-radius:999px;border:2px solid #6b4a2c;background:#2a1a0e;color:#f7efe0;
+  font:700 14px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.hud>a:hover,.hud>button:hover{border-color:#f2c14e;filter:brightness(1.15)}
+.hud .sp{flex:1}
+.hud .where{font:700 14px "Noto Sans KR";color:#d9cfee;white-space:nowrap}
+.hud .where i{font-style:normal;color:#9a8cb8;margin:0 6px}
+@media (max-width:600px){.hud .where{display:none}}
+
+/* 간판 */
+.sign{text-align:center;padding:34px 0 8px}
+.sign h1{margin:0;font:400 clamp(38px,7vw,72px)/1 "Black Han Sans",sans-serif;color:#fff;letter-spacing:2px;
+  text-shadow:0 0 6px #ff3b6b,0 0 18px #ff3b6b,0 0 42px #ff3b6b88;animation:flick 6s infinite}
+.sign h1 em{font-style:normal;color:#ffe14d;text-shadow:0 0 6px #ffb000,0 0 18px #ffb000,0 0 42px #ffb00088}
+.sign .en{margin:10px 0 0;font:11px "Press Start 2P",monospace;color:#ff9ad0;letter-spacing:3px}
+@media (max-width:600px){.sign{padding-top:22px}.sign .en{font-size:8px;letter-spacing:1px}.story{font-size:21px}.hud{padding:8px 10px;gap:6px}.hud>a,.hud>button{padding:0 11px;font-size:13px}}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.55}94%{opacity:1}96%{opacity:.7}}
+.story{max-width:760px;margin:18px auto 0;font:400 25px/1.35 "Nanum Pen Script",sans-serif;color:#efe3c8;text-align:center}
+.story b{color:#fff;font-weight:400}
+
+/* 대전대 줄 */
+h2.sec{display:flex;align-items:baseline;gap:10px;margin:34px 0 12px;font:400 26px/1.1 "Black Han Sans",sans-serif;color:#fff}
+h2.sec small{font:600 13px "Noto Sans KR";color:var(--dim)}
+.cabs{display:grid;grid-template-columns:repeat(auto-fill,minmax(178px,1fr));gap:18px 14px;padding:6px 0 0}
+.cab{position:relative;display:flex;flex-direction:column;text-decoration:none;color:inherit;border-radius:14px 14px 6px 6px;padding:8px 8px 10px;
+  background:linear-gradient(180deg,color-mix(in srgb,var(--c2) 80%,#000) ,#0d0a12 70%);border:2px solid color-mix(in srgb,var(--c) 45%,#000);
+  box-shadow:0 14px 24px #000a,inset 0 0 0 1px #ffffff10;transition:transform .15s,box-shadow .15s}
+.cab:hover,.cab:focus-visible{transform:translateY(-4px);box-shadow:0 18px 30px #000c,0 0 0 3px color-mix(in srgb,var(--c) 70%,transparent),0 0 30px color-mix(in srgb,var(--c) 40%,transparent);outline:none}
+.cab .mq{height:46px;border-radius:8px 8px 3px 3px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:linear-gradient(#fff3,#0000),var(--c);color:#1a0d00;box-shadow:0 0 18px color-mix(in srgb,var(--c) 70%,transparent),inset 0 -3px 0 #0004}
+.cab .mq b{font:9px/1.2 "Press Start 2P",monospace;letter-spacing:.5px;text-align:center;padding:0 4px}
+.cab .mq small{font:400 15px/1.1 "Black Han Sans";margin-top:3px}
+.cab .scr{position:relative;margin:8px 4px 0;aspect-ratio:4/3;border-radius:10px;overflow:hidden;background:#000;border:6px solid #111;box-shadow:inset 0 0 18px #000}
+.cab .scr img{width:100%;height:100%;object-fit:cover;filter:saturate(1.15) contrast(1.05)}
+.cab .scr::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(#0000 0 2px,#0006 2px 3px);pointer-events:none}
+.cab .scr .vs{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:9px "Press Start 2P";color:#fff;text-shadow:0 0 4px #000,0 0 8px var(--c)}
+.cab .scr .wait{position:absolute;inset:0;display:grid;place-items:center;font:700 13px "Noto Sans KR";color:#a99bb8;text-align:center;padding:8px}
+.cab .cp{position:relative;height:30px;margin:8px -2px 0;border-radius:4px 4px 8px 8px;background:linear-gradient(#2a2433,#14101b);display:flex;align-items:center;justify-content:space-around;padding:0 8px}
+.cab .cp .pl{display:flex;align-items:center;gap:4px}
+.cab .cp .st{width:12px;height:12px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff,var(--c));box-shadow:0 2px 0 #000}
+.cab .cp .bt{width:7px;height:7px;border-radius:50%;background:#ddd;box-shadow:0 1px 0 #000}
+.cab .cp .bt:nth-child(3n){background:var(--c)}
+.cab .cp .mid{font:7px "Press Start 2P";color:#ffe14d}
+.cab .info{padding:8px 4px 0}
+.cab .info b{display:block;font:400 20px/1.15 "Black Han Sans";color:#fff}
+.cab .info small{display:block;margin-top:3px;font:600 12px/1.35 "Noto Sans KR";color:#c9b8d8}
+.cab .info em{display:block;margin-top:4px;font:400 19px/1.1 "Nanum Pen Script";font-style:normal;color:var(--c)}
+.cab .info .bd{display:block;margin-top:4px;font:600 11px/1.35 "Noto Sans KR";color:#9a8cb8}
+.cab.off{opacity:.42;filter:grayscale(.7);pointer-events:none}
+.cab.next{--c:#6b5a7a;--c2:#1b1424;opacity:.5;border-style:dashed;pointer-events:none}
+.cab.next .mq{background:#2a2233;color:#a99bb8;box-shadow:none}
+@media (max-width:600px){.cabs{grid-template-columns:1fr 1fr;gap:12px 10px}.cab .info b{font-size:17px}.cab .info em{font-size:17px}}
+
+/* 쪽 나누기 */
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:38px 0 0;border-bottom:1px solid var(--line);padding-bottom:10px}
+.tabs button{min-height:44px;padding:0 18px;border-radius:999px;border:2px solid #4b3570;background:#191126;color:var(--ink);font:700 15px "Noto Sans KR";cursor:pointer}
+.tabs button[aria-selected=true]{background:#ffe14d;border-color:#ffe14d;color:#2a1600}
+.pane{display:none;padding-top:16px}.pane.on{display:block}
+.lede{margin:0 0 14px;font:14px/1.6 "Noto Sans KR";color:#d7cbe6;max-width:820px}
+
+/* 통합 연표 */
+.flt{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px}
+.flt button{min-height:36px;padding:0 12px 0 10px;border-radius:999px;border:2px solid var(--c);background:transparent;color:#fff;font:700 13px "Noto Sans KR";cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.flt button i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.flt button[aria-pressed=false]{opacity:.4;border-style:dashed}
+.tl{border-left:2px solid #4b3570;margin-left:30px}
+.yr{position:relative;display:grid;grid-template-columns:70px 1fr;gap:6px 12px;padding:10px 0 10px 14px;border-bottom:1px dashed #ffffff10;scroll-margin-top:80px}
+.yr::before{content:"";position:absolute;left:-7px;top:16px;width:12px;height:12px;border-radius:50%;background:#2a1b40;border:2px solid #ffe14d}
+.yr.hit{background:#ffe14d14}
+.yr h3{margin:2px 0 0;font:13px "Press Start 2P",monospace;color:#ffe14d}
+.yr h3 a{display:block;margin-top:6px;font:700 11px "Noto Sans KR";color:#a99bb8;text-decoration:none}
+.yr h3 a:hover{color:#fff;text-decoration:underline}
+.yr .gs{display:flex;flex-wrap:wrap;gap:6px}
+.chip{display:inline-flex;align-items:center;gap:6px;max-width:100%;min-height:34px;padding:4px 10px 4px 8px;border-radius:9px;background:#ffffff0a;border:1px solid #ffffff14;
+  text-decoration:none;font:600 13px/1.3 "Noto Sans KR";color:#f3ead7}
+.chip::before{content:"";flex:0 0 8px;height:22px;border-radius:3px;background:var(--c)}
+.chip small{font-weight:500;color:#a99bb8}
+.chip:hover{border-color:var(--c);background:color-mix(in srgb,var(--c) 14%,#ffffff0a)}
+.chip.x{border-style:dashed}
+@media (max-width:600px){.tl{margin-left:8px}.yr{grid-template-columns:1fr;padding-left:12px}.yr h3 a{display:inline;margin:0 0 0 10px}}
+
+/* 크로스오버 */
+.xs{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px}
+.x{padding:12px 14px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14}
+.x .t{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.x .t span{font:11px "Press Start 2P";color:#ffe14d}
+.x .t b{font:400 19px/1.2 "Black Han Sans";color:#fff}
+.x .en{margin:3px 0 0;font:600 12px "Noto Sans KR";color:#a99bb8}
+.x p{margin:8px 0 0;font:14px/1.55 "Noto Sans KR";color:#e7dcf0}
+.x .ss{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px}
+.x .ss a{padding:3px 10px;border-radius:999px;border:1px solid var(--c);color:var(--c);font:700 12px "Noto Sans KR";text-decoration:none}
+.x .ss a:hover{background:color-mix(in srgb,var(--c) 20%,transparent)}
+.rumor{display:inline-block;padding:1px 8px;border-radius:6px;background:#5a2a10;color:#ffd0a8;font:700 12px "Noto Sans KR"}
+
+/* 기판 안내 */
+.bds{display:grid;gap:12px}
+.bd{display:grid;grid-template-columns:210px 1fr;gap:6px 16px;padding:12px 14px;border-radius:12px;background:#ffffff08;border:1px solid #ffffff14}
+.bd h3{margin:0;font:400 20px/1.2 "Black Han Sans";color:#fff}
+.bd h3 small{display:block;margin-top:4px;font:700 12px "Noto Sans KR";color:#a99bb8}
+.bd p{margin:0 0 8px;font:14px/1.5 "Noto Sans KR";color:#e7dcf0}
+.bd .none{font:13px "Noto Sans KR";color:#8a7b9a}
+@media (max-width:700px){.bd{grid-template-columns:1fr}}
+
+.foot{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font:12px/1.7 "Noto Sans KR";color:#8a7b9a}
+.loading{padding:20px 4px;color:var(--dim)}
+@media (prefers-reduced-motion:reduce){.sign h1{animation:none}.cab{transition:none}}
+</style>
+</head>
+<body>
+<nav class="hud" aria-label="코너 단추">
+  <a class="out" href="index.html" title="오락실 입구로">← 오락실</a>
+  <a id="hallYear" href="index.html" title="본관 그해 TOP 10">🕹 본관으로</a>
+  <span class="sp"></span>
+  <span class="where">역전 전자 오락실<i>›</i>본관<i>›</i><b>대전 격투 코너</b></span>
+</nav>
+
+<div class="wrap">
+  <header class="sign">
+    <h1>대전 <em>격투</em> 코너</h1>
+    <p class="en">VERSUS CORNER · INSERT COIN</p>
+    <p class="story">본관 맨 안쪽, 담배 연기 자욱하던 대전대 줄. 화면 너머 <b>맞은편에 누가 앉았는지</b>는 고개를 빼야 보였다.<br>
+      100원을 쌓아 두고 줄을 서던 그 기계들 — 시리즈마다 한 쌍씩 다시 세웠다.</p>
+  </header>
+
+  <h2 class="sec" id="cabTitle">대전대 <small id="cabSub">시리즈를 고르면 그 방으로 들어갑니다</small></h2>
+  <div class="cabs" id="cabs"></div>
+
+  <div class="tabs" role="tablist" aria-label="코너 게시판">
+    <button type="button" role="tab" id="t-tl" aria-controls="p-tl" aria-selected="true">📅 통합 연표</button>
+    <button type="button" role="tab" id="t-x" aria-controls="p-x" aria-selected="false">🤝 크로스오버</button>
+    <button type="button" role="tab" id="t-bd" aria-controls="p-bd" aria-selected="false">🔧 기판 안내</button>
+  </div>
+
+  <section class="pane on" id="p-tl" role="tabpanel" aria-labelledby="t-tl">
+    <p class="lede">여섯 시리즈를 한 줄에 — 그해 오락실 대전대에 무엇이 같이 서 있었는지. 제목을 누르면 그 시리즈 방의 그해로 갑니다(1980~2011 은 「본관」으로 그해 오락실에도).</p>
+    <div class="flt" id="flt" aria-label="시리즈 거르기"></div>
+    <div class="tl" id="tl"><p class="loading">시리즈 방 자료를 불러오는 중…</p></div>
+  </section>
+  <section class="pane" id="p-x" role="tabpanel" aria-labelledby="t-x">
+    <p class="lede">두 시리즈가 한 화면에 선 게임 — 회사끼리 손잡은 크로스오버와 다른 시리즈에 놀러 간 게스트. 나오지 않았거나 확실치 않은 것은 <span class="rumor">소문</span>으로 적었습니다.</p>
+    <div class="xs" id="xs"></div>
+  </section>
+  <section class="pane" id="p-bd" role="tabpanel" aria-labelledby="t-bd">
+    <p class="lede">대전대 속 기판 — 여섯 방의 게임 자료에 적힌 기판 이름을 세어, 이 기판에 올라간 게임을 모았습니다. 기판마다 자세한 사진·사양은 각 시리즈 방 박물관에 있습니다.</p>
+    <div class="bds" id="bds"><p class="loading">불러오는 중…</p></div>
+  </section>
+
+  <p class="foot">게임 목록·기판·영상은 각 시리즈 방의 자료(sf.js · tekken.js · kof.js · samsho.js · vf.js · garou.js)를 그대로 씁니다 — 방마다 출처가 적혀 있습니다.
+    크로스오버·기판 한 줄 설명은 fight_corner.js. 화면 그림은 그 시리즈 첫 칸의 유튜브 영상 미리보기입니다.</p>
+</div>
+
+<script src="fight_corner.js"></script>
+<script>
+(() => {
+  "use strict";
+  const C = window.FIGHT_CORNER, $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const BY = Object.fromEntries(C.SERIES.map(s => [s.k, s]));
+  const DATA = {};   // k -> YEARS(각 방 데이터) — 방 파일이 없으면 비어 있다
+  const LS = {get(k, d){ try { const v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+              set(k, v){ try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }};
+  const hashYear = () => { const y = +location.hash.slice(1); return y >= 1970 && y <= 2030 ? y : 0; };
+  const hall = y => "index.html" + (y ? "#" + Math.min(Math.max(y, 1980), 2011) : "");
+
+  function load(s){
+    return new Promise(res => {
+      if (window[s.v]) return res();
+      const el = document.createElement("script"); el.src = s.data;
+      el.onload = el.onerror = () => res(); document.head.appendChild(el);
+    }).then(() => { const d = window[s.v]; if (Array.isArray(d) && d.length) DATA[s.k] = d; });
+  }
+  const games = k => (DATA[k] || []).flatMap(y => (y.games || []).map(g => ({...g, year: y.year})));
+
+  /* ---- 대전대 ---- */
+  function cabs(){
+    const live = C.SERIES.filter(s => DATA[s.k]);
+    $("#cabSub").textContent = live.length === C.SERIES.length ? `${live.length}쌍 · 시리즈를 고르면 그 방으로 들어갑니다`
+      : `${live.length}쌍 운영 중 · ${C.SERIES.length - live.length}쌍은 들여오는 중`;
+    const html = C.SERIES.map(s => {
+      const gs = games(s.k), on = gs.length > 0;
+      const yrs = on ? DATA[s.k].map(y => y.year) : [s.from, s.to];
+      const lo = Math.min(...yrs), hi = Math.max(...yrs);
+      const first = gs.find(g => g.video && g.video.id);
+      const scr = first ? `<img src="https://i.ytimg.com/vi/${esc(first.video.id)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"><span class="vs">1P VS 2P</span>`
+        : `<span class="wait">${on ? "화면 준비 중" : "기계 들여오는 중"}</span>`;
+      const y = hashYear(), ty = y ? Math.min(Math.max(y, lo), hi) : 0;
+      return `<a class="cab${on ? "" : " off"}" href="${esc(s.page)}${ty ? "#" + ty : ""}" data-k="${s.k}" style="--c:${s.c};--c2:${s.c2}"
+          title="${esc(s.ko)} 방 — ${lo}~${hi}${on ? ` · ${gs.length}칸` : " (준비 중)"}"${on ? "" : ` aria-disabled="true" tabindex="-1"`}>
+        <div class="mq"><b>${esc(s.en.toUpperCase())}</b><small>${esc(s.ko)}</small></div>
+        <div class="scr">${scr}</div>
+        <div class="cp" aria-hidden="true"><span class="pl"><i class="st"></i><i class="bt"></i><i class="bt"></i><i class="bt"></i></span><span class="mid">VS</span><span class="pl"><i class="st"></i><i class="bt"></i><i class="bt"></i><i class="bt"></i></span></div>
+        <div class="info"><b>${esc(s.ko)}</b><small>${esc(s.maker)} · ${lo}–${hi}${on ? ` · ${gs.length}칸` : " · 준비 중"}</small><em>${esc(s.tag)}</em><span class="bd">${esc(s.board)}</span></div>
+      </a>`;
+    }).join("") + C.NEXT.map(n => `<div class="cab next" aria-label="빈 대전대 자리 — ${esc(n.ko)}">
+        <div class="mq"><b>${esc(n.en.toUpperCase())}</b><small>빈자리</small></div>
+        <div class="scr"><span class="wait">다음에 들어올 기계<br>${esc(n.ko)}</span></div>
+        <div class="cp" aria-hidden="true"><span class="mid">COMING SOON</span></div>
+        <div class="info"><b>${esc(n.ko)}</b><small>${esc(n.maker)} · ${n.y}</small></div></div>`).join("");
+    $("#cabs").innerHTML = html;
+  }
+
+  /* ---- 통합 연표 ---- */
+  const OFF = new Set(LS.get("arcade.fight.off", []));
+  function filters(){
+    $("#flt").innerHTML = C.SERIES.filter(s => DATA[s.k]).map(s => `<button type="button" data-k="${s.k}" style="--c:${s.c}" aria-pressed="${!OFF.has(s.k)}"><i></i>${esc(s.ko)}</button>`).join("");
+  }
+  function timeline(){
+    const rows = new Map();
+    for (const s of C.SERIES) if (DATA[s.k] && !OFF.has(s.k)) for (const g of games(s.k)) {
+      if (!rows.has(g.year)) rows.set(g.year, []);
+      rows.get(g.year).push({s, g});
+    }
+    for (const x of C.CROSS) { if (!rows.has(x.y)) rows.set(x.y, []); rows.get(x.y).push({x}); }
+    if (!Object.keys(DATA).length){ $("#tl").innerHTML = `<p class="loading">시리즈 방 자료가 아직 없어요 — 방이 들어오면 여기 연표가 채워집니다.</p>`; return; }
+    const hy = hashYear();
+    $("#tl").innerHTML = [...rows.keys()].sort((a, b) => a - b).map(y => {
+      const items = rows.get(y).map(({s, g, x}) => x
+        ? `<span class="chip x" style="--c:#ffffff66" title="크로스오버 — ${esc(x.memo)}">🤝 ${esc(x.ko)}${x.sure ? "" : ` <span class="rumor">소문</span>`}</span>`
+        : `<a class="chip" style="--c:${s.c}" href="${esc(s.page)}#${y}" title="${esc(s.ko)} 방 ${y} — ${esc(g.en || "")}${g.board ? " · " + esc(g.board).slice(0, 80) : ""}">${esc(g.ko)} <small>${esc(g.maker || s.maker)}</small></a>`).join("");
+      return `<div class="yr${y === hy ? " hit" : ""}" id="y${y}"><h3>${y}${y >= 1980 && y <= 2011 ? `<a href="${hall(y)}">본관 ${y} ›</a>` : ""}</h3><div class="gs">${items}</div></div>`;
+    }).join("");
+  }
+
+  /* ---- 크로스오버 ---- */
+  function cross(){
+    $("#xs").innerHTML = C.CROSS.slice().sort((a, b) => a.y - b.y).map(x => `<article class="x">
+      <div class="t"><span>${x.y}</span><b>${esc(x.ko)}</b>${x.sure ? "" : `<span class="rumor">소문</span>`}</div>
+      <p class="en">${esc(x.en)} · ${esc(x.maker)}</p><p>${esc(x.memo)}</p>
+      <div class="ss">${x.s.map(k => BY[k]).filter(Boolean).map(s => `<a href="${esc(s.page)}#${Math.min(Math.max(x.y, s.from), s.to)}" style="--c:${s.c}">${esc(s.ko)} 방</a>`).join("")}</div></article>`).join("");
+  }
+
+  /* ---- 기판 안내: 각 방 데이터의 board 글에서 셈 ---- */
+  function boards(){
+    const all = C.SERIES.flatMap(s => games(s.k).map(g => ({s, g})));
+    if (!all.length){ $("#bds").innerHTML = `<p class="loading">시리즈 방 자료가 아직 없어요.</p>`; return; }
+    $("#bds").innerHTML = C.BOARDS.map(b => {
+      const hit = all.filter(({g}) => b.re.test(g.board || ""));
+      const chips = hit.slice().sort((p, q) => p.g.year - q.g.year).map(({s, g}) => `<a class="chip" style="--c:${s.c}" href="${esc(s.page)}#${g.year}">${esc(g.ko)} <small>${g.year}</small></a>`).join("");
+      return `<div class="bd"><h3>${esc(b.ko)}<small>${esc(b.maker)} · ${b.y} · 이 코너 ${hit.length}편</small></h3>
+        <div><p>${esc(b.memo)}</p><div class="gs" style="display:flex;flex-wrap:wrap;gap:6px">${chips || `<span class="none">코너 시리즈 가운데 이 기판 글이 적힌 게임은 아직 없어요</span>`}</div></div></div>`;
+    }).join("");
+  }
+
+  /* ---- 쪽 나누기·거르기·해 ---- */
+  function tab(id){
+    document.querySelectorAll(".tabs [role=tab]").forEach(b => b.setAttribute("aria-selected", b.id === id));
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.getAttribute("aria-labelledby") === id));
+    LS.set("arcade.fight.tab", id);
+  }
+  document.querySelector(".tabs").addEventListener("click", e => { const b = e.target.closest("[role=tab]"); if (b) tab(b.id); });
+  document.querySelector(".tabs").addEventListener("keydown", e => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    const bs = [...document.querySelectorAll(".tabs [role=tab]")], i = bs.findIndex(b => b.getAttribute("aria-selected") === "true");
+    const n = bs[(i + (e.key === "ArrowRight" ? 1 : bs.length - 1)) % bs.length]; tab(n.id); n.focus(); e.preventDefault();
+  });
+  $("#flt").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    OFF.has(b.dataset.k) ? OFF.delete(b.dataset.k) : OFF.add(b.dataset.k);
+    LS.set("arcade.fight.off", [...OFF]); filters(); timeline();
+  });
+  function goYear(){
+    const y = hashYear();
+    $("#hallYear").href = hall(y);
+    if (!y) return;
+    const row = $("#y" + y) || [...document.querySelectorAll(".yr")].find(r => +r.id.slice(1) >= y);
+    if (row){ tab("t-tl"); row.scrollIntoView({block: "center"}); }
+  }
+  addEventListener("hashchange", () => { cabs(); timeline(); goYear(); });
+
+  const saved = LS.get("arcade.fight.tab", "t-tl"); if ($("#" + saved)) tab(saved);
+  cabs(); cross();
+  Promise.all(C.SERIES.map(load)).then(() => { cabs(); filters(); timeline(); boards(); goYear(); });
+})();
+</script>
+</body>
+</html>

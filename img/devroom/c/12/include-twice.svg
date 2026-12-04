@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 330" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="14">
+  <rect width="860" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/></marker>
+  </defs>
+  <text x="430" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">헤더 가드가 없으면 rect.h 가 한 번역 단위에 두 번 들어온다</text>
+  <!-- 왼쪽: 포함 나무 -->
+  <rect x="150" y="50" width="120" height="40" rx="6" fill="#e8f0fb" stroke="#1f5fa8"/>
+  <text x="210" y="75" text-anchor="middle" font-weight="bold">main.c</text>
+  <rect x="40" y="130" width="120" height="40" rx="6" fill="#e8f0fb" stroke="#1f5fa8"/>
+  <text x="100" y="155" text-anchor="middle">player.h</text>
+  <rect x="260" y="130" width="120" height="40" rx="6" fill="#e8f0fb" stroke="#1f5fa8"/>
+  <text x="320" y="155" text-anchor="middle">enemy.h</text>
+  <rect x="40" y="210" width="120" height="40" rx="6" fill="#fdecea" stroke="#b3261e"/>
+  <text x="100" y="235" text-anchor="middle">rect.h ①</text>
+  <rect x="260" y="210" width="120" height="40" rx="6" fill="#fdecea" stroke="#b3261e"/>
+  <text x="320" y="235" text-anchor="middle">rect.h ②</text>
+  <g stroke="#5d6470" stroke-width="1.6" marker-end="url(#a2)">
+    <line x1="190" y1="90" x2="110" y2="128"/><line x1="230" y1="90" x2="310" y2="128"/>
+    <line x1="100" y1="170" x2="100" y2="208"/><line x1="320" y1="170" x2="320" y2="208"/>
+  </g>
+  <text x="210" y="285" text-anchor="middle" font-size="13" fill="#b3261e">C2011: 'Rect': 'struct' type redefinition</text>
+  <!-- 오른쪽: 전처리 결과 -->
+  <rect x="450" y="50" width="390" height="250" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+  <text x="465" y="74" font-weight="bold" fill="#5d6470">전처리기가 만든 한 덩어리 (번역 단위)</text>
+  <g font-family="Consolas,'JetBrains Mono',monospace" font-size="13" fill="#1f2328">
+    <text x="465" y="102" fill="#b3261e">typedef struct Rect { int x,y,w,h; } Rect;</text>
+    <text x="465" y="124">typedef struct Player { Rect box; ... } Player;</text>
+    <text x="465" y="146" fill="#b3261e">typedef struct Rect { int x,y,w,h; } Rect;  ← 또!</text>
+    <text x="465" y="168">typedef struct Enemy { Rect box; ... } Enemy;</text>
+    <text x="465" y="190">int main(void) { ... }</text>
+  </g>
+  <line x1="465" y1="208" x2="825" y2="208" stroke="#e3e0d8"/>
+  <text x="465" y="232" font-size="13" fill="#2e7d32" font-weight="bold">고치기: rect.h 맨 위·맨 아래에</text>
+  <g font-family="Consolas,'JetBrains Mono',monospace" font-size="13" fill="#2e7d32">
+    <text x="465" y="256">#ifndef RECT_H  /  #define RECT_H  ...  #endif</text>
+    <text x="465" y="280">또는 맨 위에 #pragma once</text>
+  </g>
+</svg>

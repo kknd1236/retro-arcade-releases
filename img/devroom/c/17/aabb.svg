@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 870 260" width="870" height="260">
+<title>AABB 네 가지 경우</title>
+<rect width="870" height="260" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">두 상자가 '안 겹치는' 네 경우 — 하나라도 맞으면 안 겹침, 하나도 아니면 겹침</text>
+<rect x="20" y="40" width="160" height="160" fill="#fafafa" stroke="#ccc"/>
+<rect x="30" y="80" width="50" height="40" fill="#1f5fa855" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="90" y="70" width="60" height="50" fill="#b3261e44" stroke="#b3261e" stroke-width="2"/>
+<text x="36" y="96" font-size="13" text-anchor="start" fill="#1f5fa8" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A</text>
+<text x="138" y="114" font-size="13" text-anchor="start" fill="#b3261e" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">B</text>
+<text x="100" y="222" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A 가 B 왼쪽</text>
+<text x="100" y="242" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">a.x + a.w <= b.x</text>
+<rect x="188" y="40" width="160" height="160" fill="#fafafa" stroke="#ccc"/>
+<rect x="268" y="80" width="50" height="40" fill="#1f5fa855" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="203" y="70" width="60" height="50" fill="#b3261e44" stroke="#b3261e" stroke-width="2"/>
+<text x="274" y="96" font-size="13" text-anchor="start" fill="#1f5fa8" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A</text>
+<text x="251" y="114" font-size="13" text-anchor="start" fill="#b3261e" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">B</text>
+<text x="268" y="222" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A 가 B 오른쪽</text>
+<text x="268" y="242" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">b.x + b.w <= a.x</text>
+<rect x="356" y="40" width="160" height="160" fill="#fafafa" stroke="#ccc"/>
+<rect x="386" y="50" width="50" height="40" fill="#1f5fa855" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="396" y="100" width="60" height="50" fill="#b3261e44" stroke="#b3261e" stroke-width="2"/>
+<text x="392" y="66" font-size="13" text-anchor="start" fill="#1f5fa8" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A</text>
+<text x="444" y="144" font-size="13" text-anchor="start" fill="#b3261e" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">B</text>
+<text x="436" y="222" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A 가 B 위</text>
+<text x="436" y="242" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">a.y + a.h <= b.y</text>
+<rect x="524" y="40" width="160" height="160" fill="#fafafa" stroke="#ccc"/>
+<rect x="559" y="110" width="50" height="40" fill="#1f5fa855" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="554" y="55" width="60" height="50" fill="#b3261e44" stroke="#b3261e" stroke-width="2"/>
+<text x="565" y="126" font-size="13" text-anchor="start" fill="#1f5fa8" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A</text>
+<text x="602" y="99" font-size="13" text-anchor="start" fill="#b3261e" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">B</text>
+<text x="604" y="222" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A 가 B 아래</text>
+<text x="604" y="242" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">b.y + b.h <= a.y</text>
+<rect x="692" y="40" width="160" height="160" fill="#fafafa" stroke="#ccc"/>
+<rect x="717" y="70" width="50" height="40" fill="#1f5fa855" stroke="#1f5fa8" stroke-width="2"/>
+<rect x="747" y="90" width="60" height="50" fill="#b3261e44" stroke="#b3261e" stroke-width="2"/>
+<text x="723" y="86" font-size="13" text-anchor="start" fill="#1f5fa8" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">A</text>
+<text x="795" y="134" font-size="13" text-anchor="start" fill="#b3261e" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">B</text>
+<text x="772" y="222" font-size="13" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">겹침</text>
+<text x="772" y="242" font-size="11" text-anchor="middle" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">네 경우 모두 아님</text>
+</svg>

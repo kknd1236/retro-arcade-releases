@@ -1,0 +1,178 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 플레이스테이션 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 플레이스테이션 3 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* TV: 브라운관 대신 얇은 평판 TV(16:9, HDMI) */
+.tv{left:540px;top:120px;width:520px;height:330px;border-radius:6px;background:linear-gradient(#1b1c20,#08080a);box-shadow:0 18px 40px #000a,inset 0 1px 0 #fff3}
+.tv .bezel{left:14px;top:14px;width:492px;height:277px;border-radius:2px;background:#000;box-shadow:inset 0 0 0 1px #2a2b30}
+.tv .scr{left:4px;top:4px;right:4px;bottom:4px;border-radius:1px}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(160deg,#fff1,#0000 40%);box-shadow:none}
+.tv .sony{top:auto;bottom:22px;left:0;right:0;font:700 10px/1 Arial;letter-spacing:4px;color:#c9ccd3}
+.tv .trin{left:22px;top:300px;font:italic 700 9px/1 Arial;letter-spacing:2px;color:#8e9198}
+.tv .kv{right:22px;top:300px;color:#6a6c72}
+.tv .ctrl{left:auto;right:22px;width:150px;bottom:6px;height:12px;background:none;box-shadow:none}
+.tv .ctrl .spk{display:none}
+.tv .knob{left:0;top:0;height:12px;width:48px;font-size:8px;line-height:12px}
+.tv .btns{left:54px;top:0;height:12px;width:48px}.tv .btns::after{font-size:6px;line-height:12px}
+.tv .pwr{left:108px;top:0;width:20px;height:12px}.tv .pwr::after{content:"⏻";font-size:7px;line-height:12px;top:0}
+.tv .led{left:134px;top:3px}
+.tv .osd{left:30px;top:30px;color:#fff;text-shadow:0 0 4px #000;font-size:10px}
+.tv .boot{background:#000;color:#e8e8ee;text-align:center;font:400 15px/1.8 Arial;letter-spacing:1px;padding-top:96px}
+.tvglow,.antenna,.cord{display:none}
+.cabinet{top:470px}
+.machine{left:600px;top:452px}
+.joy.pad{left:980px;top:606px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+/* 게임 창(플레이 단추)은 없다 — PS3 는 브라우저 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{top:200px}
+/* 초기형·슬림은 앞면 틈으로 디스크가 「위잉」 빨려 들어간다(슈퍼 슬림은 공용 모양 그대로 위에서 얹음) */
+body:not([data-kind=superslim]) .media.disc.in .cd{animation:ps3Slot 1.6s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes ps3Slot{0%{opacity:0;transform:translateY(34px) scaleY(.36)}25%{opacity:1;transform:translateY(30px) scaleY(.36)}100%{opacity:0;transform:translateY(-2px) scaleY(.3) scaleX(.96)}}
+/* 소품 */
+.bdcase{left:1110px;top:480px;width:120px;height:100px}
+.hdmi{left:300px;top:648px;width:110px;height:70px}
+.eye{left:1080px;top:60px;width:90px;height:80px}
+.move{left:1240px;top:520px;width:56px;height:88px;transform:rotate(12deg)}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.plsbang{left:1300px;top:90px;width:130px;height:80px}
+.trophy{left:460px;top:650px;width:80px;height:80px}
+/* 꽂이: 파란 블루레이 케이스(위에 검은 「PS3」 띠) */
+.m-bd,.m-psn{background:linear-gradient(160deg,#1a5fd0,#0b2f7a);color:#fff}
+.m-psn{background:linear-gradient(160deg,#2a2b30,#0b0b0d)}
+.m-psn .b{color:#7fc1ff}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#0b0b0c;z-index:1}
+.gift .box{background:linear-gradient(#26272c,#0b0b0d)}
+.gift .box .lg{font:700 21px/1 Arial;color:#e8e9ee;top:30px;letter-spacing:1px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:4px;color:#8e9198;margin-bottom:8px}
+.gift .box .st{top:76px;width:200px;height:4px;background:linear-gradient(90deg,#c9ccd3,#5a5c62)}
+.gift .box .he,.gift .box .jp{color:#b9bcc4}
+.gift .box .nec{color:#e8e9ee;font:700 24px Arial}
+.gift .box .band{background:linear-gradient(#1559c9,#0b3a8a)}
+.gift .side{background:linear-gradient(90deg,#2a2b30,#111214)}.gift .side span{color:#9a9ca3}
+.gift .lid{background:linear-gradient(#34353b,#16171a)}.gift .lid span{color:#c9ccd3}
+</style>
+</head>
+<body>
+<script src="ps3.js"></script>
+<script src="broken.js"></script>
+<script src="ps3_covers.js"></script>
+<script src="cover_snap.js" data-years="PS3_YEARS" data-covers="PS3_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="ps3_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    fat60: {kind: "fat60", sub: "플레이스테이션 3 초기형 60GB · 2006 · PS2 게임도 도는 첫 모델"},
+    fat80: {kind: "fat80", sub: "플레이스테이션 3 80GB · 2007 · 한국 정식판(518,000원)"},
+    slim: {kind: "slim", sub: "PS3 슬림 · 2009 · 무광 검정"},
+    superslim: {kind: "superslim", sub: "PS3 슈퍼 슬림 · 2012 · 위로 미는 뚜껑"},
+  };
+  const MY_YEAR = 2007;
+  // PS3 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "ps3", YEARS: window.PS3_YEARS, LIST: window.PS3_LIST, COVERS: window.PS3_COVERS, R: window.PS3_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.fat60), sub: "그해의 " + (MACHINES[Y.machine] || MACHINES.fat60).sub}),
+    yTitle: Y => `${Y.year}년 · 플레이스테이션 3`,
+    MEDIA: {bd: "BD", psn: "PSN"},
+    TAGS: {bd: "블루레이 디스크", psn: "PSN 내려받기"},
+    insert: () => "disc",
+    boot: () => ["", "SONY COMPUTER ENTERTAINMENT", "", "PLAYSTATION 3", "", "XMB ▸ 게임 ▸ 블루레이 디스크"],
+    tv: {brand: "SONY", model: "BRAVIA", sub: "LCD · 32V · 1080i", osd: "HDMI 1", knob: "CH ▲"},
+    padTitle: "PS3 패드 — 2006년 식스액시스(기울기 감지), 2007년부터 진동이 돌아온 듀얼 쇼크 3",
+    rackTitle: "블루레이 꽂이", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 꽂이의 블루레이를 누르면 PS3 앞 틈으로 「위잉」 들어가 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "PS3 는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {bdcase: [2006, 2100], hdmi: [2006, 2100], eye: [2007, 2100], move: [2010, 2100], mag: [2006, 2100], plsbang: [2007, 2100], trophy: [2008, 2100]},
+    ITEM_TAG: {bdcase: "블루레이 케이스", hdmi: "HDMI 줄", eye: "플레이스테이션 아이", move: "무브 컨트롤러", mag: "게임 잡지", plsbang: "동네 플스방", trophy: "트로피"},
+    ITEM_TXT: {
+      bdcase: "블루레이 케이스 — DVD 보다 조금 작고 파랗다. 위쪽 검은 띠에 「PS3」.",
+      hdmi: "HDMI 줄 — 브라운관 시절 빨강·하양·노랑 줄 대신, 줄 하나로 고화질 그림과 소리가.",
+      eye: "플레이스테이션 아이(2007) — 렌즈 하나·마이크 넷. 「아이 오브 저지먼트」 카드 게임과 화상 채팅.",
+      move: "무브 컨트롤러(2010) — 끝의 공에 불이 들어오고, 카메라가 그 빛을 따라간다.",
+      mag: "게임 잡지 — PS3 특집과 부록 DVD. 새 게임 화면은 잡지와 인터넷 뉴스로 먼저 나왔다.",
+      plsbang: "동네 플스방 — PS3 시절 동네마다 있던 시간제 게임방. 위닝·피파·철권이 단골.",
+      trophy: "트로피(2008) — 「띠링」 하고 화면 위에 뜨던 업적 알림. 플래티넘이 목표.",
+    },
+    intro: {
+      h1: "내집 오락실 · 플레이스테이션 3", h2: "SONY PLAYSTATION 3 · Blu-ray · Cell · 2006 – 2017",
+      box: `<div class="side"><span>PLAYSTATION 3</span></div>
+        <div class="box"><span class="lg"><small>SONY COMPUTER ENTERTAINMENT</small>PLAYSTATION 3</span><i class="st"></i><span class="he">CELL · RSX · BLU-RAY · HDMI</span><span class="jp">플레이스테이션 3</span>
+          <img class="ph" src="img/ps3/cecha01.jpg" alt="플레이스테이션 3 사진"><span class="nec">SONY</span><div class="band"><b>NEW</b>2007.6.16 한국 정식 발매 · 80GB 518,000원</div>
+          <div class="label2">지금도<br>내 기계</div></div>
+        <div class="lid"><span>PLAYSTATION 3</span></div>`,
+      note2: "다른 방의 기계들과 달리 지금도 가지고 있는 검은 기계 — 해마다 나온 게임이 TV 에 나옵니다 · PS3 는 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 PS3 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "2006년, 「599 US 달러」 뉴스와 함께 나온 검은 기계 — 블루레이까지 도는 플레이스테이션 3.",
+      "다른 방의 기계들은 유리창 너머로 부러워만 했지만, PS3 는 다르다 — 지금도 내가 가지고 있는 기계.",
+      "앞 틈에 블루레이를 대면 「위잉」 하고 빨려 들어가는 소리 — 이 방에서는 해마다 나온 디스크를 한 장씩 넣어 본다.",
+    ],
+    museum: {
+      title: "PS3 박물관", plate: "PS3<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2006, go: 2006, t: "플레이스테이션 3 초기형", s: "2006.11.11 · 60GB · 반짝이는 검정", img: "cecha01.jpg", p: "블루레이 드라이브와 셀 칩, 거기에 PS2 칩까지 품은 첫 모델. 미국 값 599달러.",
+           li: ["CPU 셀 브로드밴드 엔진 3.2GHz(PPE 1 + SPE 7)", "GPU RSX(엔비디아)", "램 XDR 256MB · 비디오 램 GDDR3 256MB", "블루레이 2배속 · HDMI · 무선 랜 · 블루투스"]},
+          {y: 2006, t: "초기형 앞면", s: "디스크 틈 · USB 넷 · 메모리 카드 칸", img: "cecha01-fl.jpg", p: "60GB 판은 메모리스틱·SD·CF 카드를 바로 꽂을 수 있었다."},
+          {y: 2006, t: "초기형 뒷면", s: "HDMI · 광 출력 · 랜", img: "cecha01-back.jpg", p: "브라운관 TV 용 AV 단자와 평판 TV 용 HDMI 가 나란히."},
+          {y: 2009, go: 2009, t: "PS3 슬림", s: "2009.9 · 120GB · 29,980엔", img: "slim.jpg", p: "3분의 1 작아지고 전기도 덜 먹는 무광 검정. 글자도 「PS3」 로. 대신 PS2 게임은 돌지 않는다."},
+          {y: 2009, t: "슬림 속", s: "덮개를 벗기고 하드 디스크를 꺼낸 모습", img: "slim-open.jpg", p: "하드 디스크는 사용자가 직접 바꿔 끼울 수 있었다."},
+          {y: 2012, go: 2012, t: "PS3 슈퍼 슬림", s: "2012.10 · 위로 미는 뚜껑", img: "superslim.jpg", p: "디스크를 위에서 얹는 미닫이 뚜껑 — 마지막 PS3."},
+          {y: 2012, t: "슈퍼 슬림 윗면", s: "잔 줄무늬와 미닫이 뚜껑", img: "superslim-fl.jpg", p: "뚜껑을 옆으로 밀면 디스크 자리가 나온다."},
+        ];
+        const STUFF = [
+          {t: "식스액시스", s: "2006 · 기울기 감지, 진동 없음", img: "sixaxis.jpg", p: "패드를 기울여 조종하는 센서가 들어간 대신 진동이 빠졌다. 줄 없는 블루투스, 가운데 PS 단추."},
+          {t: "듀얼 쇼크 3", s: "2007.11 일본 · 진동이 돌아옴", img: "dualshock3.jpg", p: "식스액시스와 같은 모양에 진동을 다시 넣은 패드."},
+          {t: "플레이스테이션 아이", s: "2007 · 카메라", img: "eye.jpg", p: "렌즈 하나, 마이크 넷. 몸짓 게임과 화상 채팅."},
+          {t: "플레이스테이션 무브", s: "2010.9 · 빛나는 공", img: "move.jpg", p: "공에 불이 들어오고 아이 카메라가 그 빛을 따라간다."},
+          {t: "무브 내비게이션", s: "2010 · 한 손 패드", img: "navigator.jpg", p: "무브와 짝을 이루는 왼손 패드."},
+          {t: "셀 브로드밴드 엔진", s: "소니·도시바·IBM", img: "cell.jpg", p: "큰 코어 하나와 작은 계산 코어(SPE) 여럿 — 다루기 어렵기로 유명했던 칩. 그 변형판은 슈퍼컴퓨터 「로드러너」 에도 쓰였다."},
+          {t: "RSX 리얼리티 신시사이저", s: "엔비디아 그래픽 칩", img: "rsx.jpg", p: "PC 의 지포스 7 세대와 같은 뿌리의 그래픽 칩."},
+        ];
+        const TL = [["2005.5", "E3 에서 PS3 발표 — 부메랑 모양 패드"], ["2006.5", "E3 「599 US 달러」 · 식스액시스"], ["2006.11.11", "일본 발매 · 「릿지 레이서 7」(북미 11.17 「레지스탕스」)"],
+          ["2007.3", "유럽 발매"], ["2007.6.16", "한국 정식 발매 · 80GB 518,000원"], ["2007.11", "듀얼 쇼크 3(일본)"], ["2008.6", "「메탈기어 솔리드 4」"], ["2008.7", "트로피"],
+          ["2009.9", "PS3 슬림"], ["2010.9", "플레이스테이션 무브"], ["2011.4", "PSN 해킹 — 3주 넘게 접속이 끊김"], ["2012.10", "슈퍼 슬림"],
+          ["2013.11", "PS4 발매(북미) · 「GTA V」 는 PS3 로"], ["2017.5", "일본 출하 끝 · 모두 약 8,740만 대"]];
+        return [
+          ["kr", "한국의 PS3", () => `<p>PS3 는 <b>2007년 6월 16일</b> 소니컴퓨터엔터테인먼트코리아(SCEK)가 정식으로 내놓았습니다. 한국판은 80GB 하드 디스크 모델 하나, 값은 <b>518,000원</b>(부가세 포함) — 홈쇼핑 예약 1,000대가 몇 분 만에 다 팔렸다는 기사가 날 만큼 기다린 사람이 많았습니다.</p>
+            <p><a href="ps1.html">플레이스테이션</a> 때는 용산의 일본판(100V)이 전부였지만, PS3 때는 정식판과 <b>자막 한글판</b> 게임이 크게 늘었습니다. 그래도 값이 비싸 집에 들이기는 쉽지 않아, 많은 사람에게 PS3 는 전자상가 시연대와 <b>동네 플스방</b>에서 시간제로 빌려 하던 기계였습니다 — 위닝 일레븐·피파·철권이 플스방의 단골이었습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[1])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기·칩", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과 문서 그림·TheGamesDB(저작권은 각 게임 권리자), 그림이 없는 게임은 유튜브 영상 화면입니다. PS3 는 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

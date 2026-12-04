@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 닌텐도 Wii</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 닌텐도 Wii 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* TV: 2008년 무렵 거실의 얇은 평판 TV(16:9) — 위에 센서 바 */
+.tv{left:540px;top:130px;width:520px;height:320px;border-radius:8px;background:linear-gradient(#2a2c31,#0b0c0e);box-shadow:0 18px 40px #000a,inset 0 1px 0 #fff3}
+.tv .bezel{left:14px;top:14px;width:492px;height:277px;border-radius:2px;background:#000;box-shadow:inset 0 0 0 1px #2a2b30}
+.tv .scr{left:4px;top:4px;right:4px;bottom:4px;border-radius:1px}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(160deg,#fff1,#0000 40%);box-shadow:none}
+.tv .sony{top:auto;bottom:16px;left:0;right:0;font:700 10px/1 Arial;letter-spacing:4px;color:#c9ccd3}
+.tv .trin{left:22px;top:296px;font:italic 700 9px/1 Arial;letter-spacing:2px;color:#8e9198}
+.tv .kv{right:22px;top:296px;color:#6a6c72}
+.tv .ctrl{left:auto;right:22px;width:150px;bottom:4px;height:12px;background:none;box-shadow:none}
+.tv .ctrl .spk{display:none}
+.tv .knob{left:0;top:0;height:12px;width:48px;font-size:8px;line-height:12px}
+.tv .btns{left:54px;top:0;height:12px;width:48px}.tv .btns::after{font-size:6px;line-height:12px}
+.tv .pwr{left:108px;top:0;width:20px;height:12px}.tv .pwr::after{content:"⏻";font-size:7px;line-height:12px;top:0}
+.tv .led{left:134px;top:3px}
+.tv .osd{left:30px;top:30px;color:#fff;text-shadow:0 0 4px #000;font-size:10px}
+.tv .boot{background:#fff;color:#4a4f57;text-align:center;font:400 15px/1.8 Arial;letter-spacing:1px;padding-top:96px}
+.tvglow,.antenna,.cord{display:none}
+.cabinet{top:470px}
+.machine{left:600px;top:452px}
+.joy.pad{left:980px;top:610px;width:240px;height:110px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+/* 게임 창(플레이 단추)은 없다 — Wii 는 브라우저 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{top:200px}
+/* 디스크 틈의 파란 불빛 — 디스크를 넣으면 「휙」 하고 밝아진다 */
+.machine .slotlit{opacity:.35}
+.machine.busy .slotlit{animation:wiiGlow 1.8s ease-out 1}
+@keyframes wiiGlow{0%{opacity:.35}20%{opacity:1}100%{opacity:.35}}
+/* 세운 Wii: 앞면 세로 틈으로 디스크가 옆으로 선 채 빨려 들어간다 */
+body:is([data-kind=white],[data-kind=kr],[data-kind=black]) .media.disc .cd{bottom:auto;top:0}
+body:is([data-kind=white],[data-kind=kr],[data-kind=black]) .media.disc.in .cd{animation:wiiSlotV 1.6s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes wiiSlotV{0%{opacity:0;transform:translate(-40px,14px) scaleX(.42)}25%{opacity:1;transform:translate(-34px,12px) scaleX(.42)}100%{opacity:0;transform:translate(0,0) scaleX(.08)}}
+/* 눕힌 패밀리 에디션: PS3 처럼 앞면 가로 틈 */
+body[data-kind=family] .media.disc.in .cd{animation:wiiSlotH 1.6s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes wiiSlotH{0%{opacity:0;transform:translateY(34px) scaleY(.36)}25%{opacity:1;transform:translateY(30px) scaleY(.36)}100%{opacity:0;transform:translateY(-2px) scaleY(.3) scaleX(.96)}}
+/* 소품 */
+.sensor{left:720px;top:112px;width:160px;height:24px}
+.board{left:280px;top:660px;width:160px;height:70px}
+.wheel{left:1110px;top:478px;width:110px;height:100px}
+.zapper{left:1240px;top:520px;width:120px;height:80px}
+.strap{left:470px;top:650px;width:90px;height:90px}
+.classic{left:1060px;top:756px;width:120px;height:70px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.demo{left:1300px;top:90px;width:130px;height:80px}
+/* 꽂이: 하얀 Wii 케이스(위에 「Wii」 띠) */
+.m-wii{background:linear-gradient(160deg,#fafbfc,#d9dee3);color:#3a3f46}
+.m-ware{background:linear-gradient(160deg,#2a9ae0,#0a5a9a);color:#fff}
+.m-ware .b{color:#cfeaff}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:linear-gradient(#fff,#dfe3e7);z-index:1}
+.gift .box{background:linear-gradient(#fdfdfe,#e1e5e9)}
+.gift .box .lg{font:700 30px/1 Arial;color:#8f969e;top:26px;letter-spacing:2px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:4px;color:#a9b0b8;margin-bottom:8px}
+.gift .box .st{top:76px;width:200px;height:4px;background:linear-gradient(90deg,#33b7f0,#c9ccd3)}
+.gift .box .he,.gift .box .jp{color:#6a7079}
+.gift .box .nec{color:#e60012;font:700 22px Arial}
+.gift .box .band{background:linear-gradient(#33b7f0,#0a7fd0)}
+.gift .side{background:linear-gradient(90deg,#e8ecef,#c7cdd3)}.gift .side span{color:#6a7079}
+.gift .lid{background:linear-gradient(#ffffff,#e4e8ec)}.gift .lid span{color:#8f969e}
+</style>
+</head>
+<body>
+<script src="wii.js"></script>
+<script src="broken.js"></script>
+<script src="wii_covers.js"></script>
+<script src="cover_snap.js" data-years="WII_YEARS" data-covers="WII_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="wii_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    white: {kind: "white", sub: "Wii · 2006 · 하얀 몸을 받침에 세워 두는 첫 모델"},
+    kr: {kind: "kr", sub: "Wii 한국판 · 2008 · 한국닌텐도 정식판(한국 전용 디스크만)"},
+    black: {kind: "black", sub: "검정 Wii · 2009 · 흰색 말고 처음 나온 색"},
+    family: {kind: "family", sub: "Wii 패밀리 에디션 · 2011 · 가로로 눕히는 판(게임큐브 단자 없음)"},
+    mini: {kind: "mini", sub: "Wii mini · 2012 · 빨간 몸, 위로 여는 뚜껑(인터넷·SD 없음)"},
+  };
+  const MY_YEAR = 2008;
+  // Wii 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "wii", YEARS: window.WII_YEARS, LIST: window.WII_LIST, COVERS: window.WII_COVERS, R: window.WII_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.white), sub: "그해의 " + (MACHINES[Y.machine] || MACHINES.white).sub}),
+    yTitle: Y => `${Y.year}년 · 닌텐도 Wii`,
+    MEDIA: {wii: "Wii", ware: "Wii웨어"},
+    TAGS: {wii: "Wii 광디스크", ware: "Wii웨어 내려받기"},
+    insert: () => "disc",
+    boot: () => ["", "⚠ 주의 — 손목 끈을 꼭 손목에 감으세요", "", "Wii", "", "Wii 메뉴 ▸ 디스크 채널 ▸ 시작"],
+    tv: {brand: "SAMSUNG", model: "PAVV", sub: "LCD · 32V · 480p", osd: "AV 1", knob: "CH ▲"},
+    padTitle: "Wii 리모컨과 눈차쿠 — TV 리모컨처럼 한 손에 쥐고 휘두르고 가리키는 막대, 2010년부터 모션플러스가 속에 든 리모컨 플러스",
+    rackTitle: "Wii 디스크 꽂이", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 꽂이의 Wii 디스크를 누르면 앞 틈의 파란 불이 켜지며 「위잉」 들어가 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "Wii 는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {sensor: [2006, 2100], board: [2007, 2100], wheel: [2008, 2100], zapper: [2007, 2100], strap: [2006, 2100], classic: [2006, 2100], mag: [2006, 2100], demo: [2008, 2100]},
+    ITEM_TAG: {sensor: "센서 바", board: "밸런스 Wii 보드", wheel: "Wii 핸들", zapper: "Wii 재퍼", strap: "손목 끈", classic: "클래식 컨트롤러", mag: "게임 잡지", demo: "전자상가 시연대"},
+    ITEM_TXT: {
+      sensor: "센서 바 — TV 위에 올려 두는 검은 막대. 양 끝의 적외선 불빛을 리모컨 앞 카메라가 보고 「어디를 가리키는지」 안다.",
+      board: "밸런스 Wii 보드(2007) — 올라서면 네 귀퉁이 저울이 무게중심을 잰다. 「Wii Fit」 의 요가·훌라후프·스키 점프.",
+      wheel: "Wii 핸들(2008) — 「마리오 카트 Wii」 상자에 든 하얀 운전대. 리모컨을 끼우고 기울이면 카트가 꺾인다.",
+      zapper: "Wii 재퍼(2007) — 리모컨과 눈차쿠를 끼우는 총 모양 틀. 오락실 총 게임이 거실로.",
+      strap: "손목 끈 — 「꼭 손목에 감으세요」. 볼링공을 던지다 리모컨이 날아가 TV 가 깨졌다는 이야기가 뉴스에 났다.",
+      classic: "클래식 컨트롤러 — 리모컨 끝에 꽂아 쓰는 옛 모양 패드. 버추얼 콘솔의 옛 게임과 몬스터 헌터 3 를 이것으로.",
+      mag: "게임 잡지 — Wii 특집. 「리모컨을 휘두르는 게임기」 사진이 처음 실렸을 때는 다들 반신반의했다.",
+      demo: "전자상가 시연대 — 「한 판씩 · 줄 서세요」. 테니스 라켓처럼 리모컨을 휘두르는 손님 뒤로 구경꾼이 모였다.",
+    },
+    intro: {
+      h1: "내집 오락실 · 닌텐도 Wii", h2: "NINTENDO Wii · Wii Remote · 2006 – 2013",
+      box: `<div class="side"><span>Wii</span></div>
+        <div class="box"><span class="lg"><small>NINTENDO</small>Wii</span><i class="st"></i><span class="he">Wii REMOTE · NUNCHUK · SENSOR BAR</span><span class="jp">닌텐도 위</span>
+          <img class="ph" src="img/wii/wii.jpg" alt="Wii 사진"><span class="nec">Nintendo</span><div class="band"><b>NEW</b>2008.4.26 한국닌텐도 정식 발매</div>
+          <div class="label2">친척 집<br>거실에서</div></div>
+        <div class="lid"><span>Wii</span></div>`,
+      note2: "전자상가 시연대와 명절 친척 집 거실에서 보던 하얀 기계 — 해마다 나온 Wii 게임이 TV 에 나옵니다 · Wii 는 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 Wii 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "2006년, 잡지 화보 속 하얀 막대 — TV 리모컨처럼 쥐고 휘두르면 화면 속 테니스 라켓이 따라 움직인다고 했다.",
+      "2008년 한국에도 정식으로 나왔지만 Wii 는 우리 집 기계가 된 적이 없다 — 전자상가 시연대 앞에서, 그리고 명절의 친척 집 거실에서.",
+      "온 식구가 소파에서 일어나 볼링공을 던지던 Wii 스포츠 — 이 방에서는 손목 끈을 감고, 디스크를 앞 틈에 대 본다.",
+    ],
+    museum: {
+      title: "Wii 박물관", plate: "Wii<br>박물관", sub: "기계·리모컨·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2006, go: 2006, t: "Wii", s: "2006.11.19 북미 · 12.2 일본 25,000엔", img: "wii.jpg", p: "DVD 케이스 세 장을 겹친 크기의 하얀 몸. 받침에 세워 두고, 게임큐브 게임도 그대로 돈다. 북미 값 249.99달러(Wii 스포츠 동봉).",
+           li: ["CPU 브로드웨이(IBM) 729MHz", "GPU 할리우드(ATI) 243MHz", "램 1T-SRAM 24MB + GDDR3 64MB · 플래시 512MB", "12cm Wii 광디스크(한 겹 4.7GB · 두 겹 8.5GB) · 480p · 무선 랜"]},
+          {y: 2006, t: "Wii 뒷면", s: "AV 단자 · 센서 바 단자 · USB 둘", img: "wii-back.jpg", p: "센서 바는 줄 하나로 본체 뒤에 꽂는다. 화면은 AV·컴포넌트 단자로 — HDMI 는 없다."},
+          {y: 2006, t: "파란 불빛", s: "디스크 틈 · 「Wii 커넥트24」", img: "wii-blue.jpg", p: "디스크를 넣을 때, 그리고 밤사이 새 소식이 오면 틈이 파랗게 숨 쉬듯 빛났다."},
+          {y: 2006, t: "게임큐브 단자", s: "윗면 덮개 속 · 패드 넷 · 메모리 카드 둘", img: "wii-gc.jpg", p: "게임큐브 패드와 메모리 카드를 꽂는 자리. 게임큐브 디스크도 같은 틈에 넣는다."},
+          {y: 2006, t: "SD 카드 칸", s: "앞면 덮개 속", img: "wii-sd.jpg", p: "사진 채널과 저장 데이터 옮기기에 쓰던 SD 카드 칸."},
+          {y: 2011, go: 2011, t: "Wii 패밀리 에디션", s: "2011.10 · 가로 놓기", img: "family.jpg", p: "게임큐브 단자를 빼고 처음부터 가로로 눕히게 만든 판. 사진은 유럽판 검정."},
+          {y: 2013, go: 2013, t: "Wii mini", s: "2012.12 캐나다 · 빨강", img: "mini.jpg", p: "인터넷·SD 카드·게임큐브 호환을 모두 뺀 작은 Wii. 디스크는 위 뚜껑을 열고 얹는다."},
+        ];
+        const STUFF = [
+          {t: "Wii 리모컨 + 눈차쿠", s: "가속도 센서 · 적외선 카메라 · 스피커", img: "remote.jpg", p: "앞 끝의 카메라가 센서 바 불빛을 보고 가리키는 곳을 안다. 줄로 이은 눈차쿠는 왼손의 스틱."},
+          {t: "손목 끈", s: "「Safety First」", img: "strap.jpg", p: "휘두르다 놓치는 일이 많아 끈이 더 굵어지고, 2008년부터는 실리콘 덮개도 끼워 주었다."},
+          {t: "Wii 모션플러스", s: "2009.6 · 각속도 센서", img: "motionplus.jpg", p: "리모컨 끝에 끼우면 손목을 비트는 각도까지 읽는다. 「Wii 스포츠 리조트」 와 함께."},
+          {t: "Wii 리모컨 플러스", s: "2010.11 · 모션플러스가 속에", img: "remote-plus.jpg", p: "모션플러스를 안에 넣은 리모컨. 겉에 「Wii MotionPlus INSIDE」."},
+          {t: "밸런스 Wii 보드", s: "2007.12 · 「Wii Fit」", img: "board.png", p: "네 귀퉁이 저울로 무게중심을 재는 판. 거실의 운동 기구가 되었다."},
+          {t: "Wii 스피크", s: "2008 · 거실 마이크", img: "speak.jpg", p: "센서 바 옆에 두는 마이크. 「타운으로 놀러가요 동물의 숲」 에서 친구와 이야기."},
+          {t: "Wii 핸들", s: "2008 · 「마리오 카트 Wii」", img: "wheel.jpg", p: "리모컨을 끼우는 하얀 운전대."},
+        ];
+        const has = c => !c.img || !window.MUSEUM_PHOTOS || !MUSEUM_PHOTOS.wii || MUSEUM_PHOTOS.wii[c.img];   // 못 받은 사진은 빼고
+        const TL = [["2005.5", "E3 에서 「레볼루션」(가칭) 공개"], ["2005.9", "도쿄 게임쇼 — TV 리모컨 같은 패드"], ["2006.4", "이름 「Wii」 발표"],
+          ["2006.11.19", "북미 발매 · 「Wii 스포츠」 동봉"], ["2006.12.2", "일본 발매 25,000엔 · 「젤다의 전설 황혼의 공주」"], ["2007.12.1", "「Wii Fit」 · 밸런스 Wii 보드(일본)"],
+          ["2008.4.26", "한국 정식 발매(한국닌텐도)"], ["2009.6", "모션플러스 · 「Wii 스포츠 리조트」"], ["2009.8", "검정 Wii(일본)"], ["2010.11", "Wii 리모컨 플러스"],
+          ["2011.10", "Wii 패밀리 에디션"], ["2012.11", "Wii U 발매(북미)"], ["2012.12", "Wii mini(캐나다)"], ["2013.10", "일본 출하 끝 · 모두 1억 대 넘게"]];
+        return [
+          ["kr", "한국의 Wii", () => `<p>Wii 는 <b>2008년 4월 26일</b> 한국닌텐도가 정식으로 내놓았습니다 — 일본보다 1년 반쯤 늦게. 한국판은 한국 지역 디스크만 도는 기계라, 용산의 일본판·북미판 디스크는 돌지 않았습니다. 대신 한국닌텐도가 「Wii 스포츠」·「Wii Fit」·「마리오 카트 Wii」 같은 게임을 한글로 내놓았습니다.</p>
+            <p>한국에서는 손에 들고 다니던 닌텐도 DS 만큼 퍼지지는 않아, 많은 사람에게 Wii 는 전자상가와 대형 마트의 <b>시연대</b>, 그리고 명절에 들른 친척 집 거실에서 보던 기계였습니다. 소파에서 일어나 온 식구가 리모컨을 휘두르던 볼링 — 「손목 끈을 꼭 감으세요」 가 화면에 먼저 떴습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "리모컨·주변기기", () => `<div class="cases">${STUFF.filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(저작권은 각 게임 권리자)입니다. Wii 는 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

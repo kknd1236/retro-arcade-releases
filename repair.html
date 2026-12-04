@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>수리 중 코너 — 고장난 기계 창고</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 고장난 기계 창고 — 오락실 뒷방. 실행이 안 되는 게임(broken.js)만 모아 둔다 */
+:root{--bg:#120d0a;--wall:#1d1510;--ink:#f3e6d2;--dim:#a8957e;--line:#3b2c20;--tag:#f6f1df;--red:#c2181b;--yellow:#ffd34a;--card:#211811}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{background:repeating-linear-gradient(90deg,#0000 0 118px,#0003 118px 120px),linear-gradient(#1b130e,#0f0a07 60%);min-height:100vh}
+header{position:relative;padding:28px max(16px,4vw) 18px;border-bottom:4px solid #000;background:linear-gradient(#2a1d14,#17100b);box-shadow:0 6px 0 #0006}
+header::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:10px;background:repeating-linear-gradient(-45deg,#ffd34a 0 14px,#111 14px 28px);opacity:.85}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.back{font:700 13px "Noto Sans KR";color:var(--ink);text-decoration:none;border:1px solid #6b4a2a;border-radius:999px;padding:7px 14px;background:#2a1b10}
+.back:hover{background:#3a2616}
+h1{margin:14px 0 4px;font:400 clamp(30px,5vw,52px)/1.1 "Black Han Sans";letter-spacing:1px;color:#ffe2b8;text-shadow:0 3px 0 #000}
+h1 small{display:inline-block;margin-left:10px;font:400 .5em "Nanum Pen Script",cursive;color:var(--red);background:var(--tag);padding:0 .5em;transform:rotate(-4deg);box-shadow:.1em .15em 0 #0008}
+.lead{margin:6px 0 0;max-width:820px;line-height:1.7;color:var(--dim);font-size:14px}
+.lead b{color:var(--ink)}
+main{padding:30px max(16px,4vw) 60px}
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.chip{appearance:none;font:700 13px "Noto Sans KR";color:var(--ink);background:#241a12;border:1px solid var(--line);border-radius:999px;padding:6px 12px;cursor:pointer}
+.chip.on{background:var(--yellow);color:#1a1209;border-color:var(--yellow)}
+.chip small{opacity:.7;font-weight:400;margin-left:3px}
+#q{flex:1 1 220px;min-width:0;font:14px "Noto Sans KR";padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:#0e0906;color:var(--ink)}
+.stat{color:var(--dim);font-size:13px;margin:6px 0 18px}
+.stat b{color:var(--yellow)}
+.yr{margin:26px 0 10px;font:12px "Press Start 2P";color:#ffb46a;display:flex;align-items:center;gap:10px}
+.yr::after{content:"";flex:1;height:1px;background:var(--line)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px}
+.cab{position:relative;background:var(--card);border:1px solid var(--line);border-radius:10px;overflow:hidden;cursor:pointer;box-shadow:0 4px 0 #0007;transition:transform .15s}
+.cab:hover{transform:translateY(-2px)}
+.cab .scr{position:relative;aspect-ratio:4/3;background:#000 center/cover no-repeat;filter:saturate(.35) brightness(.55)}
+.cab .scr.none{background:repeating-linear-gradient(0deg,#fff1 0 1px,#0000 1px 3px),linear-gradient(90deg,#c0c0c0 0 14.3%,#c0c000 0 28.6%,#00c0c0 0 42.9%,#00c000 0 57.1%,#c000c0 0 71.4%,#c00000 0 85.7%,#0000c0 0)}
+.cab .ftag{position:absolute;left:50%;top:36%;transform:translate(-50%,-50%) rotate(-7deg);background:var(--tag);color:var(--red);padding:.05em .6em;font:400 30px/1.05 "Nanum Pen Script",cursive;box-shadow:.1em .15em 0 #0008;text-align:center;white-space:nowrap}
+.cab .ftag small{display:block;font-size:.55em;color:#5a2a1a}
+.cab .tx{padding:10px 12px 12px}
+.cab .rm{font:9px "Press Start 2P";color:#ffb46a}
+.cab b{display:block;margin:5px 0 2px;font-size:15px;line-height:1.35}
+.cab .en{display:block;font-size:12px;color:var(--dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cab .why{margin-top:7px;font-size:12px;color:#e8b98c}
+.cab .hall{display:inline-block;margin-top:6px;font-size:11px;color:#1a1209;background:#ffb46a;border-radius:4px;padding:1px 6px}
+.empty{padding:40px;text-align:center;color:var(--dim)}
+.howto{margin-top:46px;padding:18px 20px;border:1px dashed #6b4a2a;border-radius:12px;background:#1a120c;line-height:1.75;font-size:13px;color:var(--dim);max-width:900px}
+.howto h2{margin:0 0 6px;font:400 22px "Black Han Sans";color:#ffe2b8}
+.howto code{color:var(--ink);background:#0008;padding:1px 5px;border-radius:4px}
+#tv{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:#000d;padding:16px}
+#tv.show{display:flex}
+#tv .in{width:min(900px,100%);background:#1a120c;border:1px solid #6b4a2a;border-radius:14px;padding:14px}
+#tv .hd{display:flex;gap:10px;align-items:center;margin-bottom:10px}
+#tv .hd b{flex:1;font-size:16px}
+#tv button{font:700 13px "Noto Sans KR";color:var(--ink);background:#2a1b10;border:1px solid #6b4a2a;border-radius:999px;padding:6px 14px;cursor:pointer}
+#tv button.go{background:var(--yellow);color:#1a1209;border-color:var(--yellow)}
+#tv .box{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+#tv .box iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+#tv .box p{position:absolute;inset:0;margin:0;display:flex;align-items:center;justify-content:center;color:var(--dim);text-align:center;padding:20px}
+#tv .ft{margin-top:8px;font-size:12px;color:var(--dim)}
+@media (max-width:520px){.grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.cab .ftag{font-size:24px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="top"><a class="back" href="index.html">← 오락실로 돌아가기</a></div>
+  <h1>수리 중 코너 <small>고장난 기계 창고</small></h1>
+  <p class="lead">오락실 홀과 각 방에는 <b>켜지거나 영상이라도 나오는 게임</b>만 둡니다. 실행판도 영상도 못 찾았거나, 켜 봐도 안 되는 기계는 이 뒷방에 「고장」 종이를 붙여 모아 두었습니다.
+    판이나 영상을 찾아 고치면 원래 자리로 돌아갑니다.</p>
+</header>
+<main>
+  <div class="bar" id="chips"></div>
+  <div class="bar"><input id="q" type="search" placeholder="게임 이름 — 한글·영어" aria-label="고장 기계 찾기"></div>
+  <div class="stat" id="stat"></div>
+  <div id="list"></div>
+  <section class="howto">
+    <h2>고장 목록 관리</h2>
+    고장 목록은 <code>docs/arcade/broken.js</code> 한 파일에서 관리합니다.<br>
+    · <b>자동</b> — 실행판(archive.org·vizzed·이식판·classicgame)이 하나도 없는 게임. 찾기 스크립트가 판을 붙이면 저절로 원래 방으로 돌아갑니다.<br>
+    · <b>손으로</b> — 판은 있는데 켜 보니 안 되는 게임은 <code>BROKEN</code> 에 「방: {영어 제목: 사유}」로 적습니다. 고치면 그 줄을 지우면 복귀.<br>
+    · <b>예외</b> — 실행판이 없어도 방에 남길 게임은 <code>KEEP</code> 에 적습니다(MSX 「내 마일스톤」 은 저절로 남음).<br>
+    · 오락실 홀은 해마다 기계 10 대 자리가 있어서, 되는 기계가 모자란 해에는 고장 기계가 「고장 · 수리 중」 종이를 붙인 채 뒷자리를 채웁니다(아래 「홀에 남음」 표시).
+  </section>
+</main>
+<div id="tv" role="dialog" aria-label="고장 기계 영상"><div class="in"><div class="hd"><b id="tvT"></b><button class="go" id="tvPlay" hidden>그래도 켜 보기</button><button id="tvX">닫기</button></div>
+  <div class="box" id="tvBox"></div><div class="ft" id="tvF"></div></div></div>
+
+<script src="games.js"></script>
+<script src="neogeo.js"></script>
+<script src="msx.js"></script>
+<script src="nes.js"></script>
+<script src="sms.js"></script>
+<script src="md.js"></script>
+<script src="pce.js"></script>
+<script src="sfc.js"></script>
+<script src="n64.js"></script>
+<script src="gb.js"></script>
+<script src="gbc.js"></script>
+<script src="gba.js"></script>
+<script src="gnw.js"></script>
+<script src="dos.js"></script>
+<script src="x68k.js"></script>
+<script src="ps1.js"></script>
+<script src="playable.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="play_window.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const NAMES = {arcade: "역전 전자 오락실", neogeo: "네오지오", msx: "MSX", nes: "패미컴", sms: "마스터 시스템", md: "메가드라이브", pce: "PC엔진",
+    sfc: "슈퍼 패미컴", n64: "N64", gb: "게임보이", gbc: "GBC", gba: "GBA", gnw: "게임&워치", dos: "DOS", x68k: "X68000", ps1: "PS1"};
+  const OUT = window.BROKEN_OUT || {};
+  const ALL = [];
+  for (const room of Object.keys(NAMES)){
+    const seen = new Set();
+    for (const b of OUT[room] || []){ if (seen.has(b.g.en)) continue; seen.add(b.g.en); ALL.push({room, ...b, s: (b.g.ko + " " + b.g.en + " " + (b.g.maker || "")).toLowerCase().replace(/\s+/g, "")}); }
+  }
+  let room = "all";
+  try { const h = decodeURIComponent(location.hash.slice(1)); if (NAMES[h]) room = h; } catch (e) {}
+  const yl = y => y > 0 && y < 2100 ? y + "년" : "연도 모름";
+
+  function chips(){
+    const n = k => ALL.filter(r => k === "all" || r.room === k).length;
+    $("#chips").innerHTML = [["all", "전체"], ...Object.entries(NAMES)].filter(([k]) => k === "all" || n(k))
+      .map(([k, t]) => `<button class="chip${room === k ? " on" : ""}" data-r="${k}">${esc(t)}<small>${n(k)}</small></button>`).join("");
+  }
+  function render(){
+    const q = $("#q").value.toLowerCase().replace(/\s+/g, "");
+    const list = ALL.filter(r => (room === "all" || r.room === room) && (!q || r.s.includes(q)));
+    const hall = list.filter(r => r.inHall).length;
+    $("#stat").innerHTML = `고장 기계 <b>${list.length}편</b>${room === "all" ? " (모든 방)" : " · " + esc(NAMES[room])}` + (hall ? ` — 그중 ${hall}편은 홀 자리를 채우느라 「수리 중」 종이를 붙인 채 홀에도 있음` : "");
+    if (!list.length){ $("#list").innerHTML = `<div class="empty">${ALL.length ? "찾는 고장 기계가 없어요" : "고장 기계가 하나도 없습니다 — 모두 고쳤어요!"}</div>`; return; }
+    // 방 → 해 순으로 묶는다
+    const groups = new Map();
+    for (const r of list){ const k = (room === "all" ? NAMES[r.room] + " · " : "") + yl(r.year); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(r); }
+    let html = "";
+    for (const [k, rs] of groups){
+      html += `<div class="yr">${esc(k)}</div><div class="grid">` + rs.map(r => {
+        const i = ALL.indexOf(r), v = r.g.video && r.g.video.id;
+        return `<div class="cab" data-i="${i}" title="${esc(r.g.ko)} (${esc(r.g.en)})"><div class="scr${v ? "" : " none"}"${v ? ` style="background-image:url(https://i.ytimg.com/vi/${esc(v)}/hqdefault.jpg)"` : ""}></div>
+          <span class="ftag">고장<small>수리 중</small></span>
+          <div class="tx"><span class="rm">${esc(NAMES[r.room])} ${r.year > 0 && r.year < 2100 ? r.year : ""}</span><b>${esc(r.g.ko)}</b><span class="en">${esc(r.g.en)}${r.g.maker ? " · " + esc(r.g.maker) : ""}</span>
+          <div class="why">🔧 ${esc(r.why)}</div>${r.inHall ? `<span class="hall">홀에 남음 (10 대 자리)</span>` : ""}</div></div>`;
+      }).join("") + `</div>`;
+    }
+    $("#list").innerHTML = html;
+  }
+  $("#chips").onclick = e => { const c = e.target.closest(".chip"); if (!c) return; room = c.dataset.r; try { history.replaceState(null, "", room === "all" ? location.pathname : "#" + room); } catch (er) {} chips(); render(); };
+  $("#q").addEventListener("input", render);
+
+  let cur = null;
+  $("#list").onclick = e => {
+    const c = e.target.closest(".cab"); if (!c) return;
+    const r = cur = ALL[+c.dataset.i], v = r.g.video && r.g.video.id;
+    $("#tvT").textContent = `${r.g.ko} — ${NAMES[r.room]} ${yl(r.year)}`;
+    $("#tvBox").innerHTML = v ? `<iframe src="https://www.youtube.com/embed/${encodeURIComponent(v)}?autoplay=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen title="${esc(r.g.ko)} 영상"></iframe>` : `<p>이 기계는 영상도 아직 없습니다</p>`;
+    const can = window.PlayWin && PlayWin.options(r.room, r.g).length > 0;   // 손으로 고장 표시한 게임은 판이 있다
+    $("#tvPlay").hidden = !can;
+    $("#tvF").textContent = `고장 사유: ${r.why}` + (r.g.memo ? ` · ${r.g.memo}` : "");
+    $("#tv").classList.add("show");
+  };
+  const closeTv = () => { $("#tv").classList.remove("show"); $("#tvBox").innerHTML = ""; };
+  $("#tvX").onclick = closeTv;
+  $("#tv").addEventListener("click", e => { if (e.target.id === "tv") closeTv(); });
+  addEventListener("keydown", e => { if (e.key === "Escape" && $("#tv").classList.contains("show")) closeTv(); });
+  $("#tvPlay").onclick = () => { if (!cur) return; const r = cur; closeTv(); PlayWin.open(r.room, r.g, r.year); };
+
+  chips(); render();
+})();
+</script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="14">
+  <title>소스에서 실행 파일까지, 그리고 각 단계를 들여다보는 도구</title>
+  <rect x="0" y="0" width="960" height="430" fill="#fbfaf7"/>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/>
+    </marker>
+  </defs>
+  <text x="20" y="30" font-size="17" font-weight="bold" fill="#1f2328">만드는 길</text>
+
+  <!-- 위 줄: 만드는 길 -->
+  <g>
+    <rect x="20" y="45" width="150" height="80" rx="8" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="95" y="72" text-anchor="middle" font-weight="bold" fill="#1f2328">편집</text>
+    <text x="95" y="93" text-anchor="middle" fill="#5d6470">.c .h .rc .manifest</text>
+    <text x="95" y="112" text-anchor="middle" fill="#5d6470">UTF-8</text>
+
+    <rect x="210" y="45" width="150" height="80" rx="8" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="285" y="72" text-anchor="middle" font-weight="bold" fill="#1f2328">컴파일</text>
+    <text x="285" y="93" text-anchor="middle" fill="#5d6470">cl → .obj</text>
+    <text x="285" y="112" text-anchor="middle" fill="#5d6470">rc → .res</text>
+
+    <rect x="400" y="45" width="150" height="80" rx="8" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="475" y="72" text-anchor="middle" font-weight="bold" fill="#1f2328">링크</text>
+    <text x="475" y="93" text-anchor="middle" fill="#5d6470">link → .exe + .pdb</text>
+    <text x="475" y="112" text-anchor="middle" fill="#5d6470">.lib · 매니페스트</text>
+
+    <rect x="590" y="45" width="150" height="80" rx="8" fill="#ffffff" stroke="#1f5fa8" stroke-width="2"/>
+    <text x="665" y="72" text-anchor="middle" font-weight="bold" fill="#1f2328">실행</text>
+    <text x="665" y="93" text-anchor="middle" fill="#5d6470">창 · 메시지 · GDI</text>
+    <text x="665" y="112" text-anchor="middle" fill="#5d6470">파일 · 소리 · 스레드</text>
+
+    <rect x="780" y="45" width="160" height="80" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="2"/>
+    <text x="860" y="72" text-anchor="middle" font-weight="bold" fill="#1f2328">죽은 뒤 · 배포</text>
+    <text x="860" y="93" text-anchor="middle" fill="#5d6470">덤프 + PDB</text>
+    <text x="860" y="112" text-anchor="middle" fill="#5d6470">서명 · 재배포</text>
+
+    <line x1="170" y1="85" x2="208" y2="85" stroke="#5d6470" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="360" y1="85" x2="398" y2="85" stroke="#5d6470" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="550" y1="85" x2="588" y2="85" stroke="#5d6470" stroke-width="2" marker-end="url(#ar)"/>
+    <line x1="740" y1="85" x2="778" y2="85" stroke="#5d6470" stroke-width="2" marker-end="url(#ar)"/>
+  </g>
+
+  <text x="20" y="175" font-size="17" font-weight="bold" fill="#1f2328">들여다보는 도구</text>
+  <!-- 세로 점선 -->
+  <g stroke="#a1a8b3" stroke-width="1.5" stroke-dasharray="5 4">
+    <line x1="95" y1="125" x2="95" y2="190"/>
+    <line x1="285" y1="125" x2="285" y2="190"/>
+    <line x1="475" y1="125" x2="475" y2="190"/>
+    <line x1="665" y1="125" x2="665" y2="190"/>
+    <line x1="860" y1="125" x2="860" y2="190"/>
+  </g>
+
+  <!-- 아래 줄: 도구 -->
+  <g font-size="13" fill="#1f2328">
+    <rect x="20" y="190" width="150" height="220" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+    <text x="32" y="215">VS 편집기 · VS Code</text>
+    <text x="32" y="238">VS 리소스 편집기</text>
+    <text x="32" y="261">Python 그림 스크립트</text>
+    <text x="32" y="284">Aseprite · GIMP</text>
+    <text x="32" y="307">Audacity · sfxr</text>
+    <text x="32" y="330">Tiled</text>
+    <text x="32" y="353">헤더 직접 읽기(F12)</text>
+
+    <rect x="210" y="190" width="150" height="220" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+    <text x="222" y="215">/W4 /WX</text>
+    <text x="222" y="238">/analyze (SAL)</text>
+    <text x="222" y="261">/P · /showIncludes</text>
+    <text x="222" y="284">/FA (어셈블리)</text>
+    <text x="222" y="307">clang-cl · clang-tidy</text>
+    <text x="222" y="330">build.py · nmake</text>
+    <text x="222" y="353">MSBuild · CMake</text>
+
+    <rect x="400" y="190" width="150" height="220" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+    <text x="412" y="215">dumpbin /headers</text>
+    <text x="412" y="238">dumpbin /dependents</text>
+    <text x="412" y="261">dumpbin /imports</text>
+    <text x="412" y="284">dumpbin /disasm</text>
+    <text x="412" y="307">editbin</text>
+    <text x="412" y="330">mt (매니페스트)</text>
+    <text x="412" y="353">lib /list</text>
+
+    <rect x="590" y="190" width="150" height="220" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+    <text x="602" y="215">VS 디버거 · /RTC1</text>
+    <text x="602" y="238">Spy++ · Inspect</text>
+    <text x="602" y="261">Process Explorer</text>
+    <text x="602" y="284">Process Monitor</text>
+    <text x="602" y="307">DebugView</text>
+    <text x="602" y="330">작업 관리자 GDI 개체</text>
+    <text x="602" y="353">VS 프로파일러 · WPR</text>
+    <text x="602" y="376">ASan · 앱 검증기</text>
+
+    <rect x="780" y="190" width="160" height="220" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+    <text x="792" y="215">WER 로컬 덤프</text>
+    <text x="792" y="238">ProcDump</text>
+    <text x="792" y="261">WinDbg !analyze -v</text>
+    <text x="792" y="284">심볼 서버</text>
+    <text x="792" y="307">signtool</text>
+    <text x="792" y="330">vc_redist</text>
+    <text x="792" y="353">Inno Setup · MSIX</text>
+    <text x="792" y="376">이벤트 뷰어(1000)</text>
+  </g>
+</svg>

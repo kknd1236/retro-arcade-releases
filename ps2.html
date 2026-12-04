@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 플레이스테이션 2</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 플레이스테이션 2 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:970px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#1b1c20 transparent transparent transparent}
+.tv .boot{background:#000;color:#cfd8ff;text-align:center;font:700 17px/1.6 Arial;padding-top:84px;text-shadow:0 0 10px #5a7cff}
+/* 소품 */
+.remote{left:300px;top:650px;width:110px;height:60px}
+.memcard{left:470px;top:650px;width:70px;height:60px}
+.dvdcase{left:1120px;top:470px;width:90px;height:120px}
+.multitap{left:1250px;top:560px;width:120px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.eyetoy{left:196px;top:596px;width:80px;height:80px}
+.guitar{left:1240px;top:650px;width:130px;height:110px}
+/* 꽂이: 검은 DVD 케이스 — 한국 정식판은 위 띠를 파랗게 */
+.m-ps2,.m-kr{background:linear-gradient(160deg,#25262b,#0b0b0d);color:#fff}
+.m-ps2::before,.m-kr::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:#111;border-bottom:1px solid #444}
+.m-kr::before{background:#1d3a8a}
+.m-kr .b{color:#8fb0ff}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#000;z-index:1}
+.rom.case.m-kr::after{background:#1d3a8a}
+.cal .top::after{content:" · PS2"}
+.gift .box{background:linear-gradient(#16171c,#050507);color:#fff}
+.gift .box .lg{font:700 32px/1 Arial;color:#fff;top:28px;letter-spacing:-1px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#8a8fa0;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#1d3a8a,#3c8cff 60%,#1d3a8a)}
+.gift .box .he,.gift .box .jp{color:#b8c2e0}
+.gift .box .nec{color:#fff;font:700 24px Arial}
+.gift .box .band{background:linear-gradient(#1d3a8a,#0a1a4a)}
+</style>
+</head>
+<body>
+<script src="ps2.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="ps2_covers.js"></script>
+<script src="cover_snap.js" data-years="PS2_YEARS" data-covers="PS2_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="ps2_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    scph10000: {kind: "scph10000", sub: "플레이스테이션 2 SCPH-10000 · 2000 · 첫 모델 · DVD 도 보는 검은 게임기"},
+    scph30000: {kind: "scph30000", sub: "플레이스테이션 2 SCPH-30000 · 2001 · 눕혀도 세워도"},
+    scph50000: {kind: "scph50000", sub: "플레이스테이션 2 SCPH-50000 · 2003 · 리모컨 수신부 · DVD±R 재생"},
+    scph70000: {kind: "scph70000", sub: "플레이스테이션 2 SCPH-70000 · 2004 · 얇아진 몸 · 위로 여는 뚜껑 · 랜 단자"},
+    scph90000: {kind: "scph90000", sub: "플레이스테이션 2 SCPH-90000 · 2007 · 전원을 몸 안에 · 은색"},
+  };
+  const MY_YEAR = 2002;   // 한국 정식 발매. 이 방의 PS2 는 지금도 가지고 있는 기계(언제·어떻게 샀는지는 적지 않음)
+  const mc = Y => MACHINES[Y.machine] || MACHINES.scph30000;
+  window.ROOM = {
+    key: "ps2", YEARS: window.PS2_YEARS, LIST: window.PS2_LIST, COVERS: window.PS2_COVERS, R: window.PS2_RENDER, MY_YEAR, MACHINES,
+    mine: Y => mc(Y),
+    yTitle: Y => `${Y.year}년 · 지금도 가지고 있는 플레이스테이션 2`,
+    MEDIA: {ps2: "PS2", kr: "정식판"},
+    TAGS: {ps2: "PS2 디스크(일본·북미판)", kr: "한국 정식판이 나온 게임"},
+    insert: () => "disc",
+    boot: () => ["", "Sony Computer Entertainment", "", "PlayStation 2"],
+    tv: {brand: "SONY", model: "WEGA", sub: "FD TRINITRON · KV-29", osd: "VIDEO 1"},
+    padTitle: "듀얼 쇼크 2 — 단추마다 누르는 세기를 읽는 검은 패드",
+    rackTitle: "PS2 디스크 진열장", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 진열장의 케이스를 누르면 PS2 트레이(얇은 PS2 는 윗뚜껑)에 디스크가 얹혀 TV 에 나옵니다.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "PS2 는 브라우저 에뮬레이터가 없고 디스크도 커서(DVD 4.7GB 안팎) 바로 실행이 없습니다 — 위키백과 PS2 게임 목록을 엽니다"],
+    ITEMS: {remote: [2000, 2100], memcard: [2000, 2100], dvdcase: [2000, 2100], multitap: [2000, 2100], mag: [2000, 2100], eyetoy: [2003, 2100], guitar: [2005, 2100]},
+    ITEM_TAG: {remote: "DVD 리모컨", memcard: "메모리 카드 8MB", dvdcase: "PS2 케이스", multitap: "멀티탭 — 넷이 함께", mag: "게임 잡지", eyetoy: "아이토이 카메라", guitar: "기타 컨트롤러"},
+    ITEM_TXT: {
+      remote: "DVD 리모컨 — PS2 는 DVD 영화도 틀었다. 「게임기 사면 DVD 플레이어가 덤」 이라는 말로 집에서 허락을 받던 시절.",
+      memcard: "메모리 카드 8MB — PS1 카드(128KB)의 64배. 그래도 GTA·위닝 세이브로 금방 찼다.",
+      dvdcase: "PS2 케이스 — CD 케이스보다 길쭉한 검은 DVD 케이스. 위 띠에 「PlayStation 2」.",
+      multitap: "멀티탭 — 패드 넷을 이어 넷이서 위닝·봄버맨.",
+      mag: "게임 잡지 — PS2 특집과 공략, 한국 정식 발매 소식.",
+      eyetoy: "아이토이(2003) — TV 위에 얹은 카메라가 내 몸을 화면에 비췄다.",
+      guitar: "기타 컨트롤러(2005) — 「기타 히어로」 의 다섯 색 단추 기타.",
+    },
+    intro: {
+      h1: "내집 오락실 · 플레이스테이션 2", h2: "SONY PlayStation 2 · DVD-ROM · 2000 – 2013",
+      box: `<div class="side"><span>PlayStation 2</span></div>
+        <div class="box"><span class="lg"><small>SONY COMPUTER ENTERTAINMENT</small>PlayStation 2</span><i class="st"></i><span class="he">128BIT · EMOTION ENGINE · DVD-ROM</span><span class="jp">プレイステーション2 · 플레이스테이션 2</span>
+          <img class="ph" src="img/ps2/fat-set.jpg" alt="플레이스테이션 2 사진"><span class="nec">SONY</span><div class="band"><b>NEW</b>2000.3.4 · 39,800円 · 한국 2002</div>
+          <div class="label2">지금도<br>내 것</div></div>
+        <div class="lid"><span>PlayStation 2</span></div>`,
+      note2: "지금도 가지고 있는 검은 기계 — 해마다 PS2 게임이 TV 에 나옵니다 · PS2 는 브라우저로 돌릴 수 없어 영상으로만 봅니다 · 문에서 PS2 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "다른 방의 기계는 친구 집이나 유리장 너머로 부러워하던 것들 — 이 방의 플레이스테이션 2 는 지금도 가지고 있는 기계다.",
+      "우리 집 MSX 처럼 「내 것」 으로 남은 검은 기계. 가끔 꺼내 전원을 넣으면 검은 화면에 빛 기둥이 솟는다.",
+      "그래서 이 방은 구경하는 방이 아니다 — 해마다 나온 디스크를 트레이에 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "플레이스테이션 2 박물관", plate: "PS2<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2000, go: 2000, t: "플레이스테이션 2 SCPH-10000", s: "2000.3.4 · 39,800엔", img: "fat-set.jpg", p: "PS1 다음 기계. 게임 디스크가 DVD 로 커졌고, DVD 영화도 틀 수 있었다. PS1 게임도 그대로 돈다.",
+           li: ["CPU 「이모션 엔진」 294.912MHz", "그래픽 「그래픽스 신시사이저」 147MHz · 비디오 램 4MB", "램 32MB", "DVD-ROM 4배속 · CD-ROM 24배속", "PS1 의 CPU 를 입출력 칩으로 넣어 PS1 게임이 돈다"]},
+          {y: 2000, t: "세워 놓은 PS2", s: "받침대로 세로로", img: "fat-vert.jpg", p: "눕혀도 세워도 되는 몸 — 세우면 PS 로고를 돌려 맞췄다."},
+          {y: 2000, t: "뒷면", s: "전원 스위치 · 광 출력 · 확장 칸", img: "fat-back.jpg", p: "뒤쪽 아래 확장 칸에 네트워크 어댑터와 하드 디스크를 넣었다."},
+          {y: 2001, go: 2001, t: "SCPH-30000 계열", s: "2001 · 북미판 30001", img: "scph30001.jpg", p: "가장 많이 팔린 큰 PS2. 한국 정식판 기계는 모델 번호 끝이 05(예: SCPH-30005)."},
+          {y: 2004, go: 2004, t: "얇은 PS2 SCPH-70000", s: "2004.11 · 위로 여는 뚜껑", img: "slim70001.jpg", p: "부피가 4분의 1쯤으로 줄었다. 네트워크 단자를 몸에 넣었고, 하드 디스크 칸은 없어졌다."},
+          {y: 2004, t: "얇은 PS2 와 패드", s: "", img: "slim-set.jpg", p: "듀얼 쇼크 2 와 함께."},
+          {y: 2007, go: 2007, t: "SCPH-90000", s: "2007 · 전원을 몸 안에", img: "slim90001.jpg", p: "커다란 전원 어댑터 없이 전원선만 꽂는 마지막 PS2."},
+          {y: 2013, go: 2013, t: "PS2 의 여러 모습", s: "큰 PS2 와 얇은 PS2", img: "versions.jpg", p: "2012년 12월 일본 출하가 끝나고 2013년 1월 세계 출하도 끝 — 모두 1억 5,500만 대가 넘게 팔려 가장 많이 팔린 게임기가 됐다."},
+        ];
+        const STUFF = [
+          {t: "듀얼 쇼크 2", s: "2000 · 검은 패드", img: "dualshock2.jpg", p: "PS1 듀얼 쇼크와 모양은 같지만, 방향키·○×△□ 까지 누르는 세기를 읽는다."},
+          {t: "메모리 카드 8MB", s: "PS1 카드의 64배", img: "memcard.jpg", p: "PS2 게임 저장. PS1 게임은 PS1 카드에."},
+          {t: "멀티탭", s: "넷이 함께", img: "multitap.jpg", p: "패드 넷, 메모리 카드 넷."},
+          {t: "DVD 리모컨", s: "영화 보기", img: "remote.jpg", p: "PS2 를 DVD 플레이어로. SCPH-50000 부터는 받는 곳이 몸에 들어 있다."},
+          {t: "네트워크 어댑터", s: "큰 PS2 확장 칸 · 온라인 대전", img: "network.jpg", p: "인터넷으로 대전·협력 — 얇은 PS2 는 몸에 단자가 있다."},
+          {t: "하드 디스크 40GB", s: "확장 칸에", img: "hdd.jpg", p: "일본에서 「파이널 판타지 XI」 을 하려면 필요했다."},
+          {t: "아이토이", s: "2003 · 카메라", img: "eyetoy.jpg", p: "TV 위 카메라가 비춘 내 몸으로 하는 게임."},
+          {t: "기판", s: "SCPH-39001 · 속", img: "board.jpg", p: "이모션 엔진과 그래픽스 신시사이저, 램."},
+          {t: "이모션 엔진", s: "CPU", img: "ee.jpg", p: "소니와 도시바가 만든 128비트 CPU — 계산 장치(VU) 둘이 3D 계산을 맡았다."},
+        ];
+        const TL = [["1994", "<a href=\"ps1.html\">플레이스테이션 — 앞 방에서</a>"], ["1999.3", "PS2 발표 — 「이모션 엔진」"], ["2000.3.4", "일본 발매(39,800엔) · 「릿지 레이서 V」 · DVD 영화도"],
+          ["2000.10", "북미 · 11월 유럽 발매"], ["2001", "「그란 투리스모 3」·「파이널 판타지 X」·「메탈기어 솔리드 2」·「ICO」"], ["2002.2.22", "한국 정식 발매(SCEK) · 동네마다 「플스방」 · 한일 월드컵과 위닝 일레븐"],
+          ["2003", "SCPH-50000 · 아이토이"], ["2004.11", "얇은 PS2 SCPH-70000 · 「메탈기어 솔리드 3」·「그란 투리스모 4」"], ["2005", "「갓 오브 워」·「완다와 거상」"],
+          ["2006.11", "PS3 발매 — PS2 는 계속 팔림"], ["2007", "SCPH-90000(전원 내장) · 「갓 오브 워 II」"], ["2008", "「페르소나 4」"],
+          ["2012.12", "일본 출하 끝"], ["2013.1", "세계 출하 끝 · 모두 1억 5,500만 대 넘게 — 가장 많이 팔린 게임기"]];
+        return [
+          ["kr", "한국의 PS2", () => `<p>PS1 은 한국에 정식으로 나오지 않았지만, PS2 는 <b>2002년 2월 22일</b> 소니 컴퓨터 엔터테인먼트 코리아(SCEK)가 <b>정식으로</b> 내놓았습니다. 한국 정식판 기계는 모델 번호 끝이 05(예: SCPH-30005)이고, 게임도 한국판 상자로 나왔습니다 — 꽂이에서 파란 띠 케이스가 <b>한국 정식판이 나온 게임</b>입니다.</p>
+            <p>그해 한일 월드컵과 맞물려 TV 와 PS2 를 칸칸이 놓고 시간으로 돈을 받는 <b>「플스방」</b> 이 동네마다 생겼습니다. 「위닝 일레븐」·「철권」 대전이 단골이었습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[3])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<p>방에도 해마다 놓입니다(아이토이 2003~, 기타 컨트롤러 2005~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다. 한국 정식판이 나온 게임은 한국판 상자입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. PS2 는 인터넷 아카이브에 브라우저 에뮬레이터가 없고 디스크도 게임 창 한도(300MB)를 훨씬 넘어 「▶ 실행하기」 가 없습니다 — 유튜브 영상으로 봅니다. · <a href=\"ps1.html\">← 앞 방: 플레이스테이션</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

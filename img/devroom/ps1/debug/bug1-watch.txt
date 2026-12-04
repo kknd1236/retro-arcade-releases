@@ -1,0 +1,8 @@
+$ ps1_debug.py debug-lab/bug1_score --watch G+960:4 --end 900 --max 6 -o img/debug/bug1-watch.txt
+쓰기 감시: G+960 = 0x80013d7c (4바이트)
+  프레임   32  pc 80011e38  _start_inner       D:/a/PSn00bSDK/PSn00bSDK/sdk/libpsn00b/libc/start.c:78 (discriminator 3) (부른 곳 ?? ??:0)
+  프레임   32  pc 80010378  boom               debug-lab/bug1_score/bug1.c:41     (부른 곳 boom debug-lab/bug1_score/bug1.c:39)
+  프레임   44  pc 80010378  boom               debug-lab/bug1_score/bug1.c:41     (부른 곳 boom debug-lab/bug1_score/bug1.c:39)
+  프레임   56  pc 80010378  boom               debug-lab/bug1_score/bug1.c:41     (부른 곳 boom debug-lab/bug1_score/bug1.c:39)
+  프레임   68  pc 80010320  boom               debug-lab/bug1_score/bug1.c:39     (부른 곳 boom debug-lab/bug1_score/bug1.c:38)
+  프레임  128  pc 80010378  boom               debug-lab/bug1_score/bug1.c:41     (부른 곳 boom debug-lab/bug1_score/bug1.c:39)

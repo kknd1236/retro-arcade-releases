@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="330" viewBox="0 0 900 330" role="img" aria-label="EnemyBad 와 EnemyGood 의 바이트 배치">
+<title>EnemyBad 와 EnemyGood 의 바이트 배치</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fee2e2"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="900" height="330" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">같은 다섯 멤버, 순서만 다르다 — 빗금은 정렬을 맞추려고 컴파일러가 끼워 넣은 패딩</text>
+<text x="30" y="68" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">EnemyBad { char kind; int hp; char flags; double speed; char team; }  sizeof = 32</text>
+<rect x="30" y="80" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="31" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">0</text>
+<rect x="56" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="82" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="108" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="134" y="80" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="135" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">4</text>
+<rect x="160" y="80" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="186" y="80" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="212" y="80" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="238" y="80" width="26" height="40" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="239" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">8</text>
+<rect x="264" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="290" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="316" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="342" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="343" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">12</text>
+<rect x="368" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="394" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="420" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="446" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="447" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">16</text>
+<rect x="472" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="498" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="524" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="550" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="551" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">20</text>
+<rect x="576" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="602" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="628" y="80" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="654" y="80" width="26" height="40" fill="#fed7aa" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="655" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">24</text>
+<rect x="680" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="706" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="732" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="758" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="759" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">28</text>
+<rect x="784" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="810" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="836" y="80" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="43.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">kind</text>
+<text x="186.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="700">hp</text>
+<text x="251.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">flags</text>
+<text x="550.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="700">speed</text>
+<text x="667.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">team</text>
+<text x="30" y="188" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">EnemyGood { double speed; int hp; char kind; char flags; char team; }  sizeof = 16</text>
+<rect x="30" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="31" y="256" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">0</text>
+<rect x="56" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="82" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="108" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="134" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="135" y="256" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">4</text>
+<rect x="160" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="186" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="212" y="200" width="26" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="238" y="200" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="239" y="256" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">8</text>
+<rect x="264" y="200" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="290" y="200" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="316" y="200" width="26" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="342" y="200" width="26" height="40" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="343" y="256" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="start" fill="#6a737d">12</text>
+<rect x="368" y="200" width="26" height="40" fill="#e9d5ff" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="394" y="200" width="26" height="40" fill="#fed7aa" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<rect x="420" y="200" width="26" height="40" fill="url(#hatch)" stroke="#8c959f" stroke-width="1.1" rx="2"/>
+<text x="134.0" y="225" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="700">speed</text>
+<text x="290.0" y="225" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#1f2328" font-weight="700">hp</text>
+<text x="355.0" y="225" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">kind</text>
+<text x="381.0" y="225" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">flags</text>
+<text x="407.0" y="225" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="9" text-anchor="middle" fill="#1f2328">team</text>
+<text x="30" y="290" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328">규칙: 각 멤버는 자기 정렬 값(char 1, int 4, double 8)의 배수 offset 에 놓이고, 구조체 크기는 가장 큰 정렬(8)의 배수</text>
+<text x="30" y="312" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">EnemyBad: 패딩 3+7+7 = 17바이트 (실제 자료 15바이트)   EnemyGood: 끝 패딩 1바이트뿐</text>
+</svg>

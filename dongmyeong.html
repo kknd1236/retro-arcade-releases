@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>동명이에게</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Nanum+Pen+Script&family=Gowun+Batang:wght@400;700&display=swap">
+<style>
+/* 한밤 옥탑방 책상 위에 놓인 1990년 줄 편지지 한 장 — 가운데 한 줄, 봉투 · 편지 · 사진 순서로 내려온다.
+   일부러 밤 책상 한 가지 모습으로만 그린다(밝은 테마에서도 같은 책상). */
+:root{
+  --desk:#18202d;      /* 밤 책상 */
+  --desk2:#222c3c;
+  --deskfg:#b9c4d6;
+  --paper:#eef2e4;     /* 연두빛 도는 편지지 */
+  --rule:#b4c9d8;      /* 파란 줄 */
+  --margin:#d88a84;    /* 빨간 여백 줄 */
+  --ink:#24408f;       /* 모나미 파란 볼펜 */
+  --stamp:#b5463c;
+  --env:#e4d6b8;       /* 누런 편지 봉투 */
+  --hand:"Nanum Pen Script","Gaegu",cursive;
+  --print:"Gowun Batang","Nanum Myeongjo",serif;
+  --line:2.15rem;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html{background:var(--desk)}
+body{margin:0;min-height:100%;color:var(--deskfg);font-family:var(--print);
+  background:radial-gradient(ellipse 70% 45% at 50% 0%,#2d3a52 0%,transparent 70%),var(--desk);
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 64px}
+.wrap{max-width:640px;margin:0 auto;display:flex;flex-direction:column;gap:28px}
+
+/* 봉투 */
+.env{position:relative;background:var(--env);color:#3a3226;border-radius:3px;padding:22px 24px 20px;
+  box-shadow:0 10px 30px #0007;transform:rotate(-1.2deg);display:grid;grid-template-columns:1fr auto;gap:12px 18px;align-items:start}
+.env::before{content:"";position:absolute;inset:0;border-radius:3px;pointer-events:none;
+  background:linear-gradient(135deg,transparent 49.6%,#0000000d 50%,transparent 50.4%),linear-gradient(225deg,transparent 49.6%,#0000000d 50%,transparent 50.4%)}
+.env .from{font-size:.82rem;line-height:1.6;letter-spacing:.02em;min-width:0}
+.env .to{grid-column:1/-1;font-family:var(--hand);font-size:2.3rem;line-height:1.1;color:var(--ink);padding-left:18%}
+.env .to small{font-family:var(--print);font-size:.9rem;color:#3a3226;margin-left:.4em}
+.stamp{width:74px;height:88px;background:var(--paper);border:5px dotted var(--env);outline:1px solid #0002;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:var(--stamp);transform:rotate(3deg);position:relative}
+.stamp b{font-size:1.5rem;line-height:1}.stamp span{font-size:.62rem;letter-spacing:.08em}
+.post{position:absolute;right:58px;top:46px;width:86px;height:86px;border:2px solid #6b4f8d99;border-radius:50%;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;color:#6b4f8dcc;font-size:.62rem;line-height:1.35;transform:rotate(-14deg);pointer-events:none;text-align:center}
+.post b{font-size:.78rem}
+
+/* 편지지 */
+.paper{position:relative;background:var(--paper);color:var(--ink);border-radius:2px;box-shadow:0 18px 50px #000a,0 2px 0 #fff4 inset;
+  padding:calc(var(--line) * 1.5) 26px calc(var(--line) * 1.2) 64px;
+  background-image:linear-gradient(90deg,transparent 46px,var(--margin) 46px,var(--margin) 47.5px,transparent 47.5px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px),var(--rule) var(--line));
+  background-position:0 0,0 calc(var(--line) * 1.5 - .15rem)}
+.paper::after{content:"";position:absolute;left:12px;top:0;bottom:0;width:14px;
+  background:radial-gradient(circle at 7px 50%,var(--desk) 4px,transparent 4.6px) 0 0/14px calc(var(--line) * 3) repeat-y;opacity:.85}
+.paper h1,.paper p{font-family:var(--hand);font-weight:400;margin:0;font-size:1.62rem;line-height:var(--line);text-wrap:pretty}
+.paper h1{font-size:2.15rem;letter-spacing:.01em}
+.paper p+p,.paper h1+p{margin-top:var(--line)}
+.paper .sign{text-align:right;padding-right:6px}
+.paper .ps{color:#2d5aa6}
+.paper em{font-style:normal;background:linear-gradient(transparent 58%,#ffe46a99 58%,#ffe46a99 90%,transparent 90%)}
+.paper .bu{display:inline-block;transform:rotate(-2deg);font-size:1.9rem}
+
+/* 사진 */
+.photo{align-self:center;background:#f6f6f2;padding:12px 12px 6px;box-shadow:0 12px 30px #0009;transform:rotate(2.2deg);max-width:100%;position:relative}
+.photo::before{content:"";position:absolute;left:50%;top:-12px;width:84px;height:24px;transform:translateX(-50%) rotate(-3deg);background:#f3eecc99;border:1px solid #0000000f}
+.photo canvas{display:block;width:min(400px,calc(100vw - 72px));height:auto;image-rendering:pixelated;background:#111}
+.photo figcaption{font-family:var(--hand);font-size:1.45rem;color:#333;text-align:center;padding:6px 0 2px}
+
+.acts{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+.acts button,.acts a{font:700 .92rem var(--print);color:var(--desk);background:var(--env);border:0;border-radius:999px;padding:11px 20px;cursor:pointer;text-decoration:none}
+.acts a{background:transparent;color:var(--deskfg);box-shadow:inset 0 0 0 1.5px #b9c4d666}
+.acts button:focus-visible,.acts a:focus-visible{outline:3px solid #ffe46a;outline-offset:3px}
+.hint{text-align:center;font-size:.8rem;color:#8d99ad;margin:-12px 0 0}
+.hint[data-ok]{color:#ffe46a}
+
+@media (max-width:520px){
+  :root{--line:1.95rem}
+  .paper{padding-left:44px;padding-right:16px;background-image:linear-gradient(90deg,transparent 32px,var(--margin) 32px,var(--margin) 33.5px,transparent 33.5px),
+    repeating-linear-gradient(to bottom,transparent 0,transparent calc(var(--line) - 1px),var(--rule) calc(var(--line) - 1px),var(--rule) var(--line))}
+  .paper::after{left:6px}
+  .paper h1,.paper p{font-size:1.42rem}.paper h1{font-size:1.9rem}
+  .env .to{padding-left:4%;font-size:2rem}
+  .post{right:40px;top:40px;width:72px;height:72px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .paper{animation:lay .9s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes lay{from{transform:translateY(14px) rotate(.6deg)}to{transform:none}}
+}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <div class="env" aria-label="편지 봉투">
+    <div class="from">보내는 사람<br>전남 목포 · 평화반점 3층 옥탑방<br>너의 고등학교 제일 친구</div>
+    <div class="stamp" aria-hidden="true"><b>100</b><span>대한민국</span><span>1990</span></div>
+    <div class="post" aria-hidden="true"><b>목포</b>1990 → 2026<br>고1 봄</div>
+    <div class="to">장동명 <small>앞</small></div>
+  </div>
+
+  <article class="paper" id="letter">
+    <h1>동명아, 나다.</h1>
+    <p>갑자기 이런 걸 받으면 너는 아마 「이 사람이 나이 먹더니 왜 이래」 하고 웃겠지. 그래도 한 번은 글로 남겨 두고 싶었다.</p>
+    <p>1990년, 우리 고등학교 1학년. 앞날은 하나도 몰랐는데 이상하게 뭐든 될 것 같던 때였지. 그때 우리는 참 많은 생각을 같이 했다. 뭐가 되고 싶은지, 어떻게 살아야 하는지, 누가 먼저 꺼냈는지도 모를 이야기를 늦게까지 주고받았지.</p>
+    <p>내가 행정학과에 간 것도 너 때문이었다. 그때 너랑 나눈 이야기들이 아니었으면 나는 아마 다른 길을 갔을 거다. 내 길의 반은 네가 같이 그려 준 셈이다. 지금 생각하면 그게 참 고맙다.</p>
+    <p>이제 우리는 서로 늙어서 이런 말을 얼굴 보고는 못 한다. 전화를 해도 「잘 지내냐」 「응, 너는」 하고 끝나지. 그래서 여기 적는다.</p>
+    <p><em>보고 싶다, 동명아.</em> 그 시절의 너도, 지금의 너도.</p>
+    <p>그리고 한마디만 하자. <span class="bu">이 바보야.</span> 이런 말 한 번 못 하게 무뚝뚝하게 늙어 버린 너도 바보고, 그걸 이제야 꺼내는 나도 바보다.</p>
+    <p>우리 설레던 고1, 그 봄을 너도 가끔 꺼내 보길. 너는 내 고등학교 제일 친구였고, 지금도 그렇다.</p>
+    <p class="sign">2026년 11월<br>평화반점 옥탑방에서, 네 친구가</p>
+    <p class="ps">추신. 너희 집 컴보이 앞에 앉아 있던 생각도 난다. 내 컴퓨터 속 오락실에 「동명이네 패미컴」 방을 만들어 놨다. 언제 한번 와라. 같이 하자.</p>
+  </article>
+
+  <figure class="photo">
+    <canvas id="pix" width="160" height="100" aria-label="1990년 동명이네 방, 브라운관 TV 앞에 나란히 앉은 두 친구의 뒷모습 도트 그림" role="img"></canvas>
+    <figcaption>1990, 동명이네 방 · 우리 둘</figcaption>
+  </figure>
+
+  <div class="acts">
+    <button type="button" id="copy">편지 글 복사하기</button>
+    <a href="nes.html#1990">동명이네 방 1990년으로 →</a>
+  </div>
+  <p class="hint" id="hint">복사해서 동명이에게 문자나 카톡으로 보낼 수 있어요.</p>
+</div>
+
+<script>
+(() => {
+  /* 편지 글 복사 — 실패하면 편지를 선택해 둔다 */
+  const btn = document.getElementById("copy"), hint = document.getElementById("hint"), letter = document.getElementById("letter");
+  const text = () => [...letter.querySelectorAll("h1,p")].map(e => e.innerText.trim()).join("\n\n");
+  btn.addEventListener("click", () => {
+    const done = () => { hint.textContent = "복사했어요. 동명이에게 붙여 넣어 보내 보세요."; hint.dataset.ok = ""; };
+    const fail = () => { const r = document.createRange(); r.selectNodeContents(letter); const s = getSelection(); s.removeAllRanges(); s.addRange(r);
+      hint.textContent = window.TOUCH_UI ? "편지를 선택해 두었어요. 선택한 글을 길게 눌러 「복사」를 골라 주세요." : "편지를 선택해 두었어요. 직접 복사(Ctrl+C)해 주세요."; };
+    try { navigator.clipboard.writeText(text()).then(done, fail); } catch (e) { fail(); }
+  });
+
+  /* 도트 그림: 브라운관 TV 앞에 나란히 앉은 둘의 뒷모습 */
+  const c = document.getElementById("pix"), g = c.getContext("2d");
+  const R = (x, y, w, h, col) => { g.fillStyle = col; g.fillRect(x, y, w, h); };
+  const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  function room(){
+    R(0, 0, 160, 100, "#3b5a78");                     // 하늘색 줄무늬 벽지
+    for (let x = 0; x < 160; x += 8) R(x, 0, 2, 66, "#44668a");
+    for (let x = 4; x < 160; x += 16) for (let y = 8; y < 66; y += 14) R(x, y, 1, 1, "#7da0c0");
+    R(0, 66, 160, 34, "#8a5a34");                     // 장판
+    for (let y = 70; y < 100; y += 6) R(0, y, 160, 1, "#7a4d2b");
+    R(0, 64, 160, 3, "#5e3a20");                      // 걸레받이
+    R(48, 46, 64, 22, "#5a3a22"); R(48, 46, 64, 2, "#7a5232");      // TV 장
+    R(50, 50, 28, 14, "#3e2816"); R(82, 50, 28, 14, "#3e2816");
+    R(56, 12, 48, 36, "#b9bcc2"); R(56, 12, 48, 2, "#dfe1e5"); R(56, 46, 48, 2, "#8a8d93"); // 은색 소니 TV
+    R(98, 18, 4, 2, "#555"); R(98, 22, 4, 2, "#555"); R(99, 40, 2, 2, "#e33");
+    R(86, 56, 20, 6, "#9a9a9a"); R(86, 56, 20, 1, "#c8c8c8"); R(88, 58, 6, 1, "#c33");  // 컴보이
+    R(62, 10, 10, 2, "#8a8d93");                      // 안테나 받침
+    g.fillStyle = "#c9ccd2"; g.fillRect(64, 2, 1, 8); g.fillRect(70, 0, 1, 10);
+    R(118, 20, 22, 30, "#e9e2cf"); R(118, 20, 22, 6, "#c8342e");  // 달력
+    for (let i = 0; i < 4; i++) for (let j = 0; j < 4; j++) R(121 + i * 5, 29 + j * 5, 3, 3, (i + j * 4) === 9 ? "#c8342e" : "#9a927e");
+  }
+  function screen(t){
+    g.fillStyle = "#1a1a24"; g.fillRect(60, 16, 34, 26);
+    const sky = ["#5c94fc", "#6aa0ff", "#5c94fc"][Math.floor(t / 400) % 3];
+    R(61, 17, 32, 24, sky);
+    R(61, 35, 32, 6, "#c84c0c"); for (let x = 61; x < 93; x += 4) R(x, 35, 1, 6, "#8c2c00");
+    R(66, 22, 6, 3, "#fcfcfc"); R(80, 20, 8, 3, "#fcfcfc");      // 구름
+    R(84, 29, 6, 6, "#00a800"); R(83, 28, 8, 2, "#00c800");      // 토관
+    const mx = 63 + Math.floor((t / 120) % 18);                  // 뛰어가는 작은 사람
+    const jump = Math.floor(t / 120) % 18 > 12 ? 3 : 0;
+    R(mx, 31 - jump, 3, 4, "#d82800"); R(mx, 30 - jump, 3, 1, "#fcb468");
+    if (Math.floor(t / 700) % 2) R(61, 17 + (Math.floor(t / 90) % 24), 32, 1, "#ffffff22");  // 지나가는 가로줄
+    g.fillStyle = "#ffffff10"; g.fillRect(61, 17, 32, 2);
+  }
+  function glow(){
+    const gr = g.createRadialGradient(77, 30, 4, 77, 50, 70);
+    gr.addColorStop(0, "#9cc4ff33"); gr.addColorStop(1, "#9cc4ff00");
+    g.fillStyle = gr; g.fillRect(0, 0, 160, 100);
+  }
+  function kids(){
+    // 줄: 패드에서 컴보이로
+    g.strokeStyle = "#222"; g.lineWidth = 1; g.beginPath(); g.moveTo(54, 80); g.quadraticCurveTo(70, 66, 88, 62); g.moveTo(108, 80); g.quadraticCurveTo(100, 68, 94, 62); g.stroke();
+    // 왼쪽: 나 (남색 스웨터)
+    R(36, 70, 26, 30, "#2b3f73"); R(34, 76, 30, 24, "#2b3f73"); R(36, 70, 26, 2, "#3b5293");
+    R(42, 54, 16, 16, "#1b1410"); R(40, 58, 20, 10, "#1b1410"); R(41, 62, 2, 4, "#e2b48c"); R(57, 62, 2, 4, "#e2b48c");
+    R(46, 68, 8, 3, "#e2b48c");
+    // 오른쪽: 동명이 (회색 스웨터, 조금 더 큼)
+    R(98, 68, 28, 32, "#7c7f86"); R(96, 74, 32, 26, "#7c7f86"); R(98, 68, 28, 2, "#94979e");
+    R(104, 50, 17, 18, "#16110d"); R(102, 54, 21, 11, "#16110d"); R(103, 58, 2, 4, "#d9a77f"); R(120, 58, 2, 4, "#d9a77f");
+    R(108, 66, 9, 3, "#d9a77f");
+    // 어깨를 맞댄 팔
+    R(62, 80, 6, 6, "#2b3f73"); R(92, 80, 6, 6, "#7c7f86");
+  }
+  function frame(t){ room(); screen(t); glow(); kids(); }
+  if (still) frame(0); else { const loop = t => { frame(t); requestAnimationFrame(loop); }; requestAnimationFrame(loop); }
+})();
+</script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

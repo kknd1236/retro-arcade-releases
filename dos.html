@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 부러웠던 PC (MS-DOS)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 부러웠던 PC 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* 삼성 싱크마스터 브라운관 모니터(상아색): 본체 위 둥근 받침에 얹힌다.
+   아래 턱 왼쪽 SAMSUNG, 가운데 타원 조작 단추, 오른쪽 SyncMaster 이름·초록 불·네모 전원 */
+.tv{left:612px;top:116px;width:376px;height:318px;z-index:5;border-radius:20px 20px 12px 12px;background:linear-gradient(#f3f2ec,#e2e0d8 55%,#cfccc2);
+  box-shadow:0 8px 0 #aeab9f,0 22px 34px #0009,inset 0 2px 0 #fff,inset 0 -3px 0 #0002,inset 3px 0 0 #fff6,inset -3px 0 0 #0001}
+.tv::before{left:0;right:0;top:auto;bottom:-24px;height:18px;margin:0 auto;width:190px;border-radius:50%;background:radial-gradient(ellipse at 50% 30%,#eceae3,#c7c4b9 70%,#a9a69b);box-shadow:0 4px 6px #0006}
+.tv::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;margin:0 auto;width:110px;background:linear-gradient(#c9c6bb,#a9a69b);border-radius:0 0 8px 8px}
+.tv .bezel{left:22px;top:20px;width:332px;height:240px;border-radius:12px;background:linear-gradient(#3a3b3f,#1d1e21);
+  box-shadow:0 0 0 2px #d8d6cd,0 0 0 4px #b9b6ab,inset 0 0 0 2px #55565b,inset 0 8px 16px #000}
+.tv .scr{left:12px;top:11px;right:12px;bottom:11px;border-radius:22px/16px}
+.tv .sony{left:28px;right:auto;top:280px;text-align:left;color:#2d3550;text-shadow:0 1px 0 #fff8;font:900 11px/1 "Arial Black",Arial;letter-spacing:3px}
+.tv .trin{left:auto;right:50px;top:271px;color:#3d4152;font:italic 900 10px/1 Arial;letter-spacing:.5px}
+.tv .kv{left:auto;right:28px;top:273px;color:#6d6f78;font:700 8px/1 Arial;letter-spacing:1px}
+.tv .kv::after{content:'14"'}
+body[data-kind="486"] .tv .kv::after{content:'15"'}
+body[data-kind="pentium"] .tv .kv::after{content:'15"'}
+.tv .ctrl{left:0;right:0;bottom:12px;margin:0 auto;width:132px;height:20px;border-radius:10px;background:linear-gradient(#d5d2c8,#e9e7e0);box-shadow:inset 0 1px 2px #0003,0 1px 0 #fff}
+.tv .ctrl .spk{display:none}
+.tv .knob{left:40px;top:2px;width:62px;height:16px;padding:0;border-radius:8px;font-size:9px;white-space:nowrap;background:linear-gradient(#f2f1eb,#c9c6bb);color:#3d4152;box-shadow:0 1px 1px #0005}
+.tv .btns{left:8px;top:4px;width:26px;height:12px;border-radius:0;background:radial-gradient(circle at 6px 6px,#f2f1eb 4px,#9c998f 4.5px,#0000 5px),radial-gradient(circle at 20px 6px,#f2f1eb 4px,#9c998f 4.5px,#0000 5px);box-shadow:none}
+.tv .btns::after{display:none}
+.tv .pwr{left:auto;right:-96px;top:0;width:18px;height:18px;border-radius:3px;background:linear-gradient(#f2f1eb,#c9c6bb);box-shadow:0 1px 1px #0005,inset 0 0 0 1px #9c998f}.tv .pwr::after{display:none}
+.tv .led{left:auto;right:-72px;top:7px;width:5px;height:5px;background:#253}
+.tv.on .led{background:#4f6;box-shadow:0 0 6px #4f6}
+.tv .osd{left:auto;right:46px;top:auto;bottom:80px;color:#7cff4f}
+.tv .boot{padding:16px 22px;font-size:15px}
+.tvglow{background:radial-gradient(closest-side,#9fc3ff40,#0000)}
+.doily,.antenna{display:none}
+/* 컴퓨터 책상 */
+.cabinet{left:440px;top:584px;width:720px;height:160px;border-radius:4px;background:repeating-linear-gradient(0deg,#c9a46e 0 3px,#c29c66 3px 6px);box-shadow:0 18px 30px #0008,inset 0 6px 0 #e0c08c,inset 0 -4px 0 #8a6a3a}
+.cabinet::before{left:260px;right:260px;top:40px;height:96px;background:linear-gradient(#a8844e,#8f6d3c);box-shadow:inset 0 0 0 3px #7a5a2c}
+.cabinet::after{left:352px;top:80px;width:16px;height:8px;border-radius:4px}
+.machine{left:600px;top:420px}
+.machine .sub{top:176px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.cord{display:none}
+.joy.pad{left:610px;top:600px;width:380px;height:104px;transform:none;z-index:5}
+.joy.pad svg{width:100%;height:100%}
+/* 소품 자리 */
+.d525{left:120px;top:640px;width:130px;height:100px}
+.d35{left:290px;top:660px;width:130px;height:100px;transform:rotate(-4deg)}
+.book{left:200px;top:760px;width:110px;height:80px;transform:rotate(6deg)}
+.sb{left:1010px;top:470px;width:110px;height:100px}
+.spk{left:458px;top:494px;width:140px;height:90px}
+.mouse{left:1010px;top:612px;width:110px;height:76px}
+/* 화면 2배일 때 마우스는 커진 모니터 뒤에 가리니 키보드 오른쪽으로 */
+body.bigscr .item.mouse{left:1402px;top:744px;z-index:9}
+.joy2{left:1110px;top:740px;width:130px;height:80px}
+.modem{left:450px;top:604px;width:150px;height:80px}
+.mag{left:1050px;top:770px;width:90px;height:115px;transform:rotate(-8deg)}
+.cdrom{left:1130px;top:478px;width:100px;height:90px;transform:rotate(4deg)}
+/* 꽂이: 디스켓·CD 케이스 */
+.m-fd5,.m-fd3,.m-sw,.m-qb{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-fd5::before,.m-fd3::before,.m-sw::before,.m-qb::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;background:#f3f0e6;border-radius:1px}
+.m-fd3::before{top:auto;bottom:24px}
+.m-cd{background:radial-gradient(circle at 50% 45%,#fff 0 8%,#aaa 9% 11%,#0000 12%),conic-gradient(#d8d8de,#9fd4ff,#f4b6e8,#fff2a8,#d8d8de)}
+.m-cd .t{color:#222;text-shadow:none}
+.m-sw .b{color:#7cff4f}.m-qb .b{color:#4ac8ff}.m-cd .b{color:#c22}
+.cal .top{--calTag:" · 용산전자상가"}
+.cal .top::after{content:" · 용산전자상가"}
+/* 인트로 상자: 용산에서 사 온 조립 PC 상자 */
+.gift .box{background:linear-gradient(#f6f1e2,#e2d9c0)}
+.gift .box .lg{font:900 34px/1 "Arial Black",Arial;color:#2a2b2f;top:28px}
+.gift .box .lg small{display:block;font:700 13px/1 "Noto Sans KR";letter-spacing:4px;color:#6a6252;margin-bottom:6px}
+.gift .box .st{top:84px;width:220px;height:10px;background:linear-gradient(90deg,#1f5fbf 0 50%,#d23 50%)}
+.gift .box .ph{object-fit:contain;background:#fff}
+.gift .box .he{top:104px}.gift .box .jp{top:122px}
+.gift .box .nec{color:#1f5fbf}
+.gift .box .band{background:linear-gradient(#2a2b2f,#111)}
+.gift .label2{right:auto;left:250px;bottom:60px}
+.gift .side span{color:#6a6252}
+</style>
+</head>
+<body>
+<script src="dos.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="dos_covers.js"></script>
+<script src="cover_snap.js" data-years="DOS_YEARS" data-covers="DOS_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="dos_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    xt: {kind: "xt", sub: "XT 호환기 · 8088 4.77MHz · 5.25인치 360KB 두 대 · 허큘리스/CGA"},
+    at: {kind: "at", sub: "AT 286 · 12MHz · 1.2MB 디스켓 · VGA · 사운드블라스터"},
+    386: {kind: "386", sub: "386DX-33 · 램 4MB · 3.5인치 1.44MB · 하드 120MB · 터보 단추"},
+    486: {kind: "486", sub: "486 DX2-66 · 램 8MB · CD-ROM 2배속 · 사운드블라스터 16"},
+    pentium: {kind: "pentium", sub: "펜티엄 133 · 램 16MB · CD-ROM 4배속 · 윈도 95 + 도스 모드"},
+    win: {kind: "pentium", sub: "펜티엄 2·3 · 램 64MB · 3D 가속기 · 윈도 98 — PC방 시대(도스 아님, 영상만)"},
+  };
+  const MY_YEAR = 1989;
+  const dirName = g => g.en.toUpperCase().replace(/^THE /, "").replace(/[^A-Z0-9]/g, "").slice(0, 8) || "GAME";
+  const Y0 = (window.DOS_YEARS || [])[0];
+  window.ROOM = {
+    dev: {key: "dos", big: {left: 1250, top: 600}, desk: {left: 560, top: 770, scale: .9, books: ["x86 어셈블리 · NASM", "DJGPP · C", "모드 13h · 사운드블라스터"], title: "PC 게임 만들기", sub: "개발 노트 · MS-DOS"}},
+    key: "dos", YEARS: window.DOS_YEARS, LIST: window.DOS_LIST, COVERS: window.DOS_COVERS, R: window.DOS_RENDER, MY_YEAR,
+    MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.xt), sub: (Y.year < 1990 ? "학교 컴퓨터실·컴퓨터 학원의 " : "PC 있는 친구 집의 ") + (MACHINES[Y.machine] || MACHINES.xt).sub}),
+    MEDIA: {fd5: "5.25", fd3: "3.5", cd: "CD", sw: "SHARE", qb: "QBASIC"},
+    TAGS: {fd5: "5.25인치 디스켓", fd3: "3.5인치 디스켓", cd: "CD-ROM", sw: "셰어웨어 · PC 통신", qb: "QBasic 예제"},
+    insert: (kind, g) => g.media === "cd" ? "disc" : (g.media === "fd5" || kind === "xt" || kind === "at") ? "fd5" : "fd3",
+    boot: (g, Y) => {
+      const d = dirName(g), early = Y.year < 1990;
+      if (Y.machine === "win") return ["Award BIOS · Memory Test : 65536K OK", "Starting Windows 98...", "", `시작 ▸ 프로그램 ▸ ${g.ko}`];
+      return early ? ["IBM Personal Computer DOS", "Version 3.30", "", `A:\\>${d}`]
+        : [Y.year >= 1991 ? "Award BIOS · Memory Test : 4096K OK" : "Phoenix BIOS · 640K OK", "Starting MS-DOS...", "", `C:\\>CD \\GAMES\\${d}`, `C:\\GAMES\\${d}>${d}`];
+    },
+    beepOnEnter: true,
+    tv: {brand: "SAMSUNG", model: "SyncMaster", sub: "", knob: "다음 ▶", osd: "VGA 640×480"},
+    padTitle: "101키 키보드 — 화살표·스페이스·Ctrl·Alt",
+    rackTitle: "내 디스켓 상자", noteTitle: "디스켓을 골라 보세요", noteHint: "왼쪽 상자의 디스켓을 누르면 드라이브에 들어가 모니터에 나옵니다.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "인터넷 아카이브에 브라우저 실행판이 없어 MS-DOS 게임 모음을 엽니다"],
+    ITEMS: {d525: [1984, 1993], d35: [1990, 2100], book: [1984, 2100], sb: [1990, 2100], spk: [1991, 2100], mouse: [1990, 2100], joy2: [1990, 2100], modem: [1992, 2100], mag: [1992, 2100], cdrom: [1994, 2100]},
+    ITEM_TAG: {d525: "5.25인치 디스켓 통", d35: "3.5인치 디스켓 — SKC 10장", book: "MS-DOS 길라잡이", sb: "사운드블라스터 상자", spk: "액티브 스피커", mouse: "흰 볼 마우스", joy2: "PC 게임패드", modem: "2400bps 모뎀 · 전화기", mag: "PC 게임 잡지", cdrom: "CD-ROM 케이스"},
+    ITEM_TXT: {
+      d525: "5.25인치 디스켓 — 한 장 360KB(2D)·1.2MB(2HD). 쓰기 방지 구멍에 은색 스티커를 붙였고, 「디스켓이 휘면 큰일」이라 통에 세워 두었다.",
+      d35: "3.5인치 디스켓 — 1.44MB 단단한 껍데기. SKC·삼성 같은 국산 디스켓 열 장 상자가 문방구·용산에 쌓여 있었다. 게임은 「디스크 2번을 넣으세요」.",
+      book: "MS-DOS 길라잡이 — DIR·CD·COPY·FORMAT, 그리고 CONFIG.SYS·AUTOEXEC.BAT. 게임 하나 돌리려고 메모리 설정을 배웠다.",
+      sb: "사운드블라스터 — 1989년 크리에이티브. 애드립 음악 + 디지털 효과음. 「SET BLASTER=A220 I5 D1」, 게임마다 이 줄을 맞추는 게 숙제였다.",
+      spk: "액티브 스피커 — PC 스피커의 「삑삑」 다음은 사블에 꽂는 작은 스피커 한 쌍.",
+      mouse: "흰 볼 마우스 — 윈도 3.1 과 심시티·레밍스. 공을 빼서 닦아 쓰던 그 마우스, 윈도 95 무렵엔 두 단추 사이에 휠이 붙었다.",
+      joy2: "PC 게임패드 — 15핀 게임 포트에 꽂았다. 게임마다 「CALIBRATE」 로 가운데를 맞춰야 했다.",
+      modem: "모뎀 — 1990년대 PC 통신 하이텔(01410)·천리안·나우누리. 「삐— 지지직」 접속음, 전화비 걱정. 공개 자료실에서 셰어웨어 게임을 받았다.",
+      mag: "PC 게임 잡지 — 1990년대 『PC 챔프』·『게임 매거진』 같은 잡지가 공략·치트와 부록 디스켓·CD 를 붙여 팔았다.",
+      cdrom: "CD-ROM — 1994년쯤부터 2배속·4배속 드라이브가 집에 들어왔다. 디스켓 열몇 장이던 게임이 CD 한 장, 그리고 실사 영상.",
+    },
+    intro: {
+      h1: "내집 오락실 · 부러웠던 PC", h2: "MS-DOS · IBM PC COMPATIBLE · 1984 – 2001",
+      box: `<div class="side"><span>PERSONAL COMPUTER</span></div>
+        <div class="box"><span class="lg"><small>개인용 컴퓨터</small>16-BIT PC</span><i class="st"></i><span class="he">IBM PC/XT COMPATIBLE</span><span class="jp">MS-DOS · 5.25" FDD × 2</span>
+          <img class="ph" src="img/dos/ibm-pc-5150.jpg" alt="IBM PC 사진"><span class="nec">PC</span><div class="band"><b>NEW</b>용산전자상가 · 1989</div>
+          <div class="label2">16비트<br>IBM<br>호환</div></div>
+        <div class="lid"><span>PERSONAL COMPUTER</span></div>`,
+      note2: "우리 집은 MSX, 부러운 건 PC — 컴퓨터실·학원·친구 집에서 하던 도스 게임이 해마다 모니터에 나옵니다 · 「▶ 실행하기」는 인터넷 아카이브의 브라우저 DOSBox · 문에서 PC 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    STORY: [
+      "1988년 올림픽이 끝나고, 학교 컴퓨터실에서 처음 「디거」와 「앨리 캣」을 만났다.",
+      "우리 집엔 MSX 뿐. 친구네 386 에서 「페르시아의 왕자」 를 보던 날, 처음으로 MSX 가 작아 보였다.",
+      "학원 수업이 끝나면 몰래 디스켓을 넣고 이름을 쳤다 — 삑, 드르륵, 그리고 게임이 시작됐다.",
+    ],
+    yTitle: Y => `${Y.year}년 · 부러웠던 PC`,
+    museum: {
+      title: "PC 박물관", plate: "PC<br>박물관", sub: "기계·카드·디스켓·연표",
+      sections: M => {
+        const KD = "https://mblogthumb-phinf.pstatic.net/", KB = id => `https://blog.naver.com/valmoonk/${id}`;
+        const DISK = ["MjAyMjA1MDRfMjE0/MDAxNjUxNjU3MTk5NjE0.zjk0JBUhB__B6Ae3JYGGbB77oFuaKB8WGie6cTCuPHgg.w51RTeAdTLtX0TJLwekKjHuDbhX_S4-s1ehhjGrV2-Ig.JPEG.valmoonk/KakaoTalk_20220503_152956659.jpg",
+          "MjAyMjA1MDRfMjI5/MDAxNjUxNjU3NDE0OTYx.X_Fr2kOcWNXgWhxJxqWDBAySaG0CLw-98oqKJT96AsMg.VFQZzmFVRllMcSEaDSx88wxFsXfZa7cHfcSuyNClxhkg.JPEG.valmoonk/KakaoTalk_20220428_194307660.jpg",
+          "MjAyMjA1MDRfMjYg/MDAxNjUxNjU3NDE1Mjcz.0Y2NOFaI7f21m1TvyrTDU22zviFZmJeHB394jWACtKgg.pwReTdOLpm4MtuahjXa8o-TQaReYZDRepbQa0HAfARsg.JPEG.valmoonk/KakaoTalk_20220428_194307660_01.jpg",
+          "MjAyMjA1MDRfMjEw/MDAxNjUxNjU3NDE1NTMx.hUQMIM52dU3cSU3GUKQoEXGbeiS_aad27lb_hvrr_LUg.sRawF1KbtDs7jCr9le1voN3AePgpZTLnDNwCU1V4olcg.JPEG.valmoonk/KakaoTalk_20220428_194307660_02.jpg",
+          "MjAyMjA1MDRfMjY2/MDAxNjUxNjU3NDE1ODg2.U9jWl-FUxv-4kNDgQ2q6iaZ2fW-OagiQFdFGYpuFt74g.RufcwBoemhYDi9n3Qe_xSlV5j8ZAh-ZK6H0ryEsXtikg.JPEG.valmoonk/KakaoTalk_20220428_194307660_03.jpg",
+          "MjAyMjA1MDRfNDYg/MDAxNjUxNjU3NDE2MTM5.DrvCvmrVD5IThLs4x_57XXVlwjLtiDLeaaqtH7SIRAAg.BlNX0ax_PWIxUqIlDa4-QdiYP3Nj5q5LQjfBxHhAsEYg.JPEG.valmoonk/KakaoTalk_20220428_194307660_04.jpg",
+          "MjAyMjA1MDRfMjE3/MDAxNjUxNjU3NDE2NjQw.FXC0rtYqBWNHQ2hXY_Pztyeeht2X0L-llyZBJxWiw4Eg.TA_XONABMvdlCqcMFH6a04ZlTWd0PMdrN0NKkq8hpgQg.JPEG.valmoonk/KakaoTalk_20220428_194307660_05.jpg",
+          "MjAyMjA1MDRfMTI0/MDAxNjUxNjU3NDE2OTcz.bmOPMdNfRE5Lwzr7hNkdkfZsY0VjMMSYUKZnCnGaRdAg.JU3gMt51e4xxjZYcaPCdkpF_kp2mIUR8rZ_AZCamsEcg.JPEG.valmoonk/KakaoTalk_20220428_194307660_06.jpg",
+          "MjAyMjA1MDRfMTA4/MDAxNjUxNjU3NDE3Mjg0.6Mihy0e-vUvtsPtRpuUbv4MRW6X-994-IfYWFgkbZFgg.OasnKB76VxyuCp7jcvwj-2S2BYww7CZ-QEDnuNIh_-sg.JPEG.valmoonk/KakaoTalk_20220428_194307660_07.jpg",
+          "MjAyMjA1MDRfMTE0/MDAxNjUxNjU3NDE3NTc1.xnR2tfpnwnRo17oGpcfOqpFvjXgm0qgtdiy_AhXkSbIg.aXOqRwCjXKbJOroICW16LNveaFLNj3x68XYzxuNZ_kQg.JPEG.valmoonk/KakaoTalk_20220428_194307660_08.jpg",
+          "MjAyMjA1MDRfMjUw/MDAxNjUxNjU3NDE4MTQw.1dVYRbE6o7a0ks13bO5ALABs32pmlCugEhCk_8zi74Ig.HNwcLwzrPkIfFOUrMN1WRaVU49iEPe00uZTt6VKYwQMg.JPEG.valmoonk/KakaoTalk_20220428_194307660_09.jpg",
+          "MjAyMjA1MDRfMzcg/MDAxNjUxNjU3NDE4NTUw.Dy5u7ijocrzsWbytyf26rpRkILlDAWICO0LilDkoDkQg.DfU_P_f6t3E8hnl5rQWa8Pbzap-ARFUrYigIxQNrNsUg.JPEG.valmoonk/KakaoTalk_20220428_194307660_10.jpg"];
+        const VIDS = [["ZDC-PKQBp6o", "사람들을 낚은 PC-DOS 게임 이식작들", "꿀딴지곰 · 이름만 같던 이식작", true], ["TIwb0uRbXNI", "추억의 고전 PC 도스게임 - 1부", "꿀딴지곰"], ["ihOWFafm6RQ", "추억의 고전 PC 도스게임 - 2부", "꿀딴지곰"],
+          ["Rm9AmPk8OsE", "추억의 고전 PC 도스 게임 - 3부", "꿀딴지곰"], ["fHW4rN7w0yY", "추억의 학교 컴퓨터실 PC게임 베스트!", "꿀딴지곰 · 디거·앨리 캣·고릴라"], ["54JuTV9OcVg", "찾아줘요! 추억의 DOS게임 특집", "꿀딴지곰"],
+          ["6_F1FItyZvc", "90년대 국산 PC 액션 게임 특집!", "꿀딴지곰"], ["gbb5rEce_xM", "국산게임의 저력은 계속된다! - 국산 PC 액션 게임 특집 2부", "꿀딴지곰"], ["X4Siaafj_Nw", "그 시절 대만게임은 못참지!", "꿀딴지곰 · 90년대 대만 PC 게임"],
+          ["1odQU_NssAE", "도스 시절 안해본 사람 없다! - DOS 게임의 근본 특집", "꿀딴지곰"], ["v6lmxWgW4bc", "추억의 PC 도스게임 비기와 치트키 - 1부", "꿀딴지곰"], ["ezFCYB9wl-I", "추억의 공짜 PC게임들", "꿀딴지곰 · 셰어웨어"]];
+        const KINDS = [
+          {y: 1981, go: 1984, t: "IBM PC 5150", s: "1981 · 8088 4.77MHz · 16KB~", img: "ibm-pc-5150.jpg", p: "기성 부품으로 1년 만에 만든 IBM 의 개인용 컴퓨터. 설계도를 공개해 「호환기」 의 시대를 열었다. 운영체제는 마이크로소프트의 PC DOS."},
+          {y: 1983, go: 1984, t: "IBM PC XT 5160", s: "1983 · 10MB 하드디스크", img: "ibm-pc-xt-5160.jpg", p: "하드디스크를 넣은 모델. 한국의 첫 가정용 16비트 PC 대부분이 이 「XT 호환기」 였다."},
+          {y: 1983, go: 1984, t: "컴팩 포터블", s: "1983 · 첫 100% IBM 호환", img: "compaq-portable.jpg", p: "BIOS 를 클린룸 방식으로 다시 만들어 「IBM 과 똑같이 도는」 첫 호환기. 이 길을 따라 대만·한국 회사들이 호환기를 쏟아냈다."},
+          {y: 1984, go: 1990, t: "IBM PC AT 5170", s: "1984 · 80286 6MHz · 1.2MB", img: "ibm-pc-at-5170.jpg", p: "16비트 ISA 슬롯. 1980년대 말 「AT 호환기」 가 학교·사무실의 표준이 됐다."},
+          {y: 1984, go: 1987, t: "탠디 1000", s: "1984 · 16색 · 3음", img: "tandy-1000.jpg", p: "PCjr 의 16색 그래픽과 3음 소리를 물려받은 미국의 가정용 호환기. 시에라 게임이 「탠디 그래픽」 을 따로 지원했다."},
+        ];
+        const CARDS = [
+          {t: "허큘리스 그래픽 카드", s: "1982 · 720×348 흑백", img: "hercules.jpg", p: "글자만 나오던 MDA 에 흑백 그래픽을 더한 카드. 한국 XT 의 초록·호박색 모니터는 대부분 허큘리스였고, 한글 도스도 이 모드를 썼다."},
+          {t: "IBM VGA", s: "1987 · 320×200 256색", img: "ibm-vga-card.jpg", p: "모드 13h — 1바이트가 점 하나. 1990년대 DOS 게임 그림의 기준. 이 교육자료의 DOS 실습이 쓰는 모드."},
+          {t: "애드립", s: "1987 · 야마하 OPL2 FM 9음", img: "adlib.jpg", p: "PC 에 처음 「음악」 을 준 FM 음원 카드. 시에라·오리진 게임의 배경 음악."},
+          {t: "사운드블라스터 프로", s: "1991 · 스테레오 8비트 + OPL", img: "sb-pro.jpg", p: "애드립 음악에 디지털 목소리·효과음까지. 「사블 호환」 이 사실상 표준이 됐다."},
+          {t: "사운드블라스터 16", s: "1992 · 16비트 PCM", img: "sb16.jpg", p: "DOS 게임 소리의 표준 — 둠·워크래프트 2 의 「사블 16」."},
+          {t: "사운드블라스터 AWE32", s: "1994 · 웨이브테이블", img: "awe32.jpg", p: "녹음한 악기 소리로 MIDI 를 울리는 카드. 미디 음악 동호회의 꿈."},
+          {t: "롤랜드 MT-32", s: "1987 · LA 합성 MIDI", img: "mt32.jpg", p: "시에라·루카스아츠가 「고급 음악」 으로 지원한 음원 모듈. 값이 컴퓨터 한 대 반."},
+          {t: "그래비스 울트라사운드", s: "1992 · 32음 웨이브테이블", img: "gus.jpg", p: "데모신과 모드(MOD) 음악이 사랑한 카드."},
+        ];
+        const PARTS = [
+          {t: "인텔 8088", s: "1979 · 16비트 · 바깥 8비트", img: "i8088.jpg", p: "IBM PC·XT 의 CPU. 세그먼트:오프셋, 640KB 의 벽이 여기서 시작됐다."},
+          {t: "386DX + 387", s: "1985~ · 32비트", img: "i386.jpg", p: "보호 모드와 32비트. DOS 익스텐더(DOS/4GW)로 둠 같은 게임이 메모리를 넓게 썼다."},
+          {t: "486 DX2-66", s: "1992 · 안 2배속", img: "i486dx2.jpg", p: "「둠은 486 이라야」 — 숫자판에 「66」 이 떠야 자랑이었다."},
+          {t: "8·5.25·3.5인치 드라이브", s: "디스켓의 변천", img: "floppy-8-5-3.jpg", p: "DOS 게임은 5.25인치에서 3.5인치로 옮겨 갔다."},
+          {t: "5.25인치 디스켓", s: "1980년대", img: "floppy-525.jpg", p: "말랑한 껍데기, 가운데 구멍. 쓰기 방지는 옆 홈에 스티커."},
+          {t: "SKC 3.5인치 디스켓", s: "국산 · 2HD 1.44MB", img: "floppy-skc.jpg", p: "한국 문방구·용산의 디스켓. 「알디스켓」 이라 부르던 복사본도 이런 디스켓에 돌았다(불법 복제 문제)."},
+          {t: "MS-DOS 6.22", s: "1994 · 마지막 단독판", img: "msdos622.jpg", p: "MEMMAKER 로 메모리를 자동으로 짜 주던 판. 디스켓 석 장."},
+          {t: "2400bps 모뎀", s: "PC 통신", img: "modem-2400.jpg", p: "하이텔·천리안 접속. 공개 자료실에서 셰어웨어 게임과 한글 패치를 받았다."},
+          {t: "PC 게임패드", s: "게임 포트 15핀", img: "gravis-pad.jpg", p: "그래비스 패드 — 키보드 대신 네 단추."},
+          {t: "CD-ROM 이 달린 PC", s: "1990년대 중반", img: "cdrom-pc.jpg", p: "CD 한 장에 디스켓 수백 장. 실사 영상 게임의 시대."},
+        ];
+        const TL = [["1981", "IBM PC 5150 · PC DOS 1.0"], ["1983", "PC XT · 컴팩 포터블 · 「디거」"], ["1984", "PC AT(286) · EGA · 「킹스 퀘스트」·「앨리 캣」"], ["1987", "VGA · 애드립 · MT-32 · 「테트리스」"],
+          ["1988", "서울 올림픽 · 교육용 PC 보급 · 학교 컴퓨터실"], ["1989", "사운드블라스터 · 「심시티」·「페르시아의 왕자」"], ["1990", "윈도 3.0 · 「원숭이 섬의 비밀」·「커맨더 킨」"],
+          ["1991", "MS-DOS 5.0(QBasic·고릴라) · 사블 프로 · 「레밍스」·「문명」"], ["1992", "사블 16 · 486 DX2 · 「울펜슈타인 3D」·「폭스 레인저」"], ["1993", "MS-DOS 6.0 · 「둠」 · 하이텔"],
+          ["1994", "CD-ROM 보급 · 「어스토니시아 스토리」·「리크니스」·「랩터」"], ["1995", "윈도 95 · 「창세기전」·「워크래프트 2」"], ["1996", "「퀘이크」·「듀크 뉴켐 3D」·「창세기전 2」"],
+          ["1997", "「블러드」·「폴아웃」 — DOS 의 황혼"], ["1998", "윈도 98 · 「스타크래프트」·「하프라이프」 — PC방"], ["2000", "「디아블로 2」 · 초고속 인터넷"], ["2002~", "DOSBox · 인터넷 아카이브 브라우저 실행 · GOG 재발매"]];
+        return [
+          ["kr", "한국의 DOS 게임", () => `<p>1988년 올림픽을 전후해 16비트 IBM 호환기가 값이 내려가 집과 학교로 들어왔고, 교육용 PC 보급 사업으로 학교마다 <b>컴퓨터실</b>이 생겼습니다. 아이들은 거기서 「디거」·「앨리 캣」·「고릴라」 를 만났습니다. 1990년대에는 용산 전자상가에서 조립 PC 를 맞추고, <b>PC 통신</b>(하이텔·천리안·나우누리)의 공개 자료실에서 셰어웨어를 받았습니다.</p>
+            <p>국산 게임도 이 무렵 자랐습니다 — 미리내 소프트웨어 「그날이 오면」, 소프트액션 「폭스 레인저」, 국민 대전 퍼즐 「세균전」, 그리고 1994~1996년 손노리 「어스토니시아 스토리」·소프트맥스 「리크니스」·「창세기전」·막고야 「망국전기」. 정품은 SKC 소프트랜드·동서게임채널(미니팩)·만트라·쌍용·삼성 같은 회사가 팔았고, 동시에 복사한 「알디스켓」 이 넘쳐났습니다(불법 복제 문제).</p>
+            ${M.vid(VIDS[0])}
+            <h3>꿀딴지곰의 디스켓 상자 — 정품 DOS 게임</h3>
+            <p>꿀딴지곰 블로그 「<a style="color:#c8b48f" href="${KB("222721142980")}" target="_blank" rel="noopener">구석에 짱박혀있던 상자를 열어보니 PC게임 디스켓들이..</a>」(2022). 그 시절 유통사 로고가 그대로 남아 있습니다.</p>
+            <div class="photos">${DISK.map((u, i) => M.fig({src: KD + u + "?type=w800", t: `디스켓 ${i + 1}`, cr: `사진: 꿀딴지곰 블로그 <a href="${KB("222721142980")}" target="_blank" rel="noopener">원문</a>`})).join("")}</div>
+            <h3>한국어 영상관</h3><p>누르면 이 자리에서 재생합니다. 저작권은 각 영상 게시자에게 있습니다.</p>
+            <div class="vids">${VIDS.slice(1).map(M.vid).join("")}</div>
+            <p style="font-size:13px;color:#a8977c">블로그 사진은 꿀딴지곰 네이버 블로그(valmoonk)의 원본 주소를 그대로 불러옵니다 — 내려받거나 고치지 않았습니다.</p>`],
+          ["kind", "기계 계보", () => `<p>IBM 이 설계도를 공개하자 전 세계가 「호환기」 를 만들었습니다. 사진을 누르면 크게 봅니다.</p><div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["card", "그래픽·소리 카드", () => `<p>DOS 게임의 역사는 <b>사무용 기계에 게임용 카드를 하나씩 꽂아 가는 역사</b>였습니다 — 그래픽(허큘리스→VGA), 소리(PC 스피커→애드립→사운드블라스터).</p><div class="cases">${CARDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["parts", "CPU·디스켓·주변기기", () => `<p>방에도 해마다 놓입니다(5.25인치 통 1984~93, 사블·마우스·게임패드 1990~, 모뎀·잡지 1992~, CD-ROM 1994~).</p><div class="cases">${PARTS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+          ["dev", "직접 만들어 보기", () => `<p>이 교육자료의 <a style="color:#c8b48f" href="../dos-game/README.md">DOS 게임 개발 영역</a>에서 DJGPP C · NASM 어셈블리 · DOSBox 디버깅으로 랩터식 세로 슈팅 「PIXEL STRIKE」, 낙하 퍼즐 「PIXEL DROP」, 모드 X·사운드블라스터 DMA·애드립을 직접 짜 볼 수 있습니다. 역사는 <a style="color:#c8b48f" href="../dos-game/00-dos-history.md">DOS 히스토리 문서</a>에 더 자세히 있습니다.</p>`],
+        ];
+      },
+      foot: "내용은 이 교육자료의 DOS 히스토리 문서(위키백과, 꿀딴지곰, 각 영상)를 정리한 것입니다. 기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 한국 사진은 꿀딴지곰 블로그 원본, 게임 상자는 libretro-thumbnails 스캔(몇 편은 TheGamesDB)입니다. 「▶ 실행하기」는 인터넷 아카이브(archive.org)의 브라우저 DOSBox 로 돌아갑니다.",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

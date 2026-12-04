@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 430" width="920" height="430" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="12">
+  <title>윈도와 윈도 게임 기술 연표 1985~2021</title>
+  <rect x="0" y="0" width="920" height="430" fill="#fbfaf7"/>
+  <text x="460" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">윈도 40년 — 위는 운영체제, 아래는 게임을 위한 그래픽·소리 기술</text>
+
+  <!-- 시대 띠 (x = 60 + (해-1985)*20) -->
+  <rect x="60" y="200" width="200" height="26" fill="#d8e6f7"/>
+  <text x="160" y="218" text-anchor="middle" fill="#1f2328">16비트 윈도 (협력형)</text>
+  <rect x="220" y="200" width="420" height="26" fill="#cfe8d1" opacity="0.85"/>
+  <text x="440" y="218" text-anchor="middle" fill="#1f2328">Win32 (32비트 평면 주소)</text>
+  <rect x="460" y="230" width="400" height="22" fill="#f7d9d5"/>
+  <text x="660" y="246" text-anchor="middle" fill="#1f2328">64비트 (x64: XP x64 2005 ~ 지금)</text>
+
+  <!-- 축 -->
+  <line x1="60" y1="190" x2="880" y2="190" stroke="#333" stroke-width="2"/>
+  <g fill="#5d6470" text-anchor="middle">
+    <text x="60" y="182">1985</text><text x="160" y="182">1990</text><text x="260" y="182">1995</text>
+    <text x="360" y="182">2000</text><text x="460" y="182">2005</text><text x="560" y="182">2010</text>
+    <text x="660" y="182">2015</text><text x="760" y="182">2020</text><text x="860" y="182">2025</text>
+  </g>
+
+  <!-- 운영체제 (위) -->
+  <g fill="#1f2328">
+    <line x1="60" y1="190" x2="60" y2="60" stroke="#1f5fa8"/><text x="64" y="58">1.0 (1985)</text>
+    <line x1="100" y1="190" x2="100" y2="80" stroke="#1f5fa8"/><text x="104" y="78">2.0 (1987)</text>
+    <line x1="160" y1="190" x2="160" y2="100" stroke="#1f5fa8"/><text x="164" y="98">3.0 (1990) 솔리테어</text>
+    <line x1="200" y1="190" x2="200" y2="60" stroke="#1f5fa8"/><text x="204" y="58">3.1 (1992) 지뢰찾기</text>
+    <line x1="220" y1="190" x2="220" y2="120" stroke="#1f5fa8"/><text x="224" y="118">NT 3.1 (1993)</text>
+    <line x1="260" y1="190" x2="260" y2="80" stroke="#1f5fa8"/><text x="264" y="78">95 (1995)</text>
+    <line x1="320" y1="190" x2="320" y2="140" stroke="#1f5fa8"/><text x="324" y="138">98 (1998)</text>
+    <line x1="380" y1="190" x2="380" y2="100" stroke="#1f5fa8"/><text x="384" y="98">XP (2001)</text>
+    <line x1="500" y1="190" x2="500" y2="60" stroke="#1f5fa8"/><text x="504" y="58">비스타 (2007) DWM</text>
+    <line x1="540" y1="190" x2="540" y2="120" stroke="#1f5fa8"/><text x="544" y="118">7 (2009)</text>
+    <line x1="600" y1="190" x2="600" y2="80" stroke="#1f5fa8"/><text x="604" y="78">8 (2012)</text>
+    <line x1="660" y1="190" x2="660" y2="140" stroke="#1f5fa8"/><text x="664" y="138">10 (2015)</text>
+    <line x1="780" y1="190" x2="780" y2="100" stroke="#1f5fa8"/><text x="784" y="98">11 (2021)</text>
+  </g>
+
+  <!-- 게임 기술 (아래) -->
+  <g fill="#1f2328">
+    <line x1="240" y1="252" x2="240" y2="290" stroke="#b3261e"/><text x="236" y="304" text-anchor="end">WinG (1994)</text>
+    <line x1="260" y1="252" x2="260" y2="320" stroke="#b3261e"/><text x="264" y="334">DirectX 1.0 (1995)</text>
+    <line x1="280" y1="252" x2="280" y2="350" stroke="#b3261e"/><text x="284" y="364">Direct3D · DirectX 2/3 (1996)</text>
+    <line x1="340" y1="252" x2="340" y2="290" stroke="#b3261e"/><text x="344" y="304">DirectX 7 (1999)</text>
+    <line x1="400" y1="252" x2="400" y2="380" stroke="#b3261e"/><text x="404" y="394">DirectX 9 (2002) · XInput (2005)</text>
+    <line x1="500" y1="252" x2="500" y2="320" stroke="#b3261e"/><text x="504" y="334">DirectX 10 (2006~7)</text>
+    <line x1="540" y1="252" x2="540" y2="350" stroke="#b3261e"/><text x="544" y="364">DirectX 11 (2009)</text>
+    <line x1="660" y1="252" x2="660" y2="290" stroke="#b3261e"/><text x="664" y="304">DirectX 12 (2015)</text>
+  </g>
+  <text x="60" y="418" fill="#5d6470">이 교본은 그림을 DirectX 없이 GDI 와 DIB 섹션으로 그린다 — WinG 이전 윈도 3.1 시대 사람들이 부딪힌 벽과 그 해법을 직접 겪어 보는 길.</text>
+</svg>

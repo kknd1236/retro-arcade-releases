@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 680 185" width="680" height="185">
+<title>게임 루프의 세 단계</title>
+<rect width="680" height="185" fill="#ffffff"/>
+<rect x="30" y="40" width="170" height="70" rx="10" fill="#e8f0fe" stroke="#555"/>
+<text x="115" y="70" font-size="18" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">1. 입력</text>
+<text x="115" y="95" font-size="13" text-anchor="middle" fill="#444" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">키보드 → 입력 비트</text>
+<path d="M202 75 L236 75" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="240" y="40" width="170" height="70" rx="10" fill="#e6f4ea" stroke="#555"/>
+<text x="325" y="70" font-size="18" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">2. 갱신</text>
+<text x="325" y="95" font-size="13" text-anchor="middle" fill="#444" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">규칙: 한 틱 = 1/60초</text>
+<path d="M412 75 L446 75" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<rect x="450" y="40" width="170" height="70" rx="10" fill="#fef7e0" stroke="#555"/>
+<text x="535" y="70" font-size="18" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">3. 그리기</text>
+<text x="535" y="95" font-size="13" text-anchor="middle" fill="#444" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">화면 버퍼 → 콘솔</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<path d="M565 110 C565 170, 115 170, 115 112" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="340" y="160" font-size="13" text-anchor="middle" fill="#444" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">다음 프레임으로 — 게임이 끝날 때까지 되풀이</text>
+<text x="340" y="22" font-size="15" text-anchor="middle" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">게임 루프 한 바퀴 = 한 프레임</text>
+</svg>

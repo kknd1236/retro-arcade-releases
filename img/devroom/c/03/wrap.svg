@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 260" width="720" height="260" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="720" height="260" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2328">나머지로 화면 감싸기 — 폭 64 일 때 x % 64 와 wrap(x)</text>
+  <!-- 수직선 -->
+  <line x1="40" y1="110" x2="690" y2="110" stroke="#1f2328" stroke-width="2"/>
+  <g font-family="Consolas,monospace" font-size="12" text-anchor="middle" fill="#1f2328">
+    <line x1="80" y1="102" x2="80" y2="118" stroke="#1f2328"/><text x="80" y="135">-64</text>
+    <line x1="220" y1="102" x2="220" y2="118" stroke="#1f2328"/><text x="220" y="135">0</text>
+    <line x1="360" y1="102" x2="360" y2="118" stroke="#1f2328"/><text x="360" y="135">64</text>
+    <line x1="500" y1="102" x2="500" y2="118" stroke="#1f2328"/><text x="500" y="135">128</text>
+    <line x1="640" y1="102" x2="640" y2="118" stroke="#1f2328"/><text x="640" y="135">192</text>
+  </g>
+  <!-- 화면 구간 -->
+  <rect x="220" y="70" width="140" height="28" fill="#e3f4e1" stroke="#2e7d32"/>
+  <text x="290" y="89" font-size="13" text-anchor="middle" fill="#1b5e20">화면 0 ~ 63</text>
+  <!-- 화살표: 65 → 1 -->
+  <path d="M 362 64 C 340 40, 250 40, 223 64" fill="none" stroke="#1f5fa8" stroke-width="2" marker-end="url(#a)"/>
+  <text x="290" y="50" font-size="12" text-anchor="middle" fill="#1f5fa8">65 → 1</text>
+  <!-- 음수 -->
+  <path d="M 216 150 C 250 190, 330 190, 356 150" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#b)"/>
+  <text x="285" y="200" font-size="12" text-anchor="middle" fill="#b3261e">wrap(-1) → 63</text>
+  <g font-size="13" fill="#1f2328">
+    <text x="20" y="230">C 의 % 는 '나뉘는 수'의 부호를 따른다: -1 % 64 = -1 (화면 밖!).</text>
+    <text x="20" y="250">그래서 음수가 될 수 있으면 r = x % 64; if (r &lt; 0) r += 64; 로 한 번 더 고친다.</text>
+  </g>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f5fa8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker>
+  </defs>
+</svg>

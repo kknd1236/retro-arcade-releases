@@ -1,0 +1,1084 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 보완이네 메가드라이브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 오락실(index.html)과 같은 방식: 1600×900 무대를 그려 놓고 화면에 맞춰 줄인다. */
+:root{--ink:#2b1d12;--paper:#f6eedb;--wood:#7a4a26;--wood2:#5a3418;--red:#d6262f;--gold:#f2c14e;--cyan:#28e7ff;--yellow:#ffe14d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#120c08;color:#f7efe0;font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;overflow:clip;background:#1b120b}   /* clip: 무대가 스크롤되어 방이 옆으로 밀리지 않게(바닥 원근 그림이 무대보다 넓음) */
+button{font-family:inherit}
+
+/* ================= 방 ================= */
+#room{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+body:not(.in) #room{transform:scale(1.08);filter:brightness(.25) blur(2px)}
+.wallp{position:absolute;left:0;right:0;top:0;height:620px;
+  background:radial-gradient(circle at 20px 20px,#e9c9a0 0 5px,#0000 6px) 0 0/60px 60px,radial-gradient(circle at 50px 50px,#d9a97a 0 3px,#0000 4px) 0 0/60px 60px,
+  repeating-linear-gradient(90deg,#efd9b6 0 28px,#ead1aa 28px 30px)}
+.wallp::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 50% 30%,#fff3,#0000 70%),linear-gradient(#0000 60%,#0004)}
+.molding{position:absolute;left:0;right:0;top:610px;height:18px;background:linear-gradient(#9b6436,#5a3418);box-shadow:0 4px 8px #0006}
+.floor{position:absolute;left:-40%;right:-40%;top:628px;height:700px;transform-origin:50% 0;transform:perspective(500px) rotateX(55deg);
+  background:repeating-linear-gradient(90deg,#d8a443 0 158px,#c8913a 158px 160px),linear-gradient(#e2b158,#b07a2c)}
+.floorShade{position:absolute;left:0;right:0;top:628px;height:272px;background:linear-gradient(#0007,#0000 60%);pointer-events:none}
+body.night .lamp{opacity:1}
+.dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 520px at 760px 380px,#0000,#0008 80%);transition:opacity 1s}
+
+/* 창문 */
+.win{position:absolute;left:70px;top:90px;width:250px;height:250px;border:14px solid #f4f0e6;box-shadow:inset 0 0 0 4px #c9c2b2,4px 6px 0 #0003;
+  background:linear-gradient(#1a2a5a,#40507e 70%,#7a6c80);overflow:hidden}
+.win::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#f4f0e6}
+.win i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:40px 30px #fff,120px 60px #ffd,180px 20px #fff,80px 110px #fff,200px 140px #ffe}
+.win .moon{position:absolute;right:30px;top:24px;width:36px;height:36px;border-radius:50%;background:#fff6c8;box-shadow:0 0 20px #fff6c8}
+.curtain{position:absolute;top:70px;width:90px;height:300px;background:repeating-linear-gradient(90deg,#c0392b 0 14px,#a52a1f 14px 22px);border-radius:0 0 30px 30px;box-shadow:3px 6px 0 #0003}
+.curtain.l{left:40px}.curtain.r{left:270px}
+
+/* 달력(연도) */
+.cal{position:absolute;left:380px;top:96px;width:170px;height:220px;background:#fff;color:#222;box-shadow:3px 5px 0 #0004;transform:rotate(-1.5deg);text-align:center;cursor:pointer}
+.cal::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#555;box-shadow:0 0 0 3px #aaa}
+.cal .top{background:var(--red);color:#fff;font:700 13px "Noto Sans KR";padding:6px 0}
+.cal b{display:block;font:400 54px/1.1 "Black Han Sans";margin-top:10px}
+.cal small{display:block;font:400 22px "Nanum Pen Script";color:#444;padding:0 10px;line-height:1.1}
+.cal .grid{position:absolute;left:14px;right:14px;bottom:12px;height:48px;background:repeating-linear-gradient(90deg,#0000 0 19px,#ddd 19px 20px),repeating-linear-gradient(#0000 0 11px,#ddd 11px 12px)}
+
+/* 액자·포스터 */
+.poster{position:absolute;left:1232px;top:150px;width:150px;height:220px;background:linear-gradient(160deg,#1a1a1a,#3a0d0d);border:4px solid #e9e1cf;box-shadow:4px 6px 0 #0004;transform:rotate(2deg);text-align:center;overflow:hidden;cursor:pointer}
+.poster b{display:block;margin-top:24px;font:400 34px/1 "Black Han Sans";color:var(--gold);text-shadow:2px 2px 0 #000}
+.poster span{display:block;margin-top:10px;font:9px/1.6 "Press Start 2P";color:#fff}
+.poster em{display:block;margin:16px auto 0;width:110px;padding:6px;font:700 13px "Noto Sans KR";font-style:normal;color:#000;background:var(--gold)}
+.poster:hover{filter:brightness(1.15)}
+.museumDoor{position:absolute;left:1400px;top:120px;width:170px;height:490px;background:linear-gradient(90deg,#8a5a32,#6d4322);border:8px solid #4a2c14;box-shadow:inset 0 0 0 6px #9c6a3e;cursor:pointer}
+.museumDoor::after{content:"";position:absolute;right:16px;top:240px;width:14px;height:14px;border-radius:50%;background:#e8c76a;box-shadow:0 0 6px #fe9}
+.museumDoor .plate{position:absolute;left:12px;right:12px;top:40px;padding:10px 6px;background:#f6eedb;color:#3a2410;text-align:center;font:400 22px/1.1 "Black Han Sans";box-shadow:2px 3px 0 #0005}
+.museumDoor .plate small{display:block;font:700 12px "Noto Sans KR";margin-top:6px;color:#7a4a26}
+.museumDoor:hover{filter:brightness(1.12)}
+
+/* TV 장 */
+.cabinet{position:absolute;left:520px;top:470px;width:560px;height:250px;background:linear-gradient(#8b5a30,#5e3819);border-radius:6px;box-shadow:0 18px 30px #0008,inset 0 2px 0 #b37a46}
+.cabinet::before{content:"";position:absolute;left:20px;right:20px;top:120px;height:110px;border-radius:4px;background:repeating-linear-gradient(90deg,#6a3f1d 0 6px,#5a3418 6px 8px);box-shadow:inset 0 0 0 4px #4a2a12}
+.doily{position:absolute;left:540px;top:120px;width:520px;height:30px;border-radius:50%;background:radial-gradient(#fff,#f0eadc);opacity:.9;filter:drop-shadow(0 2px 2px #0004)}
+/* 소니 트리니트론 21인치(검정) — PC엔진 방의 숯색 KV-20, NES 방의 은색 14인치와 다른 1990년대 초 모델.
+   양옆 세로 스피커 그릴(앞면 스피커), 왼쪽 위 Trinitron 글씨, 아래 가운데 SONY, 그 밑 조작판(전원·채널·음량·TV/VIDEO·앞면 AV 단자),
+   화면은 세로로 평평한 원통형(가로로만 휨) + 희미한 댐퍼선 두 줄 + 세로 아퍼처 그릴, 켤 때 「웅」 소거(degauss) 소리와 화면 흔들림 */
+.tv{position:absolute;left:540px;top:104px;width:520px;height:384px;border-radius:18px 18px 10px 10px;
+  background:linear-gradient(90deg,#fff1,#0000 6% 94%,#0003),linear-gradient(#3a3b40,#1e1f23 12%,#16171a 70%,#0e0e10);
+  box-shadow:0 10px 0 #08080a,0 22px 40px #000c,inset 0 2px 0 #ffffff26,inset 0 -3px 0 #000,inset 2px 0 0 #ffffff12}
+.tv::before{content:"";position:absolute;left:18px;right:18px;top:5px;height:2px;border-radius:2px;background:linear-gradient(90deg,#fff0,#fff5,#fff0)}
+.tv .spk{position:absolute;top:22px;width:44px;height:276px;border-radius:6px;background:repeating-linear-gradient(#0a0a0b 0 3px,#2a2b30 3px 5px);box-shadow:inset 0 0 0 2px #0a0a0b,inset 0 0 12px #000}
+.tv .spk.l{left:12px}.tv .spk.r{right:12px}
+.tv .bezel{position:absolute;left:66px;top:18px;width:388px;height:284px;border-radius:14px;background:linear-gradient(#26272b,#101113 40%,#08090a);
+  box-shadow:inset 0 0 0 2px #3a3b40,inset 0 12px 20px #000,0 1px 0 #ffffff1c}
+.tv .scr{position:absolute;left:12px;top:12px;right:12px;bottom:12px;border-radius:22px/11px;overflow:hidden;background:#060708}
+.tv .scr iframe,.tv .scr #yt{position:absolute;inset:-10% -14%;width:128%;height:120%;border:0;pointer-events:none}
+.tv .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:5;
+  background:
+    linear-gradient(#0000 calc(33.3% - 1px),#0009 33.3%,#0000 calc(33.3% + 1px)),
+    linear-gradient(#0000 calc(66.6% - 1px),#0009 66.6%,#0000 calc(66.6% + 1px)),
+    linear-gradient(90deg,#0009,#0000 9% 91%,#0009),linear-gradient(#0003,#0000 6% 94%,#0003),
+    linear-gradient(90deg,#fff0 10%,#ffffff14 15%,#fff0 21%,#fff0 72%,#ffffff0a 77%,#fff0 81%),
+    repeating-linear-gradient(#0000 0 2px,#0002 2px 3px),
+    repeating-linear-gradient(90deg,#ff000014 0 1px,#00ff0014 1px 2px,#0000ff14 2px 3px);
+  box-shadow:inset 0 0 38px #000,inset 0 0 6px #000}
+.tv .static{position:absolute;inset:0;z-index:2;background:repeating-radial-gradient(#777 0 1px,#111 1px 2px,#bbb 2px 3px);background-size:7px 5px;animation:snow .12s steps(2) infinite;transition:opacity .6s}
+.tv.on .static{opacity:0;pointer-events:none}
+@keyframes snow{50%{background-position:3px 2px}}
+/* 입력을 TV 로 돌리면: 방송국 화면조정(색 막대) */
+.tv .bars{position:absolute;inset:0;z-index:3;display:none;background:
+  linear-gradient(90deg,#c0c0c0 0 14.28%,#c0c000 0 28.56%,#00c0c0 0 42.84%,#00c000 0 57.12%,#c000c0 0 71.4%,#c00000 0 85.68%,#0000c0 0) 0 0/100% 68% no-repeat,
+  linear-gradient(90deg,#0000c0 0 14.28%,#131313 0 28.56%,#c000c0 0 42.84%,#131313 0 57.12%,#00c0c0 0 71.4%,#131313 0 85.68%,#c0c0c0 0) 0 68%/100% 8% no-repeat,
+  linear-gradient(90deg,#00214c 0 18%,#fff 0 36%,#32006a 0 54%,#131313 0) 0 100%/100% 24% no-repeat}
+.tv .bars b{position:absolute;left:0;right:0;top:40%;text-align:center;font:400 22px "Black Han Sans";color:#fff;text-shadow:0 2px 0 #000,0 0 8px #000}
+.tv.tvmode .bars{display:block}
+.tv .osd{position:absolute;left:100px;top:46px;z-index:6;font:12px "Press Start 2P";color:#7cff4f;text-shadow:0 0 6px #7cff4f;pointer-events:none;opacity:0;transition:opacity .4s}
+.tv .osd.show{opacity:1}
+.tv.dg .scr > div{animation:degauss 1.3s cubic-bezier(.2,.6,.3,1)}
+@keyframes degauss{0%{transform:scale(1.04) skewX(3deg);filter:hue-rotate(140deg) saturate(3) brightness(1.6)}15%{transform:skewX(-2.4deg) translateX(4px);filter:hue-rotate(-90deg) saturate(2.4)}
+  32%{transform:skewX(1.6deg) translateX(-3px);filter:hue-rotate(60deg) saturate(1.8)}52%{transform:skewX(-.8deg);filter:hue-rotate(-24deg)}75%{transform:skewX(.3deg);filter:none}100%{transform:none;filter:none}}
+.tv.dg .bezel{animation:dgShake .5s 2}
+@keyframes dgShake{25%{transform:translate(.6px,-.4px)}75%{transform:translate(-.6px,.4px)}}
+.tv .trin{position:absolute;left:72px;top:5px;font:italic 700 9px/1 Arial;letter-spacing:2px;color:#9a9da4}
+.tv .sony{position:absolute;left:0;right:0;top:308px;text-align:center;font:900 16px/1 "Arial Black",Arial;letter-spacing:7px;color:#d8dade;text-shadow:0 -1px 0 #000}
+.tv .kv{position:absolute;right:70px;top:310px;font:700 8px/1 Arial;letter-spacing:1px;color:#6a6c72}
+/* 아래 조작판: 전원 · 대기 불 · CH ▲ · VOL · TV/VIDEO · 앞면 AV 단자(노랑·하양·빨강) */
+.tv .panel{position:absolute;left:66px;right:66px;top:330px;height:30px;border-radius:4px;background:linear-gradient(#1a1b1e,#0c0c0e);box-shadow:inset 0 1px 0 #ffffff14,inset 0 -1px 0 #000;
+  display:flex;align-items:center;gap:8px;padding:0 10px}
+.tv .pwr{width:40px;height:18px;border-radius:3px;border:0;cursor:pointer;background:linear-gradient(#45474d,#202124);box-shadow:0 1px 0 #000,inset 0 1px 0 #ffffff26;font:700 6px Arial;color:#ccc}
+.tv .led{width:6px;height:6px;border-radius:50%;background:#3a0606;flex:none}
+.tv.on .led,.tv.tvmode .led{background:#7cff4f;box-shadow:0 0 6px #7cff4f}
+.tv .knob,.tv .inp{height:18px;border-radius:3px;border:0;cursor:pointer;background:linear-gradient(#45474d,#202124);color:#e8ebf0;font:700 7px/18px Arial;letter-spacing:1px;padding:0 8px;box-shadow:0 1px 0 #000,inset 0 1px 0 #ffffff26}
+.tv .knob:hover,.tv .inp:hover,.tv .pwr:hover{filter:brightness(1.4)}
+.tv .vol{position:relative;width:46px;height:8px;border-radius:4px;background:#050505;box-shadow:inset 0 1px 2px #000}
+.tv .vol i{position:absolute;left:26px;top:-2px;width:8px;height:12px;border-radius:2px;background:linear-gradient(#bbb,#666)}
+.tv .jack{display:flex;gap:4px;margin-left:auto;align-items:center;font:700 6px Arial;color:#888}
+.tv .jack i{width:9px;height:9px;border-radius:50%;box-shadow:inset 0 0 0 2px #0008}
+.tv .jack i:nth-of-type(1){background:#f2c41e}.tv .jack i:nth-of-type(2){background:#eee}.tv .jack i:nth-of-type(3){background:#d6262f}
+.tv .base{position:absolute;left:150px;right:150px;bottom:-12px;height:12px;border-radius:0 0 8px 8px;background:linear-gradient(#141416,#050505)}
+.rfbox{position:absolute;left:1062px;top:300px;width:100px;height:146px;z-index:5;cursor:pointer}
+.rfbox:hover{filter:brightness(1.15)}
+.rfbox .rfKnob{transition:transform .25s}
+.rfbox.game .rfKnob{transform:translateX(24px)}
+.rfbox .tag{position:absolute;left:50%;bottom:-22px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:10px;background:#000a;font:700 12px "Noto Sans KR";color:#fff;opacity:0;transition:opacity .2s}
+.rfbox:hover .tag{opacity:1}
+
+/* 게임 실행 단추 — TV 오른쪽 */
+.playSide{position:absolute;left:1060px;top:180px;width:150px;display:flex;flex-direction:column;gap:10px;z-index:6}
+.playSide a,.playSide button{display:block;padding:12px 10px;border-radius:10px;border:0;text-align:center;text-decoration:none;cursor:pointer;
+  font:400 19px/1.15 "Black Han Sans";box-shadow:0 5px 0 #0008}
+.playSide .run{background:linear-gradient(#ffe36a,#f2a81e);color:#3a1d00}
+.playSide .run small{display:block;font:8px/1.6 "Press Start 2P";margin-top:4px;color:#5a3000}
+.playSide .run.off{background:linear-gradient(#cfc6b4,#9c937f);color:#3a3328}
+.playSide .yt{background:linear-gradient(#ff5a5a,#c81e1e);color:#fff;font-size:15px}
+.playSide a:hover,.playSide button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+/* 게임기(해마다 바뀜) */
+.machine{position:absolute;left:600px;top:452px;width:400px;height:170px;z-index:4}
+.machine .msvg{position:absolute;inset:0}
+.machine .msvg svg{display:block}
+.machine .sub{position:absolute;left:-60px;right:-60px;top:176px;text-align:center;font:700 11px "Noto Sans KR";color:#f6e7c8;text-shadow:0 1px 2px #000}
+/* 메가드라이브 카트리지: 원형 판 가운데 틈에 세워 꽂는 검은 카트(손잡이 홈) — 떨어지듯 꽂혔다가 「철컥」 */
+.cart{position:absolute;opacity:0;transform:translateY(-80px);transition:transform .6s cubic-bezier(.3,1.5,.5,1),opacity .2s;z-index:2;pointer-events:none}
+.cart.in{opacity:1;transform:translateY(0)}
+.mdc{position:absolute;inset:0;border-radius:10px 10px 2px 2px;background:linear-gradient(90deg,#0006,#0000 10% 90%,#0006),linear-gradient(#2c2d31,#141416 60%,#0b0b0c);
+  box-shadow:inset 0 2px 0 #ffffff22,inset 0 -3px 0 #000,0 6px 8px #0008}
+.mdc::before{content:"";position:absolute;left:8px;right:8px;top:4px;height:6px;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 3px,#ffffff18 3px 4px)}
+.mdc img,.mdc .lab{position:absolute;left:6px;right:6px;top:13px;bottom:6px;width:calc(100% - 12px);height:calc(100% - 19px);object-fit:cover;object-position:50% 40%;border-radius:2px;box-shadow:0 0 0 1px #000}
+.mdc .lab{display:flex;align-items:center;justify-content:center;text-align:center;font:700 11px/1.15 "Noto Sans KR";color:#fff;background:linear-gradient(135deg,#1d4fa8,#0a1a40);padding:2px}
+.mdc::after{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#fff3 45%,#fff0 60%);pointer-events:none}
+.mdc .sm{position:absolute;left:6px;right:6px;bottom:6px;height:9px;background:#1d4fa8;font:900 6px/9px Arial;color:#fff;text-align:center;letter-spacing:1px;z-index:1}
+/* 패드 자리: 바닥에 놓인 패드 둘(선은 본체로) */
+.joy{position:absolute;z-index:4}
+.joy.pad{left:968px;top:612px;width:240px;height:84px}
+
+/* 해마다 놓이는 물건 */
+.item{position:absolute;z-index:4;cursor:pointer;transition:opacity .5s,transform .5s}
+.item.off{opacity:0;pointer-events:none;transform:translateY(10px)}
+.item:hover{filter:brightness(1.15)}
+.item .tag{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:10px;background:#000a;font:700 12px "Noto Sans KR";color:#fff;opacity:0;transition:opacity .2s}
+.item:hover .tag{opacity:1}
+/* 보완이네 방바닥·TV 장 위의 물건(자리는 md_render.js 의 SVG 크기와 맞춤) */
+.manual,.manualk{left:40px;top:636px;width:100px;height:70px;transform:rotate(-6deg)}
+.trans{left:162px;top:648px;width:110px;height:76px}
+.conv{left:290px;top:646px;width:110px;height:70px;transform:rotate(4deg)}
+.mag{left:56px;top:738px;width:140px;height:100px;transform:rotate(-8deg)}
+.pbc{left:226px;top:752px;width:120px;height:80px;transform:rotate(6deg)}
+.cbox{left:1104px;top:440px;width:150px;height:100px;transform:rotate(3deg)}
+.megacd{left:1092px;top:540px;width:170px;height:74px}
+.x32{left:1120px;top:536px;width:110px;height:74px}
+.remote{left:470px;top:668px;width:62px;height:116px;transform:rotate(-18deg)}
+
+/* 카트리지 꽂이 */
+.rack{position:absolute;left:30px;top:318px;width:470px;height:296px;padding:12px;background:linear-gradient(#7a4a26,#5a3418);border-radius:6px;box-shadow:0 12px 20px #0008,inset 0 0 0 4px #4a2a12;
+  display:flex;flex-wrap:wrap;align-content:flex-end;gap:6px;z-index:3}
+.rack h3{position:absolute;left:12px;top:-30px;margin:0;font:400 24px "Nanum Pen Script";color:#3a2410}
+.rom{position:relative;width:84px;height:88px;border-radius:4px 4px 2px 2px;cursor:pointer;border:0;padding:0;box-shadow:2px 3px 0 #0007;transition:transform .2s;color:#fff;overflow:hidden}
+.rom:hover,.rom.cur{transform:translateY(-10px)}
+.rom.cur{outline:3px solid var(--yellow)}
+.rom .t{position:absolute;left:4px;right:4px;top:6px;bottom:26px;writing-mode:vertical-rl;font:700 13px/1 "Noto Sans KR";text-shadow:1px 1px 0 #0008;overflow:hidden;text-align:start}
+.rom .b{position:absolute;left:0;right:0;bottom:4px;font:6px "Press Start 2P";text-align:center}
+.rom.scan{background:#111}
+.rom.scan img{position:absolute;left:0;top:0;width:100%;height:66px;object-fit:cover;object-position:50% 30%}
+.rom.scan .t{writing-mode:horizontal-tb;left:0;right:0;top:auto;bottom:12px;padding:0 3px;font-size:10px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis;text-align:center;background:#000a}
+.rom.scan .b{bottom:2px}
+.note .box{float:right;width:86px;height:86px;margin:0 0 6px 10px;object-fit:cover;box-shadow:2px 3px 0 #0005;background:#ddd}
+.rack.many .rom{height:70px}
+.rack.many .rom .t{bottom:20px;font-size:11px}
+.rom.case{background:#0b0b0b;border-radius:2px;box-shadow:2px 4px 0 #0008,0 0 0 1px #000}
+.rom.case img{position:absolute;left:6px;top:0;width:calc(100% - 6px);height:100%;object-fit:cover}
+.rom.case .hg{position:absolute;left:0;top:0;bottom:0;width:6px;background:repeating-linear-gradient(#2a2a2a 0 3px,#0c0c0c 3px 6px);box-shadow:inset -1px 0 0 #fff3}
+.rom.case .gl{position:absolute;inset:0;background:linear-gradient(125deg,#fff4 0 18%,#fff0 32% 70%,#fff2 85%,#fff0);pointer-events:none}
+.rom.case.jewel{box-shadow:2px 4px 0 #0008,inset 0 0 0 2px #fff5}
+.rom.case.jewel .gl{background:linear-gradient(125deg,#fff6 0 14%,#fff0 28% 72%,#fff3 86%,#fff0),linear-gradient(#fff2,#fff0 8%)}
+.rom.case .t,.rom.case .b{display:none}
+.rom .pl{position:absolute;right:3px;bottom:3px;width:16px;height:16px;border-radius:50%;background:#2fbf3a;color:#fff;font:9px/16px Arial;text-align:center;box-shadow:0 1px 2px #000}
+.rack.many .rom{width:70px;height:70px}
+.rom.seen::after{content:"✓";position:absolute;right:3px;top:2px;font:700 11px sans-serif;color:#7cff4f}
+/* 일본판 = 검은 카트, 북미판 = GENESIS, 삼성 정식판 = 파란 띠 — 상자 그림이 있으면 상자(종이)로 */
+.m-md{background:linear-gradient(160deg,#2c2d31,#0d0d0f)}
+.m-gen{background:linear-gradient(160deg,#3a3b40,#121214)}
+.m-kr{background:linear-gradient(160deg,#1d4fa8,#0a1a40)}
+.rom.case{border-radius:2px}
+.rom.case .hg{display:none}
+.rom.case img{left:0;width:100%}
+.rom.case .b{display:block;bottom:0;left:0;right:0;padding:1px 0;background:#000b;font-size:5px;color:#ffe14d}
+.rom.case.m-kr .b{background:#1d4fa8e6;color:#fff}
+.rom.case.m-gen .b{color:#e9e9e9}
+
+/* 연도 간판 */
+.yearBar{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:8}
+.yearBar .plate{padding:6px 20px 8px;border-radius:10px;background:#1b120bdd;border:3px solid #7a4a26;text-align:center;cursor:pointer;min-width:420px}
+.yearBar .plate b{font:400 30px "Black Han Sans";color:#fff;text-shadow:0 0 10px #f2c14e}
+.yearBar .plate small{display:block;font:700 13px "Noto Sans KR";color:#f2c14e;margin-top:2px}
+.yearBar button{width:44px;height:44px;border-radius:50%;border:3px solid #7a4a26;background:#2a1a0e;color:#f2c14e;font:12px "Press Start 2P";cursor:pointer}
+
+/* 쪽지(게임 설명) */
+.note{position:absolute;left:1240px;top:640px;width:330px;min-height:150px;padding:14px 16px;background:#fffbe6;color:#2b1d12;box-shadow:4px 6px 0 #0005;transform:rotate(1.5deg);z-index:6}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:60px;height:18px;margin-left:-30px;background:#ffeaa0cc;transform:rotate(-3deg)}
+.note b{display:block;font:400 26px/1.1 "Black Han Sans"}
+.note .en{display:block;font:700 12px "Noto Sans KR";color:#7a4a26;margin-top:2px}
+.note .tags{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.note .tags span{padding:1px 7px;border-radius:9px;background:#2b1d12;color:#fff;font:700 11px "Noto Sans KR"}
+.note p{margin:8px 0 0;font:400 22px/1.15 "Nanum Pen Script"}
+.note .src{margin-top:6px;font:11px "Noto Sans KR";color:#7a6a58}
+
+/* 위 단추 줄 */
+.hud{position:fixed;right:10px;top:10px;display:flex;gap:6px;z-index:300}
+.hud a,.hud button{padding:7px 12px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0eee;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer;text-decoration:none}
+.hud [aria-pressed=true]{background:#7a4a26}
+.hud a.out{background:#2a4a1e;border-color:#6fbf4a}   /* 오락실로 나가는 문 — 홀의 「🏠 집으로」와 같은 초록 */
+.hud a.out:hover{background:#3a6a28}
+.years{position:fixed;left:50%;top:84px;transform:translateX(-50%);display:none;flex-wrap:wrap;gap:6px;max-width:760px;justify-content:center;padding:12px;border-radius:12px;background:#1b120bf4;border:2px solid #7a4a26;z-index:320}
+.years.show{display:flex}
+.years button{padding:6px 10px;border-radius:7px;border:1px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 14px "Noto Sans KR";cursor:pointer}
+.years button.cur{background:#f2c14e;color:#2b1d12}
+
+/* ================= 인트로 ================= */
+#intro{position:absolute;inset:0;z-index:100;background:radial-gradient(70% 60% at 50% 55%,#3a2614,#0b0704 80%);transition:opacity 1.2s,transform 1.4s}
+body.in #intro{opacity:0;pointer-events:none;transform:scale(1.4)}
+#intro .story{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:1100px;text-align:center}
+#intro h1{margin:0;font:400 58px "Black Han Sans";color:#f2c14e;text-shadow:0 4px 0 #5a3418,0 0 30px #f2c14e55}
+#intro h2{margin:6px 0 0;font:12px "Press Start 2P";color:#d8c9a8;letter-spacing:2px}
+#intro .lines{margin-top:26px;min-height:120px;font:400 34px/1.35 "Nanum Pen Script";color:#fff4dc}
+#intro .lines p{margin:0;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+#intro .lines p.show{opacity:1;transform:none}
+.gift{position:absolute;left:560px;top:392px;width:480px;height:330px;cursor:pointer}
+.gift .shine{position:absolute;left:50%;top:40%;width:10px;height:10px;opacity:0;transition:opacity 1s .4s}
+.gift.open .shine{opacity:1;box-shadow:0 0 140px 90px #f2c14e40}
+/* 상자 앞면: 일본판 메가드라이브 상자처럼 — 검은 바탕, 금박 16-BIT, MEGA DRIVE 로고, 본체 사진, SEGA */
+.gift .box{position:absolute;left:0;bottom:0;width:440px;height:220px;background:radial-gradient(400px 200px at 70% 30%,#2a2b30,#0b0b0d);box-shadow:0 26px 40px #000c;overflow:hidden}
+.gift .box .lg{position:absolute;left:22px;top:22px;font:italic 900 30px/1 "Arial Black",Arial;color:#f2f2f2;letter-spacing:-1px}
+.gift .box .st{position:absolute;left:24px;top:62px;width:220px;height:4px;background:linear-gradient(90deg,#b5175a,#e2b54a)}
+.gift .box .he{position:absolute;left:24px;top:74px;font:italic 900 26px "Arial Black",Arial;background:linear-gradient(#fff2b0,#e2b54a 45%,#8a6516);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gift .box .jp{position:absolute;left:24px;top:112px;font:700 15px "Noto Sans KR";color:#ddd}
+.gift .box .ph{position:absolute;right:16px;top:16px;width:170px;height:118px;object-fit:cover;object-position:50% 50%;border:3px solid #333;box-shadow:0 2px 6px #000;background:#fff}
+.gift .box .nec{position:absolute;left:24px;bottom:42px;font:900 26px "Arial Black",Arial;color:#2a6ef0;letter-spacing:1px}
+.gift .box .band{position:absolute;left:0;right:0;bottom:0;height:30px;background:linear-gradient(#b5175a,#6a0c34);color:#fff;font:700 11px/30px "Noto Sans KR";padding-left:24px;letter-spacing:1px}
+.gift .box .band b{color:#ffe14d;margin-right:10px;font:italic 900 12px Arial}
+.gift .label2{position:absolute;right:150px;bottom:40px;width:96px;height:96px;border-radius:50%;background:radial-gradient(#fff36a,#f2c11e);color:#a00;
+  font:700 11px/1.25 "Noto Sans KR";text-align:center;display:flex;align-items:center;justify-content:center;transform:rotate(-12deg);box-shadow:0 2px 4px #0006}
+.gift .side{position:absolute;left:440px;bottom:0;width:40px;height:270px;background:linear-gradient(90deg,#1c1d20,#0a0a0b);clip-path:polygon(0 50px,100% 0,100% 220px,0 100%)}
+.gift .side span{position:absolute;left:10px;top:84px;writing-mode:vertical-rl;font:italic 900 14px "Arial Black",Arial;color:#e2b54a}
+.gift .lid{position:absolute;left:0;bottom:220px;width:480px;height:50px;background:linear-gradient(#34353a,#18191c);clip-path:polygon(40px 0,100% 0,440px 100%,0 100%);
+  transform-origin:50% 100%;transition:transform 1.1s cubic-bezier(.5,-.3,.3,1.2),opacity 1s .4s}
+.gift .lid span{position:absolute;left:130px;top:13px;font:italic 900 20px "Arial Black",Arial;color:#f2f2f2}
+.gift .lid::after{content:"";position:absolute;left:250px;top:0;bottom:0;width:46px;background:#b5175a99}
+.gift.open .lid{transform:translate(-60px,-170px) rotate(-14deg);opacity:0}
+.gift .foam{position:absolute;left:10px;bottom:206px;width:420px;height:22px;opacity:0;transition:opacity .6s .6s;
+  background:radial-gradient(#fff 1px,#0000 1.5px) 0 0/6px 6px,linear-gradient(#f7f7f4,#dcdcd6);clip-path:polygon(30px 0,100% 0,420px 100%,0 100%)}
+.gift.open .foam{opacity:1}
+.gift .pop{position:absolute;left:20px;bottom:150px;width:400px;height:170px;z-index:5;opacity:0;transform:translateY(60px) scale(.9);transition:all 1.2s .7s cubic-bezier(.2,.9,.3,1);filter:drop-shadow(0 0 30px #f2c14e66)}
+.gift.open .pop{opacity:1;transform:translateY(-6px) scale(1)}
+#intro .pick{position:absolute;left:50%;top:748px;transform:translateX(-50%);display:flex;gap:16px;align-items:center}
+#intro .pick button{padding:14px 26px;border-radius:12px;border:0;cursor:pointer;font:400 26px "Black Han Sans";box-shadow:0 6px 0 #0009}
+#openBtn{background:linear-gradient(#ffe36a,#f2a81e);color:#3a1d00}
+#tvBtn{background:linear-gradient(#7cff4f,#2a9a10);color:#062000;display:none}
+#intro .yp{display:flex;align-items:center;gap:8px;font:700 16px "Noto Sans KR";color:#d8c9a8}
+#intro .yp button{padding:6px 12px;font-size:16px;background:#2a1a0e;color:#f2c14e;border:2px solid #7a4a26;box-shadow:none}
+#intro .yp b{font:400 28px "Black Han Sans";color:#fff;min-width:80px;text-align:center}
+#intro .back{position:absolute;left:24px;top:20px;color:#d8c9a8;font:700 15px "Noto Sans KR";text-decoration:none}
+#intro .note2{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:700 14px "Noto Sans KR";color:#a8977c}
+
+/* ================= 박물관 ================= */
+#museum{position:fixed;inset:0;z-index:400;display:none;background:#0c0906f2;overflow:auto;color:#f7efe0}
+#museum.show{display:block}
+.mu{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.mu header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#0c0906;padding:10px 0;z-index:2;border-bottom:2px solid #3a2614}
+.mu header h2{margin:0;font:400 30px "Black Han Sans";color:#f2c14e;flex:1;min-width:220px}
+.mu header nav{display:flex;gap:6px;flex-wrap:wrap}
+.mu header button{padding:7px 12px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 14px "Noto Sans KR";cursor:pointer}
+.mu header button.cur{background:#f2c14e;color:#2b1d12}
+.mu section{display:none;padding-top:16px}
+.mu section.cur{display:block}
+.mu h3{font:400 24px "Black Han Sans";color:#f2c14e;margin:18px 0 8px}
+.mu p,.mu li{font-size:15px;line-height:1.7;color:#e9dcc4}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.case{background:linear-gradient(#2a1c10,#1a110a);border:2px solid #4a3018;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px #000,0 10px 20px #0008}
+.case .glass{position:relative;height:180px;background:radial-gradient(#fff2,#0000 70%),#14100c;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #4a3018}
+.case .glass img{max-width:92%;max-height:160px;object-fit:contain;filter:drop-shadow(0 8px 10px #000)}
+.case .glass .yr{position:absolute;left:10px;top:8px;font:10px "Press Start 2P";color:#f2c14e}
+.case .body{padding:12px 14px 14px}
+.case .body b{display:block;font:400 21px "Black Han Sans";color:#fff}
+.case .body small{display:block;color:#c8b48f;font-size:12px;margin-top:2px}
+.case .body p{margin:8px 0 0;font-size:14px;line-height:1.6}
+.case .body ul{margin:6px 0 0;padding-left:18px}
+.case .body li{font-size:13px;line-height:1.55}
+.case .credit{display:block;margin-top:8px;font-size:11px;color:#8d7c63}
+.case .credit a{color:#c8b48f}
+.case .go{margin-top:10px;padding:6px 12px;border-radius:8px;border:0;background:#f2c14e;color:#2b1d12;font:700 13px "Noto Sans KR";cursor:pointer}
+.spec{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.spec th,.spec td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top}
+.spec th{background:#2a1c10;color:#f2c14e;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid #7a4a26}
+.timeline li{position:relative;padding:6px 0 10px 18px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#f2c14e}
+.timeline li b{color:#f2c14e;margin-right:8px}
+.icon{width:120px;height:110px;position:relative}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vid{background:#1a110a;border:2px solid #4a3018;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid div{padding:8px 10px;font-size:13px;line-height:1.5}
+.vid div b{display:block;font-size:14px;color:#fff}
+.krtop{display:grid;grid-template-columns:1.25fr 1fr;gap:16px;align-items:start}
+@media (max-width:820px){.krtop{grid-template-columns:1fr}}
+.photo{margin:0;background:#1a110a;border:2px solid #4a3018;border-radius:10px;overflow:hidden}
+.photo img{display:block;width:100%;max-height:360px;object-fit:contain;background:#0d0906;cursor:zoom-in}
+.photo figcaption{padding:8px 10px;font-size:13px;line-height:1.55;color:#e9dcc4}
+.photo figcaption small{display:block;color:#8d7c63;font-size:11px;margin-top:4px}
+.photo figcaption small a{color:#c8b48f}
+.photos{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+.photos .photo img{height:170px;object-fit:cover}
+.vid.big{grid-column:1/-1}
+.vid.big img{aspect-ratio:16/9}
+.vid .play{position:relative}
+.vid .play::after{content:"▶";position:absolute;left:50%;top:50%;width:54px;height:38px;margin:-19px 0 0 -27px;border-radius:10px;background:#e00d;color:#fff;font:20px/38px Arial;text-align:center}
+.muTv .in img{width:100%;height:100%;object-fit:contain;background:#000;border-radius:10px}
+.muTv{position:fixed;inset:0;z-index:500;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+.muTv.show{display:flex}
+.muTv .in{width:min(960px,100%);aspect-ratio:16/9;position:relative}
+.muTv iframe{width:100%;height:100%;border:0;border-radius:10px}
+.muTv button{position:absolute;right:0;top:-40px;padding:6px 12px;border-radius:8px;border:0;background:#f2c14e;font:700 14px "Noto Sans KR";cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:20px;background:#000c;color:#fff;font:700 14px "Noto Sans KR";opacity:0;transition:opacity .3s;z-index:600;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#room,#intro,.gift .lid,.gift .pop,.cart,.cartF{transition-duration:.01s !important}.tv .static{animation:none}.tv.dg .scr > div,.tv.dg .bezel{animation:none}}
+
+/* ================= 방 다듬기(덮어쓰기) — 90년대 초 한국 아파트 거실 ================= */
+/* 벽지(보완이네): 연두빛 격자 + 작은 잎무늬 — 우리 집(PC엔진 방)의 크림색 꽃무늬, 동명이네(NES 방)의 하늘색 줄무늬와 다르게 */
+.wallp{background:
+  radial-gradient(ellipse 3px 5px at 18px 18px,#8fae7a 0 90%,#0000) 0 0/36px 36px,
+  radial-gradient(ellipse 5px 3px at 0 0,#a8c294 0 90%,#0000) 0 0/36px 36px,
+  repeating-linear-gradient(90deg,#0000 0 35px,#c9d9b866 35px 36px),repeating-linear-gradient(#0000 0 35px,#c9d9b866 35px 36px),#e8efdc}
+.wallp::after{background:radial-gradient(900px 520px at 50% 18%,#fff5,#0000 70%),linear-gradient(90deg,#0003,#0000 18% 82%,#0003),linear-gradient(#0000 55%,#0005)}
+/* 아래 벽: 흰 걸레받이 위 연한 회색 판 */
+.wains{position:absolute;left:0;right:0;top:520px;height:92px;
+  background:repeating-linear-gradient(90deg,#0000 0 238px,#0002 238px 240px),linear-gradient(#d9ddd2,#c3c8bb);box-shadow:inset 0 8px 12px #0003}
+.wains::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:linear-gradient(#fafaf5,#b9bdb0);box-shadow:0 2px 3px #0004}
+.molding{background:linear-gradient(#f4f4ee,#c9cbc2 60%,#8d9086);height:20px}
+/* 바닥: 갈색 마루(긴 판자) */
+.floor{background:
+  repeating-linear-gradient(90deg,#0000 0 118px,#3c220e66 118px 120px),
+  repeating-linear-gradient(0deg,#0000 0 6px,#ffffff08 6px 7px),
+  linear-gradient(#b0753c,#8f5a2a 60%,#7a4a22)}
+.floorShade{background:linear-gradient(#0008,#0000 45%),radial-gradient(500px 120px at 800px 60px,#fff2,#0000 70%)}
+/* 창문: 흰 알루미늄 새시, 밤의 아파트 단지 불빛, 남색 커튼 */
+.win{border:14px solid #e9e9e4;box-shadow:inset 0 0 0 3px #9a9c95,6px 8px 0 #0004;
+  background:radial-gradient(circle at 78% 22%,#fff6c8 0 14px,#fff6c844 16px,#0000 38px),
+    linear-gradient(#0000 58%,#0b0f1e 58%),
+    repeating-linear-gradient(90deg,#0000 0 8px,#ffd36a 8px 12px,#0000 12px 20px) 0 160px/100% 7px no-repeat,
+    repeating-linear-gradient(90deg,#0000 0 4px,#ffe9a0 4px 8px,#0000 8px 26px) 0 178px/100% 7px no-repeat,
+    repeating-linear-gradient(90deg,#0000 0 12px,#bfe0ff 12px 15px,#0000 15px 30px) 0 196px/100% 6px no-repeat,
+    linear-gradient(#0b1230,#24345e 60%,#4a4f72)}
+.win::before{width:10px;margin-left:-5px;background:linear-gradient(90deg,#b9bbb4,#f4f4f0,#b9bbb4)}
+.win .moon{display:none}
+.win .lace{position:absolute;inset:0;background:radial-gradient(circle at 10px 10px,#fff4 0 3px,#0000 4px) 0 0/20px 20px,linear-gradient(90deg,#fff3,#fff1 30% 70%,#fff3);
+  -webkit-mask:linear-gradient(90deg,#000 0 26%,#0000 38% 62%,#000 74%);mask:linear-gradient(90deg,#000 0 26%,#0000 38% 62%,#000 74%)}
+.curtain{background:linear-gradient(90deg,#0000,#fff2 20%,#0000 35%,#0003 55%,#fff1 70%,#0000 85%,#0002) 0 0/30px 100%,linear-gradient(#2c3f7a,#1b2a58);
+  border-radius:0 0 18px 18px;box-shadow:4px 8px 0 #0003;height:320px}
+.valance{position:absolute;left:30px;top:56px;width:340px;height:30px;border-radius:0 0 12px 12px;
+  background:radial-gradient(circle at 17px 0,#0000 0 13px,#1b2a58 14px) 0 100%/34px 18px repeat-x,linear-gradient(#34488a,#1b2a58);box-shadow:0 6px 8px #0004;z-index:2}
+.valance::before{content:"";position:absolute;left:-10px;right:-10px;top:-6px;height:8px;border-radius:4px;background:linear-gradient(#e9e9e4,#9a9c95)}
+/* 달력: 삼성 로고 달력처럼 파란 머리 */
+.cal{box-shadow:3px 6px 0 #0004,inset 0 -6px 0 #eee}
+.cal::before{width:110px;height:10px;margin-left:-55px;top:-6px;border-radius:0;background:repeating-linear-gradient(90deg,#999 0 4px,#0000 4px 12px);box-shadow:none}
+.cal .top{background:linear-gradient(#1d4fa8,#123a80)}
+.cal .top::after{content:" · 보완이네";font-weight:400;opacity:.85}
+/* 포스터: 실제 게임 상자 그림을 붙인 포스터(오른쪽 실행 카드와 겹치지 않게 조금 옮김) */
+.poster{left:1262px;width:128px;background:var(--pos,linear-gradient(160deg,#1a1a1a,#0d1a3a)) center/cover;border:6px solid #fafafa;box-shadow:4px 6px 0 #0004,inset 0 0 0 1px #0003}
+.poster::before{content:"";position:absolute;left:50%;top:-6px;width:26px;height:12px;margin-left:-13px;background:#fff8;transform:rotate(-4deg)}
+.poster b,.poster span{text-shadow:0 2px 0 #000,0 0 8px #000}
+.poster b{margin-top:96px;font-size:30px}
+.poster span{display:none}
+.poster em{width:100px}
+/* 문: 흰 칠한 아파트 방문 + 은색 손잡이 */
+.museumDoor{background:linear-gradient(90deg,#f2f1ea,#dcdbd2);border-color:#b9b8ae;box-shadow:inset 0 0 0 6px #e9e8df,6px 0 12px #0005}
+.museumDoor::before{content:"";position:absolute;left:18px;right:18px;top:180px;bottom:30px;border:3px solid #c9c8be;border-radius:3px}
+.museumDoor::after{width:22px;height:10px;border-radius:5px;right:12px;top:280px;background:linear-gradient(#fff,#9a9ca3 60%,#5a5c62)}
+.museumDoor .plate{background:#1b1c1f;color:#e2b54a}
+.museumDoor .plate small{color:#c9c9cc}
+/* TV 장: 검은 하이그로시 거실장 + 연기색 유리문 */
+.cabinet{background:linear-gradient(#2a2b2f,#141416);box-shadow:0 18px 30px #0008,inset 0 3px 0 #4a4c52,inset 0 -4px 0 #000}
+.cabinet::before{top:118px;height:112px;background:linear-gradient(90deg,#fff1,#fff0 30%,#fff2 50%,#fff0 70%),linear-gradient(#3a3b4088,#1a1b1e88);
+  box-shadow:inset 0 0 0 4px #0b0b0c,inset 0 0 0 6px #4a4c5266;border-radius:3px}
+.cabinet::after{content:"";position:absolute;left:274px;top:160px;width:12px;height:26px;border-radius:3px;background:linear-gradient(90deg,#9a9ca3,#fff,#6a6c72);box-shadow:0 2px 2px #0006}
+.doily{display:none}
+/* 카트리지 꽂이: 하얀 3단 책장 */
+.rack{background:linear-gradient(#0000 0 calc(100% - 10px),#a9aaa2 calc(100% - 10px)),linear-gradient(#f2f1ea,#dddcd2);
+  box-shadow:0 14px 22px #0009,inset 0 0 0 6px #c9c8be,inset 0 12px 18px #0003;border-radius:4px}
+.rack::before{content:"";position:absolute;left:-8px;right:-8px;top:-10px;height:12px;border-radius:3px;background:linear-gradient(#fafaf5,#b9b8ae);box-shadow:0 3px 4px #0006}
+.rack h3{top:-46px;color:#2c3f7a;text-shadow:0 1px 0 #fff8}
+/* 벽시계 */
+.clock{position:absolute;left:1120px;top:60px;width:92px;height:92px;border-radius:50%;background:radial-gradient(#fffdf5 0 58%,#2a2b2f 60% 66%,#0b0b0c 67%);box-shadow:3px 5px 0 #0004}
+.clock i{position:absolute;left:50%;top:50%;width:3px;background:#222;transform-origin:50% 100%;border-radius:2px}
+.clock .h{height:22px;margin:-22px 0 0 -1.5px}
+.clock .m{height:32px;margin:-32px 0 0 -1.5px}
+/* 시계 문자판: 분 눈금 60개 · 시 눈금 12개(굵게) · 숫자 1~12 */
+.clock .dial{position:absolute;inset:10%;border-radius:50%;font:700 var(--df,8.5px)/1 "Noto Sans KR",sans-serif;color:#222;pointer-events:none}
+.clock .dial::before,.clock .dial::after{content:"";position:absolute;inset:0;border-radius:50%}
+.clock .dial::before{background:repeating-conic-gradient(from -.4deg,#444 0 .8deg,#0000 .8deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,#0000 86%,#000 87% 98%,#0000 99%);mask:radial-gradient(closest-side,#0000 86%,#000 87% 98%,#0000 99%)}
+.clock .dial::after{background:repeating-conic-gradient(from -1.2deg,#111 0 2.4deg,#0000 2.4deg 30deg);
+  -webkit-mask:radial-gradient(closest-side,#0000 76%,#000 77% 98%,#0000 99%);mask:radial-gradient(closest-side,#0000 76%,#000 77% 98%,#0000 99%)}
+.clock .dial em{position:absolute;left:50%;top:50%;width:1.6em;height:1em;margin:-.5em 0 0 -.8em;text-align:center;font-style:normal;
+  transform:rotate(calc(var(--a) * 30deg)) translateY(-2.55em) rotate(calc(var(--a) * -30deg))}
+.clock::after{content:"";position:absolute;left:50%;top:50%;width:8px;height:8px;margin:-4px;border-radius:50%;background:#1d4fa8}
+/* 형광등 빛 + TV 불빛 */
+.ceilLight{position:absolute;inset:0;pointer-events:none;background:radial-gradient(900px 380px at 50% -80px,#f2fbff55,#0000 70%)}
+.tvglow{position:absolute;left:400px;top:80px;width:800px;height:600px;pointer-events:none;opacity:0;transition:opacity 1s;
+  background:radial-gradient(closest-side,#7ab0ff40,#0000);mix-blend-mode:screen}
+.tv.on ~ .tvglow{opacity:1;animation:flick 3.2s infinite}
+@keyframes flick{0%,100%{opacity:.9}35%{opacity:.6}60%{opacity:1}80%{opacity:.7}}
+
+/* ================= 소품 SVG · 실행 카드 ================= */
+.item.svgp{background:none !important;box-shadow:none !important;border-radius:0}
+.item.svgp::before,.item.svgp::after{display:none !important}
+.item.svgp svg{position:absolute;inset:0;overflow:visible;filter:drop-shadow(0 3px 2px #0005)}
+.item.svgp .tag{z-index:2}
+/* 실행 카드: 어두운 유리판 + 아이콘 + 두 줄 글씨 */
+.playSide{left:1072px;top:130px;width:178px;gap:12px}
+.playSide a.pc{position:relative;display:flex;align-items:center;gap:11px;padding:12px 12px 12px 10px;border-radius:16px;text-align:left;text-decoration:none;
+  color:#f5f5f2;background:linear-gradient(150deg,#2b2d33,#141519 70%);border:1px solid #ffffff1f;
+  box-shadow:0 12px 22px #000a,inset 0 1px 0 #ffffff30,inset 0 -2px 0 #0008;transition:transform .2s,box-shadow .2s,filter .2s;font:inherit;overflow:hidden}
+.playSide a.pc::before{content:"";position:absolute;inset:0;background:linear-gradient(115deg,#fff0 30%,#ffffff14 45%,#fff0 60%);transform:translateX(-120%);transition:transform .6s}
+.playSide a.pc:hover{transform:translateY(-3px);box-shadow:0 18px 28px #000b,inset 0 1px 0 #ffffff40;filter:none}
+.playSide a.pc:hover::before{transform:translateX(120%)}
+.playSide .ic{flex:0 0 38px;height:38px;border-radius:12px;display:grid;place-items:center;box-shadow:inset 0 1px 0 #fff6,0 4px 10px #0007}
+.playSide .ic svg{width:20px;height:20px}
+.playSide .tx{min-width:0}
+.playSide .tx b{display:block;font:700 14px/1.2 "Noto Sans KR";letter-spacing:-.4px;white-space:nowrap}
+.playSide .tx small{display:block;margin-top:3px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font:700 10px/1.3 "Noto Sans KR";color:#a9adb6}
+.playSide .tx small i{font-style:normal;color:#7cff4f}
+.playSide .run{border-color:#f2c14e66}
+.playSide .run .ic{background:linear-gradient(145deg,#ffe36a,#f29a1e);color:#3a1d00}
+.playSide .run::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:linear-gradient(#ffe36a,#f29a1e)}
+.playSide a.pc.off{border-color:#ffffff1f;background:linear-gradient(150deg,#2b2d33,#141519 70%);color:#d8dbe0}
+.playSide .run.off .ic{background:linear-gradient(145deg,#6a6d75,#3a3c42);color:#ddd}
+.playSide .run.off::after{background:#555}
+.playSide .yt .ic{background:linear-gradient(145deg,#ff4a4a,#c4101e);color:#fff}
+.playSide .yt::after{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:#e62117}
+.playSide .key{position:absolute;right:8px;top:7px;padding:1px 5px;border-radius:4px;border:1px solid #ffffff30;font:700 9px Arial;color:#9aa0aa}
+/* 화면 2배(bigscr): 커진 TV 아랫단이 개발 노트 책상(z 5) 밑에 깔려 POWER·CH ▲·TV/VIDEO 단추를 누를 수 없었다 — 책상을 TV 뒤로(책은 TV 왼쪽에 그대로 보임, 2026-12-03) */
+body.bigscr .devDesk{z-index:4}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="room">
+    <div class="wallp"></div>
+    <div class="win"><i></i><div class="moon"></div><div class="lace"></div></div>
+    <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div>
+    <div class="clock" title="벽시계"><span class="dial"><em style="--a:1">1</em><em style="--a:2">2</em><em style="--a:3">3</em><em style="--a:4">4</em><em style="--a:5">5</em><em style="--a:6">6</em><em style="--a:7">7</em><em style="--a:8">8</em><em style="--a:9">9</em><em style="--a:10">10</em><em style="--a:11">11</em><em style="--a:12">12</em></span><i class="h" id="clH"></i><i class="m" id="clM"></i></div>
+    <div class="cal" id="cal" title="연도 고르기"><div class="top">달 력</div><b id="calY">1988</b><small id="calT"></small><div class="grid"></div></div>
+    <div class="poster" id="posterBtn" title="메가드라이브 박물관"><b>메가<br>드라이브<br>박물관</b><span>MD·겜보이·알라딘보이</span><em>들어가 보기 ▶</em></div>
+    <div class="museumDoor" id="doorBtn" title="메가드라이브 박물관으로"><div class="plate">메가드라이브 박물관<small>기계·칩·카트리지·브라운관</small></div></div>
+    <div class="wains"></div>
+    <div class="molding"></div>
+    <div class="floor"></div><div class="floorShade"></div>
+
+    <div class="tv" id="tv">
+      <i class="spk l"></i><i class="spk r"></i><span class="trin">Trinitron</span>
+      <div class="bezel"><div class="scr"><div id="yt"></div><div class="static"></div><div class="bars"><b>화면조정 시간입니다</b></div></div></div>
+      <div class="osd" id="osd">VIDEO 1</div>
+      <b class="sony">SONY</b><span class="kv">COLOR TV · 21"</span>
+      <div class="panel"><button class="pwr" id="pwrBtn" aria-label="TV 전원(소거)">POWER</button><i class="led"></i>
+        <button class="knob" id="knob" aria-label="다음 게임">CH ▲</button><i class="vol"><i></i></i>
+        <button class="inp" id="inpBtn" aria-label="TV/VIDEO 입력 전환">TV/VIDEO</button>
+        <span class="jack">VIDEO IN <i></i><i></i><i></i></span></div>
+      <i class="base"></i>
+    </div>
+    <div class="tvglow"></div>
+    <div class="rfbox game" id="rfbox" title="AV 선 · 입력 — 누르면 TV ⇄ VIDEO"><span class="tag">AV 선 · 입력 TV ⇄ VIDEO</span></div>
+    <div class="playSide">
+      <a class="pc run" id="runBtn" target="_blank" rel="noopener"></a>
+      <a class="pc yt" id="ytBtn" target="_blank" rel="noopener"><span class="ic"><svg viewBox="0 0 24 24"><rect x="2.5" y="5" width="19" height="14" rx="4" fill="currentColor"/><path d="M10 9v6l5-3z" fill="#c4101e"/></svg></span><span class="tx"><b>유튜브에서 보기</b><small id="ytSub">영상 전체를 새 탭에서</small></span></a>
+    </div>
+    <div class="cabinet"></div>
+    <div class="machine" id="machine"><div class="msvg" id="mSvg"></div><div class="cart" id="cart"></div><span class="sub" id="mSub"></span></div>
+    <div class="joy pad" id="pad" title="패드 — 3버튼, 1993년부터 6버튼"></div>
+
+    <div class="rack" id="rack"><h3>보완이네 카트리지 꽂이</h3></div>
+
+    <div class="item manual" data-k="manual"><span class="tag">본체 설명서(일본어)</span></div>
+    <div class="item manualk" data-k="manualk"><span class="tag">슈퍼 겜보이 사용 설명서</span></div>
+    <div class="item trans" data-k="trans"><span class="tag">변압기 — 220V 를 100V 로</span></div>
+    <div class="item conv" data-k="conv"><span class="tag">카트리지 변환기</span></div>
+    <div class="item mag" data-k="mag"><span class="tag">게임챔프 — 메가드라이브 공략</span></div>
+    <div class="item pbc" data-k="pbc"><span class="tag">파워 베이스 컨버터 — 겜보이 팩</span></div>
+    <div class="item cbox" data-k="cbox"><span class="tag">삼성 슈퍼 겜보이 상자</span></div>
+    <div class="item megacd" data-k="megacd"><span class="tag">메가 CD — 친척 형이 맡겨 둔 것</span></div>
+    <div class="item x32" data-k="x32"><span class="tag">32X — 버섯 모양 확장기</span></div>
+    <div class="item remote" data-k="remote"><span class="tag">소니 리모컨 — TV/VIDEO</span></div>
+
+    <div class="note" id="note"><img class="box" id="nBox" alt="" referrerpolicy="no-referrer" style="display:none"><b id="nTitle">카트리지를 골라 보세요</b><span class="en" id="nEn"></span><div class="tags" id="nTags"></div><p id="nMemo">왼쪽 꽂이의 카트리지를 누르면 보완이네 메가드라이브에 꽂혀 TV 에 나옵니다.</p><div class="src" id="nSrc"></div></div>
+    <div class="ceilLight"></div>
+    <div class="dim"></div>
+  </div>
+
+  <div class="yearBar" id="yearBar"><button id="prev" aria-label="이전 해">◀</button><div class="plate" id="plate"><b id="yTxt">1988년 보완이네 방</b><small id="yTheme"></small></div><button id="next" aria-label="다음 해">▶</button></div>
+
+  <!-- 인트로 -->
+  <div id="intro">
+    <a class="back" href="index.html">← 역전 전자 오락실로</a>
+    <div class="story">
+      <h1>내집 오락실 · 보완이네 메가드라이브</h1>
+      <h2>MEGA DRIVE · SAMSUNG SUPER GAM*BOY · SUPER ALADDIN BOY</h2>
+      <div class="lines" id="lines"></div>
+    </div>
+    <div class="gift" id="gift"><div class="shine"></div>
+      <div class="side"><span>MEGA DRIVE 16-BIT</span></div>
+      <div class="box"><span class="lg">MEGA DRIVE</span><i class="st"></i><span class="he">16-BIT</span><span class="jp">メガドライブ · 16비트 게임기</span>
+        <img class="ph" src="img/md/md-ja.jpg" alt="일본판 메가드라이브 본체 사진">
+        <span class="nec">SEGA</span><div class="band"><b>NEW</b>HAA-2510 · 1988.10.29 · ¥21,000</div>
+        <div class="label2">보완이네<br>1988 · 일본판</div></div>
+      <div class="foam"></div><div class="pop" id="popSvg"></div>
+      <div class="lid"><span>MEGA DRIVE</span></div></div>
+    <div class="pick">
+      <div class="yp"><button id="iprev" aria-label="이전 해">◀</button><b id="iyear">1988</b><button id="inext" aria-label="다음 해">▶</button></div>
+      <button id="openBtn">상자 열기</button>
+      <button id="tvBtn">TV 켜기 ▶</button>
+    </div>
+    <div class="note2">우리 집엔 MSX 뿐 — 친구 보완이네 거실의 검은 상자 · 해마다 그 집에서 하던 메가드라이브 게임이 TV 에 나옵니다 · 「▶ 실행하기」는 인터넷 아카이브에서 바로 · 박물관 문에서 메가드라이브 역사</div>
+  </div>
+</div>
+
+<div class="hud">
+  <a class="out" href="index.html">← 오락실</a>
+  <button id="yearBtn">연도 ▾</button>
+  <button id="devBtn">개발실</button>
+  <button id="museumBtn">메가드라이브 박물관</button>
+  <button id="muteBtn" aria-pressed="false">음소거</button>
+</div>
+<nav class="years" id="years"></nav>
+
+<div id="museum" role="dialog" aria-label="메가드라이브 박물관"><div class="mu">
+  <header><h2>메가드라이브 박물관</h2><nav id="muNav"></nav><button id="muClose">방으로 ✕</button></header>
+  <div id="muBody"></div>
+</div></div>
+<div class="muTv" id="muTv"><div class="in"><button id="muTvX">닫기</button><div id="muTvBox"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="devroom.js"></script>
+<script src="img_host.js"></script>
+<script src="md.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="play_window.js"></script>
+<script src="md_covers.js"></script>
+<script src="cover_snap.js" data-years="MD_YEARS" data-covers="MD_COVERS"></script>
+<script src="cover_fallback.js" data-covers="MD_COVERS"></script>
+<script src="md_render.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const YEARS = window.MD_YEARS || [];
+  const LIST = window.MD_LIST || "https://archive.org/search?query=emulator%3Agenesis";
+  const IA = "https://archive.org/details/";
+  const stage = $("#stage");
+
+  /* ---- 해마다 TV 밑의 기계 ---- */
+  const MACHINES = {
+    md1: {kind: "md1", name: "메가드라이브", sub: "보완이네 일본판 메가드라이브 HAA-2510 — 우리 집엔 아직 없다"},
+    gamboy: {kind: "gamboy", name: "삼성 슈퍼 겜보이", sub: "보완이네 삼성 슈퍼 겜보이 SPC-200R(1990.5) — 한국 220V, 같은 메가드라이브"},
+    aladdin: {kind: "aladdin", name: "삼성 슈퍼 알라딘보이 II", sub: "보완이네 새 기계 슈퍼 알라딘보이 II SPC-201N(1993) — 작아진 2형 몸체"},
+  };
+  const MEDIA = {md: "MEGA DRIVE", gen: "GENESIS", kr: "삼성 정식판"};
+  // 물건: 놓이는 해 [처음, 끝]
+  const ITEMS = {manual: [1988, 1989], trans: [1988, 1989], cbox: [1990, 1991], manualk: [1990, 1992], conv: [1990, 2100], pbc: [1990, 1992],
+                 mag: [1992, 1995], megacd: [1992, 1994], x32: [1995, 2100], remote: [1988, 2100]};
+  const ITEM_TXT = {
+    manual: "일본어 취급설명서 — 보완이도 못 읽었지만 「16-BIT」 그림과 패드 그림만 보고 다 알았다.",
+    trans: "변압기 — 일본판 메가드라이브 어댑터는 AC 100V 용이라 220V 콘센트에는 이 쇳덩이를 꼭 거쳤다.",
+    cbox: "삼성 슈퍼 겜보이 상자 — 1990년 5월 삼성전자가 세가와 손잡고 낸 한국판 메가드라이브(SPC-200R, 185,000원 — hardcoregaming101 「Korean consoles」).",
+    manualk: "슈퍼 겜보이 사용 설명서 — 한글 설명서. 「TV 의 비디오 입력에 연결하세요」.",
+    conv: "카트리지 변환기 — 일본판·북미판 카트리지를 한국 기계에 꽂으려고 끼우던 변환기(md-game 5장). 용산·세운상가에서 팔았다.",
+    pbc: "파워 베이스 컨버터 — 겜보이(마스터 시스템) 팩을 메가드라이브에서 돌린다. 메가드라이브 안의 Z80 이 이 일을 한다. 일본판은 「메가 어댑터」.",
+    mag: "게임챔프 — 1990년대 한국 게임 잡지. 메가드라이브 공략과 슈퍼 알라딘보이 광고가 함께 실렸다.",
+    megacd: "메가 CD — 본체 아래에 붙이는 CD-ROM 드라이브(일본 1991). 두 번째 68000 과 확대·회전 칩. 너무 비싸 친척 형 것을 잠깐 맡아 두었다.",
+    x32: "32X — 카트리지 자리에 꽂는 버섯 모양 확장기(1994). SH-2 두 개로 메가드라이브 화면 위에 그림을 겹쳐 그렸다.",
+    remote: "소니 트리니트론 리모컨 — TV/VIDEO 단추로 방송과 게임기 화면을 오갔다. 동생들이 숨기면 게임은 끝.",
+  };
+
+  // 보완이네 기계: 1988년 일본판 메가드라이브 → 1990년 삼성 슈퍼 겜보이 → 1993년 슈퍼 알라딘보이 II.
+  const FIRST_YEAR = 1988;
+  function mine(Y){ return MACHINES[Y.machine] || MACHINES.md1; }
+  const COV = window.MD_COVERS || {}, R = window.MD_RENDER;
+  let rig = null, kind = "md1";
+  let yi = 0, gi = -1, player = null, apiReady = false, muted = false, entered = false, tvMode = false;
+  const seen = new Set(JSON.parse(safeGet("md.seen") || "[]"));
+  function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2600); }
+  function hideToast(){ clearTimeout(toast.t); $("#toast").classList.remove("show"); }
+
+  /* ---- 무대 맞추기 ---- */
+  function fit(){
+    const K = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(-50%,-50%) scale(${K})`;
+  }
+  addEventListener("resize", fit); fit();
+  $("#rfbox").insertAdjacentHTML("afterbegin", R.avbox());
+
+  /* ---- 연도 ---- */
+  function go(i, quiet){
+    if (!YEARS.length) return;
+    yi = (i + YEARS.length) % YEARS.length;
+    const Y = YEARS[yi], M = mine(Y);
+    kind = M.kind;
+    $("#yTxt").textContent = `${Y.year}년 보완이네 방`;
+    $("#yTheme").textContent = Y.theme;
+    $("#calY").textContent = Y.year; $("#calT").textContent = Y.theme.split("—")[0].trim();
+    $("#iyear").textContent = Y.year;
+    { const pg = Y.games.find(x => COV[x.en]), art = pg ? COV[pg.en] : "";
+      $("#posterBtn").style.setProperty("--pos", art ? `url("${art}")` : "");
+      for (const el of document.querySelectorAll("#room .item")){ const svg = R.prop(el.dataset.k, art); if (!svg) continue;
+        el.classList.add("svgp"); el.querySelector("svg")?.remove(); el.insertAdjacentHTML("afterbegin", svg); } }
+    rig = R.console(M.kind); $("#mSvg").innerHTML = rig.svg; $("#mSub").textContent = M.sub;
+    const c = rig.cart;
+    $("#cart").style.cssText = `left:${c.x}px;top:${c.y - c.h}px;width:${c.w}px;height:${c.h}px`;
+    $("#pad").innerHTML = R.pad(M.kind);
+    for (const el of document.querySelectorAll("#room .item")){ const r = ITEMS[el.dataset.k]; el.classList.toggle("off", !(Y.year >= r[0] && Y.year <= r[1])); }
+    const rack = $("#rack"); rack.querySelectorAll(".rom").forEach(e => e.remove()); rack.classList.toggle("many", Y.games.length > 10);
+    Y.games.forEach((g, k) => {
+      const b = document.createElement("button");
+      const art = COV[g.en];
+      b.className = "rom m-" + g.media + (art ? " case" : "") + (seen.has(g.en) ? " seen" : "");
+      b.innerHTML = (art ? `<img src="${art}" alt="" loading="lazy" referrerpolicy="no-referrer"><i class="hg"></i><i class="gl"></i>` : "") +
+        `<span class="t">${g.ko}</span><span class="b">${MEDIA[g.media] || ""}</span>` + (g.ia ? `<i class="pl">▶</i>` : "");
+      b.title = `${g.ko} — ${g.maker}` + (g.ia ? " · 바로 실행" : "");
+      b.onclick = () => pick(k);
+      rack.appendChild(b);
+    });
+    renderYears();
+    if (location.hash !== "#" + Y.year) history.replaceState(null, "", "#" + Y.year);
+    pick(0, quiet);
+  }
+
+  // 카트리지 꽂기 — 원형 판 가운데 틈에 위에서 세워 「철컥」
+  let loadT = [];
+  function insertCart(g){
+    loadT.forEach(clearTimeout); loadT = [];
+    const art = COV[g.en], ct = $("#cart");
+    const label = art ? `<img src="${art}" alt="" referrerpolicy="no-referrer">` : `<span class="lab">${g.ko}</span>`;
+    ct.classList.remove("in");
+    ct.innerHTML = `<div class="mdc">${label}${g.media === "kr" ? `<span class="sm">SAMSUNG</span>` : ""}</div>`;
+    loadT.push(setTimeout(() => ct.classList.add("in"), 80));
+    loadT.push(setTimeout(clunk, 460));
+  }
+
+  function pick(k, quiet){
+    const Y = YEARS[yi], g = Y.games[k]; if (!g) return;
+    gi = k;
+    document.querySelectorAll("#rack .rom").forEach((e, j) => e.classList.toggle("cur", j === k));
+    $("#nTitle").textContent = g.ko; $("#nEn").textContent = `${g.en} · ${g.maker} · ${Y.year}년`;
+    const imported = kind !== "md1" && g.media !== "kr";
+    $("#nTags").innerHTML = [MEDIA[g.media], imported ? "수입 카트리지" : "", g.ia ? "바로 실행" : ""].filter(Boolean).map(t => `<span>${t}</span>`).join("");
+    $("#nMemo").textContent = g.memo;
+    $("#nSrc").textContent = g.video ? `영상: ${g.video.title} — ${g.video.channel}` : "영상 없음";
+    const run = $("#runBtn");
+    run.href = g.ia ? IA + g.ia : LIST;
+    run.classList.toggle("off", !g.ia);
+    run.innerHTML = g.ia ? `<span class="ic"><svg viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z" fill="currentColor"/></svg></span><span class="tx"><b>게임 실행하기</b><small><i>●</i> archive.org 바로</small></span><span class="key">G</span>`
+                         : `<span class="ic"><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" fill="none"/></svg></span><span class="tx"><b>목록에서 찾기</b><small>바로 실행판 없음</small></span>`;
+    run.title = g.ia ? `인터넷 아카이브에서 「${g.en}」를 브라우저로 실행 (새 탭 — 화면의 ▶ 를 누르면 시작)` : "인터넷 아카이브에 이 게임의 정품 브라우저 실행판이 없어 메가드라이브 게임 목록을 엽니다";
+    if (window.PlayWin) PlayWin.decorate(run, "md", g, Y.year);   // 게임 창(play_window.js) — 원판이 없으면 다른 판
+    $("#ytBtn").href = g.video ? `https://www.youtube.com/watch?v=${g.video.id}` : "#";
+    $("#ytBtn").style.visibility = g.video ? "" : "hidden";
+    if (g.video) $("#ytSub").textContent = (g.video.channel || "유튜브") + (g.video.len ? " · " + g.video.len : "");
+    const art = COV[g.en], bx = $("#nBox");
+    if (art){ bx.src = art; bx.style.display = ""; } else bx.style.display = "none";
+    if (art) $("#nSrc").textContent += (window.ROOM_SNAP_CREDIT && ROOM_SNAP_CREDIT(g.en)) || " · 상자 그림: libretro-thumbnails";
+    insertCart(g);
+    if (!quiet) { seen.add(g.en); safeSet("md.seen", JSON.stringify([...seen])); document.querySelectorAll("#rack .rom")[k].classList.add("seen"); }
+    playVideo(g);
+  }
+
+  function renderYears(){
+    const n = $("#years"); n.innerHTML = "";
+    YEARS.forEach((Y, i) => { const b = document.createElement("button"); b.textContent = Y.year; b.className = i === yi ? "cur" : ""; b.onclick = () => { showYears(false); go(i); }; n.appendChild(b); });
+  }
+  function showYears(on){ $("#years").classList.toggle("show", on); }
+
+  /* ---- TV(유튜브) — 입력이 VIDEO 면 게임기 화면(AV 선), TV 면 방송(화면조정) ---- */
+  function osd(t){ const o = $("#osd"); o.textContent = t; o.classList.add("show"); clearTimeout(osd.t); osd.t = setTimeout(() => o.classList.remove("show"), 1800); }
+  function playVideo(g){
+    const tv = $("#tv"); tv.classList.remove("on");
+    if (tvMode){ osd("TV  7"); return; }
+    osd("VIDEO 1" + (g.video ? "" : "  NO SIGNAL"));
+    if (!g.video || !apiReady || !entered) return;
+    if (!player){
+      player = new YT.Player("yt", {videoId: g.video.id, playerVars: {autoplay: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, start: 30, mute: muted ? 1 : 0},
+        events: {onReady: e => { e.target.setVolume(80); if (muted) e.target.mute();
+                                 if (e.target.want && e.target.want !== g.video.id) e.target.loadVideoById({videoId: e.target.want, startSeconds: 30}); else e.target.playVideo(); },
+                 onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) tv.classList.add("on"); else if (e.data === YT.PlayerState.ENDED){ e.target.seekTo(30); e.target.playVideo(); }
+                   else if (e.data === YT.PlayerState.CUED && entered && !tvMode && !gaming) e.target.playVideo(); }}});
+    } else {
+      // 플레이어가 아직 준비 전(들어가자마자 게임을 바꿈)이면 loadVideoById 가 없다 — 바꿀 영상을 적어 두면 onReady 가 튼다
+      if (player.loadVideoById) player.loadVideoById({videoId: g.video.id, startSeconds: 30}); else player.want = g.video.id;
+    }
+  }
+  function setInput(toTv){
+    tvMode = toTv;
+    $("#rfbox").classList.toggle("game", !toTv);
+    $("#tv").classList.toggle("tvmode", toTv);
+    clunk();
+    if (toTv){ if (player && player.pauseVideo) player.pauseVideo(); $("#tv").classList.remove("on"); osd("TV  7"); toast("입력을 TV 로 — 방송이 나옵니다(낮엔 화면조정). 게임하려면 다시 VIDEO 로."); }
+    else { hideToast(); const g = YEARS[yi] && YEARS[yi].games[gi]; if (g) playVideo(g); }
+  }
+  function setMute(on){
+    muted = on; $("#muteBtn").setAttribute("aria-pressed", on); $("#muteBtn").textContent = on ? "소리 켜기" : "음소거";
+    if (player && player.mute) on ? player.mute() : player.unMute();
+  }
+
+  /* ---- 효과음: 카트리지 「철컥」, 브라운관 소거 「웅~」 ---- */
+  let ac = null;
+  function audio(){ try { ac = ac || new (window.AudioContext || window.webkitAudioContext)(); return ac; } catch(e){ return null; } }
+  function clunk(){
+    const a = audio(); if (!a || muted) return;
+    const t = a.currentTime, o = a.createOscillator(), gn = a.createGain();
+    o.type = "square"; o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(60, t + .07);
+    gn.gain.setValueAtTime(.14, t); gn.gain.exponentialRampToValueAtTime(.001, t + .11);
+    o.connect(gn).connect(a.destination); o.start(t); o.stop(t + .12);
+  }
+  // 소거 코일: 60Hz 전원 웅 소리가 「붕—」 하고 줄어들고, 위에 높은 「징」 소리(수평 주사 15.7kHz)가 섞인다
+  function degauss(){
+    const tv = $("#tv"); tv.classList.remove("dg"); void tv.offsetWidth; tv.classList.add("dg"); setTimeout(() => tv.classList.remove("dg"), 1400);
+    const a = audio(); if (!a || muted) return;
+    const t = a.currentTime, out = a.createGain(), lp = a.createBiquadFilter();
+    lp.type = "lowpass"; lp.frequency.value = 900; out.gain.setValueAtTime(.0001, t); out.gain.exponentialRampToValueAtTime(.32, t + .04); out.gain.exponentialRampToValueAtTime(.001, t + 1.25);
+    lp.connect(out).connect(a.destination);
+    [[60, "sawtooth"], [120, "square"], [180, "sine"]].forEach(([f, ty]) => { const o = a.createOscillator(); o.type = ty; o.frequency.setValueAtTime(f, t); o.frequency.linearRampToValueAtTime(f * .96, t + 1.2); o.connect(lp); o.start(t); o.stop(t + 1.3); });
+    const hi = a.createOscillator(), hg = a.createGain(); hi.type = "sine"; hi.frequency.value = 15734; hg.gain.setValueAtTime(.015, t + .1); hg.gain.exponentialRampToValueAtTime(.0005, t + 2);
+    hi.connect(hg).connect(a.destination); hi.start(t + .1); hi.stop(t + 2);
+  }
+
+  /* ---- 인트로 ---- */
+  const STORY = [
+    "우리 집엔 MSX 뿐이었다. 「우리 집에 메가드라이브 있어」 — 보완이가 앞장섰다.",
+    "거실 검은 소니 TV 밑, 금박 「16-BIT」 글씨가 반짝이는 검은 상자. 일본판이란다.",
+    "TV 를 켜면 「웅」 하고 화면이 출렁였고, 동생들 사이에 끼어 카트리지가 꽂히기를 기다렸다.",
+  ];
+  function story(){
+    const box = $("#lines"); box.innerHTML = "";
+    STORY.forEach((s, i) => { const p = document.createElement("p"); p.textContent = s; box.appendChild(p); setTimeout(() => p.classList.add("show"), 400 + i * 1500); });
+  }
+  function openGift(){
+    $("#popSvg").innerHTML = R.console("md1").svg;
+    $("#gift").classList.add("open"); clunk();
+    $("#openBtn").style.display = "none"; $("#tvBtn").style.display = "block";
+  }
+  function enter(){
+    if (entered) return;
+    entered = true; document.body.classList.add("in");
+    setTimeout(degauss, 700);
+    setTimeout(() => { $("#intro").style.display = "none"; }, 1500);
+    const g = YEARS[yi] && YEARS[yi].games[gi]; if (g) playVideo(g);
+  }
+  $("#gift").onclick = () => $("#gift").classList.contains("open") ? enter() : openGift();
+  $("#openBtn").onclick = openGift;
+  $("#tvBtn").onclick = enter;
+  $("#iprev").onclick = () => go(yi - 1, true);
+  $("#inext").onclick = () => go(yi + 1, true);
+
+  /* ---- 방 단추 ---- */
+  $("#prev").onclick = () => go(yi - 1);
+  $("#next").onclick = () => go(yi + 1);
+  $("#plate").onclick = $("#cal").onclick = $("#yearBtn").onclick = e => { e.stopPropagation(); showYears(!$("#years").classList.contains("show")); };
+  document.addEventListener("click", e => { if (!e.target.closest?.("#years,#yearBtn,#plate,#cal")) showYears(false); });
+  $("#knob").onclick = () => pick((gi + 1) % YEARS[yi].games.length);
+  $("#pwrBtn").onclick = () => { degauss(); toast("소니 트리니트론 — 켤 때마다 소거 코일이 「웅」 하고 화면의 자기를 지운다"); };
+  $("#rfbox").onclick = $("#inpBtn").onclick = () => setInput(!tvMode);
+  $("#muteBtn").onclick = () => setMute(!muted);
+  /* 「게임 실행하기」: 일렉트론판은 앱 안 게임 창(main.js 가 msxGameOpen 을 부름 — MSX 방과 같은 이름), 브라우저는 새 탭.
+     게임하는 동안 TV 를 멈추고, 돌아오면 다시 튼다. */
+  let gaming = false;
+  window.msxGameOpen = on => {
+    gaming = on;
+    if (!player || !player.pauseVideo) return;
+    if (on) player.pauseVideo(); else if (entered && !tvMode && !$("#museum").classList.contains("show")) player.playVideo();
+    if (on) toast("게임 창이 열렸어요 — 닫으면 보완이네 거실로 돌아옵니다");
+  };
+  $("#runBtn").addEventListener("click", () => { clunk(); if (!navigator.userAgent.includes("Electron")) window.msxGameOpen(true); });
+  addEventListener("focus", () => { if (gaming && !navigator.userAgent.includes("Electron")) window.msxGameOpen(false); });
+  for (const el of document.querySelectorAll("#room .item")) el.onclick = () => { toast(ITEM_TXT[el.dataset.k]); if (el.dataset.k === "remote") setInput(!tvMode); };
+  document.addEventListener("keydown", e => {
+    if (e.target.closest?.("input,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape"){ showMuseum(false); showYears(false); closeMuTv(); return; }
+    if (!entered){ if (e.key === "Enter") ($("#gift").classList.contains("open") ? enter() : openGift()); return; }
+    if ($("#museum").classList.contains("show")) return;
+    if (e.key === "ArrowLeft") go(yi - 1);
+    else if (e.key === "ArrowRight") go(yi + 1);
+    else if (e.key === "ArrowDown") pick((gi + 1) % YEARS[yi].games.length);
+    else if (e.key === "ArrowUp") pick((gi - 1 + YEARS[yi].games.length) % YEARS[yi].games.length);
+    else if (e.key === "g" || e.key === "G") $("#runBtn").click();
+    else if (e.key === "m" || e.key === "M") setMute(!muted);
+    else if (e.key === "b" || e.key === "B") showMuseum(true);
+    else if (e.key === "d" || e.key === "D") openDev();
+    else if (e.key === "t" || e.key === "T") setInput(!tvMode);
+  });
+
+  /* ================= 박물관 — 사진은 모두 실물(위키미디어 공용·꿀딴지곰 블로그·유튜브 썸네일·상자 스캔) ================= */
+  const IMG = "img/md/";
+  const LIC = {"퍼블릭 도메인": "", "CC BY 2.0": "https://creativecommons.org/licenses/by/2.0/", "CC BY 2.5": "https://creativecommons.org/licenses/by/2.5/", "CC BY 3.0": "https://creativecommons.org/licenses/by/3.0/",
+    "CC BY-SA 2.0": "https://creativecommons.org/licenses/by-sa/2.0/", "CC BY-SA 2.5": "https://creativecommons.org/licenses/by-sa/2.5/",
+    "CC BY-SA 3.0": "https://creativecommons.org/licenses/by-sa/3.0/", "CC BY-SA 4.0": "https://creativecommons.org/licenses/by-sa/4.0/"};
+  const CC = (who, lic, file) => `사진: ${who}, ${LIC[lic] ? `<a href="${LIC[lic]}" target="_blank" rel="noopener">${lic}</a>` : lic}, <a href="https://commons.wikimedia.org/wiki/File:${encodeURIComponent(file.replace(/ /g, "_"))}" target="_blank" rel="noopener">Commons</a>`;
+  const EA = (file, note) => CC("Evan-Amos", "퍼블릭 도메인", file) + (note ? " — " + note : "");
+  const KD = "https://mblogthumb-phinf.pstatic.net/";
+  const KBLOG = id => `https://blog.naver.com/valmoonk/${id}`;
+  const KCR = (title, id) => `사진: 꿀딴지곰 블로그 <a href="${KBLOG(id)}" target="_blank" rel="noopener">「${title}」</a>`;
+  const YTI = (id, n) => `https://i.ytimg.com/vi/${id}/hq${n}.jpg`;
+  const YTCR = (t, ch, id) => `화면: 유튜브 자동 썸네일 — <a href="https://www.youtube.com/watch?v=${id}" target="_blank" rel="noopener">「${t}」</a> ${ch}`;
+  const BOX = en => COV[en];
+  const BOXCR = "상자 스캔: libretro-thumbnails (저작권은 각 게임 권리자)";
+  const KINDS = [
+    {y: 1988, go: 1988, t: "메가드라이브 HAA-2510", s: "1988.10.29 일본 · 21,000엔 · 1형", img: "sega-mega-drive-jp-mk1-console-set.jpg", cr: EA("Sega-Mega-Drive-JP-Mk1-Console-Set.jpg"),
+     p: "세가가 오락실 기판 「시스템 16」 의 기술을 가정으로 옮긴 16비트 게임기. 본체 위 원형 판에 금박 「16-BIT」 를 크게 새겼다. 오른쪽 판 가운데 틈에 카트리지를 세워 꽂는다.",
+     li: ["CPU 모토로라 68000 7.67MHz + 자일로그 Z80 3.58MHz", "화면 칩(VDP) 320×224, 512색 중 61색, 스프라이트 80개", "소리 야마하 YM2612(FM 6채널) + PSG 4채널", "RAM 64KB · VRAM 64KB · Z80 용 8KB", "앞면 헤드폰 단자는 스테레오, 뒤 AV 단자는 모노"]},
+    {y: 1988, go: 1988, t: "1형 본체 — 앞에서", s: "PHONES VOL · POWER · 파란 RESET", img: "md-original.jpg", cr: CC("Hackerb9(영어 위키백과)", "CC BY-SA 3.0", "Sega Mega Drive original model.jpg"),
+     p: "왼쪽 볼륨 슬라이더(헤드폰용), POWER 미닫이 스위치(켜면 카트리지가 잠김 — CARTRIDGE LOCK), 파란 RESET. 원형 판 링에는 「AV INTELLIGENT TERMINAL」·「HIGH GRADE MULTIPURPOSE USE」, 자홍 띠에 POWER 불. 방 안의 본체 그림도 이 사진을 따라 그렸다."},
+    {y: 1988, go: 1988, t: "1형 비스듬히", s: "통풍 홈 · 원형 판 · MEGA DRIVE SEGA", img: "md-ja.jpg", cr: CC("Muband(일본어 위키백과)", "CC BY-SA 3.0", "Mega Drive ja.jpg"),
+     p: "뒤 왼쪽 통풍 홈, 오른쪽 앞에 패드 단자 둘. 인트로 상자 사진도 이것."},
+    {y: 1989, go: 1989, t: "제네시스(Genesis)", s: "1989.8 북미 · 189달러", img: "genesis-mod1.jpg", cr: EA("Sega-Genesis-Mod1-Set.jpg"),
+     p: "상표 문제로 북미에서는 「Genesis」. 같은 기계지만 카트리지 모양이 조금 달라 일본판 카트리지가 그대로 들어가지 않았다."},
+    {y: 1990, go: 1990, t: "유럽판 메가드라이브", s: "1990 · PAL", img: "sega-mega-drive-eu-mk1-wcontroller-fl.jpg", cr: EA("Sega-Mega-Drive-EU-Mk1-wController-FL.jpg"),
+     p: "50Hz 텔레비전용. 같은 게임이 조금 느리고 화면 위아래가 넓다."},
+    {y: 1990, go: 1990, t: "삼성 슈퍼 겜보이 SPC-200R", s: "1990.5 한국 · 185,000원", img: "md-asia.jpg", cr: CC("32X(위키미디어 사용자)", "퍼블릭 도메인", "Sega Mega Drive (pal asia).jpg") + " — 사진은 아시아판 1형(슈퍼 겜보이 자유 사진은 찾지 못함)",
+     p: "삼성전자가 세가와 손잡고 낸 한국판 메가드라이브. 이름은 「슈퍼 겜보이」였지만 본체에는 「MEGA DRIVE」 글씨도 그대로 찍혀 있었다(Sega Retro). 앞선 8비트 마스터 시스템이 「겜보이」. 1992년 말 이름이 모두 「알라딘보이」로 바뀌었다. 방 안 그림은 1형 몸체에 SAMSUNG·SUPER GAM*BOY 를 얹어 다시 그린 것이다."},
+    {y: 1993, go: 1993, t: "메가드라이브 2", s: "1993.4 일본 · 12,800엔", img: "md2-ja.jpg", cr: CC("Muband(일본어 위키백과)", "CC BY-SA 3.0", "Mega Drive 2.jpg"),
+     p: "작고 둥글게 줄인 2형. 헤드폰 단자와 볼륨이 빠지고, 전원·리셋이 앞으로 가는 미닫이 단추가 됐다."},
+    {y: 1993, go: 1993, t: "삼성 슈퍼 알라딘보이 II SPC-201N", s: "1993 한국 · 154,000원 · 서울역사박물관", img: "kr-aladdinboy2.jpg", cr: CC("Christian Bolz", "CC BY-SA 4.0", "Samsung Super Aladdin Boy II.jpg"),
+     p: "메가드라이브 2 의 한국판. 윗면에 SAMSUNG 판, 왼쪽 「MEGA DRIVE 16 BIT」, 오른쪽 한글 「알라딘보이 II」, 앞 확장 덮개에 다시 SAMSUNG. 패드에도 SAMSUNG. 1993년부터 방 TV 밑의 기계가 이것이다(사진 위의 카트리지는 박물관 전시용 다른 기계 것)."},
+    {y: 1995, go: 1995, t: "노마드", s: "1995 북미 · 휴대용", img: "sega-nomad-front.jpg", cr: EA("Sega-Nomad-Front.jpg"),
+     p: "메가드라이브 카트리지를 그대로 꽂는 휴대용. 건전지 여섯 개가 금세 닳았다."},
+    {y: 1998, go: 1996, t: "제네시스 3", s: "1998 북미 · 마제스코", img: "genesis-mod3.jpg", cr: EA("Sega-Genesis-Mod3-Set.jpg"),
+     p: "더 작게 줄인 마지막 공식 모델. 32X·메가 CD 는 붙지 않는다."},
+  ];
+  const WORLD = [
+    {t: "박물관의 메가드라이브", s: "1988년 일본판 전시", img: "md-1988-museum.jpg", cr: CC("Jzh2074", "CC BY-SA 4.0", "Sega Mega Drive (1988) 1.jpg"), p: "세가 3버튼 패드와 함께 놓인 1형."},
+    {t: "메가드라이브 + 브라운관 TV", s: "2021 타이완 추억의 게임 전시", img: "md-with-crt.jpg", cr: CC("Solomon203", "CC BY-SA 4.0", "Mega Drive HAA-2510 and Teco TC2091CX 20210313.jpg"),
+     p: "HAA-2510 과 패드 SJ-3500, 둥근 브라운관 TV(테코 TC2091CX). 이웃 나라에도 이런 거실이 있었다."},
+    {t: "1형 바닥", s: "HAA-2510 이름표", img: "md-bottom.jpg", cr: CC("Solomon203", "CC BY-SA 4.0", "Mega Drive HAA-2510 bottom 20210313.jpg"), p: "모델 번호와 전원 표기가 붙은 바닥."},
+  ];
+  const CHIPS = [
+    {t: "모토로라 68000", s: "메인 CPU · 7.67MHz · 16/32비트", img: "chip-68000.jpg", cr: CC("Daniel Steger", "CC BY-SA 2.5", "Motorola68000.jpg"),
+     p: "64핀 DIP 68000 의 속(리드 프레임). 매킨토시·아미가·세가 오락실 기판과 같은 CPU 라 오락실 이식이 쉬웠다. 이 교육자료의 <a style=\"color:#c8b48f\" href=\"../md-game/02-68000-assembly-guide.md\">68000 어셈블리</a>가 바로 이것."},
+    {t: "자일로그 Z80", s: "소리 담당 CPU · 3.58MHz", img: "chip-z80.jpg", cr: CC("Gennadiy Shvets", "CC BY 2.5", "Zilog Z80.jpg"),
+     p: "MSX 의 그 CPU. 메가드라이브에서는 소리를 맡고, 마스터 시스템(겜보이) 게임을 돌릴 때는 주인공이 된다(사진은 아주 이른 Z80)."},
+    {t: "야마하 YM2612", s: "FM 음원 6채널", img: "chip-ym2612.jpg", cr: CC("Baz1521(일본어 위키백과)", "CC BY-SA 3.0", "Yamaha YM2612 chip.jpg"),
+     p: "베어 너클 II 의 클럽 음악, 썬더 포스의 금속성 소리가 이 칩. 6번 채널은 PCM 샘플(드럼·목소리)로도 쓴다."},
+    {t: "1992년 메가드라이브 기판", s: "VDP 315-5313 · 68000 · Z80", img: "md-board-1992.jpg", cr: CC("Bill Bertram(Pixel8)", "CC BY-SA 3.0", "Mega Drive mboard.jpg"),
+     p: "큰 정사각 칩이 화면 칩(VDP). 배경 두 장(A·B) + 윈도우, 줄 단위 스크롤, DMA 를 한다. 위 가운데가 카트리지 단자."},
+    {t: "메가드라이브 2 기판", s: "1994 · 칩을 합쳐 작아짐", img: "md2-board.jpg", cr: CC("Bill Bertram(Pixel8)", "CC BY-SA 3.0", "SMD2mobo.jpg"), p: "2형은 칩 수를 줄여 본체가 작아지고 값이 내려갔다."},
+    {t: "제네시스 2 기판", s: "북미 2형", img: "genesis-mk2-board.jpg", cr: EA("Sega-Genesis-Mk2-Motherboard-01.jpg"), p: "왼쪽 카트리지 단자, 오른쪽 패드·AV 단자."},
+    {t: "메가 CD 그래픽 칩", s: "315-5632 · 확대·회전", img: "chip-megacd-gfx.jpg", cr: CC("ZyMOS", "CC BY-SA 4.0", "Ic-photo-Sega--315-5632--(Sega CD-GPU).jpg"), p: "메가 CD 안의 확대·회전 칩. 본체에 없던 기능이라 레이싱·슈팅에서 썼다."},
+    {t: "SVP 칩", s: "버추어 레이싱(1994) 카트리지 속", img: "chip-svp.jpg", cr: CC("Socram8888", "CC BY 3.0", "Photo inside the Sega MegaDrive Virtua Racing, showing the SVP (Sega Virtua Processor) chip.jpg"),
+     p: "카트리지 안에 따로 넣은 DSP 로 폴리곤을 그렸다. 카트리지가 기계를 키운 예(NES 의 매퍼와 같은 생각)."},
+  ];
+  const STUFF = [
+    {t: "메가 CD 1형", s: "1991.12 일본 · 49,800엔", img: "megacd-md.jpg", cr: CC("X201", "퍼블릭 도메인", "Sega-Mega-CD-with-Mega-Drive on top.jpg"), p: "본체를 위에 얹는 CD-ROM 드라이브. 두 번째 68000(12.5MHz)과 PCM 8채널."},
+    {t: "Sega CD 1형", s: "1992 북미", img: "sega-cd-model1-set.jpg", cr: EA("Sega-CD-Model1-Set.jpg"), p: "앞으로 쟁반이 나오는 북미판."},
+    {t: "메가드라이브 2 + 메가 CD 2", s: "1993 · 옆에 붙임", img: "md2-megacd2.jpg", cr: CC("Solomon203", "CC BY-SA 4.0", "Sega Mega Drive 2 with Mega CD 2 20190714a.jpg"), p: "뚜껑을 위로 여는 메가 CD 2 에 2형 본체를 옆에 붙인다."},
+    {t: "32X", s: "1994 · 카트리지 자리에 꽂는 확장기", img: "32x.jpg", cr: EA("Sega-Genesis-32X-01.jpg"), p: "SH-2 두 개와 별도 그림 버퍼. 메가드라이브 화면 위에 겹쳐 그렸다."},
+    {t: "제네시스 2 + 32X", s: "버섯처럼 솟은 모양", img: "sega-genesis-model2-32x.jpg", cr: EA("Sega-Genesis-Model2-32X.jpg"), p: "방에도 1995년부터 놓인다."},
+    {t: "메가드라이브 + 메가 CD + 32X", s: "다 붙이면 탑", img: "md-cd-32x.jpg", cr: CC("32X(위키미디어 사용자)", "CC BY-SA 3.0", "Mega Drive (Asia) + Sega CD (US NTSC) + 32X.jpg"), p: "아시아판 본체 + 북미 Sega CD + 유럽 32X. 전원 어댑터만 셋."},
+    {t: "파워 베이스 컨버터", s: "마스터 시스템(겜보이) 팩을", img: "power-base.jpg", cr: EA("Sega-Genesis-Power-Base-Converter-1.jpg"), p: "본체 안의 Z80 이 8비트 기계 노릇을 한다. 한국에서는 겜보이 팩을 그대로 썼다."},
+    {t: "메가 어댑터", s: "일본판 HAA-2600", img: "mega-adaptor.jpg", cr: CC("Muband(일본어 위키백과)", "CC BY-SA 3.0", "Mega Adaptor.jpg"), p: "파워 베이스 컨버터의 일본판. 왼쪽 파란 단추가 PAUSE."},
+    {t: "3버튼 패드", s: "A·B·C + START", img: "pad3.jpg", cr: EA("Sega-Genesis-3But-Cont.jpg"), p: "초승달 모양에 원판 십자키."},
+    {t: "일본판 패드 SJ-3500", s: "파란 START", img: "pad-sj3500.jpg", cr: CC("Solomon203", "CC BY-SA 4.0", "Mega Drive SJ-3500 face 20210313.jpg"), p: "보완이네 첫 패드."},
+    {t: "6버튼 패드", s: "1993 · X·Y·Z + MODE", img: "sega-genesis-6but-cont.jpg", cr: EA("Sega-Genesis-6But-Cont.jpg"), p: "스트리트 파이터 II 때문에 나왔다. 알라딘보이 시절 방의 1P 패드."},
+    {t: "아케이드 스틱", s: "세가 정품", img: "arcade-stick.jpg", cr: EA("Sega-Genesis-Arcade-Stick.jpg"), p: "오락실처럼 레버와 버튼 여섯."},
+    {t: "카트리지들", s: "아키하바라 중고 가게", img: "md-carts.jpg", cr: CC("Ominae", "CC BY-SA 4.0", "Used Mega Drive catridges.jpg"), p: "일본판 카트리지는 검은 몸통에 상자와 같은 그림 라벨. 꽂이의 상자 그림은 libretro-thumbnails 스캔."},
+    {t: "소닉 & 너클즈 락온", s: "1994 · 위에 카트리지를 또", img: "sk-cart.jpg", cr: CC("Julien Jorge", "CC BY-SA 3.0", "Sonic & Knuckles Genesis Cartridge.jpg"), p: "윗면 단자에 소닉 3 를 꽂으면 두 게임이 하나로."},
+    {t: "J-카트", s: "코드마스터즈 · 패드 단자 달린 카트리지", img: "j-cart.jpg", cr: CC("32X(위키미디어 사용자)", "퍼블릭 도메인", "Mega drive j-cart.jpg"), p: "멀티탭 없이 넷이서 하려고 카트리지에 패드 단자를 달았다."},
+    {t: "베어 너클 II 상자", s: "1992", src: BOX("Streets of Rage 2"), cr: BOXCR, p: "꿀딴지곰 「가정용 격투액션 총결산」 단골."},
+  ];
+  // 브라운관 TV — 소니 트리니트론과 그 시절 연결 방식
+  const CRT = [
+    {t: "검은 소니 트리니트론", s: "KV-W2812(S) · 1994 영국", img: "tv-sony-black.jpg", cr: CC("Bumper12", "CC BY-SA 4.0", "Sony KV-W2812S -2.jpg"),
+     p: "1990년대 소니 TV 는 은색에서 검정으로 바뀌었다. 양옆 세로 스피커 그릴, 왼쪽 위 Trinitron, 아래 가운데 SONY 와 조작판 — 방 TV 를 이 모양으로 그렸다(사진은 28인치 와이드, 방 TV 는 21인치 4:3)."},
+    {t: "소니 29인치 트리니트론", s: "KV-XA29 · 타이완", img: "tv-sony-xa29.jpg", cr: CC("Kenming Wang", "CC BY-SA 2.0", "Sony KV-XA29 20160419a.jpg"), p: "평면에 가까운 FD 트리니트론 이전의 둥근 원통형 화면."},
+    {t: "트리니트론과 리모컨", s: "TV/VIDEO 로 입력 바꾸기", img: "tv-remote.jpg", cr: CC("Csendes Vivien", "퍼블릭 도메인", "Sony Trinitron TV with remote User code.jpg"),
+     p: "AV 단자가 생기면서 채널 3번을 맞추는 대신 리모컨의 TV/VIDEO 단추를 눌렀다. 방 바닥의 리모컨과 TV 조작판의 TV/VIDEO 를 눌러 보세요<span class='kbd-only'>(키보드 T)</span>."},
+    {t: "뒷면 AV 단자", s: "KV-27FV300 · 노랑·하양·빨강", img: "tv-back-av.jpg", cr: CC("rhosoi", "CC BY 2.0", "Back panel of KV-27FV300.jpg"), p: "영상(노랑)과 왼쪽·오른쪽 소리(하양·빨강). 메가드라이브는 전용 AV 선으로 여기에."},
+    {t: "옛 채널 다이얼", s: "트리니트론 KV-9000U", img: "tv-knob.jpg", cr: CC("30pin Pictures", "CC BY 2.0", "Sony Trinitron KV-9000U knobs 3.jpg"), p: "리모컨 이전, 돌려서 채널을 고르던 크롬 다이얼."},
+    {t: "실기 화면 — 지노그", s: "브라운관 TV 로 본 메가드라이브", src: KD + "20131107_171/valmoonk_1383826463229FrUsl_JPEG/P20130307_012921393_64DF2C03-45AE-495E-B7EA-3EADDF6699BB.JPG?type=w800", cr: KCR("메가드라이브 횡슈팅계의 총아! 지노그(GYNOUG)", "110179263870"),
+     p: "가로 주사선과 번짐 — 그 시절 디자이너는 이 화면을 보고 점을 찍었다."},
+  ];
+  // 한국의 메가드라이브 — 삼성 광고(유튜브 썸네일), 꿀딴지곰 블로그 사진·표지(원본 주소)
+  const KR_ADS = [
+    {src: YTI("eY6VGc0ZXiU", 1), t: "삼성 슈퍼 겜보이·알라딘보이 광고", p: "1990년대 한국 방송 광고.", cr: YTCR("Samsung Super Gam*Boy / Aladdin Boy TV Ad", "LoonyTricksterGaming", "eY6VGc0ZXiU")},
+    {src: YTI("eY6VGc0ZXiU", 2), t: "광고 장면 2", p: "", cr: YTCR("Samsung Super Gam*Boy / Aladdin Boy TV Ad", "LoonyTricksterGaming", "eY6VGc0ZXiU")},
+    {src: YTI("eY6VGc0ZXiU", 3), t: "광고 장면 3", p: "", cr: YTCR("Samsung Super Gam*Boy / Aladdin Boy TV Ad", "LoonyTricksterGaming", "eY6VGc0ZXiU")},
+    {src: KD + "MjAxOTA2MDRfMjc3/MDAxNTU5NjQ1NDY0MjE3.hNSPyQu-L9e9qOX1KcM6gWPFTMVFfvjILr5f9_e0dCIg.2FIp7g9eWliT5agva0v1g34739PuO4kHrFePXKjcA-kg.JPEG.valmoonk/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0%28%EB%A9%94%EA%B0%80%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C-1%EB%B6%80%29.jpg?type=w800", t: "「추억의 메가드라이브(삼성 슈퍼겜보이) 게임 1부」 표지", p: "한국 이용자에게 메가드라이브는 삼성 상표의 게임기.", cr: KCR("추억의 메가드라이브(삼성 슈퍼겜보이) 게임 - 1부", "221554430187")},
+    {src: KD + "MjAxOTA2MTdfNjMg/MDAxNTYwNzc5MjYxNjI5.EZHr3PalHp0AD_Ehz5WdPsuYJB7ZW60FUWZYbr6-kecg.x_j-_ZUMord_AL-PmsGSU75NsVax_rBdgeUDt2RpTtcg.JPEG.valmoonk/%EC%9C%A0%ED%8A%9C%EB%B8%8C-%EB%AF%B8%EB%A6%AC%EB%B3%B4%EA%B8%B0%28%EB%A9%94%EA%B0%80%EB%93%9C%EB%9D%BC%EC%9D%B4%EB%B8%8C_2%EB%B6%80%29.jpg?type=w800", t: "「…(삼성 슈퍼알라딘보이) 게임 2부」 표지", p: "", cr: KCR("추억의 메가드라이브(삼성 슈퍼알라딘보이) 게임 - 2부", "221564443891")},
+  ];
+  const KR_BLOG = [
+    {src: KD + "20131111_61/valmoonk_13841575592294EK3u_JPEG/P20130306_235639576_2B597A7C-4543-48F0-A6F7-9DA22D6EA5EF.JPG?type=w800", t: "메가드라이브 본체와 브라운관 TV", p: "배트맨 타이틀을 실기로 띄운 모습.", cr: KCR("메가드라이브를 지킨 선소프트 2인방 - 어둠의 기사 배트맨(BATMAN)", "110179497725")},
+    {src: KD + "20131111_172/valmoonk_1384157555375GHOux_JPEG/P20130307_005932100_6A485985-7258-4D55-9305-D7F4F76C5860.JPG?type=w800", t: "선소프트의 작은 상자 둘", p: "배트맨·슈퍼 판타지 존 — 다른 상자보다 작아 꽂이에서 튀었다.", cr: KCR("메가드라이브를 지킨 선소프트 2인방 - 어둠의 기사 배트맨(BATMAN)", "110179497725")},
+    {src: KD + "20131111_173/valmoonk_1384157556704q3YSQ_JPEG/P20130307_010338490_F775ED63-5330-4867-B0C6-A18CFADE9153.JPG?type=w800", t: "배트맨 카트리지", p: "박쥐 마크.", cr: KCR("메가드라이브를 지킨 선소프트 2인방 - 어둠의 기사 배트맨(BATMAN)", "110179497725")},
+    {src: KD + "20131107_141/valmoonk_1383826460075WzNw7_JPEG/P20130307_015343865_439A8E51-4D09-4A50-A685-F5ECBE8A8089.JPG?type=w800", t: "지노그 일본판 상자", p: "날개 달린 주인공.", cr: KCR("메가드라이브 횡슈팅계의 총아! 지노그(GYNOUG)", "110179263870")},
+    {src: KD + "20131111_57/valmoonk_1384175899935FiAIu_JPEG/P20130307_010814700_925E60DE-FA26-461F-BCBE-EBBD84307509.JPG?type=w800", t: "슈퍼 판타지 존 카트리지", p: "", cr: KCR("메가드라이브 캐쥬얼 횡슈팅의 명작! - 슈퍼 판타지 존", "110179505927")},
+    {src: KD + "20131111_68/valmoonk_1384175901615f4VsL_JPEG/P20130307_001958605_26B836D0-767E-43DA-BB60-463535EFE032.JPG?type=w800", t: "슈퍼 판타지 존 타이틀 — 브라운관", p: "", cr: KCR("메가드라이브 캐쥬얼 횡슈팅의 명작! - 슈퍼 판타지 존", "110179505927")},
+  ];
+  const KR_VIDS = [
+    ["eY6VGc0ZXiU", "Samsung Super Gam*Boy / Aladdin Boy TV Ad", "LoonyTricksterGaming · 삼성 광고", true],
+    ["qFAWon-TcGQ", "추억의 메가드라이브(삼성 슈퍼겜보이) 게임 - 1부", "꿀딴지곰 · 23분"],
+    ["igbZkPBB8Kw", "추억의 메가드라이브(삼성 슈퍼알라딘보이) 게임 - 2부", "꿀딴지곰 · 23분"],
+    ["1y2xbyP-ih4", "오락실 이식작은 메가드라이브! - 오락실 이식작 1부", "꿀딴지곰 · 28분"],
+    ["ZrbFgfxIFBQ", "오락실 이식작의 강자! - 오락실 이식작 2부", "꿀딴지곰 · 29분"],
+    ["MU254xKlqd0", "집에서 즐겼던 가정용 격투액션 게임 총결산!", "꿀딴지곰 · 46분"],
+    ["JiizxqrD2Yc", "오락실 게임계의 황제! 세가 오락실 게임 1부", "꿀딴지곰 · 27분"],
+    ["Qgk3SrgrSZk", "아케이드에 진심이었던 세가 오락실 게임 2부", "꿀딴지곰 · 27분"],
+    ["zn3NqV4Vcxc", "아케이드 3D게임의 시조새 - 세가 오락실 게임 3부", "꿀딴지곰 · 33분"],
+    ["cJLDnpoYwNM", "돌아온 세가의 시노비! 특집", "꿀딴지곰 · 12분"],
+  ];
+  const TIMELINE = [
+    ["1983", "세가 SG-1000 (패미컴과 같은 날)"], ["1985", "세가 마크 III(해외 마스터 시스템) · 한국은 삼성 「겜보이」 · <a href=\"sms.html\">← 앞 방: 마스터 시스템</a>"],
+    ["1988.10.29", "일본 메가드라이브 발매(21,000엔) · 스페이스 해리어 II·슈퍼 썬더 블레이드"], ["1988", "(보완이네) 일본판 메가드라이브가 집에 오다"],
+    ["1989.8", "북미 제네시스(189달러)"], ["1989.12", "골든 액스·더 슈퍼 시노비·타츠진"], ["1990", "유럽 발매 · 썬더 포스 III · 무샤 알레스테"],
+    ["1990.5", "한국 삼성 「슈퍼 겜보이」 SPC-200R(185,000원)"], ["1991.7", "소닉 더 헤지혹 — 북미 본체 묶음"], ["1991.12", "일본 메가 CD"],
+    ["1992", "소닉 2·베어 너클 II·썬더 포스 IV · 북미 Sega CD"], ["1992 말", "삼성 기계 이름이 「겜보이」에서 「알라딘보이」로"],
+    ["1993", "메가드라이브 2 · 6버튼 패드 · 한국 「슈퍼 알라딘보이 II」 SPC-201N(154,000원)"], ["1994", "32X · 소닉 3 · 소닉 & 너클즈"],
+    ["1994.11", "세가 새턴(일본) · <a href=\"saturn.html\">다음 방: 세가 새턴 →</a>"], ["1995", "노마드(북미) · 리스타·코믹스 존"], ["1996", "소닉 3D 블래스트 · 벡터맨 2"],
+    ["1998", "제네시스 3"], ["2010년대~", "SGDK 홈브루 · 메가드라이브 미니(2019)"],
+  ];
+  const VIDS = [
+    ["bWnamQ1TM94", "Sega Mega Drive/Genesis SPECIAL Documentary (1988-1997)", "BastichB 64K · 다큐멘터리", true],
+    ["R9nM9ydUAgE", "1990 Sega Genesis commercial", "lugnutsoldcrap · 「Genesis does what Nintendon't」"],
+    ["kDoac4j2E2g", "Mega Drive Longplay [138] M.U.S.H.A.", "World-of-Longplays · 이 교육자료 PIXEL ARMOR 의 모델"],
+    ["EmO8WGx1hcE", "Mega Drive Longplay [280] Thunder Force IV", "World-of-Longplays"],
+    ["x9n3rqo1_-c", "Mega Drive Longplay [012] Streets of Rage 2", "World-of-Longplays · YM2612 음악"],
+    ["deH_QOFK4Z8", "Mega Drive Longplay [005] Gunstar Heroes", "World-of-Longplays · 스프라이트 다루기"],
+  ];
+  const yearIdx = y => { let b = 0; YEARS.forEach((Y, i) => { if (Y.year <= y) b = i; }); return b; };
+  function caseHtml(c, extra){
+    const src = c.img ? IMG + c.img : c.src;
+    const glass = src ? `<img src="${src}" alt="${c.t}" loading="lazy" referrerpolicy="no-referrer" data-big="${src}">` : "";
+    return `<div class="case"><div class="glass">${c.y ? `<span class="yr">${c.y}</span>` : ""}${glass}</div><div class="body"><b>${c.t}</b><small>${c.s || ""}</small>
+      ${c.p ? `<p>${c.p}</p>` : ""}${c.li ? `<ul>${c.li.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${c.cr ? `<span class="credit">${c.cr}</span>` : ""}${extra || ""}</div></div>`;
+  }
+  const fig = (f, cls) => `<figure class="photo ${cls || ""}"><img src="${f.src}" alt="${f.t}" loading="lazy" referrerpolicy="no-referrer" data-big="${f.src}"><figcaption><b>${f.t}</b> ${f.p || ""}<small>${f.cr}</small></figcaption></figure>`;
+  const vidBtn = ([id, t, d, big]) => `<button class="vid${big ? " big" : ""}" data-v="${id}"><span class="play"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"></span><div><b>${t}</b>${d}</div></button>`;
+  const SECTIONS = [
+    ["kr", "한국의 메가드라이브", () => `<p>한국에서는 <b>삼성전자</b>가 세가와 손잡고 메가드라이브를 들여왔습니다. 1990년 5월 <b>「슈퍼 겜보이」(SPC-200R, 185,000원)</b>, 1992년 말 이름을 「알라딘보이」로 바꾸고 1993년 메가드라이브 2 모양의 <b>「슈퍼 알라딘보이 II」(SPC-201N, 154,000원)</b>를 냈습니다(hardcoregaming101 「Korean consoles」, Sega Retro). 앞선 8비트 마스터 시스템이 「겜보이」였습니다. 일본판·북미판 카트리지를 꽂는 변환기와 비공식 카트리지도 많이 돌았고, 「홀이와 뚱이」(토잼 & 얼)·「피구왕 통키」·「신창세기 라그나센티」처럼 한국 이름·한글판으로 나온 게임도 있었습니다(이 교육자료 <a style="color:#c8b48f" href="../md-game/00-md-history.md">메가드라이브 히스토리</a> 5·25장).</p>
+      <div class="krtop">${vidBtn(KR_VIDS[0])}<div>${fig(KR_ADS[0])}</div></div>
+      <h3>삼성 광고와 꿀딴지곰의 「추억의 메가드라이브」</h3>
+      <div class="photos">${KR_ADS.slice(1).map(f => fig(f)).join("")}</div>
+      <h3>보완이네처럼 — 메가드라이브를 쓰던 집</h3>
+      <ul><li><b>일본에서 온 메가드라이브</b> — 어댑터가 AC 100V 용이라 220V 콘센트엔 변압기를 꼭 거쳤습니다. 1988~89년 방 바닥의 쇳덩이가 그것.</li>
+        <li><b>슈퍼 겜보이로 바꾼 뒤</b> — 한국 220V 정식판. 동네에서 돌던 일본판·북미판 카트리지는 변환기에 꽂아 썼습니다.</li>
+        <li><b>겜보이 팩</b> — 8비트 겜보이(마스터 시스템) 팩은 파워 베이스 컨버터로 메가드라이브에서 돌렸습니다.</li>
+        <li><b>잡지</b> — 「게임챔프」 같은 잡지에 메가드라이브 공략과 알라딘보이 광고가 함께 실렸습니다.</li>
+        <li><b>TV</b> — RF(안테나) 대신 AV 선으로 TV 비디오 입력에 꽂고 리모컨 TV/VIDEO 로 바꿨습니다.</li></ul>
+      <h3>꿀딴지곰 블로그 「오픈케이스」(2013) — 본체·카트리지·브라운관 실기</h3>
+      <div class="photos">${KR_BLOG.map(f => fig(f)).join("")}</div>
+      <h3>한국어 영상관</h3><p>누르면 이 자리에서 재생합니다. 저작권은 각 영상 게시자에게 있습니다.</p>
+      <div class="vids">${KR_VIDS.slice(1).map(vidBtn).join("")}</div>
+      <p style="font-size:13px;color:#a8977c">사진: 꿀딴지곰 네이버 블로그(valmoonk)의 원본 주소를 그대로 불러옵니다(저작자 표시·비영리·변경 금지 — 내려받거나 고치지 않았습니다). 광고 장면은 유튜브 자동 썸네일입니다. 누르면 크게 봅니다.</p>`],
+    ["kind", "기종 계보", () => `<p>같은 메가드라이브가 나라마다 이름과 모양을 바꿨습니다. 보완이네는 일본판 1형 → 삼성 슈퍼 겜보이 → 슈퍼 알라딘보이 II 순서입니다. 사진을 누르면 크게 봅니다.</p>
+      <div class="cases">${KINDS.map(c => caseHtml(c, `<button class="go" data-go="${c.go}">그해 보완이네로 ▶</button>`)).join("")}</div>
+      <h3>전시장과 거실의 메가드라이브</h3><div class="cases">${WORLD.map(c => caseHtml(c)).join("")}</div>`],
+    ["chip", "칩과 사양", () => `<p>CPU 가 둘입니다. 게임은 68000 이, 소리는 Z80 이 맡습니다. 이 교육자료의 <a style="color:#c8b48f" href="../md-game/README.md">메가드라이브 게임 만들기</a>가 바로 이 기계를 다룹니다.</p><div class="cases">${CHIPS.map(c => caseHtml(c)).join("")}</div>
+      <h3>MSX · 패미컴 · PC엔진과 나란히</h3><div class="tblwrap"><table class="spec"><tr><th>항목</th><th>MSX1 (1983)</th><th>패미컴 (1983)</th><th>PC엔진 (1987)</th><th>메가드라이브 (1988)</th></tr>
+      <tr><th>CPU</th><td>Z80 3.58MHz</td><td>RP2A03 1.79MHz</td><td>HuC6280 7.16MHz</td><td>68000 7.67MHz + Z80</td></tr>
+      <tr><th>RAM · 화면 메모리</th><td>8~64KB · 16KB</td><td>2KB · 2KB</td><td>8KB · 64KB</td><td>64KB · 64KB</td></tr>
+      <tr><th>화면</th><td>256×192</td><td>256×240</td><td>최대 512×240</td><td>320×224</td></tr>
+      <tr><th>동시 색</th><td>16</td><td>25</td><td>481</td><td>61 (512색 중)</td></tr>
+      <tr><th>배경</th><td>1장</td><td>1장</td><td>1장</td><td>2장 + 윈도우</td></tr>
+      <tr><th>스프라이트 / 한 줄</th><td>32 / 4</td><td>64 / 8</td><td>64 / 16</td><td>80 / 20</td></tr>
+      <tr><th>소리</th><td>PSG 3채널</td><td>APU 5채널</td><td>파형 6채널</td><td>FM 6채널 + PSG 4채널</td></tr>
+      <tr><th>게임</th><td>롬팩·테이프·디스크</td><td>롬팩·디스크 카드</td><td>HuCard·CD-ROM²</td><td>카트리지(4MB 그대로)·메가 CD</td></tr></table></div>`],
+    ["stuff", "카트리지·주변기기", () => `<p>방에도 해마다 놓입니다(일본어 설명서·변압기 1988~89, 슈퍼 겜보이 상자 1990~91, 한글 설명서·파워 베이스 컨버터 1990~92, 카트리지 변환기 1990~, 메가 CD 1992~94, 게임챔프 1992~95, 32X 1995~, 리모컨 늘).</p><div class="cases">${STUFF.map(c => caseHtml(c)).join("")}</div>`],
+    ["crt", "브라운관 TV", () => `<p>보완이네 TV 는 거실의 검은 <b>소니 트리니트론 21인치</b>였습니다(우리 집 PC엔진 방은 숯색 KV-20, 동명이네 NES 방은 은색 14인치). 양옆에 앞면 스피커, 켜면 「웅」 하는 소거(degauss) 소리와 함께 화면이 출렁이고, 밝은 화면에는 희미한 가로줄 두 개가 지나갔습니다. 메가드라이브는 안테나(RF) 대신 <b>AV 선</b>으로 비디오 입력에 꽂고 리모컨 <b>TV/VIDEO</b> 로 바꿨습니다. 방 TV 의 POWER·TV/VIDEO, 오른쪽 AV 선, 바닥 리모컨을 눌러 보세요<span class="kbd-only">(키보드 T)</span>.</p>
+      <div class="cases">${CRT.map(c => caseHtml(c)).join("")}</div>
+      <h3>그 시절 게임기를 TV 에 잇는 법</h3><div class="tblwrap"><table class="spec"><tr><th>방식</th><th>어떻게</th><th>쓴 기계</th></tr>
+      <tr><th>RF(안테나)</th><td>게임기가 영상·소리를 방송 전파처럼 만들어 TV 안테나 단자로. TV 를 게임기 채널(3·4번)에 맞춘다. 글자가 번진다.</td><td>메가드라이브 1형(RF 유닛), 겜보이, 패미컴</td></tr>
+      <tr><th>AV(컴포지트)</th><td>노란 단자에 영상, 하양·빨강에 소리. 리모컨 TV/VIDEO 로 바꾼다. 1형은 뒤 8핀 단자에서 모노 소리, 앞 헤드폰 단자는 스테레오.</td><td>메가드라이브 1·2형, 슈퍼 겜보이·알라딘보이</td></tr>
+      <tr><th>RGB</th><td>빨강·초록·파랑을 따로 보내 가장 또렷하다. 일본은 21핀 RGB 단자, 유럽은 스카트(SCART).</td><td>메가드라이브(전용 선), 일본·유럽 TV</td></tr>
+      <tr><th>소거(degauss)</th><td>켤 때 화면 둘레 코일에 교류를 흘렸다가 줄여 아퍼처 그릴의 자기를 지운다. 「웅~」 소리와 화면 출렁임이 이것.</td><td>모든 컬러 브라운관</td></tr></table></div>`],
+    ["tl", "연표", () => `<ul class="timeline">${TIMELINE.map(([y, t]) => `<li><b>${y}</b>${t}</li>`).join("")}</ul>`],
+    ["vid", "영상관", () => `<p>누르면 이 자리에서 재생합니다. 한국어 영상은 「한국의 메가드라이브」에 있습니다.</p><div class="vids">${VIDS.map(vidBtn).join("")}</div>`],
+  ];
+  let muCur = "kr";
+  function renderMuseum(){
+    $("#muNav").innerHTML = SECTIONS.map(([k, t]) => `<button data-k="${k}" class="${k === muCur ? "cur" : ""}">${t}</button>`).join("");
+    $("#muBody").innerHTML = SECTIONS.map(([k, , f]) => `<section data-k="${k}" class="${k === muCur ? "cur" : ""}">${f()}</section>`).join("") +
+      `<p style="margin-top:30px;font-size:12px;color:#8d7c63">내용은 이 교육자료의 <a style="color:#c8b48f" href="../md-game/00-md-history.md">메가드라이브 히스토리 문서</a>(위키백과, 꿀딴지곰, 각 영상)와 hardcoregaming101 「Korean consoles」·Sega Retro 를 정리한 것입니다. 기계·칩·TV 사진은 위키미디어 공용의 자유 이용 사진(가로 800픽셀 이하로 줄임, 작성자·라이선스는 사진마다), 한국 사진은 꿀딴지곰 블로그 원본과 유튜브 썸네일, 게임 상자는 libretro-thumbnails 스캔입니다. 「▶ 실행하기」는 인터넷 아카이브(archive.org)의 브라우저 에뮬레이터로 돌아갑니다. 보완이네 집 모습과 이야기는 이 방의 설정입니다.</p>`;
+  }
+  /* 개발실(devroom.js): 책상·단추·D 키로 열고, 열려 있는 동안은 TV 영상을 멈춘다 */
+  const openDev = () => { showMuseum(false); window.DevRoom && DevRoom.open("md"); };
+  DevRoom.desk($("#room"), { left: 262, top: 742, books: ["68000 어셈블리", "SGDK · C", "VDP 테크니컬"], title: "메가드라이브 게임 만들기", sub: "개발 노트 · 1988~" })
+    .addEventListener("click", openDev);
+  $("#devBtn").addEventListener("click", openDev);
+  addEventListener("devroom:open", () => { if (player && player.pauseVideo) player.pauseVideo(); });
+  addEventListener("devroom:close", () => { if (player && player.playVideo && entered) player.playVideo(); });
+
+  function showMuseum(on){
+    if (on){ renderMuseum(); if (player && player.pauseVideo) player.pauseVideo(); }
+    else if (player && player.playVideo && entered && !tvMode) player.playVideo();
+    $("#museum").classList.toggle("show", on);
+  }
+  $("#museum").addEventListener("click", e => {
+    const n = e.target.closest("#muNav button"); if (n){ muCur = n.dataset.k; renderMuseum(); $("#museum").scrollTop = 0; return; }
+    const g = e.target.closest("[data-go]"); if (g){ showMuseum(false); if (!entered) enter(); go(yearIdx(+g.dataset.go)); return; }
+    const v = e.target.closest("[data-v]"); if (v){ $("#muTvBox").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.dataset.v}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; $("#muTv").classList.add("show"); return; }
+    const im = e.target.closest("img[data-big]"); if (im){ $("#muTvBox").innerHTML = `<img src="${im.getAttribute("src")}" alt="" referrerpolicy="no-referrer">`; $("#muTv").classList.add("show"); }
+  });
+  function closeMuTv(){ $("#muTv").classList.remove("show"); $("#muTvBox").innerHTML = ""; }
+  $("#muTvX").onclick = closeMuTv;
+  $("#muTv").onclick = e => { if (e.target.id === "muTv") closeMuTv(); };
+  $("#muClose").onclick = () => showMuseum(false);
+  $("#museumBtn").onclick = $("#doorBtn").onclick = $("#posterBtn").onclick = () => showMuseum(true);
+  function tick(){ const d = new Date(), h = d.getHours() % 12 + d.getMinutes() / 60, m = d.getMinutes();
+    $("#clH").style.transform = `rotate(${h * 30}deg)`; $("#clM").style.transform = `rotate(${m * 6}deg)`; }
+  tick(); setInterval(tick, 30000);
+  /* ---- 시작 ---- */
+  const want = +location.hash.slice(1);
+  if (!YEARS.length){ $("#lines").textContent = "md.js 를 읽지 못했습니다 — tools/find_md.py 를 실행하세요."; }
+  else { go(want ? yearIdx(want) : yearIdx(FIRST_YEAR), true); story(); }
+  addEventListener("hashchange", () => { const k = YEARS.findIndex(Y => Y.year === +location.hash.slice(1)); if (k >= 0 && k !== yi) go(k); });
+  /* 바로 가기 계약(게임 찾기 등 → 이 방, 방 26곳의 home_room.js 와 같음): ArcadeGoto({year, en}) — 그해로 가서 원제 en 이 같은 게임을 고른다.
+     인트로가 떠 있으면 건너뛴다. 그해에 그 게임이 없어도 해는 옮겼으니 true, 그해가 없으면 false.
+     sessionStorage["arcade.goto"] = {page, year, en} 이 이 파일을 가리키면 읽고 지운 뒤 같은 일을 한다. */
+  window.ArcadeGoto = function(o){
+    const {year, en} = o || {}, nm = s => String(s || "").trim().toLowerCase();
+    const k = YEARS.findIndex(Y => Y.year === +year);
+    if (k < 0) return false;
+    showMuseum(false); showYears(false); closeMuTv();
+    if (k !== yi) go(k, true);
+    const n = nm(en), j = n ? YEARS[k].games.findIndex(g => nm(g.en) === n) : -1;
+    if (j >= 0 && j !== gi) pick(j);
+    if (!entered) enter();
+    return true;
+  };
+  try {
+    const o = JSON.parse(sessionStorage.getItem("arcade.goto") || "null"), me = (location.pathname.split("/").pop() || "").toLowerCase().replace(/\.html$/, "");
+    if (o && String(o.page || "").toLowerCase().split(/[?#]/)[0].split("/").pop().replace(/\.html$/, "") === me){ sessionStorage.removeItem("arcade.goto"); window.ArcadeGoto(o); }
+  } catch (e) {}
+
+  // 유튜브 API 가 방에 들어간 뒤에 준비되면(바로 가기로 인트로를 건너뛴 경우 등) 그때 지금 게임 영상을 튼다 — 전에는 다음 게임을 고를 때까지 TV 가 꺼져 있었다
+  window.onYouTubeIframeAPIReady = () => { apiReady = true; const g = entered && !player && YEARS[yi] && YEARS[yi].games[gi]; if (g && !$("#museum").classList.contains("show")) playVideo(g); };
+  const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+})();
+</script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

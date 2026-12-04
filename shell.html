@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>추억의 오락실 1980–2011</title>
+<!-- 바깥 틀: 길보드 노래(숨긴 유튜브)·LED 시계는 여기에 하나만 있고, 방(index.html·nes.html …)은 아래 iframe 안에서 바뀐다.
+     그래서 방을 옮겨도 노래가 끊기지 않는다. 주소는 shell.html?p=방이름#해 — 방이 바뀌면 shell.js 가 따라 바꾼다. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0710}
+/* 안전 영역(2026-12-02): viewport-fit=cover 라 휴대폰에서는 화면이 시스템 막대(안드로이드 내비게이션 막대·아이폰 홈 막대)·노치 밑까지
+   그려진다. 그 자리의 손가락은 시스템이 가져가는데, iframe 안의 방은 env(safe-area-inset-*) 가 0 이라 피할 수가 없었다
+   (「방 안 아래쪽을 누를 수 없음」). → 방 iframe 을 안전 영역 안에만 놓는다. 바깥 자리는 바탕색이 채운다. */
+:root{--saT:env(safe-area-inset-top,0px);--saR:env(safe-area-inset-right,0px);--saB:env(safe-area-inset-bottom,0px);--saL:env(safe-area-inset-left,0px)}
+#room{position:fixed;left:var(--saL);top:var(--saT);width:calc(100% - var(--saL) - var(--saR));height:calc(100% - var(--saT) - var(--saB));border:0;display:block;background:#0a0710}
+</style>
+<script>window.GIL_SHELL = {};</script>
+</head>
+<body>
+<iframe id="room" title="오락실" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; gamepad; clipboard-write; screen-wake-lock" allowfullscreen></iframe>
+<script src="music.js"></script>
+<script src="gilboard.js"></script>
+<script src="clock.js"></script>
+<script src="shell.js"></script>
+<script src="app_update.js"></script>
+<script src="phone_shell.js"></script>
+</body>
+</html>

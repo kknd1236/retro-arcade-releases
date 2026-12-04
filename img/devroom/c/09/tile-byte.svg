@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 200" width="700" height="200">
+<rect x="0" y="0" width="700" height="200" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="350" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">타일 속성 한 바이트에 필드 네 개</text>
+<rect x="110" y="60" width="56" height="46" fill="#cde7ff" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="138" y="89" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">뒤집기</text>
+<text x="138" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">7</text>
+<rect x="166" y="60" width="56" height="46" fill="#ffd6d6" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="194" y="89" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">벽</text>
+<text x="194" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">6</text>
+<rect x="222" y="60" width="112" height="46" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="278" y="89" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">팔레트</text>
+<text x="250" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">5</text>
+<text x="306" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">4</text>
+<rect x="334" y="60" width="224" height="46" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="446" y="89" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">타일 번호</text>
+<text x="362" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">3</text>
+<text x="418" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">2</text>
+<text x="474" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">1</text>
+<text x="530" y="54" font-size="12" text-anchor="middle" fill="#777" font-family="Consolas, JetBrains Mono, monospace">0</text>
+<text x="138" y="130" font-size="13" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">0x80</text>
+<text x="194" y="130" font-size="13" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">0x40</text>
+<text x="278" y="130" font-size="13" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">0x30 (&gt;&gt;4)</text>
+<text x="446" y="130" font-size="13" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">0x0F</text>
+<text x="350" y="170" font-size="14" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">꺼내기: (t &amp; MASK) &gt;&gt; SHIFT      바꾸기: (t &amp; ~MASK) | ((v &lt;&lt; SHIFT) &amp; MASK)</text>
+</svg>

@@ -1,0 +1,32 @@
+{
+ "name": "추억의 오락실 1980–2011",
+ "short_name": "추억의 오락실",
+ "lang": "ko",
+ "description": "해마다 오락실 TOP 10 과 내집 오락실 게임기 31곳 — 그 시절 게임을 찾아보고 바로 해 보는 곳",
+ "start_url": "../../index.html",
+ "scope": "../../",
+ "display": "standalone",
+ "orientation": "any",
+ "background_color": "#120b1f",
+ "theme_color": "#120b1f",
+ "icons": [
+  {
+   "src": "icon-192.png",
+   "sizes": "192x192",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "any"
+  },
+  {
+   "src": "icon-maskable-512.png",
+   "sizes": "512x512",
+   "type": "image/png",
+   "purpose": "maskable"
+  }
+ ]
+}

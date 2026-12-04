@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>오락실 게임 화면</title>
+<!-- 손가락 화면: 에뮬레이터를 전체 화면으로 키웠을 때 손으로 나올 「✕ 작게 보기」(touch_ui.js) -->
+<script src="touch_ui.js"></script>
+<!-- 게임 창(play_window.js)의 「vizzed 판」이 여는 페이지.
+     vizzed.com(Retro Game Room)이 CORS 를 열어 둔 EmulatorJS 4.2.3 과 롬을, vizzed 의 player.php 와 같은 설정으로 띄운다.
+     주소: ejs.html?core=arcade&rom=<롬 주소>&name=<제목>&id=<vizzed 번호>  (롬은 vizzed.com 의 /videogames/ 아래만 받는다) -->
+<style>
+  html,body{margin:0;height:100%;background:#000;color:#f3ead7;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;overflow:hidden}
+  #game{position:absolute;inset:0}
+  #msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;font-size:15px;line-height:1.7;pointer-events:none}
+  #msg b{color:#ffd27a}
+</style>
+</head>
+<body>
+<div id="game"></div>
+<div id="msg">에뮬레이터와 롬을 받는 중…</div>
+<script>
+(() => {
+  const DATA = "https://www.vizzed.com/emulators/online/emulatorjs/4.2.3/data/";
+  const CORES = ["arcade", "nes", "fds", "snes", "segaMD", "segaMS", "segaGG", "pce", "gb", "gba", "psx", "n64"];
+  const q = new URLSearchParams(location.search);
+  const core = q.get("core") || "", rom = q.get("rom") || "", name = q.get("name") || "game";
+  const msg = document.getElementById("msg");
+  let ok = false;
+  try { const u = new URL(rom); ok = u.protocol === "https:" && /(^|\.)vizzed\.com$/.test(u.hostname) && u.pathname.startsWith("/videogames/"); } catch (e) {}
+  if (!ok || !CORES.includes(core)){ msg.innerHTML = "이 판을 열 수 없어요 — <b>롬 주소나 기종이 잘못됐습니다</b>."; return; }
+  document.title = name + " — 오락실";
+  window.EJS_player = "#game";
+  window.EJS_core = core;
+  window.EJS_gameUrl = rom;
+  window.EJS_gameName = name;
+  window.EJS_pathtodata = DATA;
+  window.EJS_oldCores = true;          // vizzed 와 같은 코어 묶음
+  window.EJS_startOnLoaded = true;     // 「Start Game」 단추 없이 바로
+  // 조작은 처음부터 기본 키보드로 — 아케이드는 MAME 기본 키(archive.org 오락실판과 같다), 가정용은 archive.org 가정용판과 같게
+  // EmulatorJS 단추 번호: 0 B · 1 Y · 2 SELECT · 3 START · 4~7 상하좌우 · 8 A · 9 X · 10 L · 11 R · 14~23 아날로그 · 24~26 빠른 저장 단축키
+  const K = m => { const o = {}; for (let i = 0; i < 30; i++) o[i] = {value: m[i] || ""}; return o; };
+  const ARROWS = {4: "up arrow", 5: "down arrow", 6: "left arrow", 7: "right arrow"};
+  window.EJS_defaultControls = core === "arcade" ? {
+    // FBNeo: 버튼1=B 2=A 3=Y 4=X 5=L 6=R
+    0: K({...ARROWS, 2: "5", 3: "1", 0: "ctrl", 8: "alt", 1: "space", 9: "shift", 10: "z", 11: "x"}),
+    1: K({2: "6", 3: "2", 4: "r", 5: "f", 6: "d", 7: "g", 0: "a", 8: "s", 1: "q", 9: "w"}),
+    2: {}, 3: {}
+  } : core === "n64" ? {
+    // 닌텐도 64: 0 A · 1 B · 3 START · 4~7 십자 · 10 L · 11 R · 12 Z · 16~19 스틱(오른·왼·아래·위) · 20~23 C(오른·왼·아래·위) — 방향키는 스틱으로
+    0: K({19: "up arrow", 18: "down arrow", 17: "left arrow", 16: "right arrow", 3: "enter", 0: "x", 1: "z", 12: "a", 10: "q", 11: "w",
+          23: "i", 22: "k", 21: "j", 20: "l", 4: "t", 5: "g", 6: "f", 7: "h"}),
+    1: {}, 2: {}, 3: {}
+  } : {
+    0: K({...ARROWS, 2: "shift", 3: "enter", 0: "z", 8: "x", 1: "a", 9: "s", 10: "q", 11: "w"}),
+    1: {}, 2: {}, 3: {}
+  };
+  window.EJS_color = "#ffb13b";
+  window.EJS_backgroundColor = "#000";
+  window.EJS_onGameStart = () => { msg.remove(); };
+  window.EJS_ready = () => { msg.textContent = ""; };
+  // 오락실 롬: 부모 세트(par)·바이오스(bios, 네오지오 등)가 필요하면 zip 그대로 같은 폴더에 넣는다.
+  // 주소로 넘기면 EmulatorJS 가 zip 을 풀어 낱개 파일로 놓아 FBNeo 가 못 찾는다(File 객체는 4.2.3 에서 멈춤).
+  // 그래서 받은 zip 을 「zip 속 zip」(무압축)으로 한 번 감싸 blob 주소로 넘긴다 → 풀리면 원래 이름.zip 이 게임 옆에 놓인다.
+  const vz = u => { try { const x = new URL(u); return x.protocol === "https:" && /(^|\.)vizzed\.com$/.test(x.hostname) && x.pathname.startsWith("/videogames/mame/files/"); } catch (e) { return false; } };
+  const CRC = (() => { const t = new Uint32Array(256); for (let n = 0; n < 256; n++){ let c = n; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[n] = c >>> 0; } return d => { let c = ~0; for (let i = 0; i < d.length; i++) c = t[(c ^ d[i]) & 255] ^ (c >>> 8); return ~c >>> 0; }; })();
+  function wrapZip(name, data){
+    const nm = new TextEncoder().encode(name), crc = CRC(data), n = nm.length, sz = data.length;
+    const lh = new DataView(new ArrayBuffer(30)), ch = new DataView(new ArrayBuffer(46)), end = new DataView(new ArrayBuffer(22));
+    [[0, 0x04034b50, 4], [4, 20, 2], [14, crc, 4], [18, sz, 4], [22, sz, 4], [26, n, 2]].forEach(([o, v, b]) => b === 4 ? lh.setUint32(o, v, true) : lh.setUint16(o, v, true));
+    [[0, 0x02014b50, 4], [4, 20, 2], [6, 20, 2], [16, crc, 4], [20, sz, 4], [24, sz, 4], [28, n, 2]].forEach(([o, v, b]) => b === 4 ? ch.setUint32(o, v, true) : ch.setUint16(o, v, true));
+    const cdOff = 30 + n + sz;
+    [[0, 0x06054b50, 4], [8, 1, 2], [10, 1, 2], [12, 46 + n, 4], [16, cdOff, 4]].forEach(([o, v, b]) => b === 4 ? end.setUint32(o, v, true) : end.setUint16(o, v, true));
+    return URL.createObjectURL(new Blob([lh, nm, data, ch, nm, end], {type: "application/zip"}));
+  }
+  const wrapped = u => fetch(u).then(r => { if (!r.ok) throw 0; return r.arrayBuffer(); }).then(b => wrapZip(decodeURIComponent(u.split("/").pop()), new Uint8Array(b)));
+  const par = q.get("par"), bios = q.get("bios");
+  const extra = [];
+  if (core === "arcade" && par && vz(par)) extra.push(wrapped(par).then(u => { window.EJS_gameParentUrl = u; }));
+  if (core === "arcade" && bios && vz(bios)) extra.push(wrapped(bios).then(u => { window.EJS_biosUrl = u; }));
+  Promise.all(extra).catch(() => {}).then(() => {
+    const s = document.createElement("script");
+    s.src = DATA + "loader.js";
+    s.onerror = () => { msg.innerHTML = "vizzed.com 에 닿지 못했어요 — <b>인터넷 연결</b>이나 <b>광고 차단기</b>를 확인하세요."; };
+    document.body.appendChild(s);
+  });
+  // 혹시 시작 단추가 남아 있으면 눌러 준다(vizzed player.php 도 10초 뒤 누름)
+  setTimeout(() => { const b = document.querySelector(".ejs_start_button"); if (b) b.click(); }, 4000);
+  // 화면을 누르면 키보드가 게임으로
+  addEventListener("pointerdown", () => { try { window.focus(); } catch (e) {} });
+})();
+</script>
+<script src="clock.js"></script>
+</body>
+</html>

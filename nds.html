@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 닌텐도 DS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 닌텐도 DS 방 — 어드밴스 방처럼 TV 대신 활짝 연 커다란 DS 가 화면이다: 위 화면에 영상, 아래 터치스크린에 카드 그림 ===== */
+body{--g1:#ffffff;--g2:#d9dce2;--bez:#1c1d22;--logo:#8d939c;--btn:#d7dbe2;--bl:#4a4d55;--hg:#c4c8cf}
+body[data-kind=ds]{--g1:#d3d6dc;--g2:#9ea3ab;--bez:#24252b;--logo:#4a4d55;--btn:#2a2b30;--bl:#c9ccd2;--hg:#8f949c}
+body[data-kind=dsi]{--g1:#3a3b40;--g2:#16171a;--bez:#0b0b0d;--logo:#9a9ea6;--btn:#2a2b30;--bl:#b9bcc4;--hg:#1c1d21}
+.tv{left:625px;top:168px;width:330px;height:560px;border-radius:24px;background:linear-gradient(135deg,var(--g1),var(--g2));
+  box-shadow:0 14px 0 #0004,0 26px 40px #000a,inset 0 2px 0 #fff8,inset -3px -5px 0 #0002;z-index:3}
+body[data-kind=ds] .tv{border-radius:12px}
+body[data-kind=dsi] .tv{border-radius:16px}
+/* 경첩 — 위 뚜껑과 아래 몸을 가르는 굵은 띠 */
+.tv::before{left:-5px;right:-5px;top:262px;height:26px;border-radius:13px;background:linear-gradient(var(--g2),var(--g1) 45%,var(--hg));box-shadow:0 3px 5px #0007,0 -2px 3px #0003}
+/* 위 화면 */
+.tv .bezel{left:19px;top:22px;width:292px;height:222px;border-radius:8px;background:var(--bez);box-shadow:inset 0 2px 6px #0008}
+.tv .scr{left:18px;top:16px;right:18px;bottom:16px;border-radius:1px;background:#111}
+.tv .scr::after{opacity:0}
+.tv .sony{left:0;right:0;width:auto;top:249px;text-align:center;font:italic 700 10px/1 Arial;letter-spacing:2px;color:var(--logo);text-shadow:none}
+.tv .sony span{display:none}
+body[data-kind=ds] .tv .sony .k-ds,body[data-kind=lite] .tv .sony .k-lite,body[data-kind=dsi] .tv .sony .k-dsi{display:inline}
+.tv .trin{left:24px;top:538px;font:700 7px Arial;color:var(--logo);letter-spacing:2px;font-style:normal}
+.tv .kv{left:auto;right:24px;top:538px;color:var(--logo);font-size:6px}
+.tv .osd{left:40px;top:42px;color:#e03;text-shadow:none;font-size:9px}
+/* 아래 터치스크린(nds.html 아래 스크립트가 넣음) — 고른 카드의 상자 그림, 누르면 다음 카드 */
+.tv .scr2{position:absolute;left:69px;top:306px;width:176px;height:132px;border:8px solid var(--bez);border-radius:5px;background:#c9d3dc;overflow:hidden;cursor:pointer;z-index:2;
+  box-shadow:inset 0 0 0 1px #0003}
+.tv .scr2 img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;opacity:.92}
+.tv .scr2 b{position:absolute;left:0;right:0;bottom:0;padding:3px 6px;background:#000a;color:#fff;font:700 10px/1.3 "Noto Sans KR";text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tv .scr2 small{position:absolute;right:5px;top:4px;padding:1px 4px;border-radius:3px;background:#fffc;color:#333;font:700 7px/1.4 "Press Start 2P"}
+.tv .scr2:hover{box-shadow:inset 0 0 0 1px #0003,0 0 0 2px #7af}
+.tv .scr2:active img{filter:brightness(1.2)}
+/* 조작부: 십자 버튼 · A(다음 카드)·B·X·Y · START·SELECT · 양옆 스피커 */
+.tv .ctrl{left:0;right:0;top:0;bottom:0;height:auto;background:none;box-shadow:none;border-radius:inherit}
+.tv .ctrl::before{content:"";position:absolute;left:9px;top:336px;width:52px;height:52px;background:
+  linear-gradient(var(--bl),var(--bl)) 50% 50%/18px 52px no-repeat,linear-gradient(var(--bl),var(--bl)) 50% 50%/52px 18px no-repeat;filter:drop-shadow(0 2px 0 #0005)}
+body[data-kind=lite] .tv .ctrl::before{filter:drop-shadow(0 2px 0 #0003)}
+.tv .knob{left:304px;top:348px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--btn) 70%,#fff),var(--btn));color:var(--bl);font:700 7px/22px "Press Start 2P";box-shadow:0 3px 0 #0006}
+.tv .knob::after{content:none}
+.tv .btns{left:284px;top:370px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--btn) 70%,#fff),var(--btn));
+  box-shadow:0 3px 0 #0006,0 -44px 0 var(--btn),0 -41px 0 #0006,-20px -22px 0 var(--btn),-20px -19px 0 #0006}
+.tv .btns::after{content:"B";top:0;bottom:0;line-height:22px;font:700 7px "Press Start 2P";color:var(--bl)}
+.tv .pwr{left:304px;top:420px;width:10px;height:10px;border-radius:50%;background:var(--btn);box-shadow:0 18px 0 var(--btn)}
+.tv .pwr::after{content:"START\A\A SELECT";white-space:pre;left:-40px;top:1px;text-align:right;font:700 5px/1.75 Arial;color:var(--logo);width:36px}
+.tv .led{left:300px;top:272px;width:6px;height:6px;background:#262}
+.tv.on .led{background:#4f4;box-shadow:0 0 8px #4f4}
+.tv .spk{display:block;top:100px;width:10px;height:52px;border-radius:6px;background:radial-gradient(circle,#0006 1.3px,#0000 1.8px) 0 0/6px 6px;box-shadow:none}
+.tv .spk.l{left:5px}.tv .spk.r{left:auto;right:5px}
+body[data-kind=dsi] .tv .spk{background:radial-gradient(circle,#fff3 1.3px,#0000 1.8px) 0 0/6px 6px}
+/* DS 건강과 안전 경고 화면(부팅) */
+.tv .boot{background:#fff;color:#222;text-align:center;font:400 8px/2 "Press Start 2P";padding:34px 8px 0}
+.tvglow,.antenna,.doily,.cabinet,.cord{display:none}
+/* 카드 슬롯: 큰 DS 윗변 뒤 — 카드가 몸 뒤쪽 슬롯-1 로 들어간다 */
+.machine{left:590px;top:6px;z-index:2}
+.media.cart .lb{height:84px;background:#3a3b40;box-shadow:0 6px 10px #0006,inset 0 0 0 3px #2a2b30;border-radius:10px 3px 0 0}
+.media.cart .lb img,.media.cart .lb span{height:56px}
+.machine .sub{top:734px;left:-200px;right:-200px;color:#f3e6c8;text-shadow:0 1px 2px #000}
+body.bigscr .machine .sub{display:none}
+.joy.pad{left:1000px;top:640px;width:240px;height:110px;transform:none}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1050px;top:160px}
+/* 소품 */
+.card{left:300px;top:650px;width:110px;height:70px}
+.cardcase{left:430px;top:630px;width:100px;height:110px;transform:rotate(-6deg)}
+.charger{left:170px;top:650px;width:110px;height:60px}
+.gbacart{left:540px;top:770px;width:100px;height:64px}
+.rumble{left:660px;top:790px;width:90px;height:50px}
+.wifi,.sdcard{left:790px;top:785px;width:80px;height:50px}
+.tcard{left:900px;top:776px;width:100px;height:64px}
+.mag{left:40px;top:700px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 일본·북미판 카드(회색) · 한글판 카드(남색) */
+.m-nds{background:linear-gradient(160deg,#5a5c63,#2e2f34)}
+.m-kr{background:linear-gradient(160deg,#3a3f7a,#1f2350)}
+.cal .top::after{content:" · 설날"}
+.gift .box{background:linear-gradient(#fff,#eceef2)}
+.gift .box .lg{font:italic 700 26px/1 Arial;color:#333;top:22px;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 12px/1 Arial;letter-spacing:4px;color:#e4002b;margin-bottom:6px}
+.gift .box .st{top:92px;width:220px;height:8px;background:linear-gradient(90deg,#c9ccd2,#6d727a)}
+.gift .box .nec{color:#e4002b}
+.gift .box .band{background:linear-gradient(#45474e,#22232a)}
+.gift .pop{left:120px;width:220px;height:150px;bottom:150px}
+</style>
+</head>
+<body>
+<script src="nds.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="nds_covers.js"></script>
+<script src="cover_snap.js" data-years="NDS_YEARS" data-covers="NDS_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="nds_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    ds: {kind: "ds", sub: "닌텐도 DS NTR-001 · 2004 · 화면 둘 · 터치스크린 · 마이크 · 무선 · 플래티넘 실버"},
+    lite: {kind: "lite", sub: "닌텐도 DS Lite USG-001 · 2006 · 작고 밝아진 몸 · 크리스털 화이트 · 한국 2007.1.18"},
+    dsi: {kind: "dsi", sub: "닌텐도 DSi TWL-001 · 2008 · 카메라 둘 · SD 카드 · 매트 블랙 · 한국 2010.4.15"},
+  };
+  const MY_YEAR = 2007;
+  const SEEN = {ds: "잡지 사진으로 본 ", lite: "지하철 옆자리에서 본 ", dsi: "전자상가 시연대의 "};
+  window.ROOM = {
+    key: "nds", YEARS: window.NDS_YEARS, LIST: window.NDS_LIST, COVERS: window.NDS_COVERS, R: window.NDS_RENDER, MY_YEAR, MACHINES,
+    mine: Y => { const M = MACHINES[Y.machine] || MACHINES.lite; return {...M, sub: SEEN[M.kind] + M.sub}; },
+    yTitle: Y => `${Y.year}년 · 남의 손의 닌텐도 DS`,
+    MEDIA: {nds: "DS", kr: "한글"},
+    TAGS: {nds: "DS 카드(일본·북미판)", kr: "한글판이 나온 카드"},
+    insert: () => "cart",
+    boot: () => ["! WARNING-HEALTH", "AND SAFETY", "", "BEFORE PLAYING, READ", "THE HEALTH AND SAFETY", "PRECAUTIONS BOOKLET.", "", "TOUCH THE TOUCH SCREEN", "TO CONTINUE."],
+    tv: {brand: `<span class="k-ds">NINTENDO DS</span><span class="k-lite">Nintendo DS Lite</span><span class="k-dsi">Nintendo DSi</span>`,
+         model: "◀ POWER", sub: "256×192 · DUAL SCREEN", knob: "A", osd: "DS"},
+    padTitle: "접힌 DS 와 터치펜",
+    rackTitle: "DS 카드 꽂이", noteTitle: "카드를 골라 보세요", noteHint: "왼쪽 꽂이의 카드를 누르면 커다란 DS 뒤쪽 슬롯에 「딸깍」 꽂혀 위 화면에 나옵니다. 「A」 단추나 아래 터치스크린을 누르면 다음 카드.",
+    runList: ["목록에서 찾기", "브라우저 실행판 없음", "DS 는 인터넷 아카이브·vizzed 에서 브라우저로 켜지지 않아 인터넷 아카이브의 DS 목록을 엽니다"],
+    ITEMS: {charger: [2004, 2100], card: [2004, 2100], cardcase: [2004, 2100], gbacart: [2004, 2009], rumble: [2006, 2009], wifi: [2005, 2009], sdcard: [2010, 2100], tcard: [2004, 2100], mag: [2004, 2100]},
+    ITEM_TAG: {charger: "충전기", card: "DS 카드", cardcase: "카드 케이스", gbacart: "어드밴스 팩", rumble: "진동 팩", wifi: "와이파이 USB 커넥터", sdcard: "SD 카드", tcard: "교통카드", mag: "게임 잡지"},
+    ITEM_TXT: {
+      charger: "충전기 — 처음 DS 부터 충전지가 들어 있었다. 어드밴스처럼 건전지를 사지 않아도 됐다.",
+      card: "DS 카드 — 우표만 한 카드. 어드밴스 팩보다 훨씬 작아 잃어버리기도 쉬웠다.",
+      cardcase: "카드 케이스 — 종이 상자 대신 플라스틱 케이스. 한글판은 한국닌텐도 등급 표시가 붙었다.",
+      gbacart: "어드밴스 팩 — DS·DS Lite 아래쪽 슬롯-2 에 꽂으면 어드밴스 게임도 돌았다(DSi 에서 빠짐).",
+      rumble: "진동 팩(2006) — 슬롯-2 에 꽂아 손이 덜덜. 「메트로이드 프라임 헌터즈」 상자에 들어 있었다.",
+      wifi: "닌텐도 와이파이 USB 커넥터(2005) — 집에 무선 공유기가 없으면 이걸 PC 에 꽂아 「마리오 카트 DS」 온라인 대전.",
+      sdcard: "SD 카드(DSi) — 카메라로 찍은 사진과 음악을 담았다.",
+      tcard: "교통카드 — 2007년 지하철, 펜으로 계산 문제를 풀던 옆자리 어른.",
+      mag: "게임 잡지 — 「DS 한글판 특집」. 두뇌 트레이닝·영어 삼매경이 게임 잡지 밖 신문에도 실렸다.",
+    },
+    intro: {
+      h1: "내집 오락실 · 닌텐도 DS", h2: "NINTENDO DS · DS Lite · DSi · 2004 – 2013",
+      box: `<div class="side"><span>NINTENDO DS</span></div>
+        <div class="box"><span class="lg"><small>Nintendo</small>DS Lite</span><i class="st"></i><span class="he">DUAL SCREEN · TOUCH · WIRELESS</span><span class="jp">ニンテンドーDS Lite · 닌텐도 DS Lite</span>
+          <img class="ph" src="img/nds/ds-lite.jpg" alt="닌텐도 DS Lite 사진"><span class="nec">Nintendo</span><div class="band"><b>NINTENDO DS</b>2004 · 한국 2007</div>
+          <div class="label2">옆자리<br>것</div></div>
+        <div class="lid"><span>NINTENDO DS</span></div>`,
+      note2: "지하철 옆자리·전자상가 시연대에서 보던 두 화면 기계 — 해마다 나온 카드가 커다란 DS 위 화면에 나옵니다 · DS 는 브라우저 실행판이 없어 영상으로 · 문에서 DS 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    popSvg: () => window.NDS_RENDER.hand("lite"),
+    STORY: [
+      "2004년 겨울, 게임 잡지 화보 — 화면이 둘, 아래 화면은 펜으로 누른다고 했다. 게임보이가 반으로 접혔다.",
+      "2007년 지하철 — 옆자리 양복 아저씨가 「두뇌 트레이닝」 계산 문제를 펜으로 「사각사각」. 우리 옥탑방엔 여전히 MSX 뿐.",
+      "평화반점 손님상에서 짜장면을 기다리던 아이가 마이크에 강아지 이름을 부른다 — 「초코야, 앉아!」",
+    ],
+    museum: {
+      title: "닌텐도 DS 박물관", plate: "NINTENDO<br>DS", sub: "기계·카드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2004, go: 2004, t: "닌텐도 DS", s: "NTR-001 · 2004.11.21 북미 · 12.2 일본 · 15,000엔", img: "ds-fat.jpg", p: "위아래 두 화면, 아래는 터치스크린. 마이크·무선 통신·충전지까지 — 어드밴스 팩도 그대로 꽂혔다.",
+           li: ["CPU ARM946E-S 67MHz + ARM7TDMI 33MHz", "화면 256×192 두 개(아래는 감압식 터치)", "카드 슬롯-1 · 어드밴스 슬롯-2", "무선 랜 · 마이크 · 충전지"]},
+          {y: 2006, go: 2006, t: "닌텐도 DS Lite", s: "USG-001 · 2006.3.2 일본 · 한국 2007.1.18", img: "ds-lite.jpg", p: "더 작고 가볍게, 화면은 4단계로 밝게. 한국에 정식으로 들어온 DS 는 이 기계부터였다."},
+          {y: 2006, t: "DS Lite 와 터치펜·카드", s: "", img: "lite-pen.jpg", p: "펜은 몸 옆 구멍에 꽂아 다녔다."},
+          {y: 2008, go: 2008, t: "닌텐도 DSi", s: "TWL-001 · 2008.11.1 일본 · 한국 2010.4.15 · 19만 8천 원", img: "dsi.jpg", p: "카메라 둘·SD 카드·DSi 웨어. 어드밴스 슬롯은 빠졌다."},
+          {y: 2009, t: "닌텐도 DSi LL(XL)", s: "2009.11 일본", img: "dsi-xl.jpg", p: "화면이 4.2인치로 커진 큰 DSi."},
+        ];
+        const STUFF = [
+          {t: "DS 카드와 다른 팩", s: "게임보이~스위치", img: "gba/carts-size.jpg", p: "게임보이·컬러·어드밴스·DS·3DS·스위치 — DS 카드가 확 작아졌다."},
+          {t: "터치펜", s: "DS·DS Lite·DSi·3DS", img: "stylus.jpg", p: "기계마다 길이·굵기가 다르다."},
+          {t: "본체 기판(처음 DS)", s: "속", img: "board.jpg", p: "CPU 두 개와 무선 칩."},
+          {t: "본체 기판(DS Lite)", s: "속", img: "lite-board.jpg", p: "작아진 몸에 맞춘 기판."},
+          {t: "진동 팩", s: "2006 · 슬롯-2", img: "rumble.jpg", p: "어드밴스 슬롯에 꽂는 진동 카트리지."},
+          {t: "닌텐도 와이파이 USB 커넥터", s: "2005", img: "wifi-usb.jpg", p: "PC 에 꽂아 DS 를 인터넷에."},
+          {t: "DS 브라우저", s: "2006 · 오페라", img: "browser.jpg", p: "슬롯-2 메모리 팩과 함께 — DS 로 인터넷을."},
+        ];
+        const TL = [["2001", "<a href=\"gba.html\">게임보이 어드밴스 — 앞 방에서</a>"], ["2004.11", "닌텐도 DS(북미 11.21 · 일본 12.2) · 「슈퍼 마리오 64 DS」·「만져라 메이드 인 와리오」"],
+          ["2004.12.29", "국내 발매(대원씨아이) — 한정 3,000대 예약이 1주일 만에 매진"], ["2005", "「닌텐독스」·「두뇌 트레이닝」 — 「터치! 제너레이션」 · 닌텐도 와이파이 커넥션 · 「마리오 카트 DS」(국내 12.8 일본과 같은 날)"],
+          ["2006.03", "DS Lite"], ["2006", "「뉴 슈퍼 마리오브라더스」·「포켓몬스터 다이아몬드·펄」"],
+          ["2007.01.18", "한국닌텐도 DS Lite · 「매일매일 DS 두뇌 트레이닝」·「DS 영어 삼매경」 100% 한글"], ["2007.07.26", "「슈퍼 마리오 64 DS」 한글판"],
+          ["2008.04.03", "「젤다의 전설 몽환의 모래시계」 한글판"], ["2008.11", "DSi(일본)"], ["2009.02", "「명텐도」 — 대통령의 「닌텐도 같은 게임기」 발언"],
+          ["2009.11", "DSi LL(일본) — 큰 화면"], ["2010.04.15", "한국 DSi(19만 8천 원)"], ["2011.02", "닌텐도 3DS(일본) — DS 카드도 그대로 돈다"],
+          ["2012", "「포켓몬스터 블랙 2·화이트 2」 — DS 마지막 대작"], ["2013", "DS 시리즈 약 1억 5,402만 대 — 닌텐도 휴대기 가운데 가장 많이 팔림"]];
+        return [
+          ["kr", "한국의 DS", () => `<p>DS 는 일본보다 한 달 늦은 <b>2004년 12월 29일</b> 대원씨아이가 처음 들여왔습니다 — 한정 3,000대 예약이 1주일 만에 동났습니다. 2005년 12월에는 「마리오 카트 DS」 를 일본과 같은 날 내놓았습니다.</p>
+            <p>크게 퍼진 것은 <b>2007년 1월 18일</b> 한국닌텐도가 DS Lite 를 정식으로 내놓으면서부터입니다. 첫날 나온 카드는 단 두 장 — 「매일매일 DS 두뇌 트레이닝」 과 「DS 영어 삼매경」, 둘 다 100% 한글이었습니다. 두뇌 트레이닝은 35만 장 넘게 팔렸고, 게임을 안 하던 어른들이 지하철에서 펜으로 계산 문제를 풀었습니다. 「뉴 슈퍼 마리오브라더스」 는 54만 장, 「놀러오세요 동물의 숲」 은 25만 장을 넘겼습니다.</p>
+            <p>2009년 2월에는 대통령이 닌텐도 같은 게임기를 우리도 만들어 보라는 뜻의 말을 해 「명텐도」 라는 말까지 생겼습니다. 2010년 4월 15일에는 DSi 가 나왔습니다. 꽂이에서 남색 카드가 한글판입니다 — 상자 그림도 한국판입니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[1])}${M.caseHtml(KINDS[3])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "카드·주변기기", () => `<p>방에도 해마다 놓입니다(어드밴스 팩 ~2009, 진동 팩 2006~2009, 와이파이 USB 커넥터 2005~2009, SD 카드 2010~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다. 한글판은 한국판 상자입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(한글판은 (Korea) 판)입니다. 유튜브 영상은 퍼가기로 틉니다. DS 는 인터넷 아카이브·vizzed 에 브라우저 실행판이 없어 「▶ 실행하기」 가 없습니다. · <a href=\"gba.html\">← 앞 방: 게임보이 어드밴스</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script>
+// 아래 터치스크린: 고른 카드의 상자 그림·이름을 쪽지(#note)에서 따라 그리고, 누르면 다음 카드(「A」 단추와 같다)
+(() => {
+  const tv = document.getElementById("tv");
+  if (!tv) return;
+  tv.insertAdjacentHTML("beforeend", `<div class="scr2" id="scr2" title="터치하면 다음 카드"><img id="scr2Art" alt="" referrerpolicy="no-referrer"><small>TOUCH</small><b id="scr2T"></b></div>`);
+  const bx = document.getElementById("nBox"), im = document.getElementById("scr2Art"), tt = document.getElementById("scr2T");
+  const sync = () => {
+    const ok = bx && bx.style.display !== "none" && bx.getAttribute("src");
+    if (ok){ if (im.getAttribute("src") !== bx.getAttribute("src")) im.src = bx.src; im.style.display = ""; } else im.style.display = "none";
+    tt.textContent = document.getElementById("nTitle").textContent;
+  };
+  im.onerror = () => { im.style.display = "none"; };
+  new MutationObserver(sync).observe(document.getElementById("note"), {subtree: true, attributes: true, childList: true, characterData: true});
+  sync();
+  document.getElementById("scr2").onclick = e => { e.stopPropagation(); document.getElementById("knob").click(); };
+})();
+</script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,1519 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<script src="app_update.js" defer></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 내 생애 첫 게임기 MSX</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* 오락실(index.html)과 같은 방식: 1600×900 무대를 그려 놓고 화면에 맞춰 줄인다. */
+:root{--ink:#2b1d12;--paper:#f6eedb;--wood:#7a4a26;--wood2:#5a3418;--red:#d6262f;--gold:#f2c14e;--cyan:#28e7ff;--yellow:#ffe14d}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;overflow:hidden;background:#120c08;color:#f7efe0;font-family:"Noto Sans KR",system-ui,sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;left:50%;top:50%;width:1600px;height:900px;transform-origin:50% 50%;overflow:hidden;overflow:clip;background:#1b120b}   /* clip: 무대가 스크롤되어 방이 옆으로 밀리지 않게(바닥 원근 그림이 무대보다 넓음) */
+button{font-family:inherit}
+
+/* ================= 방 ================= */
+#room{position:absolute;inset:0;transition:transform 1.2s cubic-bezier(.2,.7,.2,1),filter 1.2s}
+body:not(.in) #room{transform:scale(1.08);filter:brightness(.25) blur(2px)}
+.wallp{position:absolute;left:0;right:0;top:0;height:620px;
+  background:radial-gradient(circle at 20px 20px,#e9c9a0 0 5px,#0000 6px) 0 0/60px 60px,radial-gradient(circle at 50px 50px,#d9a97a 0 3px,#0000 4px) 0 0/60px 60px,
+  repeating-linear-gradient(90deg,#efd9b6 0 28px,#ead1aa 28px 30px)}
+.wallp::after{content:"";position:absolute;inset:0;background:radial-gradient(900px 500px at 50% 30%,#fff3,#0000 70%),linear-gradient(#0000 60%,#0004)}
+.molding{position:absolute;left:0;right:0;top:610px;height:18px;background:linear-gradient(#9b6436,#5a3418);box-shadow:0 4px 8px #0006}
+.floor{position:absolute;left:-40%;right:-40%;top:628px;height:700px;transform-origin:50% 0;transform:perspective(500px) rotateX(55deg);
+  background:repeating-linear-gradient(90deg,#d8a443 0 158px,#c8913a 158px 160px),linear-gradient(#e2b158,#b07a2c)}
+.floorShade{position:absolute;left:0;right:0;top:628px;height:272px;background:linear-gradient(#0007,#0000 60%);pointer-events:none}
+body.night .lamp{opacity:1}
+.dim{position:absolute;inset:0;pointer-events:none;background:radial-gradient(700px 520px at 760px 380px,#0000,#0008 80%);transition:opacity 1s}
+
+/* 창문 */
+.win{position:absolute;left:70px;top:90px;width:250px;height:250px;border:14px solid #f4f0e6;box-shadow:inset 0 0 0 4px #c9c2b2,4px 6px 0 #0003;
+  background:linear-gradient(#1a2a5a,#40507e 70%,#7a6c80);overflow:hidden}
+.win::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:8px;margin-left:-4px;background:#f4f0e6}
+.win i{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;box-shadow:40px 30px #fff,120px 60px #ffd,180px 20px #fff,80px 110px #fff,200px 140px #ffe}
+.win .moon{position:absolute;right:30px;top:24px;width:36px;height:36px;border-radius:50%;background:#fff6c8;box-shadow:0 0 20px #fff6c8}
+.curtain{position:absolute;top:70px;width:90px;height:300px;background:repeating-linear-gradient(90deg,#c0392b 0 14px,#a52a1f 14px 22px);border-radius:0 0 30px 30px;box-shadow:3px 6px 0 #0003}
+.curtain.l{left:40px}.curtain.r{left:270px}
+
+/* 달력(연도) */
+.cal{position:absolute;left:380px;top:96px;width:170px;height:220px;background:#fff;color:#222;box-shadow:3px 5px 0 #0004;transform:rotate(-1.5deg);text-align:center;cursor:pointer}
+.cal::before{content:"";position:absolute;left:50%;top:-14px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#555;box-shadow:0 0 0 3px #aaa}
+.cal .top{background:var(--red);color:#fff;font:700 13px "Noto Sans KR";padding:6px 0}
+.cal b{display:block;font:400 54px/1.1 "Black Han Sans";margin-top:10px}
+.cal small{display:block;font:400 22px "Nanum Pen Script";color:#444;padding:0 10px;line-height:1.1}
+.cal .grid{position:absolute;left:14px;right:14px;bottom:12px;height:48px;background:repeating-linear-gradient(90deg,#0000 0 19px,#ddd 19px 20px),repeating-linear-gradient(#0000 0 11px,#ddd 11px 12px)}
+
+/* 액자·포스터 */
+.poster{position:absolute;left:1232px;top:150px;width:150px;height:220px;background:linear-gradient(160deg,#1a1a1a,#3a0d0d);border:4px solid #e9e1cf;box-shadow:4px 6px 0 #0004;transform:rotate(2deg);text-align:center;overflow:hidden;cursor:pointer}
+.poster b{display:block;margin-top:24px;font:400 34px/1 "Black Han Sans";color:var(--gold);text-shadow:2px 2px 0 #000}
+.poster span{display:block;margin-top:10px;font:9px/1.6 "Press Start 2P";color:#fff}
+.poster em{display:block;margin:16px auto 0;width:110px;padding:6px;font:700 13px "Noto Sans KR";font-style:normal;color:#000;background:var(--gold)}
+.poster:hover{filter:brightness(1.15)}
+.museumDoor{position:absolute;left:1400px;top:120px;width:170px;height:490px;background:linear-gradient(90deg,#8a5a32,#6d4322);border:8px solid #4a2c14;box-shadow:inset 0 0 0 6px #9c6a3e;cursor:pointer}
+.museumDoor::after{content:"";position:absolute;right:16px;top:240px;width:14px;height:14px;border-radius:50%;background:#e8c76a;box-shadow:0 0 6px #fe9}
+.museumDoor .plate{position:absolute;left:12px;right:12px;top:40px;padding:10px 6px;background:#f6eedb;color:#3a2410;text-align:center;font:400 22px/1.1 "Black Han Sans";box-shadow:2px 3px 0 #0005}
+.museumDoor .plate small{display:block;font:700 12px "Noto Sans KR";margin-top:6px;color:#7a4a26}
+.museumDoor:hover{filter:brightness(1.12)}
+
+/* TV 장 */
+.cabinet{position:absolute;left:520px;top:470px;width:560px;height:250px;background:linear-gradient(#8b5a30,#5e3819);border-radius:6px;box-shadow:0 18px 30px #0008,inset 0 2px 0 #b37a46}
+.cabinet::before{content:"";position:absolute;left:20px;right:20px;top:120px;height:110px;border-radius:4px;background:repeating-linear-gradient(90deg,#6a3f1d 0 6px,#5a3418 6px 8px);box-shadow:inset 0 0 0 4px #4a2a12}
+.doily{position:absolute;left:540px;top:120px;width:520px;height:30px;border-radius:50%;background:radial-gradient(#fff,#f0eadc);opacity:.9;filter:drop-shadow(0 2px 2px #0004)}
+/* ===== TV · 모니터: 화면이 주인공 — 옆 조작판 없이 화면 아래 조작 띠, 2단 베젤, 둥근 브라운관 유리 =====
+   1983~85 = 거실 컬러 TV(나뭇결 상자), 1986~ = 대우 아이큐2000 짝 컬러 모니터(.mon, 검은 플라스틱) */
+.tv{position:absolute;left:590px;top:116px;width:420px;height:372px;border-radius:20px 20px 14px 14px;
+  background:repeating-linear-gradient(90deg,#0000 0 5px,#00000014 5px 6px,#0000 6px 13px,#ffffff08 13px 14px),linear-gradient(#73492a,#5a3820 45%,#3c2413);
+  box-shadow:0 10px 0 #24140a,0 26px 44px #000b,inset 0 2px 0 #a8774c,inset 2px 0 0 #ffffff14,inset -2px 0 0 #0004,inset 0 -5px 0 #0007}
+.tv .bezel{position:absolute;left:16px;right:16px;top:16px;width:auto;height:300px;border-radius:18px;
+  background:linear-gradient(160deg,#3b3b3f,#141416 55%,#09090a);box-shadow:inset 0 0 0 2px #4a4a4e,inset 0 8px 16px #000,0 1px 0 #ffffff24,0 0 0 1px #000}
+.tv .bezel::before{content:"";position:absolute;inset:7px;border-radius:14px;background:linear-gradient(150deg,#2c2c30,#0c0c0e 60%,#1c1c1f);box-shadow:inset 0 0 0 1px #000,inset 0 -1px 0 #ffffff12}
+.tv .scr{position:absolute;left:15px;top:13px;right:15px;bottom:13px;border-radius:34px/42px;overflow:hidden;background:#05070a;box-shadow:0 0 0 2px #000,0 0 0 4px #1a1a1d}
+.tv .scr iframe,.tv .scr #yt{position:absolute;inset:-10% -14%;width:128%;height:120%;border:0;pointer-events:none;filter:saturate(1.18) contrast(1.08) brightness(1.06)}
+.tv .scr::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+  background:repeating-linear-gradient(#0000 0 2px,#00000033 2px 3px),repeating-linear-gradient(90deg,#ff00000d 0 1px,#00ff000d 1px 2px,#0000ff0d 2px 3px),
+    radial-gradient(118% 108% at 50% 50%,#0000 62%,#000000b0 88%,#000 100%);box-shadow:inset 0 0 46px #000a,inset 0 0 8px #000}
+.tv .static{position:absolute;inset:0;z-index:2;background:repeating-radial-gradient(#777 0 1px,#111 1px 2px,#bbb 2px 3px);background-size:7px 5px;animation:snow .12s steps(2) infinite;transition:opacity .6s}
+.tv.on .static{opacity:0;pointer-events:none}
+@keyframes snow{50%{background-position:3px 2px}}
+.tv .osd{position:absolute;left:44px;top:36px;z-index:5;font:12px "Press Start 2P";color:#7cff4f;text-shadow:0 0 6px #7cff4f;pointer-events:none;opacity:0;transition:opacity .4s}
+.tv .osd.show{opacity:1}
+/* 둥근 유리: 왼쪽 위 큰 반사 + 가장자리 굴절 + 아래쪽 은은한 반사 */
+.tv .glare{position:absolute;inset:0;z-index:4;border-radius:inherit;pointer-events:none;
+  background:radial-gradient(56% 38% at 27% 15%,#ffffff2e,#fff0 68%),radial-gradient(90% 40% at 50% 118%,#ffffff12,#fff0 60%),linear-gradient(118deg,#fff0 52%,#ffffff10 58%,#fff0 64%);
+  box-shadow:inset 0 0 0 1px #ffffff14,inset 6px 6px 18px -8px #ffffff22}
+/* 화면 아래 조작 띠: 스피커 · 상표 · 손잡이 두 개 · 전원 */
+.tv .panel{position:absolute;left:16px;right:16px;top:auto;bottom:12px;width:auto;height:40px;border-radius:6px;
+  background:linear-gradient(#24160c,#140b05);box-shadow:inset 0 1px 0 #ffffff12,inset 0 0 0 1px #000,0 1px 0 #ffffff14}
+.tv .grille{position:absolute;left:12px;top:8px;width:116px;height:24px;margin:0;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 3px,#000c 3px 6px);box-shadow:inset 0 0 0 1px #0008}
+.tv .panel .brand{position:absolute;left:140px;top:9px;margin:0;display:block;padding:3px 7px;border-radius:2px;font:700 8px/1 Arial;letter-spacing:1px;color:#eee;
+  background:linear-gradient(90deg,#e33 0 33%,#3c3 33% 66%,#36f 66%);text-shadow:0 1px 0 #000;box-shadow:0 0 0 1px #000}
+.tv .mlogo{position:absolute;left:0;right:0;width:auto;top:auto;bottom:24px;text-align:center;font:900 12px/1 "Arial Black",Arial,sans-serif;letter-spacing:5px;color:#d9c8a2;font-style:normal;pointer-events:none}
+.tv .knob,.tv .knob2{position:absolute;top:7px;width:26px;height:26px;margin:0;border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:radial-gradient(circle at 36% 30%,#d9d2c2,#8a8170 55%,#4a4438);box-shadow:0 2px 0 #000,0 0 0 2px #0b0b0b,inset 0 -2px 3px #0006}
+.tv .knob{right:84px}.tv .knob2{right:50px;cursor:default}
+.tv .knob::after,.tv .knob2::after{content:"";position:absolute;left:50%;top:3px;width:3px;height:8px;margin-left:-1.5px;border-radius:2px;background:#2a2a2a}
+.tv .knob2::after{transform:rotate(60deg);transform-origin:50% 10px}
+.tv .kl{position:absolute;bottom:-11px;font:700 6px/1 Arial;color:#b9ab8a;font-style:normal;letter-spacing:.5px}
+.tv .kl.k1{right:84px;width:26px;text-align:center}.tv .kl.k2{right:50px;width:26px;text-align:center}
+.tv .led{position:absolute;right:18px;top:16px;bottom:auto;width:8px;height:8px;border-radius:50%;background:#400;box-shadow:inset 0 0 0 1px #000}
+.tv.on .led{background:#f33;box-shadow:0 0 8px #f33}
+.tv .pwsw{position:absolute;right:12px;top:8px;width:20px;height:6px;border-radius:2px;background:#0b0b0c;box-shadow:0 0 0 1px #333}
+.tv .pwsw{display:none}
+.antenna{position:absolute;left:770px;top:20px;width:60px;height:120px}
+.antenna::before,.antenna::after{content:"";position:absolute;bottom:0;left:28px;width:3px;height:120px;background:linear-gradient(#ddd,#888);transform-origin:50% 100%}
+.antenna::before{transform:rotate(-28deg)}.antenna::after{transform:rotate(24deg)}
+.tv .iqlogo,.tv .iqtxt{display:none !important}
+/* ---- 1986~ 대우 아이큐2000 짝 컬러 모니터: 검은 무광 플라스틱, 윗면 통풍구, 받침 ---- */
+.hasMon .antenna,.hasMon .doily{display:none}
+.tv.mon{left:590px;top:100px;width:420px;height:384px;border-radius:14px 14px 10px 10px;
+  background:radial-gradient(140% 70% at 30% 0%,#ffffff12,#fff0 60%),linear-gradient(172deg,#4c4d52 0%,#2d2e32 38%,#1c1d20 100%);
+  box-shadow:0 8px 0 #0d0d0f,0 26px 44px #000c,inset 0 2px 0 #ffffff2a,inset 2px 0 0 #ffffff12,inset -2px 0 0 #0006,inset 0 -4px 0 #000a}
+.tv.mon::before{content:"";position:absolute;left:60px;right:60px;bottom:-18px;height:14px;border-radius:0 0 10px 10px;background:linear-gradient(#26272a,#0b0b0c);z-index:-1;box-shadow:0 6px 10px #0008}
+.tv.mon::after{content:"";position:absolute;left:70px;right:70px;top:6px;height:5px;border-radius:2px;background:repeating-linear-gradient(90deg,#0000 0 6px,#000a 6px 9px);opacity:.8}
+.tv.mon .bezel{top:18px;height:308px;background:linear-gradient(160deg,#36373b,#121214 55%,#08080a)}
+.tv.mon .scr::after{background:repeating-linear-gradient(#0000 0 2px,#0000003a 2px 3px),repeating-linear-gradient(90deg,#ff000012 0 1px,#00ff0012 1px 2px,#0000ff12 2px 3px),
+    radial-gradient(118% 108% at 50% 50%,#0000 62%,#000000b8 88%,#000 100%)}
+.tv.mon .osd{color:#9fe0ff;text-shadow:0 0 6px #4fc8ff}
+.tv.mon .panel{background:linear-gradient(#202124,#121315)}
+.tv.mon .mlogo{color:#e2e2e2}
+.tv.mon .knob,.tv.mon .knob2{background:radial-gradient(circle at 36% 30%,#9a9ba0,#46474c 55%,#1a1b1d)}
+.tv.mon .knob::after,.tv.mon .knob2::after{background:#e8e8e8}
+.tv.mon .kl{color:#a9a9ae}
+.tv.mon.on .led{background:#3bff6a;box-shadow:0 0 7px #3bff6a}
+/* ---- 그린 모니터(2026-11-28): 학교 컴퓨터실의 대우 단색 녹색 모니터 — 색은 버리고 밝기만 녹색 인광(P1)으로.
+   바탕은 꺼진 브라운관의 검푸른 유리, 밝은 곳은 #3dff58 쯤, 글자 둘레는 살짝 번짐. 영상(iframe)에 SVG 필터 #p1green */
+.tv.green .scr{background:#06120a}
+/* 유튜브 iframe 은 다른 출처라 SVG 필터가 안 먹음 — 흑백으로 바꾼 뒤 위에 인광 녹색을 곱하기(multiply)로 덮는다:
+   흰색 → #3dff58, 검정 → 검정, 회색 → 어두운 녹색. 바탕 유리 빛은 ::after 의 옅은 녹색 */
+.tv.green .scr iframe,.tv.green .scr #yt{filter:grayscale(1) contrast(1.3) brightness(1.12)}
+.tv .scr::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;display:none;background:radial-gradient(90% 80% at 50% 50%,#46ff60,#33e84c 80%,#26c03c);mix-blend-mode:multiply}
+.tv.green .scr::before{display:block}
+.tv.green .scr:fullscreen::before{inset:auto;left:50%;top:50%;width:var(--fw,100%);height:var(--fh,100%);transform:translate(-50%,-50%)}
+.tv.green .static{filter:url(#p1green)}
+.tv.green .scr::after{background:repeating-linear-gradient(#0000 0 2px,#00140840 2px 3px),
+    radial-gradient(80% 70% at 50% 48%,#3dff5814,#0d2a1408 70%),radial-gradient(118% 108% at 50% 50%,#0000 60%,#000a04b8 88%,#000 100%);
+  box-shadow:inset 0 0 46px #000c,inset 0 0 18px #1aff4a1c,inset 0 0 8px #000}
+.tv.green .glare{background:radial-gradient(56% 38% at 27% 15%,#e8ffe826,#fff0 68%),radial-gradient(90% 40% at 50% 118%,#c8ffd010,#fff0 60%),linear-gradient(118deg,#fff0 52%,#e8ffe80e 58%,#fff0 64%)}
+.tv.green .osd,.tv.mon.green .osd{color:#5dff74;text-shadow:0 0 6px #3dff58,0 0 14px #1aff4a88}
+.tv.green .panel .brand{background:#1c3a22;color:#7dff8e;text-shadow:0 0 4px #3dff58}
+.tv .knob2{cursor:pointer}
+.tv.green .knob2::after{transform:rotate(-60deg)}
+.hud #greenBtn[aria-pressed="true"]{background:#0d2a14ee;border-color:#3dff58;color:#9dffaa;text-shadow:0 0 6px #3dff58}
+
+/* 게임 실행 단추 — TV 오른쪽 */
+.playSide{position:absolute;left:1060px;top:180px;width:150px;display:flex;flex-direction:column;gap:10px;z-index:6}
+.playSide a,.playSide button{display:block;padding:12px 10px;border-radius:10px;border:0;text-align:center;text-decoration:none;cursor:pointer;
+  font:400 19px/1.15 "Black Han Sans";box-shadow:0 5px 0 #0008}
+.playSide .run{background:linear-gradient(#ffe36a,#f2a81e);color:#3a1d00}
+.playSide .run small{display:block;font:8px/1.6 "Press Start 2P";margin-top:4px;color:#5a3000}
+.playSide .run.off{background:linear-gradient(#cfc6b4,#9c937f);color:#3a3328}
+.playSide .yt{background:linear-gradient(#ff5a5a,#c81e1e);color:#fff;font-size:15px}
+.playSide a:hover,.playSide button:hover{filter:brightness(1.1);transform:translateY(-1px)}
+
+/* 게임기(해마다 바뀜) */
+.machine{position:absolute;left:600px;top:500px;width:400px;height:90px;z-index:4}
+.machine .body{position:absolute;inset:0;border-radius:8px;box-shadow:0 10px 18px #0008}
+.machine .slot{position:absolute;left:60px;top:8px;width:150px;height:14px;border-radius:3px;background:#0a0a0a;box-shadow:inset 0 2px 3px #000}
+.machine .cart{position:absolute;left:72px;top:-62px;width:126px;height:74px;border-radius:5px 5px 0 0;transition:transform .5s cubic-bezier(.3,1.4,.5,1),opacity .3s;opacity:0;transform:translateY(-40px)}
+.machine .cart.in{opacity:1;transform:none}
+.machine .cart .lbl{position:absolute;left:8px;right:8px;top:8px;bottom:14px;border-radius:2px;padding:4px;font:700 11px/1.15 "Noto Sans KR";color:#fff;overflow:hidden}
+.machine .name{position:absolute;right:16px;top:14px;font:700 14px "Press Start 2P";letter-spacing:1px}
+.machine .sub{position:absolute;right:16px;top:38px;font:700 11px "Noto Sans KR";opacity:.75}
+.machine .pwr{position:absolute;left:250px;top:44px;width:30px;height:18px;border-radius:3px;background:#c22;box-shadow:0 2px 0 #0008}
+.machine .led2{position:absolute;left:292px;top:50px;width:8px;height:8px;border-radius:50%;background:#2f2;box-shadow:0 0 6px #2f2}
+.machine .keys{display:none;position:absolute;left:14px;right:14px;top:30px;height:52px;border-radius:4px;
+  background:repeating-linear-gradient(90deg,#0000 0 21px,#0006 21px 23px),repeating-linear-gradient(#ddd 0 11px,#0006 11px 13px)}
+.machine.kb .keys{display:block}
+.machine.kb .pwr,.machine.kb .led2{display:none}
+.joy{position:absolute;left:1000px;top:620px;width:110px;height:80px;border-radius:14px;background:linear-gradient(#333,#111);box-shadow:0 8px 12px #0008;z-index:4}
+.joy::before{content:"";position:absolute;left:24px;top:-50px;width:12px;height:66px;border-radius:6px;background:linear-gradient(90deg,#222,#555)}
+.joy::after{content:"";position:absolute;left:12px;top:-64px;width:36px;height:36px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff6a6a,#a00)}
+.joy i{position:absolute;right:16px;top:26px;width:22px;height:22px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd66a,#c80);box-shadow:-30px 6px 0 -2px #c33}
+.cord{position:absolute;left:880px;top:590px;width:180px;height:60px;border:4px solid #111;border-color:#111 transparent transparent transparent;border-radius:50%;transform:rotate(12deg);z-index:3}
+
+/* 해마다 놓이는 물건 */
+.item{position:absolute;z-index:4;cursor:pointer;transition:opacity .5s,transform .5s}
+.item.off{opacity:0;pointer-events:none;transform:translateY(10px)}
+.item:hover{filter:brightness(1.15)}
+.item .tag{position:absolute;left:50%;bottom:-24px;transform:translateX(-50%);white-space:nowrap;padding:2px 8px;border-radius:10px;background:#000a;font:700 12px "Noto Sans KR";color:#fff;opacity:0;transition:opacity .2s}
+.item:hover .tag{opacity:1}
+.tape{left:300px;top:640px;width:150px;height:70px;border-radius:6px;background:linear-gradient(#e7e1d3,#b8b0a0);box-shadow:0 8px 10px #0007}
+.tape::before{content:"";position:absolute;left:20px;top:10px;width:76px;height:44px;border-radius:4px;background:#222;box-shadow:inset 0 0 0 4px #555}
+.tape::after{content:"";position:absolute;right:12px;top:14px;width:32px;height:40px;background:repeating-linear-gradient(#444 0 8px,#999 8px 10px)}
+.disk{left:1120px;top:560px;width:110px;height:60px;border-radius:5px;background:linear-gradient(#3a3a3a,#1a1a1a);box-shadow:0 8px 10px #0007}
+.disk::before{content:"";position:absolute;left:12px;top:22px;width:70px;height:6px;background:#000;box-shadow:0 0 0 2px #555}
+.disk::after{content:"";position:absolute;right:12px;top:10px;width:10px;height:6px;background:#3f3}
+.fmpac{left:460px;top:560px;width:80px;height:70px;border-radius:5px 5px 2px 2px;background:linear-gradient(#e33,#a11);box-shadow:0 8px 10px #0007}
+.fmpac::before{content:"FM-PAC";position:absolute;left:0;right:0;top:20px;text-align:center;font:8px "Press Start 2P";color:#fff}
+.hapbox{left:1130px;top:650px;width:120px;height:80px;background:linear-gradient(135deg,#ff2,#f60);box-shadow:0 8px 10px #0007;transform:rotate(-6deg)}
+.hapbox::before{content:"게임 합팩 99in1";position:absolute;left:6px;right:6px;top:18px;font:400 18px/1 "Black Han Sans";color:#a00;text-align:center;text-shadow:1px 1px 0 #fff}
+.mag{left:130px;top:690px;width:140px;height:100px;background:linear-gradient(150deg,#1e5fbf,#0b2d6b);box-shadow:4px 6px 0 #0005;transform:rotate(-10deg)}
+.mag::before{content:"컴퓨터 잡지";position:absolute;left:8px;top:8px;font:400 20px "Black Han Sans";color:#fff}
+.mag::after{content:"MSX 특집 · 롬팩 총정리";position:absolute;left:8px;bottom:10px;font:700 11px "Noto Sans KR";color:#ffe14d}
+.manual{left:200px;top:600px;width:100px;height:70px;background:#fbf7ec;box-shadow:3px 5px 0 #0004;transform:rotate(8deg)}
+.manual::before{content:"사용 설명서";position:absolute;left:8px;top:8px;font:700 13px "Noto Sans KR";color:#333}
+.manual::after{content:"";position:absolute;left:8px;right:8px;top:32px;height:28px;background:repeating-linear-gradient(#0000 0 5px,#aaa 5px 6px)}
+
+/* 롬팩 꽂이 */
+.rack{position:absolute;left:30px;top:318px;width:470px;height:296px;padding:12px;background:linear-gradient(#7a4a26,#5a3418);border-radius:6px;box-shadow:0 12px 20px #0008,inset 0 0 0 4px #4a2a12;
+  display:flex;flex-wrap:wrap;align-content:flex-end;gap:6px;z-index:3}
+.rack h3{position:absolute;left:12px;top:-30px;margin:0;font:400 24px "Nanum Pen Script";color:#3a2410}
+.shelf{position:absolute;left:12px;right:12px;top:12px;bottom:12px;display:flex;flex-wrap:wrap;align-content:flex-start;gap:8px 6px;overflow-y:auto;padding:12px 4px 0;scrollbar-width:thin;scrollbar-color:#3a200c #0000}
+.rom{position:relative;width:84px;height:88px;border-radius:4px 4px 2px 2px;cursor:pointer;border:0;padding:0;box-shadow:2px 3px 0 #0007;transition:transform .2s;color:#fff;overflow:hidden}
+.rom:hover,.rom.cur{transform:translateY(-10px)}
+.rom.cur{outline:3px solid var(--yellow)}
+.rom .t{position:absolute;left:4px;right:4px;top:6px;bottom:26px;writing-mode:vertical-rl;font:700 13px/1 "Noto Sans KR";text-shadow:1px 1px 0 #0008;overflow:hidden;text-align:start}
+.rom .b{position:absolute;left:0;right:0;bottom:4px;font:6px "Press Start 2P";text-align:center}
+.rom.scan{background:#111}
+.rom.scan img{position:absolute;left:0;top:0;width:100%;height:66px;object-fit:cover;object-position:50% 30%}
+.rom.scan .t{writing-mode:horizontal-tb;left:0;right:0;top:auto;bottom:12px;padding:0 3px;font-size:10px;line-height:1.2;white-space:nowrap;text-overflow:ellipsis;text-align:center;background:#000a}
+.rom.scan .b{bottom:2px}
+.machine .cart img{position:absolute;left:6px;top:6px;width:calc(100% - 12px);height:calc(100% - 18px);object-fit:cover;border-radius:2px}
+.note .box{float:right;width:86px;height:86px;margin:0 0 6px 10px;object-fit:cover;box-shadow:2px 3px 0 #0005;background:#ddd}
+.ramp{left:470px;top:650px;width:70px;height:56px;border-radius:5px 5px 2px 2px;background:linear-gradient(#3c4a5a,#1c2430);box-shadow:0 8px 10px #0007}
+.ramp::before{content:"RAM";position:absolute;left:0;right:0;top:20px;text-align:center;font:9px "Press Start 2P";color:#9fe0ff}
+.fdd{left:1110px;top:470px;width:140px;height:60px;border-radius:6px;background:linear-gradient(#5a5a5a,#2e2e2e);box-shadow:0 8px 10px #0007}
+.fdd::before{content:"";position:absolute;left:14px;top:22px;width:80px;height:8px;background:#000;box-shadow:0 0 0 2px #777}
+.fdd::after{content:"FDD";position:absolute;right:10px;bottom:8px;font:8px "Press Start 2P";color:#ddd}
+.mouse{left:1270px;top:580px;width:50px;height:72px;border-radius:24px 24px 18px 18px;background:linear-gradient(#eee,#bbb);box-shadow:0 6px 8px #0007}
+.mouse::before{content:"";position:absolute;left:24px;top:0;width:2px;height:28px;background:#888}
+.rom.pick{box-shadow:0 0 0 2px #ffd34a,0 0 12px 2px #ffcf4a88,2px 3px 0 #0007}
+.rom.pick::before{content:"★";position:absolute;left:3px;top:1px;z-index:2;font:700 14px sans-serif;color:#ffd34a;text-shadow:0 0 3px #000,1px 1px 0 #000}
+.rom.seen::after{content:"✓";position:absolute;right:3px;top:2px;font:700 11px sans-serif;color:#7cff4f}
+.m-rom{background:linear-gradient(#e33,#911)}
+.m-mega{background:linear-gradient(#f2c14e,#b07a10);color:#3a2000}
+.m-mega .t{text-shadow:none}
+.m-scc{background:linear-gradient(#222,#000)}
+.m-scc .b{color:var(--gold)}
+.m-disk{background:linear-gradient(#4a6fd0,#22397a)}
+.m-tape{background:linear-gradient(#bbb,#777)}
+
+/* ---- 기계 상세: 키보드 일체형(아이큐 시리즈) ---- */
+.machine.kb{left:566px;top:476px;width:468px;height:140px}
+.machine.kb .body{border-radius:12px 12px 7px 7px;box-shadow:0 14px 22px #000a,inset 0 2px 0 #fff3,inset 0 -14px 0 #0005}
+.machine .body::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:0 0 7px 7px;background:linear-gradient(#0003,#0007);box-shadow:inset 0 1px 0 #fff2}
+.machine.kb .body::before{content:"";position:absolute;left:10px;right:10px;top:4px;height:20px;border-radius:5px;background:linear-gradient(#ffffff10,#0000002a);box-shadow:inset 0 -1px 0 #0006}
+.machine.kb .slot{left:316px;top:7px;width:132px;height:12px;background:#050505;box-shadow:inset 0 3px 3px #000,0 1px 0 #fff3}
+.machine.kb .cart{left:319px;top:-60px;width:126px;height:72px}
+.machine.kb .name{left:92px;right:auto;top:8px;font-size:10px;letter-spacing:2px;text-shadow:0 1px 0 #000}
+.machine.kb .sub{left:0;right:0;top:auto;bottom:-26px;text-align:center;font-size:12px;opacity:.95;color:#f6e7c8 !important;text-shadow:0 1px 2px #000}
+.machine .logo{display:none;position:absolute;left:18px;top:8px;font:900 11px/1 "Arial Black",Arial,sans-serif;letter-spacing:1px;color:#e8303a;text-shadow:0 1px 0 #000}
+.machine .badge{display:none;position:absolute;left:206px;top:7px;padding:1px 4px;border:1px solid currentColor;border-radius:2px;font:italic 900 9px/1.1 Arial,sans-serif;color:#ddd}
+.machine .stripe{display:none;position:absolute;left:12px;right:12px;bottom:14px;height:3px;background:linear-gradient(90deg,#e8303a 0 33%,#f2c14e 33% 66%,#2f7de1 66%)}
+.machine.kb .logo,.machine.kb .badge,.machine.kb .stripe{display:block}
+.machine .leds{display:none;position:absolute;left:256px;top:6px;gap:7px}
+.machine.kb .leds{display:flex}
+.machine .leds i{display:flex;flex-direction:column;align-items:center;font:6px/1 Arial,sans-serif;color:#ccc}
+.machine .leds i::before{content:"";width:6px;height:6px;margin-bottom:2px;border-radius:50%;background:#3a1010;box-shadow:inset 0 1px 1px #0008}
+.machine .leds i.on::before{background:#ff3b30;box-shadow:0 0 5px #ff3b30}
+.machine .leds i.g.on::before{background:#3bff6a;box-shadow:0 0 5px #3bff6a}
+.machine .keys{display:none !important}
+.kbd{display:none;position:absolute;left:12px;right:12px;top:27px;bottom:20px;gap:3px}
+.machine.kb .kbd{display:flex}
+.kbd .main{flex:1;display:flex;flex-direction:column;gap:2px}
+.kbd .row{display:flex;gap:2px;height:14px}
+.kbd .row.f{height:10px;margin-bottom:2px}
+.kbd .cur{width:52px;display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,14px);gap:2px;align-self:end;margin-bottom:0}
+.kbd .k{position:relative;flex:1 1 0;min-width:0;border-radius:2px;background:linear-gradient(#3b3d42,#1d1e21);box-shadow:inset 0 1px 0 #fff3,0 2px 0 #050505;color:#f3f3f3;font:700 5.5px/1 Arial,sans-serif;padding:2px 0 0 2px;overflow:hidden;white-space:nowrap}
+.kbd .k s{position:absolute;right:2px;bottom:2px;text-decoration:none;color:#ff6b6b;font:700 6px/1 "Noto Sans KR",sans-serif}
+.kbd .k.fn{background:linear-gradient(#cfd2d6,#9aa0a6);color:#222;text-align:center;padding:2px 0 0}
+.kbd .k.md{background:linear-gradient(#6a6e74,#43464b)}
+.kbd .k.sp{flex-grow:8}
+.kbd .k.press{transform:translateY(1px);box-shadow:inset 0 1px 0 #fff2,0 1px 0 #050505;filter:brightness(1.3)}
+.kbd .cur .k{flex:none}
+.kbd .cur .up{grid-column:2;grid-row:1}.kbd .cur .lf{grid-column:1;grid-row:2}.kbd .cur .dn{grid-column:2;grid-row:2}.kbd .cur .rt{grid-column:3;grid-row:2}
+.kbd .cur .k{text-align:center;padding:3px 0 0;font-size:6px}
+.machine.light .kbd .k{background:linear-gradient(#f4f1ea,#cfcabf);color:#333;box-shadow:inset 0 1px 0 #fff,0 2px 0 #8c877b}
+.machine.light .kbd .k.fn{background:linear-gradient(#7d8590,#59606a);color:#fff}
+/* 게임기(재믹스 등) 앞면 상세 */
+.machine .ports{position:absolute;left:24px;top:52px;display:flex;gap:10px}
+.machine.kb .ports{display:none}
+.machine .ports i{width:30px;height:16px;border-radius:3px 3px 8px 8px;background:#0a0a0a;box-shadow:inset 0 0 0 2px #555,0 1px 0 #fff2;font:700 7px/16px Arial;color:#aaa;text-align:center;font-style:normal}
+.machine .vent{position:absolute;left:310px;right:110px;top:66px;height:10px;background:repeating-linear-gradient(90deg,#0008 0 2px,#0000 2px 6px)}
+.machine.kb .vent{display:none}
+/* 롬팩 껍데기 */
+.machine .cart{box-shadow:inset 0 2px 0 #fff4,inset 0 -6px 0 #0005,0 4px 6px #0008}
+.machine .cart::before{content:"";position:absolute;left:10px;right:10px;top:-1px;height:5px;border-radius:2px 2px 0 0;background:repeating-linear-gradient(90deg,#0005 0 2px,#fff2 2px 5px)}
+.machine .cart::after{content:"";position:absolute;left:4px;right:4px;bottom:0;height:6px;background:repeating-linear-gradient(90deg,#c9a24a 0 3px,#6b5520 3px 5px);opacity:.9}
+.machine .cart img{left:8px;top:7px;width:calc(100% - 16px);height:calc(100% - 20px);border-radius:2px;box-shadow:0 0 0 1px #0007,inset 0 0 0 1px #fff3}
+/* 조이스틱 상세 */
+.joy{width:128px;height:78px;border-radius:12px 12px 16px 16px;background:linear-gradient(#3a3b3f,#121214);box-shadow:inset 0 2px 0 #fff3,inset 0 -8px 0 #0006,0 10px 14px #0009}
+.joy::before{left:30px;top:-48px;width:10px;height:66px;border-radius:5px;background:linear-gradient(90deg,#111,#666 45%,#222);box-shadow:0 0 0 1px #000}
+.joy::after{left:16px;top:-66px;width:38px;height:38px;background:radial-gradient(circle at 34% 30%,#fff8 0 6%,#ff6a6a 14%,#c01818 55%,#5a0606)}
+.joy .boot{position:absolute;left:18px;top:6px;width:34px;height:20px;border-radius:50%;background:radial-gradient(#000 0 30%,#2a2a2a 32% 60%,#0000 62%);z-index:-1}
+.joy i{right:14px;top:22px;width:22px;height:22px;background:radial-gradient(circle at 35% 30%,#fff8 0 8%,#ffd66a 18%,#c80 70%);box-shadow:0 3px 0 #5a3a00,-32px 8px 0 -1px #d33,-32px 11px 0 -1px #6a0a0a}
+.joy b{position:absolute;right:10px;bottom:9px;font:900 7px/1 "Arial Black",Arial;color:#e8303a;letter-spacing:1px}
+.joy em{position:absolute;right:48px;top:48px;font:700 6px/1 Arial;color:#bbb;font-style:normal}
+
+/* ---- 인트로: 진짜 상품 상자 ---- */
+#intro .gift .box{background:linear-gradient(160deg,#16213f 0%,#0b1124 60%,#050812);border-radius:3px;overflow:hidden;box-shadow:0 20px 40px #000c,inset 0 0 0 2px #2b3a66}
+#intro .gift .box::before{z-index:3}
+#intro .gift .box::after{content:"";position:absolute;left:0;right:0;bottom:20px;height:12px;background:linear-gradient(#e8303a 0 33%,#f2c14e 33% 66%,#2f7de1 66%);opacity:.95}
+#intro .gift .box .art{position:absolute;left:14px;top:20px;right:14px;bottom:36px}
+#intro .gift .box .dw{position:absolute;left:0;top:0;font:900 16px/1 "Arial Black",Arial,sans-serif;letter-spacing:2px;color:#e8303a}
+#intro .gift .box .ttl{position:absolute;left:0;top:22px;font:900 italic 34px/1 "Arial Black",Arial,sans-serif;letter-spacing:1px;background:linear-gradient(#fff,#bfc6d6 45%,#6d7891 52%,#e9edf5);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #000)}
+#intro .gift .box .ttl2{position:absolute;left:2px;top:66px;font:700 8px/1.4 Arial,sans-serif;letter-spacing:1px;color:#9fb4e8}
+#intro .gift .box .ko{position:absolute;left:2px;top:86px;font:900 13px/1.3 "Noto Sans KR";color:#fff}
+#intro .gift .box .pc{position:absolute;right:-6px;top:6px;width:200px;height:68px;transform:perspective(500px) rotateX(38deg) rotateZ(-6deg);transform-origin:50% 100%;filter:drop-shadow(0 10px 8px #000)}
+#intro .gift .box .pc .machine{position:absolute;left:0;top:0;transform:scale(.43);transform-origin:0 0}
+#intro .gift .box .pcph{position:absolute;right:30px;top:24px;width:150px;transform:rotate(-4deg);filter:drop-shadow(0 8px 8px #000) drop-shadow(0 0 1px #9fb4e8);z-index:2}
+#intro .gift .box::before,#intro .gift .lid::before{left:auto;right:4px;width:24px}
+#intro .gift .lid::after{left:auto;right:-34px}
+#intro .gift .box .seal{position:absolute;right:6px;bottom:2px;width:64px;height:64px;border-radius:50%;background:radial-gradient(#ffe36a,#f2a81e);color:#5a1e00;font:900 11px/1.15 "Noto Sans KR";display:flex;align-items:center;justify-content:center;text-align:center;transform:rotate(12deg);box-shadow:0 3px 6px #0008}
+#intro .gift .box .msxl{position:absolute;left:2px;bottom:4px;font:italic 900 15px/1 "Arial Black",Arial;color:#fff;border:2px solid #fff;padding:1px 5px;border-radius:3px}
+#intro .gift .label{display:none}
+#intro .gift .label2{position:absolute;right:auto;left:76px;top:auto;bottom:4px;width:auto;font:700 8px/1.2 "Noto Sans KR";color:#9fb4e8;z-index:4}
+#intro .gift .lid{background:linear-gradient(160deg,#1f2c52,#0e1530);box-shadow:0 6px 10px #0008,inset 0 0 0 2px #2b3a66}
+#intro .gift .lid .lt{position:absolute;left:18px;top:22px;font:900 italic 18px/1 "Arial Black",Arial;color:#dfe5f2;letter-spacing:1px}
+#intro .gift .lid .lt small{font:700 9px "Noto Sans KR";color:#f2c14e;margin-left:8px;font-style:normal}
+#intro .gift .pop{background:none !important;box-shadow:none;left:-34px;top:-10px;width:468px;height:140px}
+#intro .gift .pop::before,#intro .gift .pop::after{display:none}
+#intro .gift .pop .machine{position:absolute;left:0;top:0;transform:none}
+#intro .gift.open .pop{transform:translateY(-86px) scale(.8);z-index:5;filter:drop-shadow(0 0 30px #f2c14e88)}
+
+/* 실물 아이큐2000 — 검은 기본형 CPC-300 */
+.kbd .side{display:none}
+.machine.iq .kbd .cur{display:none}
+.machine.iq .kbd .side{display:flex;flex-direction:column;gap:2px;width:66px;padding-top:12px}
+.kbd .np4{display:grid;grid-template-columns:repeat(4,1fr);grid-auto-rows:14px;gap:2px}
+.kbd .bl{display:flex;gap:2px;height:14px}
+.kbd .np{text-align:center;padding:3px 0 0}
+.kbd .bk{flex:1;text-align:center;padding:3px 0 0;font-size:6px}
+.machine.iq .kbd .k{background:linear-gradient(#e4e1da,#c2beb4);color:#26231f;box-shadow:inset 0 1px 0 #fff,0 2px 0 #0b0b0c}
+.machine.iq .kbd .k.md{background:linear-gradient(#66676c,#45464b);color:#f2f2f2;box-shadow:inset 0 1px 0 #ffffff30,0 2px 0 #0b0b0c}
+.machine.iq .kbd .k.fn{background:linear-gradient(#5a5b60,#3c3d41);color:#fff;box-shadow:inset 0 1px 0 #ffffff30,0 2px 0 #0b0b0c}
+.machine.iq .kbd .k.np{background:linear-gradient(#e4e1da,#c2beb4)}
+.machine.iq .kbd .k.bk{background:linear-gradient(#66676c,#3c3d41);color:#fff;box-shadow:inset 0 1px 0 #ffffff30,0 2px 0 #0b0b0c}
+.machine.iq .kbd .k s{color:#c0262c}
+.machine.iq .body{box-shadow:0 14px 22px #000b,inset 0 2px 0 #ffffff2a,inset 0 -14px 0 #0006}
+.machine.iq .stripe,.machine.iq .leds,.machine.iq .badge{display:none}
+.vent2{display:none}
+.machine.iq .vent2{display:block;position:absolute;left:14px;top:4px;width:170px;height:20px;border-radius:2px;
+  background:repeating-linear-gradient(115deg,#0000 0 4px,#000000a0 4px 6px);box-shadow:inset 0 1px 2px #000}
+.machine.iq .vent2 b{display:none}
+.machine.iq .logo{left:192px;top:9px;font-size:8px;color:#e8e8e8;text-shadow:none;letter-spacing:2px}
+.machine.iq .name{left:250px;top:10px;font-size:6px;letter-spacing:1px;text-shadow:none;color:#bbb !important}
+.machine.iq .slot{background:#050505;box-shadow:inset 0 3px 3px #000,0 1px 0 #ffffff22,0 0 0 2px #3a3b3f}
+.machine.iq .kbd{right:10px}
+
+/* ===== 방 다듬기 ===== */
+/* 벽지: 80년대 꽃무늬 벽지 + 이음매 + 천장 그늘 + 형광등 빛 */
+.wallp{background:
+  radial-gradient(circle at 50% 50%,#c98f5e 0 2px,#0000 2.5px) 0 0/44px 44px,
+  radial-gradient(ellipse 7px 4px at 50% 30%,#d9a777aa 0 60%,#0000 64%) 22px 22px/44px 44px,
+  radial-gradient(ellipse 4px 7px at 30% 50%,#d9a777aa 0 60%,#0000 64%) 22px 22px/44px 44px,
+  radial-gradient(ellipse 4px 7px at 70% 50%,#d9a777aa 0 60%,#0000 64%) 22px 22px/44px 44px,
+  radial-gradient(ellipse 7px 4px at 50% 70%,#d9a777aa 0 60%,#0000 64%) 22px 22px/44px 44px,
+  repeating-linear-gradient(90deg,#0000 0 219px,#0000000d 219px 220px),
+  repeating-linear-gradient(90deg,#f2dfbf 0 10px,#eed8b4 10px 22px)}
+.wallp::after{background:linear-gradient(#0006,#0000 70px),radial-gradient(1000px 460px at 50% 0,#fff8e04d,#0000 70%),radial-gradient(500px 420px at 195px 215px,#9fb4ff1a,#0000 70%),linear-gradient(#0000 55%,#0005)}
+.wallp::before{content:"";position:absolute;left:0;right:0;top:0;height:16px;background:linear-gradient(#f6efe2,#d9cdb6);box-shadow:0 3px 6px #0003}
+.chairrail{position:absolute;left:0;right:0;top:540px;height:8px;background:linear-gradient(#a26a3a,#6b4020);box-shadow:0 3px 4px #0004;z-index:0}
+.lowwall{position:absolute;left:0;right:0;top:548px;height:62px;background:repeating-linear-gradient(90deg,#c8a27a 0 118px,#a98258 118px 120px),linear-gradient(#d1ad84,#b18a5f)}
+.molding{height:20px;background:linear-gradient(#b47a46 0 3px,#7a4a26 3px 14px,#4a2a12);box-shadow:0 5px 10px #0007}
+/* 장판: 노란 니스 장판, 네모 무늬, 창빛 반사 */
+.floor{background:
+  linear-gradient(90deg,#0000 49.6%,#00000022 49.8% 50.2%,#0000 50.4%) 0 0/120px 120px,
+  linear-gradient(#0000 49.6%,#00000022 49.8% 50.2%,#0000 50.4%) 0 0/120px 120px,
+  repeating-linear-gradient(90deg,#d9a548 0 6px,#d39e42 6px 9px),
+  linear-gradient(#e6b65e,#b37d2e)}
+.floorShine{position:absolute;left:120px;top:640px;width:420px;height:200px;pointer-events:none;background:radial-gradient(closest-side,#fff4d02e,#0000);transform:skewX(-30deg)}
+/* 창문: 나무 창틀, 창턱, 레이스 커튼, 밤 아파트 불빛 */
+.win{border:12px solid #8b5a30;box-shadow:inset 0 0 0 3px #5a3418,4px 6px 0 #0003,0 0 0 3px #6b4020;
+  background:linear-gradient(#0b1430,#22305e 55%,#4a4670 80%,#6a5568)}
+.win::before{width:10px;margin-left:-5px;background:linear-gradient(90deg,#6b4020,#9c6a3e,#6b4020)}
+.win::after{content:"";position:absolute;left:0;right:0;top:50%;height:8px;margin-top:-4px;background:linear-gradient(#6b4020,#9c6a3e,#6b4020)}
+.win .city{position:absolute;left:0;right:0;bottom:0;height:96px;
+  background:linear-gradient(#0000 0 0) ,
+  radial-gradient(#ffd77a 0 1.4px,#0000 2px) 6px 8px/14px 12px,
+  linear-gradient(#131a33,#0c1024);
+  -webkit-mask:linear-gradient(#000,#000) 0 30px/34px 100% no-repeat,linear-gradient(#000,#000) 40px 8px/46px 100% no-repeat,linear-gradient(#000,#000) 92px 44px/30px 100% no-repeat,linear-gradient(#000,#000) 128px 18px/52px 100% no-repeat,linear-gradient(#000,#000) 186px 38px/40px 100% no-repeat;
+  mask:linear-gradient(#000,#000) 0 30px/34px 100% no-repeat,linear-gradient(#000,#000) 40px 8px/46px 100% no-repeat,linear-gradient(#000,#000) 92px 44px/30px 100% no-repeat,linear-gradient(#000,#000) 128px 18px/52px 100% no-repeat,linear-gradient(#000,#000) 186px 38px/40px 100% no-repeat}
+.win .lace{position:absolute;left:0;right:0;top:0;height:62px;background:repeating-radial-gradient(circle at 10px 0,#ffffff30 0 3px,#0000 3px 7px) 0 0/20px 20px,linear-gradient(#ffffff28,#ffffff10);border-bottom:6px solid #0000;
+  -webkit-mask:radial-gradient(14px 10px at 50% 100%,#0000 98%,#000) 0 0/28px 100%;mask:radial-gradient(14px 10px at 50% 100%,#0000 98%,#000) 0 0/28px 100%}
+.sill{position:absolute;left:56px;top:348px;width:278px;height:14px;border-radius:2px;background:linear-gradient(#a26a3a,#6b4020);box-shadow:0 5px 8px #0006}
+.pot{position:absolute;left:250px;top:300px;width:44px;height:50px}
+.pot::before{content:"";position:absolute;left:8px;bottom:0;width:28px;height:22px;border-radius:2px 2px 10px 10px;background:linear-gradient(#c96a3a,#8a3e1c)}
+.pot::after{content:"";position:absolute;left:0;top:0;width:44px;height:32px;border-radius:50% 50% 40% 40%;background:radial-gradient(circle at 30% 60%,#3f8a3a 0 30%,#0000 32%),radial-gradient(circle at 70% 50%,#2f7a30 0 32%,#0000 34%),radial-gradient(circle at 50% 30%,#4aa044 0 30%,#0000 32%)}
+/* 커튼: 주름 그늘, 봉, 묶음 끈, 주름 덮개 */
+.curtain{background:linear-gradient(90deg,#0000,#ffffff14 20%,#0000 40%,#0003 60%,#0000 80%,#ffffff10) 0 0/30px 100%,repeating-linear-gradient(90deg,#c0392b 0 14px,#a52a1f 14px 22px);
+  border-radius:0 0 40px 40px/0 0 16px 16px;box-shadow:inset 0 -30px 30px -20px #0006,3px 8px 6px #0004}
+.curtain.l{clip-path:polygon(0 0,100% 0,100% 44%,58% 58%,82% 100%,0 100%)}
+.curtain.r{clip-path:polygon(0 0,100% 0,100% 100%,18% 100%,42% 58%,0 44%)}
+.rod{position:absolute;left:28px;top:64px;width:346px;height:8px;border-radius:4px;background:linear-gradient(#e6c36a,#8a6a20);box-shadow:0 3px 4px #0005}
+.rod::before,.rod::after{content:"";position:absolute;top:-4px;width:16px;height:16px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffe9a0,#9a7420)}
+.rod::before{left:-10px}.rod::after{right:-10px}
+.valance{position:absolute;left:34px;top:68px;width:334px;height:30px;background:repeating-linear-gradient(90deg,#b83224 0 10px,#98261b 10px 16px);border-radius:0 0 50% 50%/0 0 14px 14px;box-shadow:0 4px 4px #0004}
+.tie{position:absolute;top:226px;width:22px;height:10px;border-radius:5px;background:linear-gradient(#f2c14e,#a07a1a);box-shadow:0 2px 2px #0005}
+/* 달력: 은행 달력처럼 그림 + 스프링 */
+.cal{box-shadow:3px 6px 0 #0004,inset 0 -3px 0 #0001;background:linear-gradient(#fff,#f3efe6)}
+.cal .top{position:relative;height:38px;padding:0;font-size:0;background:linear-gradient(#7fb6e8,#d8ecff)}
+.cal .top::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 70% at 28% 110%,#4a7a3a 0 70%,#0000 71%),radial-gradient(ellipse 55% 85% at 76% 115%,#2f6a34 0 70%,#0000 71%),radial-gradient(circle at 82% 30%,#fff3b0 0 5px,#0000 6px)}
+.cal .top::after{content:"1월";position:absolute;right:6px;bottom:3px;font:700 11px "Noto Sans KR";color:#c0262c}
+.cal .rings{position:absolute;left:14px;right:14px;top:-6px;height:12px;background:radial-gradient(circle,#0000 0 2px,#8a8a8a 2.5px 4px,#0000 4.5px) 0 0/14px 12px repeat-x;z-index:2}
+.cal b{margin-top:4px;color:#222}
+.cal b::after{content:"";display:block}
+/* 벽시계 */
+.clock{position:absolute;left:1086px;top:46px;width:84px;height:84px;border-radius:50%;background:radial-gradient(#fffdf6 0 58%,#e9e2d0 60% 64%,#7a4a26 66% 100%);box-shadow:3px 6px 6px #0005,inset 0 0 0 3px #4a2a12;z-index:2}
+.clock i{position:absolute;left:50%;top:50%;transform-origin:50% 100%;border-radius:2px;background:#222}
+.clock .h{width:4px;height:18px;margin:-18px 0 0 -2px}
+.clock .m{width:3px;height:26px;margin:-26px 0 0 -1.5px}
+.clock .s{width:1px;height:28px;margin:-28px 0 0 -.5px;background:#c0262c}
+.clock::after{content:"";position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#222}
+/* 시계 문자판: 분 눈금 60개 · 시 눈금 12개(굵게) · 숫자 1~12 */
+.clock .dial{position:absolute;inset:10%;border-radius:50%;font:700 var(--df,7.5px)/1 "Noto Sans KR",sans-serif;color:#222;pointer-events:none}
+.clock .dial::before,.clock .dial::after{content:"";position:absolute;inset:0;border-radius:50%}
+.clock .dial::before{background:repeating-conic-gradient(from -.4deg,#444 0 .8deg,#0000 .8deg 6deg);
+  -webkit-mask:radial-gradient(closest-side,#0000 86%,#000 87% 98%,#0000 99%);mask:radial-gradient(closest-side,#0000 86%,#000 87% 98%,#0000 99%)}
+.clock .dial::after{background:repeating-conic-gradient(from -1.2deg,#111 0 2.4deg,#0000 2.4deg 30deg);
+  -webkit-mask:radial-gradient(closest-side,#0000 76%,#000 77% 98%,#0000 99%);mask:radial-gradient(closest-side,#0000 76%,#000 77% 98%,#0000 99%)}
+.clock .dial em{position:absolute;left:50%;top:50%;width:1.6em;height:1em;margin:-.5em 0 0 -.8em;text-align:center;font-style:normal;
+  transform:rotate(calc(var(--a) * 30deg)) translateY(-2.55em) rotate(calc(var(--a) * -30deg))}
+/* 꽂이·장: 나뭇결 */
+.rack{background:repeating-linear-gradient(92deg,#0000 0 7px,#0000000f 7px 9px,#0000 9px 23px),linear-gradient(#80502a,#5a3418);box-shadow:0 12px 20px #0008,inset 0 0 0 4px #4a2a12,inset 0 -10px 0 #3a200c}
+.rack::before{content:"";position:absolute;left:4px;right:4px;top:4px;height:8px;background:linear-gradient(#a26a3a,#6b4020)}
+.cabinet{background:repeating-linear-gradient(91deg,#0000 0 9px,#0000000f 9px 11px,#0000 11px 27px),linear-gradient(#8b5a30,#5e3819)}
+.cabinet::before{background:linear-gradient(115deg,#ffffff00 30%,#ffffff1a 34%,#ffffff00 40%),repeating-linear-gradient(90deg,#6a3f1d 0 6px,#5a3418 6px 8px);box-shadow:inset 0 0 0 4px #4a2a12,inset 0 0 0 5px #a26a3a}
+.cabinet::after{content:"";position:absolute;left:50%;top:166px;width:60px;height:10px;margin-left:-30px;border-radius:5px;background:linear-gradient(#e8c76a,#9a7420);box-shadow:-150px 0 0 #c9a24a,150px 0 0 #c9a24a,0 2px 3px #0006}
+/* 방석 */
+.cushion{position:absolute;left:640px;top:760px;width:300px;height:90px;border-radius:30px;background:radial-gradient(#d23a5a 0 18%,#0000 19%),repeating-linear-gradient(45deg,#7a1d38 0 10px,#8e2442 10px 20px);box-shadow:0 12px 16px #0007,inset 0 0 0 6px #c9a24a;transform:perspective(400px) rotateX(40deg)}
+/* 주변기기 상세 */
+.tape{background:linear-gradient(#ebe5d8,#bdb5a4);box-shadow:0 8px 10px #0007,inset 0 2px 0 #fff}
+.tape::before{left:12px;top:10px;width:82px;height:36px;background:radial-gradient(circle at 24px 18px,#eee 0 5px,#333 6px 9px,#0000 10px),radial-gradient(circle at 58px 18px,#eee 0 5px,#333 6px 9px,#0000 10px),linear-gradient(#5b3a22 0 0) 16px 9px/50px 18px no-repeat,#151515;box-shadow:inset 0 0 0 3px #444,inset 0 0 0 5px #9a9488}
+.tape::after{right:10px;top:10px;width:40px;height:50px;background:repeating-linear-gradient(90deg,#3a3a3a 0 8px,#0000 8px 10px) 0 0/40px 14px no-repeat,linear-gradient(#c0262c,#c0262c) 0 18px/8px 6px no-repeat,repeating-linear-gradient(#0000 0 3px,#0003 3px 5px) 0 30px/40px 20px no-repeat}
+.disk{background:none;box-shadow:none;width:120px;height:80px}
+.disk::before{left:0;top:6px;width:72px;height:72px;border-radius:3px;background:linear-gradient(#bcc3cc,#8d96a2) 18px 0/36px 26px no-repeat,linear-gradient(#f6f2e6,#f6f2e6) 8px 36px/56px 30px no-repeat,linear-gradient(#2a2f3a,#141821);box-shadow:3px 5px 6px #0007;transform:rotate(-8deg)}
+.disk::after{left:40px;right:auto;top:0;width:72px;height:72px;border-radius:3px;background:linear-gradient(#bcc3cc,#8d96a2) 18px 0/36px 26px no-repeat,linear-gradient(#ffe9a0,#ffe9a0) 8px 36px/56px 30px no-repeat,linear-gradient(#1e4fa0,#0e2c66);box-shadow:3px 5px 6px #0007;transform:rotate(6deg)}
+.fdd{background:linear-gradient(#45464b,#232427);box-shadow:0 8px 10px #0007,inset 0 1px 0 #ffffff26}
+.fdd::before{left:12px;top:16px;width:92px;height:10px;border-radius:2px;background:linear-gradient(#000,#1a1a1a);box-shadow:0 0 0 2px #5a5b60,0 14px 0 -3px #2e2f33}
+.fdd::after{content:"DAEWOO 3.5\" FDD";right:8px;bottom:6px;font:700 7px Arial;color:#ccc;letter-spacing:1px}
+.fdd .eject,.fdd i{position:absolute;right:16px;top:14px;width:14px;height:8px;border-radius:2px;background:#5a5b60;box-shadow:0 1px 0 #000}
+.mouse{background:linear-gradient(#5a5b60,#2a2b2e);box-shadow:0 6px 8px #0007,inset 0 2px 0 #ffffff22}
+.mouse::before{left:24px;top:0;width:2px;height:26px;background:#111}
+.mouse::after{content:"";position:absolute;left:24px;top:-60px;width:2px;height:60px;border-radius:2px;background:#111;transform:rotate(-20deg);transform-origin:50% 100%}
+.ramp{background:linear-gradient(#3a3b3f,#1c1d20);box-shadow:0 8px 10px #0007,inset 0 2px 0 #ffffff1a}
+.ramp::before{content:"RAM PACK";top:10px;left:8px;right:8px;padding:6px 0;font:700 8px Arial;letter-spacing:1px;color:#fff;background:linear-gradient(#2f7de1,#1c4fa0);border-radius:2px}
+.ramp::after{content:"64KB";position:absolute;left:0;right:0;bottom:8px;text-align:center;font:7px "Press Start 2P";color:#9fe0ff}
+.fmpac{background:linear-gradient(#3a3b3f,#1c1d20);box-shadow:0 8px 10px #0007,inset 0 2px 0 #ffffff1a}
+.fmpac::before{top:12px;left:8px;right:8px;padding:8px 0;border-radius:2px;background:linear-gradient(#e8303a,#9a1a20);font:8px "Press Start 2P"}
+.fmpac::after{content:"MSX-MUSIC";position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 7px Arial;color:#ddd;letter-spacing:1px}
+.hapbox{box-shadow:0 8px 10px #0007,inset 0 0 0 3px #fff8}
+.hapbox::after{content:"★ 재미나 ★";position:absolute;left:0;right:0;bottom:10px;text-align:center;font:700 11px "Noto Sans KR";color:#fff;text-shadow:1px 1px 0 #a00}
+.mag{background:linear-gradient(#0000 70%,#0004),radial-gradient(circle at 80% 40%,#ffe14d 0 16px,#0000 17px),linear-gradient(150deg,#1e5fbf,#0b2d6b)}
+
+/* TV 옆 카드 — 게임 실행 · 유튜브 */
+.playSide{left:1052px;top:146px;width:172px;gap:14px}
+.playSide a{display:flex;flex-direction:column;padding:0;border-radius:14px;overflow:hidden;text-align:left;color:#f6e7c8;
+  background:linear-gradient(#2b231c,#16110d);box-shadow:0 12px 22px #000a,inset 0 0 0 1px #ffffff1f;font:inherit;transition:transform .2s,box-shadow .2s}
+.playSide a::before{content:"";height:3px;background:linear-gradient(90deg,#f2c14e,#ff8a3d)}
+.playSide a.yt::before{background:linear-gradient(90deg,#ff4a4a,#b5121b)}
+.playSide a:hover{transform:translateY(-4px);filter:none;box-shadow:0 18px 28px #000c,0 0 0 2px #f2c14e88,inset 0 0 0 1px #ffffff2a}
+.playSide a.yt:hover{box-shadow:0 18px 28px #000c,0 0 0 2px #ff4a4a88,inset 0 0 0 1px #ffffff2a}
+.playSide .cv{position:relative;display:block;height:84px;background:radial-gradient(#3a2f26,#0d0a08);overflow:hidden}
+.playSide .cv img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.playSide a:hover .cv img{transform:scale(1.06)}
+.playSide .run .cv::after{content:"";position:absolute;inset:0;background:linear-gradient(#0000 40%,#000a)}
+.playSide .badge{position:absolute;left:8px;bottom:7px;z-index:1;padding:4px 8px;border-radius:20px;background:linear-gradient(#ffe36a,#f2a81e);color:#3a1d00;font:9px/1 "Press Start 2P";font-style:normal;box-shadow:0 2px 6px #0008}
+.playSide .yplay{position:absolute;left:50%;top:50%;width:40px;height:28px;margin:-14px 0 0 -20px;border-radius:8px;background:#ff1f1f;box-shadow:0 3px 8px #000a}
+.playSide .yplay::after{content:"";position:absolute;left:16px;top:8px;border:6px solid #0000;border-left:10px solid #fff;border-right:0}
+.playSide .len{position:absolute;right:6px;bottom:6px;padding:2px 5px;border-radius:4px;background:#000c;color:#fff;font:700 10px/1 Arial;font-style:normal}
+.playSide .tx{display:block;padding:8px 11px 11px}
+.playSide .tx small{display:block;font:700 10px/1.2 "Noto Sans KR";letter-spacing:1px;color:#f2c14e;margin:0}
+.playSide .yt .tx small{color:#ff7a7a}
+.playSide .tx b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin-top:3px;font:400 17px/1.15 "Black Han Sans";color:#fff}
+.playSide .yt .tx b{font:700 12px/1.3 "Noto Sans KR"}
+.playSide .tx em{display:block;margin-top:5px;font:700 10px/1.2 "Noto Sans KR";font-style:normal;color:#c8b48f;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.playSide a.run,.playSide a.yt,.playSide .run.off{background:linear-gradient(#2b231c,#16110d);color:#f6e7c8;font-size:inherit}
+.playSide .run.off .cv img{filter:grayscale(.8) brightness(.7)}
+.playSide .run.off .badge{background:#9c937f;color:#222}
+.playSide .yt.off{opacity:.55;pointer-events:none}
+
+/* 소품: 잡지 표지·합팩·설명서 */
+.mag{left:120px;top:666px;width:118px;height:156px;transform:rotate(-12deg);background:linear-gradient(150deg,#1e5fbf,#0b2d6b);box-shadow:5px 8px 0 #0005,inset 0 0 0 1px #fff3}
+.mag::before{left:0;right:0;top:0;padding:5px 8px;font-size:17px;background:#c0262c;letter-spacing:1px}
+.mag::after{left:8px;right:8px;bottom:8px;font-size:9px;line-height:1.3}
+.mag .mcov{position:absolute;left:8px;right:8px;top:34px;bottom:36px;background:#000 center/cover no-repeat;box-shadow:0 0 0 2px #fff}
+.mag .mno{position:absolute;right:6px;top:6px;font:700 8px Arial;color:#fff}
+.hapbox{width:128px;height:96px;background:linear-gradient(135deg,#ffe23a,#ff7a1a);border-radius:3px}
+.hapbox::before{top:4px;font-size:15px}
+.hapbox::after{bottom:4px;font-size:10px}
+.hapbox .hp{position:absolute;left:8px;right:8px;top:24px;height:46px;display:grid;grid-template-columns:repeat(4,1fr);gap:3px}
+.hapbox .hp i{display:block;background:#222 center/cover no-repeat;box-shadow:0 0 0 1px #fff,1px 2px 0 #0006}
+.manual{width:112px;height:80px;background:linear-gradient(#fbf7ec,#ece5d4)}
+.manual::before{content:"IQ-2000 사용 설명서";font-size:10px;top:6px}
+.manual::after{top:auto;bottom:8px;height:18px}
+.manual .mk{position:absolute;left:10px;right:10px;top:24px;height:26px;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 6px,#00000033 6px 7px),repeating-linear-gradient(#0000 0 5px,#00000033 5px 6px),linear-gradient(#3a3b3f,#1e1f22);box-shadow:inset 0 0 0 2px #2a2b2e}
+
+/* 연도 간판 */
+.yearBar{position:absolute;left:50%;top:18px;transform:translateX(-50%);display:flex;align-items:center;gap:12px;z-index:8}
+.yearBar .plate{padding:6px 20px 8px;border-radius:10px;background:#1b120bdd;border:3px solid #7a4a26;text-align:center;cursor:pointer;min-width:420px}
+.yearBar .plate b{font:400 30px "Black Han Sans";color:#fff;text-shadow:0 0 10px #f2c14e}
+.yearBar .plate small{display:block;font:700 13px "Noto Sans KR";color:#f2c14e;margin-top:2px}
+.yearBar button{width:44px;height:44px;border-radius:50%;border:3px solid #7a4a26;background:#2a1a0e;color:#f2c14e;font:12px "Press Start 2P";cursor:pointer}
+
+/* 쪽지(게임 설명) */
+.note{position:absolute;left:1240px;top:640px;width:330px;min-height:150px;padding:14px 16px;background:#fffbe6;color:#2b1d12;box-shadow:4px 6px 0 #0005;transform:rotate(1.5deg);z-index:6}
+.note::before{content:"";position:absolute;left:50%;top:-10px;width:60px;height:18px;margin-left:-30px;background:#ffeaa0cc;transform:rotate(-3deg)}
+.note b{display:block;font:400 26px/1.1 "Black Han Sans"}
+.note .en{display:block;font:700 12px "Noto Sans KR";color:#7a4a26;margin-top:2px}
+.note .tags{margin-top:6px;display:flex;gap:4px;flex-wrap:wrap}
+.note .tags span{padding:1px 7px;border-radius:9px;background:#2b1d12;color:#fff;font:700 11px "Noto Sans KR"}
+.note p{margin:8px 0 0;font:400 22px/1.15 "Nanum Pen Script"}
+.note .src{margin-top:6px;font:11px "Noto Sans KR";color:#7a6a58}
+/* 내 마일스톤 — 금색 별 롬팩, 꿀딴지곰 평이 있으면 메모지에 보충 설명 */
+.note .tags span.gold{background:#e0a020;color:#2b1d12}
+.note .gom{margin-top:6px;padding:5px 8px;border-left:4px solid #e0a020;background:#fff0bd;font:400 12.5px/1.45 "Noto Sans KR";color:#3a2a18}
+.note .gom .st{display:block;margin-top:2px;font:700 11px "Noto Sans KR";color:#8a5a10}
+.note .gom a{color:#8a5a10}
+.note.hasGom{top:552px}
+.note.hasGom p{font-size:19px;margin-top:5px}
+
+/* 위 단추 줄 */
+.hud{position:fixed;right:10px;top:10px;display:flex;gap:6px;z-index:300}
+.hud a,.hud button{padding:7px 12px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0eee;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer;text-decoration:none}
+.hud [aria-pressed=true]{background:#7a4a26}
+.hud a.out{background:#2a4a1e;border-color:#6fbf4a}   /* 오락실로 나가는 문 — 홀의 「🏠 집으로」와 같은 초록 */
+.hud a.out:hover{background:#3a6a28}
+.lib{position:fixed;left:20px;right:20px;top:64px;bottom:20px;display:none;flex-direction:column;gap:10px;padding:14px;border-radius:12px;background:#1b120bf6;border:2px solid #7a4a26;z-index:330;color:#f7efe0}
+.lib.show{display:flex}
+.lib header{display:flex;gap:10px;align-items:center;flex:none}
+.lib h2{margin:0;font:700 19px "Noto Sans KR";white-space:nowrap}
+.lib h2 small{font:400 13px "Noto Sans KR";color:#c9b89a}
+.lib input{flex:1;min-width:0;padding:8px 10px;border-radius:8px;border:1px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:14px "Noto Sans KR"}
+.lib header button{padding:7px 12px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer;white-space:nowrap}
+#libList,#basList{flex:1;overflow-y:auto;padding-right:6px}
+.lib section{margin-bottom:12px}
+.lib h4{margin:4px 0 6px;font:700 15px "Noto Sans KR";color:#f2c14e}
+.lib h4 small{margin-left:8px;font:400 12px "Noto Sans KR";color:#c9b89a}
+.lib .grp{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px}
+.lib .gi{display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;padding:7px 9px;border-radius:8px;border:1px solid #7a4a26;background:#2a1a0e;color:#f7efe0;cursor:pointer;font:inherit}
+.lib .gi:hover,.lib .gi:focus{background:#4a2e16;outline:2px solid #f2c14e}
+.lib .gi b{font:700 14px "Noto Sans KR"}
+.lib .gi span{font:12px "Noto Sans KR";color:#c9b89a}
+.lib .gi i{font-style:normal;font:11px "Noto Sans KR";color:#f2c14e}
+.lib .empty{color:#c9b89a}
+/* 베이직 게임 패널(msx_basic.js) */
+.bas .basn{margin:0 0 10px;font:13px/1.6 "Noto Sans KR";color:#e8dcc4}
+.bas .basg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.bas .basc{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:10px;border:1px solid #7a4a26;background:#2a1a0e}
+.bas .basc b{font:700 16px "Noto Sans KR";color:#f2c14e}
+.bas .basc small{font:12px "Noto Sans KR";color:#c9b89a}
+.bas .basc p{margin:0;font:13px/1.55 "Noto Sans KR";color:#f7efe0}
+.bas .bb{display:flex;gap:6px;flex-wrap:wrap}
+.bas .bb a,.bas .bb button{padding:6px 10px;border-radius:8px;border:1px solid #7a4a26;background:#3a2412;color:#f7efe0;font:700 12px "Noto Sans KR";cursor:pointer;text-decoration:none}
+.bas .bb a{background:#f2c14e;color:#2a1a0e;border-color:#f2c14e}
+.bas .bb a:hover,.bas .bb button:hover{outline:2px solid #f2c14e}
+.bas pre{display:none;margin:0;max-height:300px;overflow:auto;padding:8px 10px;border-radius:6px;background:#1c2fb0;color:#eef1ff;font:12px/1.4 Consolas,"D2Coding",monospace;white-space:pre}
+.bas pre.show{display:block}
+/* 교육 소프트 진열장(msx_edu.js) — 1985년 목포 2호광장 대우 대리점 */
+#eduList{flex:1;overflow-y:auto;padding-right:6px}
+.edu .shop{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:12px;margin-bottom:12px}
+.edu .shopL{position:relative;padding:12px 16px 14px;border-radius:10px;background:linear-gradient(#fbf3da,#efe2bd);color:#2a1a0e;box-shadow:inset 0 0 0 2px #c0262c,0 6px 0 #0006}
+.edu .shopL .sg{display:inline-block;padding:3px 10px;border-radius:4px;background:#c0262c;color:#fff;font:700 12px "Noto Sans KR";letter-spacing:1px}
+.edu .shopL q{display:block;margin:10px 0 8px;font:400 26px/1.25 "Black Han Sans","Noto Sans KR";color:#1e3a8a;quotes:"「" "」"}
+.edu .shopL p{margin:0;font:13px/1.65 "Noto Sans KR"}
+.edu .shopL .yr{position:absolute;right:12px;top:10px;font:700 34px/1 "Black Han Sans",Arial;color:#c0262c33}
+.edu .shopR{padding:10px 14px;border-radius:10px;border:1px solid #7a4a26;background:#2a1a0e;font:13px/1.6 "Noto Sans KR";color:#e8dcc4}
+.edu .shopR b{color:#f2c14e}
+.edu .shopR ul{margin:6px 0 0;padding-left:18px}
+.edu .basc{position:relative;padding-top:26px}
+.edu .basc .ln{position:absolute;left:0;top:0;padding:3px 10px;border-radius:10px 0 10px 0;background:#f2c14e;color:#2a1a0e;font:700 11px "Noto Sans KR"}
+.edu .basc .subj{position:absolute;right:10px;top:5px;font:700 11px "Noto Sans KR";color:#8fd0ff}
+.edu .basc .out{font:12px "Noto Sans KR";color:#9fe39f}
+.edu .belt{height:10px;margin:2px 0 10px;border-radius:5px;background:repeating-linear-gradient(90deg,#4a3420 0 10px,#2a1a0e 10px 20px);animation:eduBelt 1.2s linear infinite}
+@keyframes eduBelt{to{background-position:20px 0}}
+.edu .verdict{margin:12px 0 4px;padding:10px 14px;border-radius:10px;border:1px dashed #7a4a26;font:13px/1.65 "Noto Sans KR";color:#e8dcc4}
+@media (max-width:760px){.edu .shop{grid-template-columns:1fr}.edu .shopL q{font-size:21px}}
+@media (prefers-reduced-motion:reduce){.edu .belt{animation:none}}
+/* 벽에 붙은 대리점 전단 — 누르면 교육 소프트 진열장 */
+.flyer{left:1408px;top:286px;width:154px;height:126px;padding:0;background:linear-gradient(#fff7d6,#f3e3a8);box-shadow:3px 6px 0 #0005,inset 0 0 0 1px #c9a44a;transform:rotate(-4deg)}
+.flyer::before,.flyer::after{content:"";position:absolute;top:-5px;width:34px;height:12px;background:#f4f1e4cc;box-shadow:0 1px 1px #0003}
+.flyer::before{left:-8px;transform:rotate(-30deg)}
+.flyer::after{right:-8px;transform:rotate(30deg)}
+.flyer .fh{position:absolute;left:0;right:0;top:9px;padding:2px 0;background:#c0262c;color:#fff;text-align:center;font:700 10px "Noto Sans KR";letter-spacing:1px}
+.flyer .ft{position:absolute;left:6px;right:6px;top:29px;text-align:center;font:400 16px/1.15 "Black Han Sans","Noto Sans KR";color:#1e3a8a}
+.flyer .fs{position:absolute;left:4px;right:4px;top:70px;text-align:center;font:700 10px/1.35 "Noto Sans KR";color:#2a1a0e}
+.flyer .ff{position:absolute;left:0;right:0;bottom:5px;text-align:center;font:700 9px "Noto Sans KR";color:#7a4a26}
+.flyer:hover{transform:rotate(-1deg) scale(1.06)}
+.years{position:fixed;left:50%;top:84px;transform:translateX(-50%);display:none;flex-wrap:wrap;gap:6px;max-width:760px;justify-content:center;padding:12px;border-radius:12px;background:#1b120bf4;border:2px solid #7a4a26;z-index:340}   /* 목록 창(.lib 330) 위 — 창이 열린 채 연도 ▾ 를 눌러도 보이게 */
+.years.show{display:flex}
+.years button{padding:6px 10px;border-radius:7px;border:1px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 14px "Noto Sans KR";cursor:pointer}
+.years button.cur{background:#f2c14e;color:#2b1d12}
+
+/* ================= 인트로 ================= */
+#intro{position:absolute;inset:0;z-index:100;background:radial-gradient(70% 60% at 50% 55%,#3a2614,#0b0704 80%);transition:opacity 1.2s,transform 1.4s}
+body.in #intro{opacity:0;pointer-events:none;transform:scale(1.4)}
+#intro .story{position:absolute;left:50%;top:70px;transform:translateX(-50%);width:1100px;text-align:center}
+#intro h1{margin:0;font:400 58px "Black Han Sans";color:#f2c14e;text-shadow:0 4px 0 #5a3418,0 0 30px #f2c14e55}
+#intro h2{margin:6px 0 0;font:12px "Press Start 2P";color:#d8c9a8;letter-spacing:2px}
+#intro .lines{margin-top:26px;min-height:120px;font:400 34px/1.35 "Nanum Pen Script";color:#fff4dc}
+#intro .lines p{margin:0;opacity:0;transform:translateY(8px);transition:opacity .8s,transform .8s}
+#intro .lines p.show{opacity:1;transform:none}
+.gift{position:absolute;left:600px;top:400px;width:400px;height:260px;cursor:pointer}
+.gift .box{position:absolute;left:0;right:0;bottom:0;height:200px;background:linear-gradient(135deg,#f4ecd8,#cfc3a8);box-shadow:0 20px 40px #000c;border-radius:4px}
+.gift .box::before{content:"";position:absolute;left:180px;top:0;bottom:0;width:40px;background:linear-gradient(90deg,#b01c22,#e33,#b01c22)}
+.gift .label{position:absolute;left:30px;top:40px;width:130px;padding:8px;background:#111;color:#fff;transform:rotate(-2deg)}
+.gift .label b{display:block;font:14px "Press Start 2P";color:#f2c14e}
+.gift .label small{display:block;font:700 12px "Noto Sans KR";margin-top:6px}
+.gift .label2{position:absolute;right:26px;top:50px;width:140px;font:700 13px/1.4 "Noto Sans KR";color:#3a2410;text-align:left}
+.gift .lid{position:absolute;left:-12px;right:-12px;top:0;height:66px;background:linear-gradient(135deg,#fffaf0,#d9cdb2);border-radius:4px;box-shadow:0 6px 10px #0006;transform-origin:0 100%;transition:transform 1s cubic-bezier(.5,-.3,.3,1.3)}
+.gift .lid::before{content:"";position:absolute;left:192px;top:0;bottom:0;width:40px;background:linear-gradient(90deg,#b01c22,#e33,#b01c22)}
+.gift .lid::after{content:"";position:absolute;left:162px;top:-46px;width:100px;height:56px;border-radius:50% 50% 10% 10%;border:14px solid #e33;border-bottom:0}
+.gift.open .lid{transform:translate(-40px,-120px) rotate(-38deg)}
+.gift .pop{position:absolute;left:40px;top:30px;width:320px;height:76px;border-radius:6px;background:linear-gradient(#5a5d63,#2b2d31);opacity:0;transform:translateY(60px);transition:all 1s .5s;box-shadow:0 0 40px #f2c14e88}
+.gift .pop::before{content:"";position:absolute;left:14px;right:96px;top:14px;bottom:12px;border-radius:3px;background:repeating-linear-gradient(90deg,#0000 0 13px,#0007 13px 15px),repeating-linear-gradient(#ddd 0 9px,#0007 9px 11px)}
+.gift .pop::after{content:"IQ2000";position:absolute;right:16px;top:20px;font:14px "Press Start 2P";color:#f2c14e}
+.gift.open .pop{opacity:1;transform:translateY(-90px)}
+.gift .shine{position:absolute;left:50%;top:50%;width:10px;height:10px;opacity:0;transition:opacity 1s .4s}
+.gift.open .shine{opacity:1;box-shadow:0 0 120px 80px #f2c14e44}
+#intro .pick{position:absolute;left:50%;top:700px;transform:translateX(-50%);display:flex;gap:16px;align-items:center}
+#intro .pick button{padding:14px 26px;border-radius:12px;border:0;cursor:pointer;font:400 26px "Black Han Sans";box-shadow:0 6px 0 #0009}
+#openBtn{background:linear-gradient(#ffe36a,#f2a81e);color:#3a1d00}
+#tvBtn{background:linear-gradient(#7cff4f,#2a9a10);color:#062000;display:none}
+#intro .yp{display:flex;align-items:center;gap:8px;font:700 16px "Noto Sans KR";color:#d8c9a8}
+#intro .yp button{padding:6px 12px;font-size:16px;background:#2a1a0e;color:#f2c14e;border:2px solid #7a4a26;box-shadow:none}
+#intro .yp b{font:400 28px "Black Han Sans";color:#fff;min-width:80px;text-align:center}
+#intro .back{position:absolute;left:24px;top:20px;color:#d8c9a8;font:700 15px "Noto Sans KR";text-decoration:none}
+#intro .note2{position:absolute;left:0;right:0;bottom:44px;text-align:center;font:700 14px "Noto Sans KR";color:#a8977c}
+
+/* ================= 박물관 ================= */
+#museum{position:fixed;inset:0;z-index:400;display:none;background:#0c0906f2;overflow:auto;color:#f7efe0}
+#museum.show{display:block}
+.mu{max-width:1180px;margin:0 auto;padding:22px 16px 60px}
+.mu header{display:flex;align-items:center;gap:12px;flex-wrap:wrap;position:sticky;top:0;background:#0c0906;padding:10px 0;z-index:2;border-bottom:2px solid #3a2614}
+.mu header h2{margin:0;font:400 30px "Black Han Sans";color:#f2c14e;flex:1;min-width:220px}
+.mu header nav{display:flex;gap:6px;flex-wrap:wrap}
+.mu header button{padding:7px 12px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 14px "Noto Sans KR";cursor:pointer}
+.mu header button.cur{background:#f2c14e;color:#2b1d12}
+.mu section{display:none;padding-top:16px}
+.mu section.cur{display:block}
+.mu h3{font:400 24px "Black Han Sans";color:#f2c14e;margin:18px 0 8px}
+.mu p,.mu li{font-size:15px;line-height:1.7;color:#e9dcc4}
+.cases{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}
+.case{background:linear-gradient(#2a1c10,#1a110a);border:2px solid #4a3018;border-radius:12px;overflow:hidden;box-shadow:inset 0 0 0 1px #000,0 10px 20px #0008}
+.case .glass{position:relative;height:180px;background:radial-gradient(#fff2,#0000 70%),#14100c;display:flex;align-items:center;justify-content:center;border-bottom:2px solid #4a3018}
+.case .glass img{max-width:92%;max-height:160px;object-fit:contain;filter:drop-shadow(0 8px 10px #000)}
+.case .glass .yr{position:absolute;left:10px;top:8px;font:10px "Press Start 2P";color:#f2c14e}
+.case .body{padding:12px 14px 14px}
+.case .body b{display:block;font:400 21px "Black Han Sans";color:#fff}
+.case .body small{display:block;color:#c8b48f;font-size:12px;margin-top:2px}
+.case .body p{margin:8px 0 0;font-size:14px;line-height:1.6}
+.case .body ul{margin:6px 0 0;padding-left:18px}
+.case .body li{font-size:13px;line-height:1.55}
+.case .credit{display:block;margin-top:8px;font-size:11px;color:#8d7c63}
+.case .credit a{color:#c8b48f}
+.case .go{margin-top:10px;padding:6px 12px;border-radius:8px;border:0;background:#f2c14e;color:#2b1d12;font:700 13px "Noto Sans KR";cursor:pointer}
+.spec{width:100%;border-collapse:collapse;font-size:13px;margin-top:8px}
+.spec th,.spec td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top}
+.spec th{background:#2a1c10;color:#f2c14e;white-space:nowrap}
+.tblwrap{overflow-x:auto}
+
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin:10px 0 18px}
+.tile{display:block;background:#1a110a;border:2px solid #4a3018;border-radius:10px;overflow:hidden;color:#f6e7c8;text-decoration:none;transition:transform .15s}
+.tile:hover{transform:translateY(-3px);border-color:#f2c14e}
+.tile img{display:block;width:100%;height:120px;object-fit:contain;background:radial-gradient(#fff2,#0000 70%),#14100c}
+.tile b{display:block;padding:6px 8px 0;font:700 13px/1.3 "Noto Sans KR"}
+.tile small{display:block;padding:2px 8px 8px;font-size:11px;color:#c8b48f}
+.timeline li{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.timeline li img{width:72px;height:54px;object-fit:cover;border-radius:6px;border:2px solid #4a3018;background:#14100c}
+.timeline{list-style:none;padding:0;margin:0;border-left:3px solid #7a4a26}
+.timeline li{position:relative;padding:6px 0 10px 18px}
+.timeline li::before{content:"";position:absolute;left:-8px;top:12px;width:13px;height:13px;border-radius:50%;background:#f2c14e}
+.timeline li b{color:#f2c14e;margin-right:8px}
+.icon{width:120px;height:110px;position:relative}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:14px}
+.vid{background:#1a110a;border:2px solid #4a3018;border-radius:10px;overflow:hidden;cursor:pointer;text-align:left;color:inherit;padding:0}
+.vid img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover}
+.vid div{padding:8px 10px;font-size:13px;line-height:1.5}
+.vid div b{display:block;font-size:14px;color:#fff}
+.muTv{position:fixed;inset:0;z-index:500;background:#000d;display:none;align-items:center;justify-content:center;padding:16px}
+.muTv.show{display:flex}
+.muTv .in{width:min(960px,100%);aspect-ratio:16/9;position:relative}
+.muTv iframe{width:100%;height:100%;border:0;border-radius:10px}
+.muTv button{position:absolute;right:0;top:-40px;padding:6px 12px;border-radius:8px;border:0;background:#f2c14e;font:700 14px "Noto Sans KR";cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);padding:10px 18px;border-radius:20px;background:#000c;color:#fff;font:700 14px "Noto Sans KR";opacity:0;transition:opacity .3s;z-index:600;pointer-events:none}
+.toast.show{opacity:1}
+@media (prefers-reduced-motion:reduce){#room,#intro,.gift .lid,.gift .pop{transition-duration:.01s !important}.tv .static{animation:none}}
+
+/* 카세트테이프 게임: 롬팩 대신 데이터 레코더가 돈다 */
+.cart.m-tape{display:none}
+/* 데이터 레코더(대우 DPR-600 같은 카세트 데크): 위 뚜껑 창으로 테이프 릴이 보이고, 앞에 피아노 건반식 단추 6개, 숫자 카운터 */
+.item.tape{background:none;box-shadow:none}
+.item.tape::before,.item.tape::after{display:none}
+.item.tape svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 6px #0008)}
+.item.tape .reel{transform-box:fill-box;transform-origin:50% 50%}
+.item.tape.play .reel{animation:recSpin 1.1s linear infinite}
+@keyframes recSpin{to{transform:rotate(360deg)}}
+.item.tape .k-play{transition:transform .15s}
+.item.tape.play .k-play{transform:translateY(2.5px);filter:brightness(.82)}
+.item.tape .rled{fill:#3a0a08}
+.item.tape.play .rled{fill:#ff3b2f;filter:drop-shadow(0 0 3px #f33)}
+.item.tape.play .tag{opacity:1}
+.item.tape.play .tag::before{content:"▶ PLAY · ";color:#ff5a4a}
+/* 테이프 읽는 TV 화면: MSX1 의 SCREEN 0 그대로 — 진한 파랑(TMS9918 4번) 바탕에 흰 글자, 한 줄 40칸 × 24줄, 맨 아래 기능키 줄.
+   256×192 화면을 TV 안에 맞게 키운다(JS 가 배율을 정함). 진행 막대는 실제 MSX 에 없어서 그리지 않는다. */
+#tapeScr{position:absolute;inset:0;z-index:3;margin:0;background:#5455ed;opacity:0;transition:opacity .4s;pointer-events:none;overflow:hidden}
+#tapeScr.show{opacity:1}
+#tapeScr .msx0{position:absolute;left:50%;top:50%;width:256px;height:192px;margin:-96px 0 0 -128px;transform:scale(var(--k,1.6));
+  padding:0 8px;box-sizing:border-box;font:6.4px/8px "Press Start 2P",monospace;letter-spacing:-.4px;color:#fff;white-space:pre;image-rendering:pixelated}
+#tapeScr .fk{position:absolute;left:8px;bottom:0}
+#tapeScr .cur{display:inline-block;width:6px;height:8px;vertical-align:top;background:#fff;animation:msxCur .6s steps(1) infinite}
+@keyframes msxCur{50%{opacity:0}}
+.rom.m-tape{border-radius:4px}
+.rom.m-tape:not(.scan)::before{content:"";position:absolute;left:12px;right:12px;top:16px;height:22px;border-radius:3px;background:radial-gradient(circle at 25% 50%,#eee 0 4px,#333 5px 7px,#0000 8px),radial-gradient(circle at 75% 50%,#eee 0 4px,#333 5px 7px,#0000 8px),#151515}
+
+/* ===== 롬팩 꽂이: 카트리지가 구별되게 — 실물 사진은 잘리지 않게 통째로, 종류별 색 띠(롬·메가롬·SCC·디스크·테이프) =====
+   화면 2배일 때는 꽂이를 줄이지 않고 TV 왼쪽 세로 칸 전체를 써서 크게(한 줄에 셋) */
+.rom{--tc:#c33}
+.rom.m-rom{--tc:#d8323a}.rom.m-mega{--tc:#e8b83a}.rom.m-scc{--tc:#1a1a1a}.rom.m-disk{--tc:#3a6ad8}.rom.m-tape{--tc:#8a8a90}
+.rom.scan{background:radial-gradient(90% 70% at 50% 40%,#3a3a40,#121214);box-shadow:inset 0 0 0 2px var(--tc),2px 3px 0 #0007}
+.rom.scan img{left:5px;top:5px;width:calc(100% - 10px);height:calc(100% - 32px);object-fit:contain;object-position:50% 50%;filter:drop-shadow(0 2px 2px #000a)}
+.rom.scan .t{bottom:13px;padding:1px 3px;font-size:10px;background:#000c}
+.rom.scan .b{left:0;right:0;bottom:0;padding:3px 0 2px;background:var(--tc);color:#fff;text-shadow:0 1px 0 #0008}
+.rom.m-mega.scan .b{color:#2a1a00;text-shadow:none}
+.rom.m-scc.scan .b{color:var(--gold)}
+.rom.pick.scan{box-shadow:inset 0 0 0 2px var(--tc),0 0 0 2px #ffd34a,0 0 12px 2px #ffcf4a88,2px 3px 0 #0007}
+/* 꽂이 위끝은 위 단추 줄(무대 124~171px) 아래로 — 100px 에서 시작하면 첫 줄 롬팩 이름이 「← 오락실·다른 방·게임 찾기」에 가렸다(2026-12-03) */
+body.bigscr #rack{transform:none !important;left:14px !important;top:180px !important;width:352px !important;height:700px !important;z-index:7 !important}
+body.bigscr .shelf{gap:10px 8px}
+body.bigscr .rom{width:98px;height:128px}
+body.bigscr .rom.scan .t{font-size:11px;bottom:15px}
+body.bigscr .rom .b{font-size:7px}
+</style>
+</head>
+<body>
+<div id="stage">
+  <div id="room">
+    <div class="wallp"></div>
+    <div class="chairrail"></div><div class="lowwall"></div>
+    <div class="win"><i></i><div class="moon"></div><div class="city"></div><div class="lace"></div></div>
+    <div class="sill"></div><div class="pot"></div>
+    <div class="curtain l"></div><div class="curtain r"></div><div class="valance"></div><div class="rod"></div>
+    <i class="tie" style="left:86px"></i><i class="tie" style="left:296px"></i>
+    <div class="clock" title="벽시계"><span class="dial"><em style="--a:1">1</em><em style="--a:2">2</em><em style="--a:3">3</em><em style="--a:4">4</em><em style="--a:5">5</em><em style="--a:6">6</em><em style="--a:7">7</em><em style="--a:8">8</em><em style="--a:9">9</em><em style="--a:10">10</em><em style="--a:11">11</em><em style="--a:12">12</em></span><i class="h" id="ckH"></i><i class="m" id="ckM"></i><i class="s" id="ckS"></i></div>
+    <div class="cal" id="cal" title="연도 고르기"><i class="rings"></i><div class="top">달 력</div><b id="calY">1985</b><small id="calT"></small><div class="grid"></div></div>
+    <div class="poster" id="posterBtn" title="MSX 박물관"><b>MSX<br>박물관</b><span>MSX1·MSX2<br>MSX2+·turbo R</span><em>들어가 보기 ▶</em></div>
+    <div class="museumDoor" id="doorBtn" title="MSX 박물관으로"><div class="plate">MSX 박물관<small>기계·소리·롬팩·연표</small></div></div>
+    <div class="molding"></div>
+    <div class="floor"></div><div class="floorShine"></div><div class="floorShade"></div><div class="cushion"></div>
+
+    <div class="antenna"></div>
+    <div class="doily"></div>
+    <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><filter id="p1green" color-interpolation-filters="sRGB" x="-2%" y="-2%" width="104%" height="104%">
+      <!-- 밝기(0.30R+0.59G+0.11B)를 녹색 인광으로: 가장 밝으면 (0.21, 1, 0.31) ≈ #36ff4f, 검정은 검푸른 유리 (0.02, 0.06, 0.035) -->
+      <feColorMatrix type="matrix" values="0.06 0.12 0.03 0 0.02  0.30 0.62 0.14 0 0.06  0.09 0.18 0.04 0 0.035  0 0 0 1 0" result="g"/>
+      <feGaussianBlur in="g" stdDeviation="1.4" result="b"/>
+      <feComponentTransfer in="b" result="halo"><feFuncR type="linear" slope=".55"/><feFuncG type="linear" slope=".55"/><feFuncB type="linear" slope=".55"/></feComponentTransfer>
+      <feComposite in="g" in2="halo" operator="arithmetic" k2="1" k3="1" k1="0" k4="0"/>
+    </filter></svg>
+    <div class="tv" id="tv">
+      <div class="bezel"><div class="scr"><div id="yt"></div><div class="static"></div><i class="glare"></i></div></div>
+      <div class="osd" id="osd">CH 3</div>
+      <i class="mon iqlogo"></i><b class="mon iqtxt">iq<small>COLOR</small></b>
+      <div class="panel"><span class="brand">COLOR</span>
+        <button class="knob" id="knob" aria-label="다음 롬팩" title="다음 롬팩"></button><button class="knob2" id="greenKnob" aria-pressed="false" aria-label="그린 모니터 켜기" title="그린 모니터 (C)"></button><i class="grille"></i><i class="led"></i>
+        <i class="kl k1">SELECT</i><i class="kl k2" id="greenLbl">COLOR</i></div>
+      <i class="mlogo">DAEWOO</i><i class="mon pwsw"></i>
+    </div>
+    <div class="playSide">
+      <a class="run" id="runBtn" target="_blank" rel="noopener">▶ MSX 게임<br>실행하기<small>CLASSICGAME</small></a>
+      <a class="yt" id="ytBtn" target="_blank" rel="noopener">유튜브에서 보기</a>
+    </div>
+    <div class="cabinet"></div>
+    <div class="machine" id="machine"><div class="body" id="mBody"></div><div class="slot"></div><div class="cart" id="cart"><div class="lbl" id="cartLbl"></div></div>
+      <div class="keys"></div><div class="kbd"></div><i class="logo" id="mLogo"></i><i class="badge" id="mBadge"></i><i class="stripe"></i><i class="vent2"><b>MSX</b></i>
+      <div class="leds"><i class="on">POWER</i><i>CAPS</i><i class="g">한글</i></div><div class="ports"><i>1</i><i>2</i></div><i class="vent"></i>
+      <b class="name" id="mName"></b><span class="sub" id="mSub"></span><i class="pwr"></i><i class="led2"></i></div>
+    <div class="cord"></div>
+    <div class="joy" title="조이스틱"><span class="boot"></span><i></i><em>TRIGGER A · B</em><b>DAEWOO</b></div>
+
+    <div class="rack" id="rack"><h3>내 롬팩 꽂이</h3><div class="shelf" id="shelf"></div></div>
+
+    <div class="item tape" data-k="tape"><svg viewBox="0 0 150 70" aria-hidden="true"><defs><linearGradient id="rcTop" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e9e6dd"/><stop offset="1" stop-color="#cfcbc0"/></linearGradient><linearGradient id="rcFr" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#bdb8ab"/><stop offset="1" stop-color="#8f8a7e"/></linearGradient><linearGradient id="rcWin" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3a2a1e"/><stop offset="1" stop-color="#140d08"/></linearGradient><linearGradient id="rcKey" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f2f0ea"/><stop offset="1" stop-color="#b9b5aa"/></linearGradient></defs><path d="M6 4q0 -3 3 -3h132q3 0 3 3v42h-138z" fill="url(#rcTop)" stroke="#8f8a7e" stroke-width=".8"/><path d="M6 46h138v18q0 4 -4 4h-130q-4 0 -4 -4z" fill="url(#rcFr)" stroke="#6f6a5f" stroke-width=".8"/><rect x="11" y="6" width="82" height="34" rx="3" fill="#8f8a7e"/><rect x="13" y="8" width="78" height="30" rx="2" fill="url(#rcWin)"/><rect x="20" y="11" width="64" height="24" rx="2" fill="#e9e1cf" opacity=".9"/><rect x="22" y="13" width="60" height="5" fill="#c0262c" opacity=".85"/><rect x="31" y="19" width="42" height="12" rx="6" fill="#1c1410"/><path d="M37 31h30" stroke="#3a2416" stroke-width="2"/><g class="reel"><circle cx="37" cy="25" r="5" fill="#f4f1ea"/><circle cx="37" cy="25" r="2.2" fill="#1c1410"/><path d="M37 20.4v2.2M37 27.4v2.2M32.4 25h2.2M39.4 25h2.2" stroke="#1c1410" stroke-width="1.2"/></g><g class="reel"><circle cx="67" cy="25" r="5" fill="#f4f1ea"/><circle cx="67" cy="25" r="2.2" fill="#1c1410"/><path d="M67 20.4v2.2M67 27.4v2.2M62.4 25h2.2M69.4 25h2.2" stroke="#1c1410" stroke-width="1.2"/></g><path d="M14 9h76" stroke="#fff" stroke-width="1.4" opacity=".18"/><path d="M15 36l20 -26" stroke="#fff" stroke-width="5" opacity=".06"/><rect x="101" y="8" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="11" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="14" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="17" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="20" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="23" width="38" height="1.4" rx=".7" fill="#6f6a5f"/><rect x="101" y="28" width="24" height="9" rx="1.5" fill="#1a1a1c"/><rect x="103" y="29.5" width="6" height="6" rx=".6" fill="#f4f1ea"/><text x="106" y="34.6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="5.2" fill="#222">0</text><rect x="110" y="29.5" width="6" height="6" rx=".6" fill="#f4f1ea"/><text x="113" y="34.6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="5.2" fill="#222">2</text><rect x="117" y="29.5" width="6" height="6" rx=".6" fill="#f4f1ea"/><text x="120" y="34.6" text-anchor="middle" font-family="Arial" font-weight="700" font-size="5.2" fill="#222">7</text><circle cx="132" cy="32.5" r="3" fill="#d8d4c9" stroke="#8f8a7e" stroke-width=".6"/><text x="101" y="44" font-family="Arial Black,Arial" font-weight="900" font-size="4.6" fill="#3a3a40" letter-spacing=".8">DAEWOO</text><text x="143" y="44" text-anchor="end" font-family="Arial" font-weight="700" font-size="3.4" fill="#5a564c">DATA RECORDER</text><g class="k-rec"><rect x="10" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="18.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#c0262c">● REC</text></g><g class="k-play"><rect x="29" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="37.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#222">▶</text></g><g class="k-rew"><rect x="48" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="56.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#222">◀◀</text></g><g class="k-ff"><rect x="67" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="75.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#222">▶▶</text></g><g class="k-stop"><rect x="86" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="94.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#222">■ ▲</text></g><g class="k-pause"><rect x="105" y="47" width="17" height="10" rx="1.2" fill="url(#rcKey)" stroke="#6f6a5f" stroke-width=".6"/><text x="113.5" y="54" text-anchor="middle" font-family="Arial" font-weight="700" font-size="4.4" fill="#222">❚❚</text></g><circle class="rled" cx="128" cy="52" r="1.8"/><text x="133" y="53.6" font-family="Arial" font-size="3.6" fill="#2a2a2e">TAPE</text><rect x="16" y="66" width="12" height="3" rx="1" fill="#2a2a2e"/><rect x="122" y="66" width="12" height="3" rx="1" fill="#2a2a2e"/></svg><span class="tag">데이터 레코더 — 카세트로 게임 읽기</span></div>
+    <div class="item manual" data-k="manual"><i class="mk"></i><span class="tag">본체 사용 설명서</span></div>
+    <div class="item mag" data-k="mag"><i class="mcov" id="magCov"></i><i class="mno" id="magNo"></i><span class="tag">컴퓨터 잡지 MSX 특집</span></div>
+    <div class="item fmpac" data-k="fmpac"><span class="tag">FM-PAC — FM 음원 카트리지</span></div>
+    <div class="item disk" data-k="disk"><span class="tag">3.5인치 디스크</span></div>
+    <div class="item ramp" data-k="ramp"><span class="tag">램팩 — 메모리 확장 카트리지</span></div>
+    <div class="item fdd" data-k="fdd"><span class="tag">외장 3.5인치 디스크 드라이브</span></div>
+    <div class="item mouse" data-k="mouse"><span class="tag">MSX 마우스</span></div>
+    <div class="item hapbox" data-k="hap"><span class="hp" id="hapPics"><i></i><i></i><i></i><i></i></span><span class="tag">합팩 — 한 팩에 게임 여러 개</span></div>
+    <div class="item flyer" data-k="edu"><span class="fh">대우전자 대리점</span><span class="ft">아이큐2000<br>교육 소프트</span><span class="fs">「이거 하나면<br>공장 하나 돌립니다」</span><span class="ff">목포 2호광장 · 1985</span><span class="tag">대리점 전단 — 교육 소프트웨어 여섯 라인</span></div>
+
+    <div class="note" id="note"><img class="box" id="nBox" alt="" referrerpolicy="no-referrer" style="display:none"><b id="nTitle">롬팩을 골라 보세요</b><span class="en" id="nEn"></span><div class="tags" id="nTags"></div><p id="nMemo">왼쪽 꽂이의 롬팩을 누르면 게임기에 꽂혀 TV 에 나옵니다.</p><div class="gom" id="nGom" style="display:none"></div><div class="src" id="nSrc"></div></div>
+    <div class="dim"></div>
+  </div>
+
+  <div class="yearBar" id="yearBar"><button id="prev" aria-label="이전 해">◀</button><div class="plate" id="plate"><b id="yTxt">1985년 우리 집</b><small id="yTheme"></small></div><button id="next" aria-label="다음 해">▶</button></div>
+
+  <!-- 인트로 -->
+  <div id="intro">
+    <a class="back" href="index.html">← 역전 전자 오락실로</a>
+    <div class="story">
+      <h1>내집 오락실</h1>
+      <h2>MY FIRST GAME MACHINE · MSX</h2>
+      <div class="lines" id="lines"></div>
+    </div>
+    <div class="gift" id="gift"><div class="shine"></div><div class="pop" id="pop"></div>
+      <div class="box"><div class="art"><b class="dw">DAEWOO</b><b class="ttl">IQ-2000</b><span class="ttl2">MSX2 PERSONAL COMPUTER · CPC-300</span>
+        <span class="ko">대우 아이큐 2000<br>512가지 칼라 · 한글 지원</span><img class="pcph" src="img/entry/con-msx.webp" alt="검은 대우 아이큐2000 사진" draggable="false"><span class="seal">512<br>칼라</span><b class="msxl">MSX2</b></div>
+        <div class="label"><b>IQ-2000</b><small>대우 아이큐2000 · MSX2</small></div><div class="label2">취급 주의 · 이쪽이 위 · TV 에 연결하세요</div></div>
+      <div class="lid"><span class="lt">IQ-2000<small>우리 집 첫 컴퓨터</small></span></div></div>
+    <div class="pick">
+      <div class="yp"><button id="iprev" aria-label="이전 해">◀</button><b id="iyear">1985</b><button id="inext" aria-label="다음 해">▶</button></div>
+      <button id="openBtn">선물 상자 열기</button>
+      <button id="tvBtn">TV 켜기 ▶</button>
+    </div>
+    <div class="note2">내 생애 첫 컴퓨터 대우 아이큐2000 — 오락실에 가지 않아도 되는 날 — 해마다 집에서 하던 MSX 게임이 TV 에 나옵니다 · 박물관 문에서 MSX1·2·2+·turbo R 역사</div>
+  </div>
+</div>
+
+<div class="hud">
+  <a class="out" href="index.html">← 오락실</a>
+  <button id="yearBtn">연도 ▾</button>
+  <button id="libBtn">전체 목록</button>
+  <button id="museumBtn">MSX 박물관</button>
+  <button id="basBtn">베이직 게임</button>
+  <button id="eduBtn">교육 소프트</button>
+  <button id="devBtn">개발실</button>
+  <button id="greenBtn" aria-pressed="false" title="학교 컴퓨터실 녹색 단색 모니터로 보기 (C)">그린 모니터</button>
+  <button id="muteBtn" aria-pressed="false">음소거</button>
+</div>
+<nav class="years" id="years"></nav>
+
+<div class="lib" id="lib" role="dialog" aria-label="전체 롬팩 목록">
+  <header><h2>전체 롬팩 목록 <small id="libCount"></small></h2><input id="libQ" type="search" placeholder="게임 이름 · 회사 · 한 줄 설명으로 찾기" aria-label="게임 찾기"><button id="libClose">닫기 ✕</button></header>
+  <div id="libList"></div>
+</div>
+
+<div class="lib bas" id="bas" role="dialog" aria-label="MSX BASIC 게임">
+  <header><h2>MSX BASIC 게임 <small>아이큐2000 에 한 줄씩 쳐 넣던 리스트처럼 — 다섯 편</small></h2><button id="basClose">닫기 ✕</button></header>
+  <div id="basList"></div>
+</div>
+
+<div class="lib bas edu" id="edu" role="dialog" aria-label="아이큐2000 교육 소프트웨어">
+  <header><h2>아이큐2000 교육 소프트웨어 <small>공장 하나 돌리는 컴퓨터 — 여섯 개의 생산 라인</small></h2><button id="eduClose">닫기 ✕</button></header>
+  <div id="eduList"></div>
+</div>
+
+<div id="museum" role="dialog" aria-label="MSX 박물관"><div class="mu">
+  <header><h2>MSX 박물관</h2><nav id="muNav"></nav><button id="muClose">방으로 ✕</button></header>
+  <div id="muBody"></div>
+</div></div>
+<div class="muTv" id="muTv"><div class="in"><button id="muTvX">닫기</button><div id="muTvBox"></div></div></div>
+<div class="toast" id="toast"></div>
+
+<script src="img_host.js"></script>
+<script src="msx.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="play_window.js"></script>
+<script src="msx_covers.js"></script>
+<script src="msx_tape.js"></script>
+<script src="cover_snap.js" data-years="MSX_YEARS" data-covers="MSX_COVERS" data-shape="obj"></script>
+<script src="msx_kr.js"></script>
+<script src="devroom.js"></script>
+<script src="msx_basic.js"></script>
+<script src="msx_edu.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+<script src="home_music.js"></script>
+<script>
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s);
+  const YEARS = window.MSX_YEARS || [];
+  // 연도 칸 이름: 0 = 연도를 모르는 롬팩 묶음, 2000 이후 = 홈브루
+  const ylab = Y => Y.year === 0 ? "미상" : Y.year >= 2000 ? "홈브루" : String(Y.year);
+  const PLAY = window.MSX_PLAY || "https://www.classicgame.com/game/MSX";
+  const stage = $("#stage");
+
+  /* ---- 해마다 우리 집 TV 밑의 기계 ---- */
+  const MACHINES = {
+    ml8000: {name: "MSX", sub: "일본 첫 MSX — 아직 우리 집엔 없음", body: "linear-gradient(#e8e4da,#b9b3a6)", ink: "#333", kb: true, light: true, badge: "MSX"},
+    iq1000: {name: "IQ-1000", sub: "대우 아이큐1000 · MSX1 컴퓨터", body: "linear-gradient(#3a3a3a,#161616)", ink: "#f2c14e", kb: true, logo: "DAEWOO", badge: "MSX"},
+    zemmix: {name: "ZEMMIX", sub: "대우 재믹스 CPC-50 · MSX1 게임기", body: "linear-gradient(#2c2c2c,#0e0e0e)", ink: "#f2c14e"},
+    zemmixv: {name: "ZEMMIX V", sub: "대우 재믹스 V · MSX1 게임기", body: "linear-gradient(#e9e6df,#b9b4a8)", ink: "#c0262c"},
+    superv: {name: "SUPER V", sub: "대우 재믹스 슈퍼 V · MSX2", body: "linear-gradient(#2e3440,#10141a)", ink: "#28e7ff"},
+    turbo: {name: "TURBO", sub: "대우 재믹스 터보 · MSX2(V9958)", body: "linear-gradient(#3a1a4a,#140818)", ink: "#ff7ad9"},
+    iq2000: {name: "IQ-2000", sub: "대우 아이큐2000 CPC-300 · MSX2 — 우리 집 첫 컴퓨터", body: "linear-gradient(#4a4b4f,#2e2f33 65%,#1e1f22)", ink: "#e6e6e6", kb: true, iq: true, logo: "DAEWOO", badge: "MSX2"},
+    neo: {name: "ZEMMIX NEO", sub: "FPGA 재믹스 네오 · 지금의 MSX", body: "linear-gradient(#f4f4f4,#c9c9c9)", ink: "#1e5fbf"},
+  };
+  const MEDIA = {rom: "ROM", mega: "MEGA ROM", scc: "SCC", disk: "DISK", tape: "TAPE"};
+  const GEN = {"1": "MSX1", "2": "MSX2", "2p": "MSX2+"};
+  // 물건: 놓이는 해 [처음, 끝]
+  const ITEMS = {tape: [1983, 1988], manual: [1986, 2100], mag: [1984, 1991], fmpac: [1988, 2100], disk: [1987, 2100], hap: [1986, 1990],
+                 ramp: [1986, 2100], fdd: [1987, 2100], mouse: [1988, 2100], edu: [1985, 2100]};
+  const ITEM_TXT = {
+    tape: "데이터 레코더 — 롬팩은 한 개에 수만 원이라, 카세트테이프판을 많이 샀다(한 개에 몇천 원). BLOAD\"CAS:\",R 을 치고 PLAY 를 누르면 「삐— 지지직」 몇 분 뒤 게임이 떴다. 소리가 조금만 틀어져도 처음부터 다시.",
+    manual: "아이큐2000 사용 설명서 — BASIC 명령이 가득. 안테나 단자에 연결해 TV 를 3번 채널에 맞추라고 쓰여 있었다.",
+    ramp: "램팩(메모리 확장 카트리지) — 슬롯에 꽂아 RAM 을 늘린다. MSX1 의 작은 RAM 을 채우거나, MSX2 에서는 메모리 매퍼 램팩으로 MSX-DOS2·큰 디스크 게임을 돌렸다.",
+    fdd: "외장 3.5인치 디스크 드라이브 — 아이큐2000(CPC-300)에는 드라이브가 없어 인터페이스 카트리지와 함께 따로 붙였다. 드라이브 내장은 X-II(CPC-400)부터.",
+    mouse: "MSX 마우스 — 조이스틱 단자에 꽂는다. 그림 그리기 프로그램과 일부 게임에서 썼다.",
+    mag: "컴퓨터 잡지 — 학원과 잡지가 다룬 기종 대부분이 애플 II 와 MSX 였다(한국어 위키백과). 뒤쪽엔 롬팩 가게 광고.",
+    fmpac: "FM-PAC — 파나소닉의 MSX-MUSIC 카트리지. 알레스테 같은 FM-PAC 대응 게임은 소리가 달라졌다.",
+    disk: "3.5인치 디스크 — MSX2 부터 디스크 드라이브 내장 기종이 많아 이스·사크 같은 게임은 디스크로 나왔다.",
+    hap: "합팩 — 여러 게임을 한 팩에 넣은 비정규 롬팩. MSX 합팩은 재미나·프로소프트처럼 국내 회사 로고를 달고 나왔다(꿀딴지곰).",
+  };
+
+  // 우리 집 기계: 1986년에 대우 아이큐2000(MSX2)이 들어온 뒤로는 늘 그 기계. 그 전 해는 친구네서 보던 그해 기계.
+  const MY_YEAR = 1986;
+  function mine(Y){
+    if (Y.year >= MY_YEAR) return Y.year >= 2000 ? {...MACHINES.iq2000, sub: "지금도 켜 보는 우리 집 아이큐2000 · 플래시 카트리지"} : MACHINES.iq2000;
+    const M = MACHINES[Y.machine] || MACHINES.zemmix;
+    return {...M, sub: "(우리 집엔 아직) 친구네 " + M.sub.replace(/ — .*/, "")};
+  }
+  const COV = window.MSX_COVERS || {};
+  /* 카세트테이프 — 롬팩이 비싸 테이프(데이터 레코더)로 많이 했다. tools/find_msx_tape.py 가 찾은 테이프판이 있는 1988년까지의
+     게임은 테이프로 꽂는다(롬팩 대신 데이터 레코더가 「삐— 지지직」 읽는다). 그림은 테이프판 표지가 있으면 그것. */
+  const TAPE = window.MSX_TAPE || {};
+  for (const Y of YEARS) for (const g of Y.games){
+    const t = TAPE[g.en]; if (!t || Y.year > 1988 || g.media === "disk") continue;
+    g.rom = g.media; g.media = "tape"; g.tape = t;
+    if (t.media || t.front) COV[g.en] = {...(COV[g.en] || {}), media: t.media || t.front, front: t.front || t.media, tape: true};
+  }
+  // 벽시계 — 지금 시각
+  function tick(){ const d = new Date(), h = d.getHours() % 12, m = d.getMinutes(), sec = d.getSeconds();
+    const set = (id, deg) => { const e = document.getElementById(id); if (e) e.style.transform = `rotate(${deg}deg)`; };
+    set("ckH", h * 30 + m / 2); set("ckM", m * 6 + sec / 10); set("ckS", sec * 6); }
+  tick(); setInterval(tick, 1000);
+
+  /* ---- MSX 키보드(아이큐 시리즈) — 글쇠 하나하나 ---- */
+  const HAN = {Q:"ㅂ",W:"ㅈ",E:"ㄷ",R:"ㄱ",T:"ㅅ",Y:"ㅛ",U:"ㅕ",I:"ㅑ",O:"ㅐ",P:"ㅔ",A:"ㅁ",S:"ㄴ",D:"ㅇ",F:"ㄹ",G:"ㅎ",H:"ㅗ",J:"ㅓ",K:"ㅏ",L:"ㅣ",Z:"ㅋ",X:"ㅌ",C:"ㅊ",V:"ㅍ",B:"ㅠ",N:"ㅜ",M:"ㅡ"};
+  const KROWS = [
+    ["F1","F2","F3","F4","F5","|","STOP","SEL","HOME","INS","DEL"],
+    ["ESC","1","2","3","4","5","6","7","8","9","0","-","^","\\","BS"],
+    ["TAB*1.4","Q","W","E","R","T","Y","U","I","O","P","@","[","RET*1.4"],
+    ["CTRL*1.7","A","S","D","F","G","H","J","K","L",";",":","]","RET*1.1"],
+    ["SHIFT*2.2","Z","X","C","V","B","N","M",",",".","/","_","SHIFT*1.6"],
+    ["CAPS*1.4","GRPH*1.4","SPACE*8","한글*1.4","CODE*1.4"],
+  ];
+  function buildKbd(el){
+    const main = KROWS.map((r, ri) => `<div class="row${ri ? "" : " f"}">` + r.map(t => {
+      if (t === "|") return `<span style="flex:.6"></span>`;
+      let [n, w] = t.split("*"); w = w || (ri ? 1 : (n[0] === "F" ? 1.6 : 1));
+      const cls = ri === 0 ? "k fn" : (n.length > 1 && n !== "\\" ? "k md" : "k") + (n === "SPACE" ? " sp" : "");
+      const lab = n === "SPACE" ? "" : n === "\\" ? "￦" : n;
+      return `<span class="${cls}" data-k="${n}" style="flex-grow:${w}">${lab}${HAN[n] ? `<s>${HAN[n]}</s>` : ""}</span>`;
+    }).join("") + `</div>`).join("");
+    const pad = ["7","8","9","/","4","5","6","*","1","2","3","-","0",",",".","+"].map(n => `<span class="k np">${n}</span>`).join("");
+    el.innerHTML = `<div class="main">${main}</div><div class="side"><div class="np4">${pad}</div><div class="bl"><span class="k bk lf">◀</span><span class="k bk up">▲</span><span class="k bk dn">▼</span><span class="k bk rt">▶</span></div></div><div class="cur"><span class="k md up">▲</span><span class="k md lf">◀</span><span class="k md dn">▼</span><span class="k md rt">▶</span></div>`;
+  }
+  document.querySelectorAll(".kbd").forEach(buildKbd);
+  // 인트로: 상자 그림과 상자에서 나오는 기계는 방의 기계를 그대로 본뜬다
+  function cloneMachine(host){
+    const m = $("#machine").cloneNode(true); m.removeAttribute("id"); m.querySelectorAll("[id]").forEach(e => e.removeAttribute("id"));
+    m.className = "machine kb iq"; m.querySelector(".cart")?.remove();
+    const b = m.querySelector(".body"); b.style.background = MACHINES.iq2000.body;
+    m.querySelector(".name").textContent = "IQ-2000"; m.querySelector(".name").style.color = MACHINES.iq2000.ink;
+    m.querySelector(".logo").textContent = "DAEWOO"; m.querySelector(".badge").textContent = "MSX2"; m.querySelector(".sub").textContent = "";
+    host.appendChild(m);
+  }
+  cloneMachine($("#pop"));   // 상자 앞면은 실물 사진(img/entry/con-msx.webp — 검은 아이큐2000)
+  // 방의 키보드: 키를 누르면 그 글쇠도 눌린다
+  const KEYMAP = {ArrowUp:".up",ArrowDown:".dn",ArrowLeft:".lf",ArrowRight:".rt"," ":'[data-k="SPACE"]',Escape:'[data-k="ESC"]',Enter:'[data-k="RET"]',Shift:'[data-k="SHIFT"]',Control:'[data-k="CTRL"]',Tab:'[data-k="TAB"]',Backspace:'[data-k="BS"]',CapsLock:'[data-k="CAPS"]',HangulMode:'[data-k="한글"]'};
+  function keySel(e){ if (KEYMAP[e.key]) return KEYMAP[e.key]; const c = e.key.length === 1 ? e.key.toUpperCase() : (/^F[1-5]$/.test(e.key) ? e.key : ""); return c ? `[data-k="${CSS.escape(c)}"]` : ""; }
+  addEventListener("keydown", e => { const s = keySel(e); if (s) $("#machine").querySelectorAll(".kbd " + s).forEach(k => k.classList.add("press")); });
+  addEventListener("keyup", e => { const s = keySel(e); if (s) $("#machine").querySelectorAll(".kbd " + s).forEach(k => k.classList.remove("press")); });
+  addEventListener("blur", () => document.querySelectorAll(".kbd .press").forEach(k => k.classList.remove("press")));
+  let yi = 0, gi = -1, player = null, apiReady = false, muted = false, entered = false;
+  // 앰프(home_music.js)에서 노래가 나오는 동안 TV 게임 소리를 조금 줄인다(끄지는 않음 — 노래와 게임 소리가 같이 나온다)
+  const TV_VOL = 80, TV_VOL_DUCK = 50;
+  let ducked = false;
+  window.msxTv = {duck(on){ ducked = on; if (player && player.setVolume) player.setVolume(on ? TV_VOL_DUCK : TV_VOL); }, get muted(){ return muted; }, get entered(){ return entered; }};
+  const seen = new Set(JSON.parse(safeGet("home.seen") || "[]"));
+  function safeGet(k){ try { return localStorage.getItem(k); } catch(e){ return null; } }
+  function safeSet(k, v){ try { localStorage.setItem(k, v); } catch(e){} }
+  function toast(t){ const el = $("#toast"); el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 2200); }
+
+  /* ---- 무대 맞추기 ---- */
+  function fit(){
+    const K = Math.min(innerWidth / 1600, innerHeight / 900);
+    stage.style.transform = `translate(-50%,-50%) scale(${K})`;
+  }
+  addEventListener("resize", fit); fit();
+
+  /* ---- 연도 ---- */
+  function go(i, quiet){
+    if (!YEARS.length) return;
+    yi = (i + YEARS.length) % YEARS.length;
+    const Y = YEARS[yi], M = mine(Y);
+    $("#yTxt").textContent = Y.year === 0 ? "연도를 모르는 롬팩" : Y.year >= 2000 ? `${Y.year}년 ~ 지금, 우리 집` : `${Y.year}년 우리 집`;
+    $("#yTheme").textContent = Y.theme;
+    $("#calY").textContent = ylab(Y); $("#calT").textContent = Y.theme.split("—")[0].trim();
+    $("#iyear").textContent = ylab(Y);
+    $("#mBody").style.background = M.body; $("#mName").textContent = M.name; $("#mName").style.color = M.ink; $("#mSub").textContent = M.sub; $("#mSub").style.color = M.ink;
+    $("#machine").classList.toggle("kb", !!M.kb);
+    $("#machine").classList.toggle("light", !!M.light);
+    $("#machine").classList.toggle("iq", !!M.iq);
+    // 아이큐2000 이 온 뒤로는 거실 TV 대신 짝으로 온 대우 컬러 모니터(RGB)
+    const MON = Y.year >= MY_YEAR; $("#tv").classList.toggle("mon", MON); $("#tv").parentElement.classList.toggle("hasMon", MON);
+    $("#mLogo").textContent = M.logo || ""; $("#mBadge").textContent = M.badge || ""; $("#mBadge").style.color = M.ink;
+    for (const el of document.querySelectorAll(".item")){ const r = ITEMS[el.dataset.k]; if (!r) continue; el.classList.toggle("off", !(Y.year >= r[0] && Y.year <= r[1])); }
+    const art = Y.games.map(g => COV[g.en] && (COV[g.en].front || COV[g.en].media)).filter(Boolean);
+    $("#magCov").style.backgroundImage = art[1] || art[0] ? `url("${art[1] || art[0]}")` : "";
+    $("#magNo").textContent = Y.year > 0 && Y.year < 2000 ?`${Y.year}.${String(1 + (Y.year % 12)).padStart(2, "0")}` : "";
+    const kr = ((window.MSX_KR || {}).roms || []).filter(r => r.pub === "Zemina" || r.pub === "Prosoft");
+    $("#hapPics").querySelectorAll("i").forEach((e, j) => { const r = kr[(Y.year * 4 + j) % (kr.length || 1)]; e.style.backgroundImage = r ? `url("${r.img}")` : ""; });
+    const rack = $("#shelf"); rack.innerHTML = ""; rack.scrollTop = 0;
+    Y.games.forEach((g, k) => {
+      const b = document.createElement("button");
+      const cv = COV[g.en], art = cv && (cv.media || cv.front);
+      b.className = "rom m-" + g.media + (art ? " scan" : "") + (seen.has(g.en) ? " seen" : "") + (g.pick ? " pick" : "");
+      b.innerHTML = (art ? `<img src="${art}" alt="" loading="lazy" referrerpolicy="no-referrer">` : "") + `<span class="t">${g.ko}</span><span class="b">${MEDIA[g.media] || ""}</span>`;
+      b.title = `${g.ko} — ${g.maker}` + (g.pick ? " · ★ 내 마일스톤" : "");
+      b.onclick = () => pick(k);
+      rack.appendChild(b);
+    });
+    renderYears();
+    dispatchEvent(new CustomEvent("msx:year", {detail: Y.year}));
+    if (location.hash !== "#" + Y.year) history.replaceState(null, "", "#" + Y.year);
+    pick(0, quiet);
+  }
+
+  function pick(k, quiet){
+    const Y = YEARS[yi], g = Y.games[k]; if (!g) return;
+    gi = k;
+    document.querySelectorAll(".rom").forEach((e, j) => e.classList.toggle("cur", j === k));
+    $("#nTitle").textContent = g.ko; $("#nEn").textContent = `${g.en} · ${g.maker} · ${Y.year >= 2000 ? "홈브루" : Y.year + "년"}`;
+    $("#nTags").innerHTML = (g.pick ? `<span class="gold">★ 내 마일스톤</span>` : "") + [GEN[g.gen], MEDIA[g.media], g.cg ? "바로 실행" : ""].filter(Boolean).map(t => `<span>${t}</span>`).join("");
+    $("#nMemo").textContent = g.memo + (g.tape ? ` — 카세트테이프판으로 했다(${g.tape.release.replace(/ \(Tape\)$/, "")}).` : "");
+    const P = g.pick, gom = $("#nGom"), st = P && P.star ? P.star.split("·") : null;
+    gom.style.display = P && P.say ? "" : "none";
+    gom.innerHTML = P && P.say ? P.say.replace(/[&<>]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;"}[c]))
+      + `<span class="st">${st ? `게임성 ★${st[0]} · 그래픽 ★${st[1]} · 사운드 ★${st[2]} · ` : ""}<a href="${P.src}" target="_blank" rel="noopener">꿀딴지곰 명작선 ${P.part}부</a></span>` : "";
+    $("#note").classList.toggle("hasGom", !!(P && P.say));
+    $("#nSrc").textContent = (g.video ? `영상: ${g.video.title} — ${g.video.channel}` : "") + (COV[g.en] ? ((window.ROOM_SNAP_CREDIT && ROOM_SNAP_CREDIT(g.en)) || (/thegamesdb/.test((COV[g.en] || {}).front || "") ? ` · 상자 그림: TheGamesDB` : g.tape ? ` · 테이프 스캔: Generation MSX` : ` · 롬팩·상자 스캔: Generation MSX`)) : "");
+    const run = $("#runBtn");
+    run.href = g.cg ? `${PLAY}#${g.cg}` : PLAY;
+    run.classList.toggle("off", !g.cg);
+    const cvr = COV[g.en] && (COV[g.en].front || COV[g.en].media);
+    run.innerHTML = `<span class="cv">${cvr ? `<img src="${cvr}" alt="" referrerpolicy="no-referrer">` : ""}<i class="badge">${g.cg ? "▶ PLAY" : "LIST"}</i></span>`
+      + `<span class="tx"><small>MSX 게임 실행하기</small><b>${g.ko}</b><em>${g.cg ? "classicgame 에서 바로 시작" : "바로 실행판 없음 · 목록 열기"}</em></span>`;
+    run.title = g.cg ? `classicgame.com 에서 「${g.en}」 바로 실행 (새 탭)` : "classicgame.com 에 이 게임이 없어 MSX 게임 목록을 엽니다";
+    $("#ytBtn").href = g.video ? `https://www.youtube.com/watch?v=${g.video.id}` : "#";
+    $("#ytBtn").classList.toggle("off", !g.video);
+    const ytArt = COV[g.en] && (COV[g.en].front || COV[g.en].media);  // 영상이 없으면 롬팩·상자 그림으로 대신한다
+    $("#ytBtn").innerHTML = `<span class="cv">${g.video ? `<img src="https://i.ytimg.com/vi/${g.video.id}/mqdefault.jpg" alt="">` : ytArt ? `<img src="${ytArt}" alt="" referrerpolicy="no-referrer">` : ""}<i class="yplay"></i>${g.video && g.video.len ? `<i class="len">${g.video.len}</i>` : ""}</span>`
+      + `<span class="tx"><small>유튜브에서 보기</small><b>${g.video ? g.video.title : "영상 없음"}</b><em>${g.video ? g.video.channel : ""}</em></span>`;
+    const cart = $("#cart"), lbl = $("#cartLbl");
+    cart.classList.remove("in"); cart.className = "cart m-" + g.media; lbl.textContent = g.ko;
+    const cv = COV[g.en];
+    cart.querySelectorAll("img").forEach(e => e.remove());
+    if (cv && cv.media){ const im = new Image(); im.referrerPolicy = "no-referrer"; im.alt = ""; im.src = cv.media; cart.appendChild(im); }
+    const bx = $("#nBox");
+    if (cv && (cv.front || cv.media)){ bx.src = cv.front || cv.media; bx.style.display = ""; } else bx.style.display = "none";
+    setTimeout(() => cart.classList.add("in"), 60);
+    tapeLoad(g, quiet);
+    if (!quiet) { seen.add(g.en); safeSet("home.seen", JSON.stringify([...seen])); document.querySelectorAll(".rom")[k].classList.add("seen"); if (!g.tape) clunk(); }
+    playVideo(g);
+  }
+
+  /* ---- 데이터 레코더: 테이프 게임을 고르면 레코더가 돌고, 화면에 LOAD 글자와 「삐— 지지직」 ---- */
+  let tapeT = null;
+  function tapeLoad(g, quiet){
+    const rec = document.querySelector(".item.tape"), scr = $("#tv .scr");
+    let pre = $("#tapeScr"); if (!pre){ pre = document.createElement("pre"); pre.id = "tapeScr"; scr.appendChild(pre); }
+    clearInterval(tapeT); rec && rec.classList.remove("play"); pre.classList.remove("show");
+    if (!g.tape) return;
+    if (rec){ rec.classList.remove("off"); rec.classList.add("play"); }
+    // MSX1 SCREEN 0: 켜면 나오는 세 줄 + Ok, BLOAD 를 치면 테이프 머리를 찾아 「Found:이름」(카세트 파일 이름은 6자), 맨 아래 기능키 줄
+    const name = g.en.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 6);
+    const boot = "MSX BASIC version 1.0\nCopyright 1983 by Microsoft\n28815 Bytes free\nOk\n", cmd = 'bload"cas:",r', found = `\nFound:${name}`;
+    pre.innerHTML = '<div class="msx0"><span class="t"></span><span class="cur"></span><span class="fk">color  auto  goto  list  run</span></div>';
+    const box = pre.querySelector(".msx0"), tx = box.querySelector(".t"), cur = box.querySelector(".cur");
+    const fit = () => { const w = scr.clientWidth, h = scr.clientHeight; if (w && h) box.style.setProperty("--k", (Math.min(w / 256, h / 192) * .9).toFixed(3)); };   // 둥근 브라운관 모서리에 글자가 잘리지 않게 조금 작게
+    fit(); pre.classList.add("show"); tx.textContent = boot;
+    let i = 0, step = 0;
+    tapeT = setInterval(() => {
+      step++;
+      if (step < 8) return;                                         // Ok 다음 잠깐 커서만 깜빡
+      if (i < cmd.length){ tx.textContent = boot + cmd.slice(0, ++i); return; }   // 한 글자씩 친다
+      if (i === cmd.length){ i++; tx.textContent = boot + cmd + "\n"; cur.style.display = "none"; return; }   // 엔터 — 테이프 찾는 동안 커서 없음
+      if (step < cmd.length + 40) return;
+      tx.textContent = boot + cmd + found; clearInterval(tapeT);
+      setTimeout(() => { pre.classList.remove("show"); rec && rec.classList.remove("play"); }, 1800);
+    }, 60);
+    if (!quiet) screech();
+  }
+  function screech(){   // 테이프 읽는 소리: 1200·2400Hz 를 빠르게 오가는 「삐— 지지직」
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)(); if (muted) return;
+      const t0 = ac.currentTime, o = ac.createOscillator(), gn = ac.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(1200, t0);
+      for (let k = 0; k < 160; k++) o.frequency.setValueAtTime(k < 30 ? 2400 : (Math.random() < .5 ? 1200 : 2400), t0 + .02 * k);
+      gn.gain.setValueAtTime(.025, t0); gn.gain.setValueAtTime(.025, t0 + 3.1); gn.gain.linearRampToValueAtTime(0, t0 + 3.3);
+      o.connect(gn).connect(ac.destination); o.start(t0); o.stop(t0 + 3.4);
+    } catch(e){}
+  }
+
+  function renderYears(){
+    const n = $("#years"); n.innerHTML = "";
+    YEARS.forEach((Y, i) => { const b = document.createElement("button"); b.textContent = ylab(Y); b.className = i === yi ? "cur" : ""; b.onclick = () => { showYears(false); onlyPanel(null); go(i); }; n.appendChild(b); });
+  }
+  function showYears(on){ $("#years").classList.toggle("show", on); }
+
+  /* ---- 전체 롬팩 목록: 연도와 상관없이 모든 게임을 찾아 고른다 ---- */
+  /* 위 단추로 여는 창 셋(전체 목록·베이직 게임·교육 소프트)은 같은 자리에 겹치므로 하나만 — 예전엔 교육 소프트를 연 채 베이직 게임·전체 목록을 누르면
+     새 창이 교육 소프트 뒤에 깔려 「안 눌린다」 */
+  function onlyPanel(id){ for (const k of ["lib", "bas", "edu"]) if (k !== id) $("#" + k).classList.remove("show"); if (id) showYears(false); }
+  function showLib(on){ if (on) onlyPanel("lib"); $("#lib").classList.toggle("show", on); if (on){ renderLib($("#libQ").value); $("#libQ").focus(); } }
+  function renderLib(q){
+    q = (q || "").trim().toLowerCase();
+    let html = "", n = 0;
+    YEARS.forEach((Y, i) => {
+      const rows = Y.games.map((g, k) => ({g, k})).filter(({g}) => !q || [g.ko, g.en, g.maker, g.memo].some(s => (s || "").toLowerCase().includes(q)));
+      if (!rows.length) return;
+      n += rows.length;
+      html += `<section><h4>${Y.year === 0 ? "연도 미상" : Y.year >= 2000 ? "홈브루" : Y.year + "년"}<small>${Y.theme}</small></h4><div class="grp">`
+        + rows.map(({g, k}) => `<button class="gi" data-y="${i}" data-k="${k}"><b>${g.pick ? "★ " : ""}${g.ko}</b><span>${g.en} · ${g.maker}</span><i>${MEDIA[g.media] || ""}${g.video ? "" : " · 영상 없음"}${seen.has(g.en) ? " · 본 게임 ✓" : ""}</i></button>`).join("")
+        + `</div></section>`;
+    });
+    $("#libList").innerHTML = html || `<p class="empty">찾는 게임이 없습니다</p>`;
+    $("#libCount").textContent = `${n}편`;
+  }
+  $("#libList").addEventListener("click", e => {
+    const b = e.target.closest("button[data-y]"); if (!b) return;
+    showLib(false); showYears(false); go(+b.dataset.y, true); pick(+b.dataset.k);
+  });
+
+  /* ---- TV(유튜브) ---- */
+  function playVideo(g){
+    const tv = $("#tv"); tv.classList.remove("on");
+    const osd = $("#osd"); osd.textContent = ($("#tv").classList.contains("mon") ? "RGB  " : "CH 3  ") + (g.video ? "" : "NO SIGNAL"); osd.classList.add("show"); setTimeout(() => osd.classList.remove("show"), 1800);
+    if (!g.video || !apiReady || !entered) return;
+    if (!player){
+      player = new YT.Player("yt", {videoId: g.video.id, playerVars: {autoplay: 1, controls: 0, rel: 0, playsinline: 1, modestbranding: 1, start: 30, mute: muted ? 1 : 0},
+        events: {onReady: e => { e.target.setVolume(ducked ? TV_VOL_DUCK : TV_VOL); if (muted) e.target.mute();
+                                 if (e.target.want && e.target.want !== g.video.id) e.target.loadVideoById({videoId: e.target.want, startSeconds: 30}); else e.target.playVideo(); },
+                 onStateChange: e => { if (e.data === YT.PlayerState.PLAYING) tv.classList.add("on"); else if (e.data === YT.PlayerState.ENDED){ e.target.seekTo(30); e.target.playVideo(); } },
+                 onError: e => videoFailed(g, e.data)}});
+    } else {
+      // 플레이어가 아직 준비 전(들어가자마자 게임을 바꿈)이면 loadVideoById 가 없다 — 바꿀 영상을 적어 두면 onReady 가 튼다
+      if (player.loadVideoById) player.loadVideoById({videoId: g.video.id, startSeconds: 30}); else player.want = g.video.id;
+    }
+  }
+  // 유튜브가 재생을 거부한 영상(퍼가기 금지·삭제·지역 제한 등): 빈 화면 대신 안내를 띄운다
+  function videoFailed(g, code){
+    $("#tv").classList.remove("on");
+    const osd = $("#osd"); osd.textContent = "CH 3  NO SIGNAL"; osd.classList.add("show"); setTimeout(() => osd.classList.remove("show"), 3000);
+    $("#nSrc").textContent = `이 영상은 재생되지 않습니다 (유튜브 오류 ${code}). 「유튜브에서 보기」로 열어 보거나 다른 게임을 고르세요.`;
+  }
+  function setMute(on){
+    muted = on; $("#muteBtn").setAttribute("aria-pressed", on); $("#muteBtn").textContent = on ? "소리 켜기" : "음소거";
+    if (player && player.mute) on ? player.mute() : player.unMute();
+    dispatchEvent(new CustomEvent("msx:mute", {detail: on}));
+  }
+
+  /* ---- 효과음 ---- */
+  let ac = null;
+  function clunk(){
+    try {
+      ac = ac || new (window.AudioContext || window.webkitAudioContext)();
+      const t = ac.currentTime, o = ac.createOscillator(), gn = ac.createGain();
+      o.type = "square"; o.frequency.setValueAtTime(180, t); o.frequency.exponentialRampToValueAtTime(60, t + .08);
+      gn.gain.setValueAtTime(muted ? 0 : .15, t); gn.gain.exponentialRampToValueAtTime(.001, t + .12);
+      o.connect(gn).connect(ac.destination); o.start(t); o.stop(t + .13);
+    } catch(e){}
+  }
+
+  /* ---- 인트로 ---- */
+  const STORY = [
+    "그해 겨울, 아버지가 퇴근길에 커다란 상자를 들고 오셨다.",
+    "상자에는 DAEWOO IQ-2000 — 「512가지 칼라」 MSX2 퍼스널 컴퓨터.",
+    "공부하라고 사 주신 컴퓨터였지만, 슬롯에 롬팩을 꽂으면 우리 집 TV 3번 채널이 오락실이 됐다.",
+  ];
+  function story(){
+    const box = $("#lines"); box.innerHTML = "";
+    STORY.forEach((s, i) => { const p = document.createElement("p"); p.textContent = s; box.appendChild(p); setTimeout(() => p.classList.add("show"), 400 + i * 1500); });
+  }
+  function openGift(){
+    $("#gift").classList.add("open"); clunk();
+    $("#openBtn").style.display = "none"; $("#tvBtn").style.display = "block";
+  }
+  function enter(){
+    if (entered) return;
+    entered = true; document.body.classList.add("in"); clunk();
+    dispatchEvent(new Event("msx:enter"));
+    setTimeout(() => { $("#intro").style.display = "none"; }, 1500);
+    const g = YEARS[yi] && YEARS[yi].games[gi]; if (g) playVideo(g);
+  }
+  $("#gift").onclick = () => $("#gift").classList.contains("open") ? enter() : openGift();
+  $("#openBtn").onclick = openGift;
+  $("#tvBtn").onclick = enter;
+  $("#iprev").onclick = () => go(yi - 1, true);
+  $("#inext").onclick = () => go(yi + 1, true);
+
+  /* ---- 방 단추 ---- */
+  $("#prev").onclick = () => go(yi - 1);
+  $("#next").onclick = () => go(yi + 1);
+  $("#plate").onclick = $("#cal").onclick = $("#yearBtn").onclick = e => { e.stopPropagation(); showYears(!$("#years").classList.contains("show")); };
+  $("#libBtn").onclick = e => { e.stopPropagation(); showLib(true); };
+  $("#libClose").onclick = () => showLib(false);
+  $("#libQ").addEventListener("input", () => renderLib($("#libQ").value));
+  addEventListener("keydown", e => { if (e.key === "Escape" && $("#lib").classList.contains("show")) showLib(false); });
+  document.addEventListener("click", e => { if (!e.target.closest("#years,#yearBtn,#plate,#cal")) showYears(false); });
+  $("#knob").onclick = () => pick((gi + 1) % YEARS[yi].games.length);
+  $("#muteBtn").onclick = () => setMute(!muted);
+  /* 「MSX 게임 실행하기」: 일렉트론판은 앱 안 게임 창(main.js 가 msxGameOpen 을 부름), 브라우저는 새 탭.
+     게임하는 동안 TV 를 멈추고, 돌아오면 다시 튼다. */
+  let gaming = false;
+  window.msxGameOpen = on => {
+    gaming = on;
+    if (!player || !player.pauseVideo) return;
+    if (on) player.pauseVideo(); else if (entered && !$("#museum").classList.contains("show")) player.playVideo();
+    if (on) toast("게임 창이 열렸어요 — 닫으면 우리 집으로 돌아옵니다");
+  };
+  $("#runBtn").addEventListener("click", () => { clunk(); if (!navigator.userAgent.includes("Electron")) window.msxGameOpen(true); });
+  addEventListener("focus", () => { if (gaming && !navigator.userAgent.includes("Electron")) window.msxGameOpen(false); });
+  for (const el of document.querySelectorAll(".item")) el.onclick = () => toast(ITEM_TXT[el.dataset.k]);
+  document.addEventListener("keydown", e => {
+    if (e.target.closest("input,textarea") || e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === "Escape"){ showMuseum(false); showYears(false); closeMuTv(); return; }
+    if (!entered){ if (e.key === "Enter") ($("#gift").classList.contains("open") ? enter() : openGift()); return; }
+    if ($("#museum").classList.contains("show")) return;
+    if (e.key === "ArrowLeft") go(yi - 1);
+    else if (e.key === "ArrowRight") go(yi + 1);
+    else if (e.key === "ArrowDown") pick((gi + 1) % YEARS[yi].games.length);
+    else if (e.key === "ArrowUp") pick((gi - 1 + YEARS[yi].games.length) % YEARS[yi].games.length);
+    else if (e.key === "g" || e.key === "G") $("#runBtn").click();
+    else if (e.key === "m" || e.key === "M") setMute(!muted);
+    else if (e.key === "b" || e.key === "B") showMuseum(true);
+    else if (e.key === "d" || e.key === "D") openDev();
+    else if (e.key === "c" || e.key === "C") setGreen(!$("#tv").classList.contains("green"));
+  });
+  /* 그린 모니터: 컬러 ↔ 녹색 단색. 이 브라우저에 기억한다(처음엔 컬러) */
+  function setGreen(on){
+    $("#tv").classList.toggle("green", on);
+    for (const b of [$("#greenBtn"), $("#greenKnob")]) if (b) b.setAttribute("aria-pressed", on);
+    $("#greenKnob").setAttribute("aria-label", on ? "컬러 화면으로" : "그린 모니터 켜기");
+    $("#greenLbl").textContent = on ? "GREEN" : "COLOR";
+    $(".tv .panel .brand").textContent = on ? "MONO" : "COLOR";
+    safeSet("msx.greenMon", on ? "1" : "0");
+    const osd = $("#osd"); if (osd && entered){ osd.textContent = on ? "MONO GREEN" : ($("#tv").classList.contains("mon") ? "RGB" : "CH 3"); osd.classList.add("show"); clearTimeout(setGreen.t); setGreen.t = setTimeout(() => osd.classList.remove("show"), 1500); }
+  }
+  $("#greenBtn").onclick = () => setGreen(!$("#tv").classList.contains("green"));
+  $("#greenKnob").onclick = e => { e.stopPropagation(); setGreen(!$("#tv").classList.contains("green")); };
+  if (safeGet("msx.greenMon") === "1") setGreen(true);
+
+  /* ================= 박물관 ================= */
+  const IMG = "img/msx/";
+  const CC = (who, lic, file) => `사진: ${who}, ${lic}, <a href="https://commons.wikimedia.org/wiki/File:${file}" target="_blank" rel="noopener">Commons</a>`;
+  const GENS = [
+    {y: 1983, go: 1983, t: "MSX1", s: "1983 · 마이크로소프트·아스키 「하나의 규격」", img: "msx1-sony-hb10p.jpg", cr: CC("Doppelgangland·Ubcule", "퍼블릭 도메인", "Sony_HitBit_HB-10P_(White_Background).jpg"),
+     p: "니시 가즈히코(아스키)가 「VHS 처럼 회사가 달라도 같은 소프트가 도는 컴퓨터」를 내세워 만든 규격. 어느 회사 MSX 든 롬팩을 꽂으면 돌았다.",
+     li: ["CPU Z80A 3.58MHz", "VDP TMS9918 계열 · VRAM 16KB", "256×192 16색 · 스프라이트 32개(가로줄당 4개)", "소리 PSG(AY-3-8910) 3화음", "하드웨어 스크롤 없음 → 8점씩 뚝뚝 끊기는 스크롤"]},
+    {y: 1985, go: 1986, t: "MSX2", s: "1985 · 야마하 V9938 · 512색", img: "msx2-panasonic-fs-a1.jpg", cr: CC("Solomon203", "CC BY-SA 4.0", "Panasonic_FS-A1_20180519a.jpg"),
+     p: "VRAM 128KB 와 512색 팔레트. 줄마다 색이 다른 스프라이트, 세로 하드웨어 스크롤, VDP 명령(복사·선·채우기). 메탈기어·뱀파이어 킬러·알레스테가 MSX2 전용.",
+     li: ["VDP V9938 · VRAM 64~128KB", "256×212 16색(512색 중) · 512×212 · 256색 모드", "스프라이트 줄마다 다른 색, 가로줄당 8개", "세로 스크롤 레지스터 R#23", "한국: 대우 IQ-2000·X-II·재믹스 슈퍼 V"]},
+    {y: 1988, go: 1988, t: "MSX2+", s: "1988 · V9958 · 일본 전용", img: "msx2plus-panasonic-fs-a1wsx.jpg", cr: CC("Florian Schäffer", "CC BY-SA 4.0", "Fs-a1wsx_msx2%2B.jpg"),
+     p: "가로 하드웨어 스크롤과 사진 같은 YJK 색(최대 19,268색). 1986년 마이크로소프트와 아스키가 갈라선 뒤라 사실상 일본에서만 나왔다. 소니·산요·파나소닉만 만들었다.",
+     li: ["VDP V9958 · VRAM 128KB", "가로 스크롤 R#26·R#27", "YJK 자연색 19,268색", "MSX-MUSIC(FM) 본체 내장 기종 많음", "한국: 재믹스 터보(1991)가 V9958 을 쓴 MSX2·2+ 중간 사양"]},
+    {y: 1990, go: 1990, t: "MSX turbo R", s: "1990 · R800 · 마지막 MSX", img: "turbor-panasonic-fs-a1st.jpg", cr: CC("Tilemahos Efthimiadis", "CC BY-SA 2.0", "MSX_Turbo_R_(1990).jpg"),
+     p: "원래 「MSX3」가 VDP 개발이 늦어 시기를 놓쳤고, 대신 아스키의 16비트 R800 CPU 를 넣은 turbo R 이 나왔다. 파나소닉만 만들었고 FS-A1GT(1991, 99,800엔)를 끝으로 1993년 생산이 끝났다.",
+     li: ["CPU R800 7.16MHz + Z80 호환", "RAM 256KB(A1ST)·512KB(A1GT)", "PSG + FM(YM2413) + 8비트 PCM", "A1GT 는 MIDI 내장", "일본 전용"]},
+  ];
+  const KRD = window.MSX_KR || {hw: {}, roms: []};
+  const GMC = page => `사진: <a href="${page}" target="_blank" rel="noopener">Generation MSX</a>`;
+  // 한국 기계: Generation MSX 실물 사진이 있으면 그걸, 없으면 위키미디어 공용 사진
+  const gm = (k, c) => { const h = KRD.hw[k]; return h ? {...c, src: h.img, cr: GMC(h.page)} : c; };
+  const KOREA = [
+    gm("dpc200", {y: 1984, t: "대우 IQ-1000", s: "MSX1 · 1984 · DPC-200", img: "kr-yeno-dpc64.jpg", cr: CC("AUIC Oficial(Fernando Sáenz)", "CC BY-SA 2.0", "Yeno_DPC-64_(36678974874).jpg"),
+     p: "「한글도 나옵니다」 광고로 기억되는 대우의 첫 MSX. DPC-100·180·200 으로 나왔고 스페인·아르헨티나·프랑스에도 다른 이름으로 수출됐다."}),
+    gm("fc80", {y: 1984, t: "금성 FC-80", s: "MSX1 · 1984 · 금성사", p: "금성사(지금의 LG)의 첫 MSX. 뒤이어 FC-200·GFC-1080 이 나왔다."}),
+    gm("spc800", {y: 1984, t: "삼성 SPC-800", s: "MSX1 · 1984 · 삼성전자", p: "SPC-1000 으로 알려진 삼성이 낸 MSX. 같은 해 대우·금성과 함께 한국 MSX 시대를 열었다."}),
+    gm("gfc1080", {y: 1985, t: "금성 GFC-1080", s: "MSX1 · 금성사", p: "금성의 MSX1 후속 기종. 학교·학원 교육용으로도 쓰였다."}),
+    gm("zemmix", {y: 1985, t: "대우 재믹스", s: "MSX1 게임기 · 1985 · CPC-50", img: "kr-daewoo-zemmix.png", cr: CC("Moon Grinder 28", "CC BY-SA 4.0", "Zemmix.png"),
+     p: "MSX 에서 키보드를 뺀 게임기. 이름은 「재미있다」에서 왔다. 롬팩과 조이스틱만 꽂으면 TV 가 오락실이 됐다."}),
+    gm("zemmixv", {y: 1986, t: "대우 재믹스 V", s: "MSX1 게임기 · CPC-51", p: "가장 많이 팔린 재믹스. 동네 게임 가게마다 재믹스 V 용 롬팩이 걸려 있었다."}),
+    gm("iq2000", {y: 1986, t: "대우 IQ-2000", s: "MSX2 · 1986~87 · CPC-300", img: "kr-daewoo-cpc300e.jpg", cr: CC("Shiru", "퍼블릭 도메인", "Computer_daewoo_cpc300e.jpg"),
+     p: "★ 우리 집 기계. 「512가지 칼라」를 내세운 대우의 MSX2. 오른쪽 숫자 키패드, 왼쪽 위 통풍구, 오른쪽 위 롬팩 슬롯. 교육용 CPC-300E 는 조이스틱 포트가 없었다."}),
+    gm("cpc300e", {y: 1986, t: "대우 CPC-300E", s: "MSX2 · 교육용 아이큐2000", p: "학교 컴퓨터실에 들어간 교육용 아이큐2000. 줄지어 놓인 검은 본체를 기억하는 사람이 많다."}),
+    gm("cmc472k", {y: 1986, t: "대우 컬러 모니터 CMC-472K", s: "아이큐2000 짝 모니터", p: "아이큐2000 과 함께 팔던 대우 컬러 모니터. TV 대신 RGB 로 연결해 512색이 또렷했다. 방의 모니터는 검은 기본형으로 그렸다."}),
+    gm("x2", {y: 1987, t: "대우 X-II", s: "MSX2 · CPC-400 · 본체·키보드 분리", p: "디스크 드라이브를 넣은 대우의 MSX2. 본체와 키보드가 떨어진 「책상형」."}),
+    gm("kobo", {t: "대우 CPC-330K 「KOBO」", s: "MSX2 · 아이큐2000 계열", p: "Generation MSX 에 실린 아이큐2000 계열 기종."}),
+    gm("superv", {y: 1990, t: "대우 재믹스 슈퍼 V", s: "MSX2 게임기 · CPC-61", p: "MSX2 를 품은 재믹스. 「빅토리」라는 이름도 붙었다."}),
+    gm("turbo", {y: 1991, t: "대우 재믹스 터보", s: "MSX2·2+ 중간 · CPG-120", p: "V9958 을 쓴 마지막 재믹스. 노래방 기능을 넣은 「재믹스 터보」로 팔렸다."}),
+    {y: 2014, t: "넥슨컴퓨터박물관의 MSX2+", s: "제주 · 파나소닉 FS-A1WSX", img: "kr-nexon-museum-fs-a1wsx.jpg", cr: CC("Jinho Jung", "CC BY-SA 2.0", "%EC%A0%9C%EC%A3%BC_Nexon_Computer_Museum_043_(11972746423).jpg"),
+     p: "제주 넥슨컴퓨터박물관에 전시된 MSX2+. 한국은 재믹스 네오(2013, FPGA)·재믹스 미니(2019)로 MSX 를 다시 만났다."},
+  ].filter(c => c.src || c.img);
+  // 한국 주변기기: Generation MSX 사진 모음
+  const KIND = {"MSX monitor": "컬러 모니터", "MSX monitor/TV accessory": "모니터·TV 연결 장치", 'MSX 3.5" disk drive': "3.5인치 디스크 드라이브", "MSX quick disk drive": "퀵 디스크 드라이브", "MSX joystick/pad": "조이스틱·패드",
+    "MSX keyboard": "키보드", "MSX data recorder": "데이터 레코더", "MSX slot expander": "슬롯 확장", "MSX-Music sound device": "FM 음원(MSX-MUSIC)", "MSX MegaRAM": "메가램(램팩)", "MSX1 computer": "MSX1 컴퓨터", "MSX2 computer": "MSX2 컴퓨터"};
+  const MAKER = u => /\/daewoo/.test(u) ? "대우 " : /\/goldstar/.test(u) ? "금성 " : /\/samsung/.test(u) ? "삼성 " : /\/zemina/.test(u) ? "재미나 " : "";
+  const KR_GEAR = ["cmc472aw", "cpc472k", "cpf350", "cpf360", "fcd10b", "gsjoy", "cpj102k", "cpj905", "cpk31k", "dpq280", "dpr600", "dpj900", "zram", "zblack", "zslot", "zcard", "zfamily", "zfm", "ztape", "superboy", "x2s", "dpc100", "dpc180", "fc100", "fc200"]
+    .map(k => KRD.hw[k] && {...KRD.hw[k], k}).filter(Boolean);
+  const PUBKO = {"Zemina": "재미나", "Prosoft": "프로소프트", "Aproman": "애프로맨", "Clover Soft": "클로버"};
+  const tile = (img, t, sub, page) => `<a class="tile" href="${page}" target="_blank" rel="noopener"><img src="${img}" alt="" loading="lazy" referrerpolicy="no-referrer"><b>${t}</b><small>${sub}</small></a>`;
+  const WORLD = [
+    {t: "미쓰비시 ML-8000", s: "1983.10 · 첫 MSX", img: "msx1-mitsubishi-ml8000.jpg", p: "1983년 10월 처음 팔린 MSX(영어 위키백과)."},
+    {t: "야마하 CX5M", s: "MSX1 · 음악용 컴퓨터", img: "msx1-yamaha-cx5m.jpg", cr: CC("Marcin Wichary·Clusternote", "CC BY 2.0", "YAMAHA_CX5M_MSX_Music_Computer_(angled).jpg"), p: "MIDI 장비와 연결하는 FM 음원 MSX. 미국에도 팔렸다."},
+    {t: "필립스 NMS 8250", s: "MSX2 · 유럽", img: "msx2-philips-nms8250.jpg", cr: CC("Miguel Durán", "CC BY-SA 2.5", "PIC_0458_Philips_NMS8250_MSX2.JPG"), p: "3.5인치 디스크 드라이브를 내장한 유럽의 MSX2."},
+  ];
+  const SOUND = [
+    {t: "PSG", s: "AY-3-8910 / YM2149 · 모든 MSX", img: "chip-psg-ay38910.jpg", cr: CC("Shiru", "퍼블릭 도메인", "AY-3-8910A_Sound_Chip.png"), p: "네모파 3채널 + 노이즈. 마성전설·남극대모험 같은 초기작의 「삐뿅」 소리."},
+    {t: "코나미 SCC", s: "롬팩 안의 음원 칩 · 1987~", img: "chip-konami-scc.jpg", cr: CC("Baz1521", "CC BY-SA 3.0", "Konami_SCC_Sound_Chip_01.png"), p: "카트리지 슬롯으로 소리를 내자는 우에하라 가즈히코의 아이디어. 파형 음원 5채널. 그라디우스 2, F-1 스피릿, 사라만다, 스페이스 맨보우."},
+    {t: "MSX-MUSIC (FM)", s: "YM2413 · FM-PAC · MSX2+ 본체", img: "chip-ym2413.jpg", cr: CC("Baz1521", "CC BY-SA 3.0", "YM2413_01.jpg"), p: "FM 9채널(리듬 포함 6+5). 알레스테 같은 FM-PAC 대응 게임은 FM-PAC 를 꽂으면 음악이 달라졌다."},
+    gm("zfm", {t: "재미나 FM 뮤직 박스", s: "한국에서 만든 FM 음원 카트리지", p: "재미나가 낸 FM 음원 카트리지. FM-PAC 처럼 MSX-MUSIC 대응 게임의 소리를 바꿨다."}),
+  ].filter(c => c.src || c.img);
+  const cov = (en, c) => { const v = COV[en]; return v && !v.snap && (v.media || v.front) ? {...c, src: v.media || v.front, cr: "스캔: Generation MSX"} : c; };
+  const rom0 = KRD.roms.find(r => r.pub === "Zemina");
+  const STUFF = [
+    {k: "rom", t: "롬팩 (16~32KB)", s: "1983~", img: "msx-cartridge-macro.jpg", cr: CC("Metalheart", "CC BY-SA 3.0", "MSX_cartridge_macro.jpg"), p: "초기 롬팩은 16KB 나 32KB. 그 안에 게임 하나가 통째로. 코나미는 RC 번호(RC701 남극대모험)를 붙였다."},
+    cov("Nemesis", {k: "mega", t: "메가롬 (128KB~)", s: "1986~ 그라디우스", p: "뱅크 전환(매퍼)으로 128KB, 256KB 를 넘나드는 대용량 롬팩. 코나미 첫 메가롬은 그라디우스(1986)."}),
+    cov("Nemesis 2", {k: "scc", t: "SCC 롬팩", s: "1987~ 그라디우스 2", p: "검은 롬팩 안에 SCC 음원 칩이 들어 있어 본체에 없는 소리를 냈다."}),
+    {k: "disk", t: "3.5인치 디스크", s: "MSX2 시대 · 국산 SKC 디스켓", img: "floppy-skc-2hd.jpg", cr: CC("Iswoar", "CC BY 3.0", "Package_of_3.5-inch_floppy_disks_%282HD%29_from_SKC.jpg"), p: "이스·사크·스내처처럼 용량이 큰 게임은 디스크 여러 장으로 나왔다. 동네 문방구에서 SKC 디스켓을 샀다."},
+    gm("dpr600", gm("recorder", {k: "tape", t: "카세트테이프 · 데이터 레코더", s: "MSX1 초기 · 사진은 대우 DPR-600", p: "데이터 레코더로 몇 분씩 읽어야 했던 테이프 게임. 재미나는 여러 게임을 담은 「메가 게임 테이프」도 냈다."})),
+    rom0 ? {k: "hap", t: "합팩 · 한국판 롬팩", s: "세운상가·동네 게임 가게", src: rom0.img, cr: GMC(rom0.page), p: "재미나·프로소프트 같은 한국 회사가 낸 롬팩에는 비정규판도 많았다(Generation MSX 분류). 동네 가게에서 팔고 바꾸고 빌려 줬다. 사진은 재미나판 「" + rom0.title + "」."}
+         : {k: "hap", t: "합팩 · 비정규 롬팩", s: "세운상가·동네 게임 가게", p: "재미나·프로소프트 같은 한국 회사가 낸 롬팩에는 비정규판도 많았다."},
+    gm("zram", gm("zblack", {k: "ramp", t: "램팩 (메모리 확장)", s: "카트리지 슬롯 · 사진은 재미나 메가램 「블랙 박스」", p: "슬롯에 꽂아 RAM 을 늘리는 카트리지. RAM 이 작은 MSX1 기종에서 큰 게임을 돌리거나, MSX2 에서는 메모리 매퍼 램팩(128KB~)으로 MSX-DOS2·큰 디스크 게임을 돌렸다."})),
+    gm("cpf350", gm("hbdf1", {k: "fdd", t: "디스크 드라이브", s: "3.5인치 · 외장/내장 · 사진은 대우 CPF-350", p: "아이큐2000(CPC-300)은 드라이브가 없어 인터페이스 카트리지와 외장 드라이브를 붙였다. X-II(CPC-400)·필립스 NMS 8250 같은 기종은 내장."})),
+    gm("mouse", {k: "mouse", t: "MSX 마우스", s: "조이스틱 단자", p: "조이스틱 단자에 꽂는 마우스. 그림 그리기·음악 프로그램과 일부 게임이 지원했다."}),
+    gm("gsjoy", {k: "joy", t: "조이스틱", s: "MSX 범용 9핀 · 사진은 금성 JOY-10", img: "joy-sony-js55.jpg", cr: CC("Miguel Durán", "CC BY-SA 2.5", "Sony_JS-55_MSX.jpg"), p: "아타리식 9핀 단자라 다른 기종 조이스틱도 꽂혔다. 재믹스엔 두 개를 꽂을 수 있었다."}),
+    {k: "fmpac", t: "FM-PAC", s: "1988 · 파나소닉", img: "msx-fm-pac.jpg", cr: CC("Yaca2671", "CC BY 3.0", "FM-PAC_01.jpg"), p: "MSX-MUSIC FM 음원 + 게임 저장용 SRAM 을 넣은 카트리지."},
+  ];
+  STUFF.forEach(c => { if (c.k === "joy" && !c.src) c.s = "MSX 범용 9핀 · 사진은 소니 JS-55"; if (c.k === "fdd" && !KRD.hw.cpf350) c.s = "3.5인치 · 외장/내장"; if (c.k === "ramp" && !KRD.hw.zram && !KRD.hw.zblack) c.s = "카트리지 슬롯"; });
+  const TIMELINE = [
+    ["1983.06", "MSX 규격 발표"], ["1983.10", "첫 MSX 판매(미쓰비시 ML-8000)"], ["1983.12", "코나미 남극대모험(RC701)"],
+    ["1984", "대우 IQ-1000, 금성 FC-80, 삼성 SPC-800 — 한국 MSX"], ["1985", "MSX2 규격(V9938) · 대우 재믹스"], ["1986", "마이크로소프트·아스키 결별 · 마성전설(3월)"],
+    ["1987", "그라디우스 2 — 첫 SCC 롬팩 · 메탈기어(MSX2)"], ["1988", "MSX2+ 규격(V9958, 일본만)"], ["1990", "MSX turbo R(R800, FS-A1ST) · 재믹스 슈퍼 V"],
+    ["1991", "FS-A1GT · 재믹스 터보"], ["1993", "turbo R 생산 종료"], ["2001", "공식 에뮬레이터 MSXPLAYer"], ["2006", "원칩 MSX(FPGA)"],
+    ["2013", "재믹스 네오(FPGA)"], ["2019", "재믹스 미니 · MSX Mini Replica"], ["2026.05", "MSXdev25 결과 발표(1위 Neon Horizon)"],
+  ];
+  const hwi = k => KRD.hw[k] && KRD.hw[k].img, cvi = en => COV[en] && (COV[en].media || COV[en].front);
+  const TL_IMG = {"1983.06": IMG + "msx1-sony-hb10p.jpg", "1983.10": IMG + "msx1-mitsubishi-ml8000.jpg", "1983.12": cvi("Antarctic Adventure"),
+    "1984": hwi("dpc200") || IMG + "kr-yeno-dpc64.jpg", "1985": hwi("zemmix") || IMG + "kr-daewoo-zemmix.png", "1986": hwi("iq2000") || IMG + "kr-daewoo-cpc300e.jpg",
+    "1987": cvi("Nemesis 2"), "1988": IMG + "msx2plus-panasonic-fs-a1wsx.jpg", "1990": IMG + "turbor-panasonic-fs-a1st.jpg", "1991": hwi("turbo"),
+    "1993": IMG + "turbor-panasonic-fs-a1st.jpg", "2001": IMG + "msx2-panasonic-fs-a1.jpg", "2006": IMG + "msx-cartridge-macro.jpg", "2013": IMG + "kr-nexon-museum-fs-a1wsx.jpg",
+    "2019": hwi("zemmix") || IMG + "kr-daewoo-zemmix.png", "2026.05": IMG + "msx-cartridge-macro.jpg"};
+  const VIDS = [
+    ["XwjzYtXpcjU", "옛날광고 대우 MSX 퍼스컴 아이큐1000", "옛날TV Intro · 0:30 · 「한글도 나옵니다」"],
+    ["yy_YzXDkSWI", "Daewoo MSX & zemmix 1980s commercial (korea)", "n35a2 · 2:38 · 대우 MSX·재믹스 광고 모음"],
+    ["-CqR8kGsV-M", "옛날광고 대우 재믹스 수퍼V", "옛날TV Intro · 0:33"],
+    ["tN6dyd4JVy0", "1988 대우 재믹스V + 일반롬팩·재미나·프로소프트", "게임꾸러기gameggu · 21:39 · 한국 롬팩 실물"],
+    ["wE0ihrGHsCc", "아프리카에서 40년 만에 돌아온 아이큐1000 리뷰", "DIY Dr.K 닥터케이 · 16:43"],
+    ["x5D49npCxVA", "추억의 재믹스(MSX) 게임들 - 1부", "꿀딴지곰 · 17:57"],
+    ["ggmSTli0eTo", "추억의 재믹스(MSX) 게임들 - 2부", "꿀딴지곰 · 20:10"],
+    ["La7GOyNbd4w", "추억의 재믹스(MSX) 합팩 게임들 - 1부", "꿀딴지곰 · 22:39"],
+    ["qVu0qwPXYX8", "추억의 재믹스(MSX) 게임들 - 3부 (MSX2)", "꿀딴지곰 · 22:49"],
+    ["FmHL0e6bveU", "The MSX Story: The Computer Standard That Almost Ruled the World", "Retrogamer Gen X · 13:42 · 처음 보는 분께 권하는 13분 요약"],
+    ["C8rjsfQSVZE", "The Rise and Fall of the MSX", "Re:Enthused · 54:28 · 깊이 있는 역사 다큐"],
+    ["i7Fdfveb3Es", "The history of MSX computers", "Sayaka's Digital Attic · 11:41 · 실물로 보는 기종들"],
+  ];
+  const yearIdx = y => { let b = 0; YEARS.forEach((Y, i) => { if (Y.year && Y.year <= y) b = i; }); return b; };   // 연도 미상(0) 묶음은 고르지 않는다
+  const ROMICON = {rom: "m-rom", mega: "m-mega", scc: "m-scc", disk: "m-disk", tape: "m-tape"};
+  function caseHtml(c, extra){
+    const glass = c.src ? `<img src="${c.src}" alt="${c.t}" loading="lazy" referrerpolicy="no-referrer">` : c.img ? `<img src="${IMG}${c.img}" alt="${c.t}" loading="lazy">` : iconHtml(c.k);
+    return `<div class="case"><div class="glass">${c.y ? `<span class="yr">${c.y}</span>` : ""}${glass}</div><div class="body"><b>${c.t}</b><small>${c.s || ""}</small>
+      ${c.p ? `<p>${c.p}</p>` : ""}${c.li ? `<ul>${c.li.map(x => `<li>${x}</li>`).join("")}</ul>` : ""}${c.cr ? `<span class="credit">${c.cr}</span>` : ""}${extra || ""}</div></div>`;
+  }
+  function iconHtml(k){
+    if (ROMICON[k]) return `<div class="rom ${ROMICON[k]}" style="width:70px;height:120px;cursor:default"><span class="t">${{rom: "남극대모험", mega: "그라디우스", scc: "그라디우스 2", disk: "이스", tape: "카세트"}[k]}</span><span class="b">${MEDIA[k]}</span></div>`;
+    if (k === "hap") return `<div class="item hapbox" style="position:relative;left:0;top:0"></div>`;
+    if (k === "joy") return `<div class="joy" style="position:relative;left:0;top:30px"><i></i></div>`;
+    if (k === "fmpac") return `<div class="item fmpac" style="position:relative;left:0;top:0"></div>`;
+    if (k === "ramp" || k === "fdd" || k === "mouse") return `<div class="item ${k}" style="position:relative;left:0;top:0"></div>`;
+    return "";
+  }
+  const SECTIONS = [
+    ["gen", "세대 MSX1→turbo R", () => `<p>영어 위키백과는 MSX 를 네 세대로 나눕니다. 앞의 셋은 Z80 8비트, 마지막 turbo R 은 16비트 R800. 가장 큰 차이는 그래픽 칩(VDP)입니다.</p>
+      <div class="cases">${GENS.map(c => caseHtml(c, `<button class="go" data-go="${c.go}">그해 우리 집으로 ▶</button>`)).join("")}</div>
+      <h3>한눈에 보는 비교</h3><div class="tblwrap"><table class="spec"><tr><th>항목</th><th>MSX1 (1983)</th><th>MSX2 (1985)</th><th>MSX2+ (1988)</th><th>turbo R (1990)</th></tr>
+      <tr><th>CPU</th><td>Z80A 3.58MHz</td><td>Z80A 3.58MHz</td><td>Z80A 3.58MHz</td><td>R800 7.16MHz + Z80</td></tr>
+      <tr><th>VDP</th><td>TMS9918</td><td>V9938</td><td>V9958</td><td>V9958</td></tr>
+      <tr><th>VRAM</th><td>16KB</td><td>64~128KB</td><td>128KB</td><td>128KB</td></tr>
+      <tr><th>색</th><td>16색</td><td>512색 중 16 / 256색</td><td>+ 19,268색(YJK)</td><td>MSX2+ 와 같음</td></tr>
+      <tr><th>스프라이트</th><td>줄당 4개, 한 장 한 색</td><td>줄당 8개, 줄마다 색</td><td>같음</td><td>같음</td></tr>
+      <tr><th>스크롤</th><td>없음</td><td>세로</td><td>+ 가로</td><td>같음</td></tr>
+      <tr><th>소리</th><td>PSG</td><td>PSG</td><td>PSG + FM 내장 많음</td><td>PSG + FM + PCM</td></tr>
+      <tr><th>지역</th><td>세계</td><td>일본·유럽·한국·남미</td><td>일본만</td><td>일본만</td></tr></table></div>
+      <h3>세계의 MSX</h3><div class="cases">${WORLD.map(c => caseHtml(c)).join("")}</div>`],
+    ["kr", "한국의 MSX", () => `<p>영어 위키백과는 한국을 MSX 가 1980년대 대표 가정용 컴퓨터였던 나라로 꼽습니다. 학원·잡지가 다룬 기종 대부분이 애플 II 와 MSX 였고(한국어 위키백과), 세운상가와 동네 게임 가게에서 롬팩을 팔고 바꾸고 빌려 줬습니다.</p>
+      <div class="cases">${KOREA.map(c => caseHtml(c, c.y < 2000 ? `<button class="go" data-go="${c.y}">그해 우리 집으로 ▶</button>` : "")).join("")}</div>
+      <h3>한국에서 나온 MSX</h3><div class="tblwrap"><table class="spec"><tr><th>규격</th><th>회사</th><th>기종</th><th>연도</th></tr>
+      <tr><td>MSX1</td><td>대우전자</td><td>IQ-1000 (DPC-100/180/200)</td><td>1984</td></tr><tr><td>MSX1</td><td>금성사</td><td>FC-80, GFC-1080, FC-200</td><td>1984~85</td></tr>
+      <tr><td>MSX1</td><td>삼성</td><td>SPC-800</td><td>1984</td></tr><tr><td>MSX1</td><td>대우전자</td><td>재믹스(CPC-50), 재믹스 V(CPC-51)</td><td>1985~</td></tr>
+      <tr><td>MSX2</td><td>대우전자</td><td>IQ-2000 (CPC-300), X-II (CPC-400)</td><td>1986~88</td></tr><tr><td>MSX2</td><td>대우전자</td><td>재믹스 슈퍼 V (CPC-61)</td><td>1990</td></tr>
+      <tr><td>MSX2+ 유사</td><td>대우전자</td><td>재믹스 터보 (CPG-120)</td><td>1991</td></tr><tr><td>FPGA</td><td>동호인</td><td>재믹스 네오 · 재믹스 미니</td><td>2013 · 2019</td></tr></table></div>
+      ${KR_GEAR.length ? `<h3>대우·금성·재미나 주변기기 — 실물 사진</h3><div class="tiles">${KR_GEAR.map(h => tile(h.img, MAKER(h.page) + h.title, KIND[h.kind] || h.kind || "주변기기", h.page)).join("")}</div>` : ""}
+      ${KRD.roms.length ? `<h3>한국 롬팩 진열장 — 재미나·프로소프트·애프로맨·클로버</h3><p>세운상가와 동네 게임 가게에 걸려 있던 한국판 롬팩. 일본 게임을 한국 회사가 다시 낸 것이 많았고, 비정규판도 섞여 있었다(Generation MSX 분류).</p>
+        <div class="tiles">${KRD.roms.map(r => tile(r.img, r.title, PUBKO[r.pub] || r.pub, r.page)).join("")}</div>` : ""}
+      <p class="credit">기계·주변기기·롬팩 사진: Generation MSX(generation-msx.nl) — 누르면 그 페이지가 열립니다.</p>`],
+    ["snd", "소리", () => `<p>같은 MSX 라도 롬팩과 카트리지에 따라 소리가 달라졌습니다.</p><div class="cases">${SOUND.map(c => caseHtml(c)).join("")}</div>`],
+    ["stuff", "롬팩·주변기기", () => `<p>우리 집 아이큐2000 둘레에 하나씩 늘어 가던 물건들 — 방에도 해마다 놓입니다(램팩 1986~, 디스크 드라이브 1987~, FM-PAC·마우스 1988~, 데이터 레코더는 1987년까지).</p><div class="cases">${STUFF.map(c => caseHtml(c)).join("")}</div>`],
+    ["tl", "연표", () => `<ul class="timeline">${TIMELINE.map(([y, t]) => { const im = TL_IMG[y]; return `<li>${im ? `<img src="${im}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<b>${y}</b>${t}</li>`; }).join("")}</ul>`],
+    ["vid", "영상관", () => `<p>누르면 이 자리에서 재생합니다. 저작권은 각 영상 게시자에게 있습니다.</p><div class="vids">${VIDS.map(([id, t, d]) => `<button class="vid" data-v="${id}"><img src="https://i.ytimg.com/vi/${id}/hqdefault.jpg" alt="" loading="lazy"><div><b>${t}</b>${d}</div></button>`).join("")}</div>`],
+  ];
+  let muCur = "gen";
+  function renderMuseum(){
+    $("#muNav").innerHTML = SECTIONS.map(([k, t]) => `<button data-k="${k}" class="${k === muCur ? "cur" : ""}">${t}</button>`).join("");
+    $("#muBody").innerHTML = SECTIONS.map(([k, , f]) => `<section data-k="${k}" class="${k === muCur ? "cur" : ""}">${f()}</section>`).join("") +
+      `<p style="margin-top:30px;font-size:12px;color:#8d7c63">내용은 이 교육자료의 <a style="color:#c8b48f" href="../msx-game/00-msx-history.md">MSX 히스토리 문서</a>(영어·한국어 위키백과, Generation MSX, 꿀딴지곰)를 정리한 것입니다. 사진은 위키미디어 공용의 자유 이용 사진과 Generation MSX 의 실물 사진·스캔입니다.</p>`;
+  }
+  /* 개발실(devroom.js): 책상·단추·D 키로 열고, 열려 있는 동안은 TV 영상을 멈춘다 */
+  const openDev = () => { showMuseum(false); window.DevRoom && DevRoom.open("msx"); };
+  DevRoom.desk($("#room"), { left: 648, top: 752, scale: 0.85, books: ["Z80 어셈블리", "MSX-BASIC", "MSX2 테크니컬"], title: "MSX 게임 만들기", sub: "개발 노트 · 1985~" })
+    .addEventListener("click", openDev);
+  $("#devBtn").addEventListener("click", openDev);
+  /* 베이직 게임(msx_basic.js — msx-game/tools/basic_link.py --js 가 만듦): 리스트를 WebMSX(MSX2)로 바로 실행 */
+  const BAS = window.MSX_BASIC || [];
+  function showBas(on){
+    if (on) onlyPanel("bas");
+    if (on && !$("#basList").innerHTML) $("#basList").innerHTML =
+      `<p class="basn">롬팩을 빼면 <b>Ok</b> 가 깜빡이던 그 화면 — 이번엔 게임을 사지 않고 직접 짭니다. 「실행」을 누르면 웹 MSX 에뮬레이터(WebMSX)가 MSX2 로 켜지고 리스트를 디스크에서 읽어 RUN 합니다(읽는 데 수십 초). <span class="kbd-only">멈추기 Ctrl+Pause(또는 Ctrl+F9), 다시 보기 LIST, 다시 하기 RUN.</span><span class="touch-only">게임은 읽고 나면 저절로 시작돼요. 멈추거나 리스트를 보려면 WebMSX 의 화면 키보드를 띄워 쓰세요.</span></p>`
+      + `<div class="basg">${BAS.map((g, i) => `<div class="basc"><div><b>${g.ko}</b> <small>${g.file} · ${g.lines}줄</small></div><p>${g.desc}</p><small>조작: ${g.keys}</small>`
+      + `<div class="bb"><a href="${g.url}" target="_blank" rel="noopener" data-run>▶ WebMSX 로 실행</a><button data-l="${i}">리스트 보기</button><button data-d="${encodeURIComponent(g.doc)}">교본에서 읽기</button></div><pre id="basP${i}"></pre></div>`).join("")}</div>`;
+    $("#bas").classList.toggle("show", on);
+  }
+  $("#basBtn").addEventListener("click", e => { e.stopPropagation(); showLib(false); showBas(true); });
+  $("#basClose").addEventListener("click", () => showBas(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && $("#bas").classList.contains("show")) showBas(false); });
+  $("#basList").addEventListener("click", e => {
+    if (e.target.closest("[data-run]") && player && player.pauseVideo) player.pauseVideo();
+    const l = e.target.closest("[data-l]");
+    if (l){ const p = $("#basP" + l.dataset.l); if (!p.textContent) p.textContent = BAS[+l.dataset.l].src; p.classList.toggle("show"); l.textContent = p.classList.contains("show") ? "리스트 접기" : "리스트 보기"; }
+    const d = e.target.closest("[data-d]");
+    if (d){ showBas(false); location.hash = "#dev/msx/09/" + decodeURIComponent(d.dataset.d); }
+  });
+  /* 교육 소프트(msx_edu.js — msx-game/tools/basic_link.py --edu-js 가 만듦)
+     1985년 목포 2호광장 대우 대리점 점원의 말 「아이큐2000 하나면 공장 하나 돌립니다」(사용자 기억)를 여섯 「생산 라인」으로 */
+  const EDU = window.MSX_EDU || [];
+  const EDU_OUT = {"GUGU.BAS": "포장한 구구단 상자", "TYPING.BAS": "분당 타수와 정확도", "WORDS.BAS": "외운 영어 낱말",
+    "CLOCK.BAS": "읽고 맞춘 시각", "GRAPH.BAS": "그래프 한 장 · 꼭짓점 · 절편", "FACTORY.BAS": "열흘치 장부와 현금 막대그래프"};
+  function showEdu(on){
+    if (on) onlyPanel("edu");
+    if (on && !$("#eduList").innerHTML) $("#eduList").innerHTML =
+      `<div class="shop"><div class="shopL"><span class="yr">1985</span><span class="sg">대우전자 대리점 · 목포 2호광장</span>`
+      + `<q>아이큐2000 하나면 공장 하나를 돌립니다</q>`
+      + `<p>1985년, 목포 2호광장의 대우 대리점. 진열대의 아이큐2000 앞에서 점원이 한 말이다. 오락기가 아니라 <b>무엇이든 시킬 수 있는 기계</b>로 팔던 시절 — 이 진열장은 그 말을 시험해 보는 여섯 개의 「생산 라인」이다. 모두 이 교육자료가 MSX BASIC 으로 새로 짠 교육 소프트웨어이고, 「실행」을 누르면 웹 MSX 에뮬레이터(WebMSX)가 MSX2 로 켜져 리스트를 디스크에서 읽어 RUN 한다(읽는 데 수십 초).</p></div>`
+      + `<div class="shopR"><b>그 시절 아이큐2000 과 교육</b><ul>`
+      + `<li>켜면 BASIC 보다 먼저 ROM 의 <b>「IQ교실」(MSX-TUTOR)</b> 이 떴다. SELECT 키를 누르면 BASIC 으로 빠져나왔다.</li>`
+      + `<li>학교 컴퓨터실에는 조이스틱 단자를 뺀 교육용 <b>CPC-300E</b> 가 들어갔다.</li>`
+      + `<li>대우 MSX 광고에는 <b>「중학영어」</b> 같은 교육 소프트웨어가 나왔다.</li>`
+      + `<li>1989년 교육용 PC 가 16비트 XT 호환기로 정해지면서 8비트 MSX 의 교실 시대가 저문다.</li></ul>`
+      + `<p style="margin:8px 0 0"><span class="kbd-only">조작은 숫자·글쇠 + RETURN, 커서 키, 스페이스(조이스틱도 됨). 멈추기 Ctrl+Pause(또는 Ctrl+F9), 다시 보기 LIST, 다시 하기 RUN.</span><span class="touch-only">교육 프로그램은 답을 글쇠로 치는 것이라, 태블릿에서는 WebMSX 의 화면 키보드를 띄워 씁니다. 읽고 나면 저절로 시작돼요.</span></p></div></div>`
+      + `<div class="belt" aria-hidden="true"></div>`
+      + `<div class="basg">${EDU.map((g, i) => `<div class="basc"><span class="ln">${i + 1}번 라인</span><span class="subj">${g.subj}</span>`
+      + `<div><b>${g.ko}</b> <small>${g.file} · ${g.lines}줄</small></div><p>${g.desc}</p><span class="out">생산품: ${EDU_OUT[g.file] || ""}</span><small>조작: ${g.keys}</small>`
+      + `<div class="bb"><a href="${g.url}" target="_blank" rel="noopener" data-run>▶ WebMSX 로 실행</a><button data-l="${i}">리스트 보기</button><button data-d="${encodeURIComponent(g.doc)}">교본에서 읽기</button></div><pre id="eduP${i}"></pre></div>`).join("")}</div>`
+      + `<div class="verdict">점원의 말은 허풍이었을까? 공장 기계를 직접 움직이지는 못해도, 아이큐2000 한 대가 구구단 검사원·타자 선생·영어 단어장·시계 선생·그래프 공책·공장 장부 노릇을 다 한다. 여섯 라인을 돌려 보고 판단해 보자. 줄마다 짚어 읽는 해설은 개발실 MSX 교본 11장 「아이큐2000 교육 소프트웨어」.</div>`;
+    $("#edu").classList.toggle("show", on);
+  }
+  $("#eduBtn").addEventListener("click", e => { e.stopPropagation(); showLib(false); showBas(false); showEdu(true); });
+  $("#eduClose").addEventListener("click", () => showEdu(false));
+  addEventListener("keydown", e => { if (e.key === "Escape" && $("#edu").classList.contains("show")) showEdu(false); });
+  $("#eduList").addEventListener("click", e => {
+    if (e.target.closest("[data-run]") && player && player.pauseVideo) player.pauseVideo();
+    const l = e.target.closest("[data-l]");
+    if (l){ const p = $("#eduP" + l.dataset.l); if (!p.textContent) p.textContent = EDU[+l.dataset.l].src; p.classList.toggle("show"); l.textContent = p.classList.contains("show") ? "리스트 접기" : "리스트 보기"; }
+    const d = e.target.closest("[data-d]");
+    if (d){ showEdu(false); location.hash = "#dev/msx/11/" + decodeURIComponent(d.dataset.d); }
+  });
+  $(".item.flyer").onclick = e => { e.stopPropagation(); showLib(false); showBas(false); showEdu(true); };
+  addEventListener("devroom:open", () => { if (player && player.pauseVideo) player.pauseVideo(); });
+  addEventListener("devroom:close", () => { if (player && player.playVideo && entered) player.playVideo(); });
+
+  function showMuseum(on){
+    if (on){ renderMuseum(); if (player && player.pauseVideo) player.pauseVideo(); }
+    else if (player && player.playVideo && entered) player.playVideo();
+    $("#museum").classList.toggle("show", on);
+  }
+  $("#museum").addEventListener("click", e => {
+    const n = e.target.closest("#muNav button"); if (n){ muCur = n.dataset.k; renderMuseum(); return; }
+    const g = e.target.closest("[data-go]"); if (g){ showMuseum(false); if (!entered) enter(); go(yearIdx(+g.dataset.go)); return; }
+    const v = e.target.closest("[data-v]"); if (v){ $("#muTvBox").innerHTML = `<iframe src="https://www.youtube.com/embed/${v.dataset.v}?autoplay=1&rel=0" allow="autoplay; encrypted-media; fullscreen" allowfullscreen></iframe>`; $("#muTv").classList.add("show"); }
+  });
+  function closeMuTv(){ $("#muTv").classList.remove("show"); $("#muTvBox").innerHTML = ""; }
+  $("#muTvX").onclick = closeMuTv;
+  $("#muClose").onclick = () => showMuseum(false);
+  $("#museumBtn").onclick = $("#doorBtn").onclick = $("#posterBtn").onclick = () => showMuseum(true);
+
+  /* ---- 시작 ---- */
+  const want = +location.hash.slice(1);
+  if (!YEARS.length){ $("#lines").textContent = "msx.js 를 읽지 못했습니다 — tools/find_msx.py 를 실행하세요."; }
+  else { go(want ? yearIdx(want) : Math.max(0, YEARS.findIndex(Y => Y.year > 0)), true)   /* 처음엔 그 방의 가장 이른 해부터 */; story(); }
+  addEventListener("hashchange", () => { const k = YEARS.findIndex(Y => Y.year === +location.hash.slice(1)); if (k >= 0 && k !== yi) go(k); });
+  /* 바로 가기 계약(게임 찾기 등 → 이 방, 방 26곳의 home_room.js 와 같음): ArcadeGoto({year, en}) — 그해로 가서 원제 en 이 같은 게임을 고른다.
+     인트로가 떠 있으면 건너뛴다. 그해에 그 게임이 없어도 해는 옮겼으니 true, 그해가 없으면 false.
+     sessionStorage["arcade.goto"] = {page, year, en} 이 이 파일을 가리키면 읽고 지운 뒤 같은 일을 한다. */
+  window.ArcadeGoto = function(o){
+    const {year, en} = o || {}, nm = s => String(s || "").trim().toLowerCase();
+    const k = YEARS.findIndex(Y => Y.year === +year);
+    if (k < 0) return false;
+    showMuseum(false); showYears(false); closeMuTv();
+    if (k !== yi) go(k, true);
+    const n = nm(en), j = n ? YEARS[k].games.findIndex(g => nm(g.en) === n) : -1;
+    if (j >= 0 && j !== gi) pick(j);
+    if (!entered) enter();
+    return true;
+  };
+  try {
+    const o = JSON.parse(sessionStorage.getItem("arcade.goto") || "null"), me = (location.pathname.split("/").pop() || "").toLowerCase().replace(/\.html$/, "");
+    if (o && String(o.page || "").toLowerCase().split(/[?#]/)[0].split("/").pop().replace(/\.html$/, "") === me){ sessionStorage.removeItem("arcade.goto"); window.ArcadeGoto(o); }
+  } catch (e) {}
+
+  // 유튜브 API 가 방에 들어간 뒤에 준비되면(바로 가기로 인트로를 건너뛴 경우 등) 그때 지금 게임 영상을 튼다 — 전에는 다음 게임을 고를 때까지 TV 가 꺼져 있었다
+  window.onYouTubeIframeAPIReady = () => { apiReady = true; const g = entered && !player && YEARS[yi] && YEARS[yi].games[gi]; if (g && !$("#museum").classList.contains("show")) playVideo(g); };
+  const tag = document.createElement("script"); tag.src = "https://www.youtube.com/iframe_api"; document.head.appendChild(tag);
+})();
+</script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+</body>
+</html>

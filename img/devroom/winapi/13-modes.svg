@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 420" width="760" height="420" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="13">
+  <rect width="760" height="420" fill="#fbfaf7"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0,0 L10,5 L0,10 z" fill="#333"/>
+    </marker>
+  </defs>
+  <text x="380" y="24" text-anchor="middle" font-size="16" font-weight="bold" fill="#222">PIXEL JUMP 모드 상태 기계 (game.c 의 GameMode)</text>
+  <g fill="#fff" stroke="#333" stroke-width="1.5">
+    <rect x="30" y="60" width="120" height="44" rx="10"/>
+    <rect x="230" y="60" width="120" height="44" rx="10"/>
+    <rect x="430" y="60" width="120" height="44" rx="10" fill="#e8f6e8"/>
+    <rect x="620" y="60" width="120" height="44" rx="10"/>
+    <rect x="430" y="200" width="120" height="44" rx="10"/>
+    <rect x="230" y="200" width="120" height="44" rx="10"/>
+    <rect x="30" y="200" width="120" height="44" rx="10" fill="#fde8e8"/>
+    <rect x="620" y="320" width="120" height="44" rx="10" fill="#fff6d6"/>
+  </g>
+  <g text-anchor="middle" fill="#111" font-weight="bold">
+    <text x="90" y="87">TITLE 타이틀</text>
+    <text x="290" y="87">INTRO 소개</text>
+    <text x="490" y="87">PLAY 플레이</text>
+    <text x="680" y="87">PAUSE 멈춤</text>
+    <text x="490" y="227">CLEAR 골인</text>
+    <text x="290" y="227">DYING 죽음</text>
+    <text x="90" y="227">GAMEOVER</text>
+    <text x="680" y="347">ENDING 엔딩</text>
+  </g>
+  <g stroke="#333" stroke-width="1.4" fill="none" marker-end="url(#a)">
+    <path d="M150,82 L228,82"/>
+    <path d="M350,82 L428,82"/>
+    <path d="M550,74 L618,74"/>
+    <path d="M618,92 L550,92"/>
+    <path d="M490,104 L490,198"/>
+    <path d="M460,104 L320,198"/>
+    <path d="M290,198 L290,106"/>
+    <path d="M228,222 L152,222"/>
+    <path d="M90,198 L90,106"/>
+    <path d="M430,236 C380,300 330,300 300,106" stroke-dasharray="5 4"/>
+    <path d="M550,232 C620,250 680,280 680,318"/>
+    <path d="M620,350 C300,400 60,330 70,106"/>
+  </g>
+  <g fill="#444" font-size="12">
+    <text x="156" y="74">START·점프 (30프레임 뒤)</text>
+    <text x="356" y="74">120프레임</text>
+    <text x="560" y="66">START</text>
+    <text x="560" y="110">START</text>
+    <text x="498" y="160">깃발 · 보스 쓰러짐</text>
+    <text x="330" y="150">하트 0 · 구멍 · 시간 0</text>
+    <text x="298" y="160">150프레임 · 목숨 남음</text>
+    <text x="150" y="214">목숨 0</text>
+    <text x="98" y="160">버튼 또는 600프레임</text>
+    <text x="330" y="292">다음 스테이지(1·2 뒤)</text>
+    <text x="640" y="268">3 스테이지 뒤</text>
+    <text x="250" y="392">180프레임 뒤 버튼</text>
+  </g>
+  <text x="30" y="400" font-size="11" fill="#666">녹색 = 적·주인공·시간이 움직이는 유일한 모드. 나머지는 글자와 타이머만 돈다.</text>
+</svg>

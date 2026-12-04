@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 340" width="760" height="340" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="760" height="340" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2328">세 가지 반복문의 흐름</text>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+  <g font-size="13" text-anchor="middle" fill="#1f2328">
+    <!-- while -->
+    <text x="120" y="60" font-weight="bold" font-family="Consolas,monospace">while (조건) 몸통</text>
+    <polygon points="120,80 190,115 120,150 50,115" fill="#fff3c4" stroke="#8a6d00"/><text x="120" y="120">조건?</text>
+    <line x1="120" y1="150" x2="120" y2="190" stroke="#1f2328" marker-end="url(#m)"/><text x="132" y="175" text-anchor="start">참</text>
+    <rect x="70" y="190" width="100" height="40" rx="6" fill="#e0ecfb" stroke="#1f5fa8"/><text x="120" y="215">몸통</text>
+    <path d="M70,210 L30,210 L30,115 L48,115" fill="none" stroke="#1f2328" marker-end="url(#m)"/>
+    <line x1="190" y1="115" x2="225" y2="115" stroke="#1f2328" marker-end="url(#m)"/><text x="205" y="105">거짓</text>
+    <text x="232" y="119" text-anchor="start">끝</text>
+    <text x="120" y="270" fill="#5d6470">0번 돌 수도 있다</text>
+
+    <!-- do-while -->
+    <text x="380" y="60" font-weight="bold" font-family="Consolas,monospace">do 몸통 while (조건);</text>
+    <rect x="330" y="80" width="100" height="40" rx="6" fill="#e0ecfb" stroke="#1f5fa8"/><text x="380" y="105">몸통</text>
+    <line x1="380" y1="120" x2="380" y2="150" stroke="#1f2328" marker-end="url(#m)"/>
+    <polygon points="380,150 450,185 380,220 310,185" fill="#fff3c4" stroke="#8a6d00"/><text x="380" y="190">조건?</text>
+    <path d="M310,185 L290,185 L290,100 L328,100" fill="none" stroke="#1f2328" marker-end="url(#m)"/><text x="278" y="150">참</text>
+    <line x1="450" y1="185" x2="485" y2="185" stroke="#1f2328" marker-end="url(#m)"/><text x="467" y="175">거짓</text>
+    <text x="492" y="189" text-anchor="start">끝</text>
+    <text x="380" y="270" fill="#5d6470">적어도 1번은 돈다</text>
+
+    <!-- for -->
+    <text x="640" y="60" font-weight="bold" font-family="Consolas,monospace">for (초기; 조건; 다음)</text>
+    <rect x="590" y="72" width="100" height="30" rx="6" fill="#e3f4e1" stroke="#2e7d32"/><text x="640" y="92">초기 (1번)</text>
+    <line x1="640" y1="102" x2="640" y2="118" stroke="#1f2328" marker-end="url(#m)"/>
+    <polygon points="640,118 705,148 640,178 575,148" fill="#fff3c4" stroke="#8a6d00"/><text x="640" y="153">조건?</text>
+    <line x1="640" y1="178" x2="640" y2="195" stroke="#1f2328" marker-end="url(#m)"/>
+    <rect x="590" y="195" width="100" height="30" rx="6" fill="#e0ecfb" stroke="#1f5fa8"/><text x="640" y="215">몸통</text>
+    <line x1="640" y1="225" x2="640" y2="240" stroke="#1f2328" marker-end="url(#m)"/>
+    <rect x="590" y="240" width="100" height="26" rx="6" fill="#e3f4e1" stroke="#2e7d32"/><text x="640" y="258">다음 (i++)</text>
+    <path d="M590,253 L560,253 L560,148 L573,148" fill="none" stroke="#1f2328" marker-end="url(#m)"/>
+    <line x1="705" y1="148" x2="735" y2="148" stroke="#1f2328" marker-end="url(#m)"/><text x="722" y="138">거짓</text>
+    <text x="640" y="295" fill="#5d6470">횟수가 정해진 반복</text>
+  </g>
+  <text x="20" y="325" font-size="13" fill="#5d6470">break 는 어디서든 '끝'으로, continue 는 while·do 에서는 '조건?'으로, for 에서는 '다음'으로 간다.</text>
+</svg>
