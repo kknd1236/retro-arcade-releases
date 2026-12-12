@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — X68000</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== X68000 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* 전용 모니터(CZ-600D 같은 검은 15인치) + 오른쪽에 「맨해튼 셰이프」 본체 */
+.tv{left:560px;top:140px;width:440px;height:360px;border-radius:10px;background:linear-gradient(#3a3b40,#1e1f23 70%,#141518);
+  box-shadow:0 10px 0 #0b0b0c,0 22px 40px #000b,inset 0 1px 0 #6a6c72}
+.tv::before{left:0;right:0;top:auto;bottom:-26px;height:22px;margin:0 auto;width:180px;border-radius:0 0 20px 20px;background:linear-gradient(#2a2b2f,#111)}
+.tv .bezel{left:22px;top:24px;width:396px;height:282px;border-radius:8px}
+.tv .scr{border-radius:14px/10px}
+.tv .sony{left:28px;right:auto;top:318px;text-align:left;color:#d6b25a;font:italic 900 15px/1 "Arial Black",Arial;letter-spacing:0;text-shadow:none}
+.tv .trin{left:128px;top:322px;color:#cfd2d8;font:700 8px Arial;letter-spacing:1px;font-style:normal}
+.tv .kv{left:auto;right:110px;top:322px;color:#8c9098}
+.tv .ctrl{left:auto;right:20px;bottom:16px;width:80px;height:24px;background:none;box-shadow:none}
+.tv .ctrl .spk,.tv .ctrl .btns{display:none}
+.tv .knob{left:0;top:2px;width:44px;height:18px}
+.tv .pwr{left:50px;top:3px;width:16px;height:16px;border-radius:50%}.tv .pwr::after{display:none}
+.tv .led{left:70px;top:8px}
+.tv .osd{left:auto;right:48px;top:auto;bottom:68px}
+.tv .boot{color:#e8e8e8;font-size:15px}
+.doily,.antenna,.cord{display:none}
+.cabinet{left:430px;top:540px;width:780px;height:180px;background:repeating-linear-gradient(0deg,#5e3a1c 0 3px,#64401f 3px 6px)}
+.cabinet::before{left:280px;right:280px}
+.cabinet::after{left:382px}
+.machine{left:1010px;top:250px;width:170px;height:290px;z-index:4;transform:scale(1.2);transform-origin:0 100%}
+.machine .msvg svg{width:170px;height:290px}
+.machine .sub{left:-60px;right:-60px;top:296px;font-size:10px}
+.joy.pad{left:570px;top:552px;width:420px;height:94px;transform:none;z-index:5}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1222px;top:150px}
+.poster{left:1236px;top:400px;transform:rotate(-2deg)}
+/* 소품 */
+.disks{left:120px;top:650px;width:130px;height:100px}
+.ohx{left:290px;top:690px;width:90px;height:115px;transform:rotate(-8deg)}
+.mouse{left:1000px;top:600px;width:110px;height:72px}
+.cyber{left:1060px;top:650px;width:120px;height:110px}
+.midi{left:420px;top:484px;width:150px;height:60px}
+.trans{left:1250px;top:820px;width:110px;height:76px}
+.stick{left:1100px;top:770px;width:160px;height:90px;transform:rotate(-5deg)}
+.manual{left:200px;top:790px;width:110px;height:80px;transform:rotate(5deg)}
+/* 꽂이: 5.25인치 2HD 디스크 · 동인 소프트 */
+.m-fd,.m-fd3,.m-dj{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-fd::before,.m-dj::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;background:#f3f0e6;border-radius:1px}
+.m-dj::before{background:#ffd34d}
+.m-dj .b{color:#ffd34d}.m-fd .b{color:#d6b25a}
+.cal .top::after{content:" · 용산전자상가"}
+/* 인트로 상자 */
+.gift .box{background:linear-gradient(#2a2b2f,#141518)}
+.gift .box .lg{font:italic 900 40px/1 "Arial Black",Arial;color:#d6b25a;top:26px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:3px;color:#cfd2d8;margin-bottom:6px;font-style:normal}
+.gift .box .st{top:82px;width:220px;height:6px;background:linear-gradient(90deg,#d6b25a,#7a5a1a)}
+.gift .box .he{top:100px;color:#cfd2d8}.gift .box .jp{top:118px;color:#fff}
+.gift .box .nec{color:#cfd2d8}
+.gift .box .band{background:linear-gradient(#d6b25a,#8a6a20);color:#111}
+.gift .side{background:linear-gradient(90deg,#26272b,#141518)}
+.gift .side span{color:#d6b25a}
+.gift .lid{background:linear-gradient(#36373c,#1e1f23)}.gift .lid span{color:#d6b25a}
+.gift .pop{left:150px;bottom:150px;width:170px;height:290px}
+</style>
+</head>
+<body>
+<script src="x68k.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="x68k_covers.js"></script>
+<script src="cover_snap.js" data-years="X68K_YEARS" data-covers="X68K_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="x68k_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    x68k: {kind: "x68k", sub: "X68000 (CZ-600C) · 1987 · 68000 10MHz · 메모리 1MB · 5.25인치 2HD 두 대"},
+    ace: {kind: "ace", sub: "X68000 ACE · 1988 · 값을 낮춘 보급형"},
+    expert: {kind: "expert", sub: "X68000 EXPERT · 1989 · 메모리 2MB"},
+    xvi: {kind: "xvi", sub: "X68000 XVI · 1991 · 68000 16MHz"},
+    compact: {kind: "compact", sub: "X68000 Compact · 1992 · 3.5인치 디스크"},
+    x68030: {kind: "x68030", sub: "X68030 · 1993 · 68EC030 25MHz · 마지막 X68000"},
+  };
+  const MY_YEAR = 1991;
+  const exe = g => g.en.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || "GAME";
+  window.ROOM = {
+    dev: {key: "x68k", big: {left: 14, top: 596, scale: .78}, desk: {left: 560, top: 760, scale: .9, books: ["68000 어셈블리", "gcc · C", "OPM · 스프라이트"], title: "X68000 게임", sub: "만들기 노트 · Human68k"}},
+    key: "x68k", YEARS: window.X68K_YEARS, LIST: window.X68K_LIST, COVERS: window.X68K_COVERS, R: window.X68K_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.xvi), sub: "잡지 사진 속 꿈의 기계 — " + (MACHINES[Y.machine] || MACHINES.xvi).sub}),
+    yTitle: Y => `${Y.year}년 · 꿈의 기계 X68000`,
+    MEDIA: {fd: "2HD", fd3: "3.5", dj: "동인"},
+    TAGS: {fd: "5.25인치 2HD 디스크", fd3: "3.5인치 디스크", dj: "동인 소프트 · 자유 소프트웨어"},
+    insert: () => "vfd5",
+    boot: (g, Y) => [`X68000 IPL-ROM Version 1.${Y.year >= 1991 ? "10" : "00"}`, `Human68k version ${Y.year >= 1993 ? "3.02" : Y.year >= 1990 ? "2.03" : "1.00"}`, "Copyright 1987-93 SHARP/Hudson", "", `A>${exe(g)}.X`],
+    tv: {brand: "X68000", model: "CZ-600D", sub: "DISPLAY", knob: "다음", osd: "31kHz"},
+    padTitle: "X68000 키보드 — 앞쪽에 마우스 단자",
+    rackTitle: "내 디스크 상자", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 상자의 디스크를 누르면 본체의 세로 드라이브에 들어가 모니터에 나옵니다.",
+    runList: ["MAME 로 해 보기", "디스크 없음 · MAME 목록", "인터넷 아카이브 X68000 라이브러리에서 이 게임 디스크를 찾지 못해 MAME 소프트웨어 목록을 엽니다 — 이 교육자료의 x68k-game 은 MAME x68000 으로 돌립니다"],
+    ITEMS: {disks: [1987, 2100], ohx: [1987, 1995], mouse: [1987, 2100], cyber: [1989, 2100], midi: [1991, 2100], trans: [1987, 2100], stick: [1993, 2100], manual: [1987, 2100]},
+    ITEM_TAG: {disks: "5.25인치 2HD 디스크 통", ohx: "잡지 『Oh!X』", mouse: "마우스 · 트랙볼", cyber: "사이버 스틱", midi: "MIDI 음원 모듈", trans: "강압기 — 220V 를 100V 로", stick: "캡콤 파워 스틱 파이터", manual: "Human68k 설명서·시스템 디스크"},
+    ITEM_TXT: {
+      disks: "5.25인치 2HD 디스크 — 한 장 1.2MB. 게임은 디스크 여러 장이 흔했고, 드라이브 두 대(0·1)가 그래서 필요했다. 넣으면 본체가 디스크를 빨아들이고, 꺼낼 때는 EJECT 단추.",
+      ohx: "『Oh!X』 — 소프트뱅크의 X68000·X1 잡지(1982~1995, 『Oh!MZ』 에서). 프로그램 목록·자유 소프트웨어·하드웨어 개조를 실었다. 2023년 복간.",
+      mouse: "X68000 은 처음부터 마우스와 트랙볼이 딸려 나왔다 — 키보드 앞에 마우스 단자가 있다.",
+      cyber: "사이버 스틱(1989) — 아날로그 조이스틱. 『애프터 버너 II』 와 함께 나와 기울인 만큼 비행기가 기울었다.",
+      midi: "MIDI 음원 모듈 — 롤랜드 MT-32·CM-64·사운드 캔버스 SC-55. X68000 게임은 「MIDI 대응」 이면 FM 음원 대신 이것으로 웅장하게 울렸다.",
+      trans: "강압기 — 일본 기계는 100V. 한국 220V 에 그대로 꽂으면 탄다. 용산 수입상에서 기계와 함께 사 오던 필수품.",
+      stick: "캡콤 파워 스틱 파이터 — 6버튼 스틱. 『스트리트 파이터 II 대시』 를 집에서 오락실 그대로.",
+      manual: "Human68k — 허드슨이 만든 X68000 의 운영체제(MS-DOS 비슷). 「A>」 에서 게임 이름을 치면 시작. 2000년 샤프가 무상 공개했다.",
+    },
+    intro: {
+      h1: "내집 오락실 · X68000", h2: "SHARP X68000 · PERSONAL WORKSTATION · 1987 – 1995",
+      box: `<div class="side"><span>X68000</span></div>
+        <div class="box"><span class="lg"><small>PERSONAL WORKSTATION</small>X68000</span><i class="st"></i><span class="he">68000 16MHz · 65536 COLORS · OPM</span><span class="jp">シャープ パーソナルワークステーション</span>
+          <img class="ph" src="img/x68k/x68000-xvi.jpg" alt="X68000 XVI 사진"><span class="nec">SHARP</span><div class="band"><b>XVI</b>CZ-634C · 1991</div>
+          <div class="label2">잡지로만<br>보던<br>기계</div></div>
+        <div class="lid"><span>X68000</span></div>`,
+      note2: "잡지에서만 보던 「집에 온 아케이드」 — 해마다 X68000 게임이 모니터에 나옵니다 · 「▶」 는 인터넷 아카이브 디스크를 웹 X68000(WebX68k)으로 바로 — 35편 · 문에서 X68000 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    STORY: [
+      "1987년, 일본 잡지 사진 속 쌍둥이 빌딩 모양 컴퓨터 — 오락실 「그라디우스」 가 그대로 돌았다.",
+      "한국에는 정식으로 들어오지 않아, 용산 수입상 유리장 너머로만 보던 꿈의 기계.",
+      "우리 집 MSX 로는 꿈도 못 꿀 화면 — 그래서 이 방에서라도 세로 틈에 디스크를 밀어 넣어 본다. 「위잉」, A> .",
+    ],
+    popSvg: () => window.X68K_RENDER.console("xvi").svg,
+    museum: {
+      title: "X68000 박물관", plate: "X68000<br>박물관", sub: "기계·칩·소프트·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1988, go: 1988, t: "X68000 ACE-HD", s: "1988 · 보급형 · 하드디스크", img: "x68000-ace-hd.jpg", p: "값을 낮춘 ACE 에 20MB 하드디스크를 넣은 모델(회색). 왼쪽 좁은 탑에 세로 드라이브 0·1, 오른쪽 넓은 탑 — 「맨해튼 셰이프」."},
+          {y: 1989, go: 1989, t: "X68000 EXPERT II", s: "1990 · 메모리 2MB", img: "x68000-expert2.jpg", p: "메모리를 늘린 EXPERT 계열. 같은 해 후지쓰 FM TOWNS 가 나와 일본 고급 PC 게임 시장을 나눠 가졌다."},
+          {y: 1991, go: 1991, t: "X68000 XVI", s: "1991 · 68000 16MHz", img: "x68000-xvi.jpg", p: "이름의 XVI 는 로마 숫자 16. 10MHz 로 바꿔 쓸 수도 있었다(16MHz · 10MHz 표시등). 검은 몸에 금빛 로고.",
+           li: ["CPU 모토로라 68000 16MHz", "그래픽 65,536색 · 스프라이트 128개", "소리 야마하 YM2151(OPM) FM 8음 + ADPCM", "5.25인치 2HD 드라이브 두 대"]},
+          {y: 1993, go: 1993, t: "X68030 과 EXPERT", s: "1993 · 68EC030 25MHz", img: "x68030-expert.jpg", p: "시리즈 마지막 모델 X68030(위)과 EXPERT. 같은 화면·소리 칩이라 첫 모델 게임이 대부분 그대로 돌았다."},
+          {y: 2023, t: "X68000 Z", s: "2023 · 복각 미니 기기(ZUIKI)", img: "x68000-z.jpg", p: "손바닥만 한 쌍둥이 탑과 키보드·마우스. 도쿄 게임쇼 2023 전시 — 옆에 복간된 『Oh!X』 가 보인다."},
+        ];
+        const CHIPS = [
+          {t: "XVI 뒷면", s: "확장 슬롯 · 단자", img: "x68000-xvi-back.jpg", p: "확장 슬롯, 모니터·조이스틱·오디오·SCSI 단자. 개발자에게는 「확장할 수 있는 기계」 였다."},
+          {t: "XVI 로고", s: "PERSONAL WORKSTATION", img: "x68000-xvi-logo.jpg", p: "샤프는 이 기계를 「개인용 워크스테이션」 이라 불렀다."},
+          {t: "신시아 칩셋", s: "스프라이트·배경 칩", img: "chip-cynthia.jpg", p: "스프라이트 128개와 배경 두 장을 그리는 커스텀 칩. 오락실 기판 같은 화면이 여기서 나왔다."},
+          {t: "야마하 YM2151 (OPM)", s: "FM 음원 8음", img: "chip-ym2151.jpg", p: "오락실 기판과 같은 FM 음원. X68000 게임 음악이 「오락실 소리」 였던 이유."},
+          {t: "X68000 키보드", s: "마우스 단자 · LED", img: "x68000-keyboard.jpg", p: "본체와 짝을 이루는 키보드. 「かな」 「ローマ字」 키와 숫자판."},
+        ];
+        const SOFT = [
+          {t: "Human68k 2.0 시스템 디스크", s: "허드슨 · 운영체제", img: "human68k-floppy.jpg", p: "「A>」 프롬프트의 운영체제. 2000년 샤프가 무상 공개해 지금도 에뮬레이터로 쓴다."},
+          {t: "SX-WINDOW 3.1", s: "1989~ · X68000 의 창", img: "sx-window.png", p: "마우스로 쓰는 창 시스템. 사용자들이 자유 소프트웨어를 만들어 『Oh!X』 와 PC 통신으로 나눴다."},
+          {t: "X68000 로고", s: "1987", img: "x68000-logo.png", p: "아래에 작게 「PERSONAL WORKSTATION」."},
+        ];
+        const TL = [["1982", "샤프 X1 — 텔레비전 사업부의 8비트 컴퓨터"], ["1987.03", "X68000(CZ-600C) · 그라디우스 · 스페이스 해리어"], ["1988", "ACE · 썬더 포스 II · 드래곤 스피릿"],
+          ["1989", "EXPERT · PRO · SX-WINDOW · 애프터 버너 II(사이버 스틱) · 경쟁기 FM TOWNS"], ["1990", "SUPER(SCSI) · 갤러그 '88 · 라군"], ["1991", "XVI(16MHz) · 나왔다!! 트윈비 · 파로디우스다! · 팔랑크스"],
+          ["1992", "XVI Compact(3.5인치) · 그라디우스 II · 파이널 파이트 · 스트라이더 비룡"], ["1993", "X68030 · 악마성 드라큘라 · 스트리트 파이터 II 대시"], ["1994", "대마계촌 · 슈퍼 스트리트 파이터 II"],
+          ["1995", "『Oh!X』 휴간 · 동인 「초연사 68k」"], ["2000", "샤프, IPL-ROM·Human68k 등 무상 공개"], ["2023", "X68000 Z 복각 · 『Oh!X』 복간"]];
+        return [
+          ["kr", "한국의 X68000", () => `<p>X68000 은 한국에 정식으로 들어오지 않았습니다. 일본 잡지와 용산의 수입상 유리장, 그리고 「오락실 게임이 집에서 그대로 돈다」 는 소문으로만 알려진 <b>꿈의 기계</b>였습니다. 값도 본체·모니터를 합쳐 당시 돈으로 수백만 원 — 국산 XT 몇 대 값이었습니다.</p>
+            <p>그래서 이 방은 끝까지 「잡지 사진 속 기계」 입니다 — 우리 집엔 MSX 뿐이었고, X68000 은 오락실 게임이 그대로 돈다는 소문으로만 아는 꿈의 기계였습니다. 들여온 집은 100V 강압기를 달고 일본어 디스크 그대로 했습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[2])}${M.caseHtml(KINDS[4])}</div>`],
+          ["kind", "기종 계보", () => `<p>모든 모델이 <b>같은 화면·소리 하드웨어</b>를 써서, 첫 모델용 게임이 마지막 X68030 에서도 대부분 돌았습니다.</p><div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["chip", "칩과 사양", () => `<p>68000 CPU, 65,536색 그래픽, 스프라이트 128개, 그리고 오락실 기판과 같은 <b>YM2151 FM 음원</b> — 그래서 「이식의 왕국」 이었습니다.</p><div class="cases">${CHIPS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["soft", "Human68k · SX-WINDOW", () => `<div class="cases">${SOFT.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+          ["dev", "직접 만들어 보기", () => `<p>이 교육자료의 <a style="color:#c8b48f" href="../x68k-game/README.md">X68000 게임 개발 영역</a>에서 gcc C · 68000 어셈블리 · MAME 디버깅으로 초연사68K 식 세로 슈팅 「PIXEL BURST」, 「PIXEL DROP」, 65536색·래스터·OPM 음악을 직접 짜 볼 수 있습니다. 역사는 <a style="color:#c8b48f" href="../x68k-game/00-x68k-history.md">X68000 히스토리 문서</a>.</p>`],
+        ];
+      },
+      foot: "내용은 이 교육자료의 X68000 히스토리 문서와 MAME 소프트웨어 목록(연도·회사)을 정리한 것입니다. 기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. X68000 은 인터넷 아카이브 브라우저 실행판이 없어 「▶」 는 MAME 목록으로 갑니다.",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

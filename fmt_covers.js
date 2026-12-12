@@ -1,0 +1,27 @@
+/* tools/fill_covers.py fmt 가 채운 파일 — 상자 그림: TheGamesDB · 인터넷 아카이브 스캔 (저작권은 각 게임 권리자) */
+window.FMT_COVERS = {
+ "After Burner": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38520-1.jpg",
+ "Turbo Outrun": "https://cdn.thegamesdb.net/images/thumb/boxart/front/111026-1.jpg",
+ "Rayxanber": "https://cdn.thegamesdb.net/images/thumb/boxart/front/32378-1.jpg",
+ "Final Blow": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38532-1.jpg",
+ "Zak McKracken and the Alien Mindbenders": "https://cdn.thegamesdb.net/images/thumb/boxart/front/32465-1.jpg",
+ "Chase H.Q.": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38526-1.jpg",
+ "After Burner III": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38521-1.jpg",
+ "Splatterhouse": "https://cdn.thegamesdb.net/images/thumb/boxart/front/106625-1.jpg",
+ "Emerald Dragon": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38531-1.jpg",
+ "Wing Commander": "https://cdn.thegamesdb.net/images/thumb/boxart/front/93616-1.jpg",
+ "Microcosm": "https://cdn.thegamesdb.net/images/thumb/boxart/front/114170-1.jpg",
+ "Tatsujin Oh": "https://cdn.thegamesdb.net/images/thumb/boxart/front/109741-1.jpg",
+ "Muscle Bomber: The Body Explosion": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38536-1.jpg",
+ "Scavenger 4": "https://cdn.thegamesdb.net/images/thumb/boxart/front/106624-1.jpg",
+ "A-Ressha de Ikou IV": "https://cdn.thegamesdb.net/images/thumb/boxart/front/119622-1.jpg",
+ "Super Street Fighter II: The New Challengers": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38542-1.jpg",
+ "Puyo Puyo": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38538-1.jpg",
+ "Flashback": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38533-1.jpg",
+ "Mad Stalker: Full Metal Force": "https://cdn.thegamesdb.net/images/thumb/boxart/front/38534-1.jpg",
+ "Princess Maker 2": "https://cdn.thegamesdb.net/images/thumb/boxart/front/95178-1.jpg",
+ "Galaxy Force II": "https://archive.org/services/img/fmt_galaxyforce2_scans",
+ "Dragon Slayer: The Legend of Heroes": "https://archive.org/services/img/fmt_legendofheroes_scans",
+ "Cameltry": "https://archive.org/services/img/fmt_cameltry_scans",
+ "Asuka 120% Burning Fest.": "https://iiif.archive.org/image/iiif/3/asuka-120-burning-fest-fmtowns-hiresscans%2fAsuka%20120%2525%20Burning%20Fest%20-%20Cover.jpg/pct:52,0,48,100/300,/0/default.jpg"
+};

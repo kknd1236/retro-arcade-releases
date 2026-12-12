@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 게임 &amp; 워치</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 게임 & 워치 방 — TV 대신 커다란 게임 & 워치(와이드 스크린)가 화면이다 ===== */
+body{--p1:#eef0f3;--p2:#a9abb2;--band:#0000;--btn:#d6262f;--ink:#333}
+body[data-kind=gold]{--p1:#f6e3a0;--p2:#b8902e}
+body[data-kind=multi]{--p1:#f08a4b;--p2:#b04310;--ink:#fff}
+body[data-kind=newwide]{--band:#d6262f}
+body[data-kind=panorama],body[data-kind=revival]{--p1:#e0393f;--p2:#8e1218;--btn:#111;--ink:#ffe7a0}
+.tv{left:575px;top:120px;width:590px;height:380px;border-radius:14px;background:#26272b;box-shadow:0 14px 0 #0005,0 26px 40px #000a;z-index:3}
+.tv::before{left:10px;right:10px;top:10px;bottom:10px;height:auto;border-radius:9px;background:linear-gradient(135deg,var(--p1),var(--p2) 50%,var(--p1));box-shadow:inset 0 2px 0 #fff8}
+.tv::after{content:"";position:absolute;left:10px;right:10px;top:10px;height:26px;border-radius:9px 9px 0 0;background:var(--band)}
+.tv .bezel{left:125px;top:48px;width:340px;height:252px;border-radius:6px;background:#2a2b2f;box-shadow:inset 0 0 0 2px #0008}
+.tv .scr{left:14px;top:14px;right:14px;bottom:14px;border-radius:2px;background:#b6bd9a}
+.tv .scr iframe,.tv .scr #yt{filter:grayscale(1) contrast(1.6) brightness(1.1)}
+.tv .scr::after{background:#b6bd9a;mix-blend-mode:multiply;opacity:.85;box-shadow:inset 0 0 22px #0005}
+body[data-kind=revival] .tv .scr iframe,body[data-kind=revival] .tv .scr #yt{filter:none}
+body[data-kind=revival] .tv .scr::after{background:none}
+.tv .sony{left:0;right:0;top:322px;text-align:center;font:900 16px/1 "Arial Black",Arial;letter-spacing:4px;color:var(--ink);text-shadow:none}
+.tv .trin{left:40px;top:24px;font:700 9px "Press Start 2P";color:var(--ink);letter-spacing:0;font-style:normal}
+.tv .kv{left:auto;right:40px;top:24px;font:700 9px "Press Start 2P";color:var(--ink)}
+.tv .osd{left:auto;right:28px;top:auto;bottom:28px;color:#2a2f22;text-shadow:none;font-size:10px}
+.tv .ctrl{left:0;right:0;top:0;bottom:0;height:auto;background:none;box-shadow:none}
+.tv .knob{left:auto;right:22px;top:200px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a7a,var(--btn) 60%,#600);color:#fff;font:700 12px/84px "Press Start 2P";box-shadow:0 6px 0 #0006}
+.tv .btns{left:22px;top:200px;width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ff7a7a,var(--btn) 60%,#600);box-shadow:0 6px 0 #0006}
+.tv .btns::after{content:""}
+.tv .spk{display:block;top:62px;width:36px;height:14px;border-radius:7px;background:#555;box-shadow:0 2px 0 #0006}
+.tv .spk.l{left:48px}.tv .spk.r{left:auto;right:48px}
+.tv .spk::after{position:absolute;left:-10px;right:-10px;top:18px;text-align:center;font:700 7px Arial;color:var(--ink)}
+.tv .spk.l::after{content:"GAME A"}.tv .spk.r::after{content:"GAME B"}
+.tv .pwr{left:auto;right:48px;top:110px;width:36px;height:14px;border-radius:7px;background:#555}
+.tv .pwr::after{content:"TIME";top:16px;font:700 7px Arial;color:var(--ink)}
+.tv .led{display:none}
+.tv .boot{background:#b6bd9a;color:#2a2f22;text-align:center;font:400 22px/1.7 "Press Start 2P";padding-top:44px}
+.tvglow,.antenna,.doily,.cord{display:none}
+.cabinet{top:520px}
+.machine{left:670px;top:470px;transform:scale(.82);transform-origin:50% 100%}
+.machine .sub{top:174px;color:#f6e7c8}
+.joy.pad{left:1000px;top:620px;width:220px;height:100px;transform:none}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1185px;top:150px}
+.poster{left:1240px;top:390px;transform:rotate(-2deg)}
+.museumDoor{left:1410px}
+/* 소품 */
+.batt{left:470px;top:680px;width:80px;height:50px}
+.item.box{left:1060px;top:520px;width:110px;height:90px}
+.watch{left:390px;top:440px;width:80px;height:80px}
+.copy{left:300px;top:650px;width:110px;height:70px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 시리즈 색 카드 */
+.rack .rom{color:#222}
+.m-sv{background:linear-gradient(160deg,#f3f4f6,#a9abb2)}.m-gd{background:linear-gradient(160deg,#f6e3a0,#b8902e)}
+.m-wd{background:linear-gradient(160deg,#eef0f3,#9fa1a8)}.m-ms{background:linear-gradient(160deg,#f08a4b,#b04310);color:#fff}
+.m-nw{background:linear-gradient(#d6262f 0 14px,#eef0f3 14px)}.m-tt,.m-pn{background:linear-gradient(160deg,#e0393f,#8e1218);color:#fff}
+.m-sc{background:linear-gradient(160deg,#5aa0e0,#1f5fbf);color:#fff}.m-vs{background:linear-gradient(160deg,#3a3b40,#111);color:#fff}
+.m-rv{background:linear-gradient(160deg,#e0393f,#c9a24a);color:#fff}
+.rack .rom .t{text-shadow:none}.rack .rom .b{color:inherit;opacity:.8}
+.cal .top::after{content:" · 문방구 앞"}
+.gift .box{background:linear-gradient(#fff,#ececec)}
+.gift .box .lg{font:900 25px/1 "Arial Black",Arial;color:#d6262f;top:30px;letter-spacing:-.5px}
+.gift .box .ph{object-fit:contain;object-position:50% 50%;background:linear-gradient(#fff,#f1efe8)}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#666;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:#d6262f}
+.gift .box .nec{color:#d6262f}
+.gift .box .band{background:linear-gradient(#d6262f,#8e1218)}
+</style>
+</head>
+<body>
+<script src="gnw.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="gnw_covers.js"></script>
+<script src="cover_snap.js" data-years="GNW_YEARS" data-covers="GNW_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="gnw_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    silver: {kind: "silver", sub: "게임 & 워치 실버 · 1980 · 은색 판 · 단추 둘"},
+    wide: {kind: "wide", sub: "게임 & 워치 와이드 스크린 · 1981 · 넓어진 액정"},
+    multi: {kind: "multi", sub: "게임 & 워치 멀티 스크린 · 1982 · 접는 두 화면 · 십자 버튼"},
+    newwide: {kind: "newwide", sub: "게임 & 워치 뉴 와이드 스크린 · 1982~ · 십자 버튼"},
+    revival: {kind: "revival", sub: "게임 & 워치 복각 · 2020 · 컬러 액정"},
+  };
+  const MY_YEAR = 1982;
+  window.ROOM = {
+    key: "gnw", YEARS: window.GNW_YEARS, LIST: window.GNW_LIST, COVERS: window.GNW_COVERS, R: window.GNW_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.multi), sub: (MACHINES[Y.machine] || MACHINES.multi).sub + " — 백화점 유리장 속, 부러웠던 진짜"}),
+    yTitle: Y => `${Y.year}년 · 부러웠던 게임 & 워치`,
+    MEDIA: {sv: "SILVER", gd: "GOLD", wd: "WIDE", ms: "MULTI", nw: "NEW WIDE", tt: "TABLETOP", pn: "PANORAMA", sc: "SUPER COLOR", vs: "MICRO VS", cs: "CRYSTAL", rv: "REVIVAL"},
+    TAGS: {sv: "실버", gd: "골드", wd: "와이드 스크린", ms: "멀티 스크린(두 화면)", nw: "뉴 와이드 스크린", pn: "파노라마 스크린", sc: "슈퍼 컬러", vs: "마이크로 VS(둘이 대전)", cs: "크리스털 스크린(투명 액정)", rv: "복각판"},
+    insert: () => "none",
+    boot: g => ["", "12:00", "", "GAME A"],
+    tv: {brand: "GAME&WATCH", model: "GAME A", sub: "ALARM", knob: "▶", osd: "LCD"},
+    padTitle: "문방구에서 팔던 비슷한 전자 게임기",
+    rackTitle: "내 게임 & 워치 서랍", noteTitle: "기계를 골라 보세요", noteHint: "왼쪽 서랍의 게임 & 워치를 누르면 커다란 액정에 나옵니다. 오른쪽 빨간 단추는 다음 기계.",
+    runList: ["게임 & 워치 목록", "바로 실행판 없음", "닌텐도 게임 & 워치는 인터넷 아카이브 실행판이 없어 게임 & 워치 목록(위키백과)을 엽니다"],
+    ITEMS: {batt: [1980, 2019], box: [1980, 2100], watch: [1980, 1991], copy: [1981, 1991], mag: [1981, 1991]},
+    ITEM_TAG: {batt: "단추 전지 LR43", box: "게임 & 워치 상자", watch: "탁상 알람 — 게임 & 워치는 시계", copy: "문방구 전자 게임기", mag: "어린이 잡지"},
+    ITEM_TXT: {
+      batt: "단추 전지 — 은색 동전 같은 LR43 두 알이면 몇 달을 갔다. 액정은 전기를 거의 안 먹는다.",
+      box: "상자 — 「GAME&WATCH」 라는 이름 그대로, 게임기이자 시계(알람 포함)였다.",
+      watch: "시계 — 게임을 안 할 때는 화면에 시각이 나왔다. 「TIME」 단추, 「ALARM」.",
+      copy: "문방구 전자 게임기 — 1980년대 한국 문방구·시장에는 「옥토퍼스」·「파이어」 를 닮은 전자 게임기가 많았다. 정품 게임 & 워치는 백화점에나 있던 비싼 물건.",
+      mag: "어린이 잡지 — 1980년대 『보물섬』 같은 잡지 뒤쪽 광고면에 「신기한 전자 게임기」 가 실렸다.",
+    },
+    intro: {
+      h1: "내집 오락실 · 게임 & 워치", h2: "NINTENDO GAME&WATCH · LCD · 1980 – 1991",
+      box: `<div class="side"><span>GAME&amp;WATCH</span></div>
+        <div class="box"><span class="lg"><small>Nintendo</small>GAME&amp;WATCH</span><i class="st"></i><span class="he">LCD GAME · CLOCK · ALARM</span><span class="jp">ゲーム&ウオッチ</span>
+          <img class="ph" src="img/gnw/dk-multi.png" alt="게임 & 워치 동키콩 사진"><span class="nec">Nintendo</span><div class="band"><b>MULTI SCREEN</b>DONKEY KONG · 1982</div>
+          <div class="label2">갖고<br>싶던<br>진짜</div></div>
+        <div class="lid"><span>GAME&amp;WATCH</span></div>`,
+      note2: "문방구 복제품만 만져 보던 진짜 게임 & 워치 — 해마다 나온 기계가 커다란 액정에 나옵니다 · 실행판은 없어 영상과 박물관으로 · 문에서 게임 & 워치 박물관",
+      open: "상자 열기", go: "GAME A ▶",
+    },
+    popSvg: () => window.GNW_RENDER.console("multi").svg,
+    STORY: [
+      "1980년, 계산기 액정으로 만든 손바닥 게임 — 신칸센에서 계산기를 두드리던 아저씨를 보고 떠올렸다고 한다.",
+      "문방구에는 닮은 전자 게임기가 넘쳤고, 진짜 게임 & 워치는 백화점 유리장 속에 있었다.",
+      "우리 집엔 MSX 뿐. 주황색 「동키콩」 두 화면을 펼치던 친구 손이 그렇게 부러웠다 — 삐빅, 삐빅.",
+    ],
+    museum: {
+      title: "게임 & 워치 박물관", plate: "G&amp;W<br>박물관", sub: "시리즈·사진·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1980, go: 1980, t: "볼 (AC-01)", s: "1980 · 실버 · 첫 게임 & 워치", img: "ball.jpg", p: "요코이 군페이의 첫 게임 & 워치. 공을 저글링하는 단순한 게임 — 2009년 DSiWare, 2020년 복각판에도 다시 실렸다."},
+          {y: 1980, t: "볼 30주년 복각", s: "2011 · 클럽 닌텐도", img: "ball-2011.jpg", p: "회원 선물로 다시 만든 「볼」."},
+          {y: 1980, go: 1980, t: "파이어 (실버)", s: "1980 · RC-04", img: "fire-silver.jpg", p: "불난 건물에서 뛰어내리는 사람을 들것으로."},
+          {y: 1981, go: 1981, t: "파이어 (와이드 스크린)", s: "1981 · FR-27", img: "fire-wide.jpg", p: "화면이 넓어진 와이드 스크린판."},
+          {y: 1981, go: 1981, t: "옥토퍼스", s: "1981 · OC-22", img: "octopus.jpg", p: "문어 다리를 피해 보물을 — 한국 문방구 복제품의 단골."},
+          {y: 1981, go: 1981, t: "파라슈트", s: "1981 · PR-21", img: "parachute.jpg", p: "상어 위로 떨어지는 낙하산병을 보트로 받기."},
+          {y: 1981, t: "미키 마우스", s: "1981 · MC-25", img: "mickey.jpg", p: "디즈니 캐릭터 첫 게임 & 워치."},
+          {y: 1982, go: 1982, t: "동키콩 (멀티 스크린)", s: "1982 · DK-52", img: "dk-multi.png", p: "위아래 두 화면과 처음 붙은 「십자 버튼」. 이 십자 버튼이 이듬해 패미컴 패드로, 두 화면은 2004년 닌텐도 DS 로 이어졌다."},
+          {y: 1982, t: "동키콩 II", s: "1983 · JR-55", img: "dk2-open.jpg", p: "펼친 멀티 스크린."},
+          {y: 1983, go: 1983, t: "동키콩 주니어 (파노라마)", s: "1983 · 파노라마 스크린", img: "dkjr-panorama.jpg", p: "거울에 비친 컬러 액정 — 접어서 들고 다닌다."},
+          {y: 1983, t: "뽀빠이 (파노라마)", s: "1983 · PG-92", img: "popeye-panorama.jpg", p: "파노라마 스크린의 뽀빠이."},
+          {y: 2020, go: 2020, t: "슈퍼 마리오 브라더스 복각", s: "2020 · 35주년", img: "smb-2020.jpeg", p: "2020년의 컬러 게임 & 워치와 1981년 「파라슈트」 를 나란히."},
+        ];
+        const TL = [["1980.04", "게임 & 워치 실버 「볼」"], ["1981", "골드 · 와이드 스크린 「옥토퍼스」·「파라슈트」"], ["1982", "멀티 스크린 「동키콩」 — 십자 버튼"], ["1983", "파노라마 · 테이블탑 · 뉴 와이드 「동키콩 주니어」"],
+          ["1983.07", "패미컴 — 패드에 같은 십자 버튼"], ["1984", "마이크로 VS 「동키콩 3」 — 선 달린 컨트롤러 둘"], ["1986~88", "「슈퍼 마리오 브라더스」·「클라이머」·「벌룬 파이트」(크리스털·뉴 와이드)"],
+          ["1989", "멀티 스크린 「젤다」 · 게임보이"], ["1991", "마지막 게임 & 워치 「마리오 더 저글러」 — 모두 약 4,340만 대"], ["2004", "닌텐도 DS — 두 화면의 후손"], ["2020", "복각 「게임 & 워치: 슈퍼 마리오 브라더스」 · 2021 젤다"]];
+        return [
+          ["kr", "한국의 게임 & 워치", () => `<p>1980년대 초 한국 아이들에게 게임 & 워치는 <b>「전자 게임기」</b> 였습니다. 정품은 백화점·수입 상가의 비싼 물건이었고, 문방구와 시장에는 「옥토퍼스」·「파이어」·「파라슈트」 를 닮은 복제품이 넘쳤습니다. 수업 시간 책상 밑에서 삐빅거리다 빼앗기던 그 기계입니다.</p>
+            <p>게임 & 워치가 남긴 것은 크습니다 — 멀티 스크린 「동키콩」 의 <b>십자 버튼</b>이 패미컴 패드가 되었고, 같은 팀(요코이 군페이)이 1989년 <b>게임보이</b>를 만들었고, 두 화면은 2004년 닌텐도 DS 로 돌아왔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[7])}${M.caseHtml(KINDS[4])}</div>
+            <p>다음 방: <a style="color:#c8b48f" href="gb.html">게임보이</a></p>`],
+          ["kind", "시리즈와 기계", () => `<p>실버·골드·와이드 스크린·멀티 스크린·뉴 와이드·파노라마·슈퍼 컬러·마이크로 VS·크리스털 — 모두 59종.</p><div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>
+            <div class="cases">${M.caseHtml({t: "핀란드 컴퓨터 박물관의 게임 & 워치", s: "파이어 · 파이어 어택 · 오일 패닉 · 동키콩", img: "museum-fi.jpg", p: "박물관 진열장 속 게임 & 워치들."})}</div>`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기)입니다. 닌텐도 게임 & 워치는 인터넷 아카이브에 실물 롬 실행판이 없어 영상(유튜브)과 사진으로 보여 주고, 아카이브의 플래시 재현판(Ruffle)이 있는 여덟 편은 「▶」 로 해 볼 수 있습니다(팬이 다시 만든 것).",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>추억의 오락실 1980–2011</title>
+<!-- 바깥 틀: 길보드 노래(숨긴 유튜브)·LED 시계는 여기에 하나만 있고, 방(index.html·nes.html …)은 아래 iframe 안에서 바뀐다.
+     그래서 방을 옮겨도 노래가 끊기지 않는다. 주소는 shell.html?p=방이름#해 — 방이 바뀌면 shell.js 가 따라 바꾼다. -->
+<style>
+html,body{margin:0;height:100%;overflow:hidden;background:#0a0710}
+/* 안전 영역(2026-12-02): viewport-fit=cover 라 휴대폰에서는 화면이 시스템 막대(안드로이드 내비게이션 막대·아이폰 홈 막대)·노치 밑까지
+   그려진다. 그 자리의 손가락은 시스템이 가져가는데, iframe 안의 방은 env(safe-area-inset-*) 가 0 이라 피할 수가 없었다
+   (「방 안 아래쪽을 누를 수 없음」). → 방 iframe 을 안전 영역 안에만 놓는다. 바깥 자리는 바탕색이 채운다. */
+:root{--saT:env(safe-area-inset-top,0px);--saR:env(safe-area-inset-right,0px);--saB:env(safe-area-inset-bottom,0px);--saL:env(safe-area-inset-left,0px)}
+/* 불러오는 중 안내(2026-12-12 QA P2-5·P3-21): 느린 망·앱을 막 켠 때 첫 방이 읽힐 때까지 짙은 빈 화면만 보였다 — 방이 자리를 잡으면 shell.js 가 걷는다 */
+#boot{position:fixed;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;background:#0a0710;color:#f2d65c;font:700 18px "Noto Sans KR",system-ui,sans-serif;letter-spacing:1px;transition:opacity .35s;pointer-events:none}
+#boot.off{opacity:0}
+#boot[hidden]{display:none}
+/* 방을 옮길 때(QA P3-26): 바탕은 곧바로 덮고(검은 빈 화면과 같은 색), 글은 .25초 뒤에 서서히 — 빠른 전환에서 글이 번쩍이지 않게 */
+#boot.move>*{animation:bootIn .3s .25s both}
+#boot.move.off>*{animation:none}
+@keyframes bootIn{from{opacity:0}to{opacity:1}}
+#boot i{font-style:normal;font-size:34px;animation:bootBob 1.1s ease-in-out infinite}
+#boot small{font-weight:400;font-size:13px;letter-spacing:0;color:#a79cc4;text-align:center;padding:0 24px}
+@keyframes bootBob{50%{transform:translateY(-6px)}}
+@media (prefers-reduced-motion:reduce){#boot i{animation:none}}
+#room{position:fixed;left:var(--saL);top:var(--saT);width:calc(100% - var(--saL) - var(--saR));height:calc(100% - var(--saT) - var(--saB));border:0;display:block;background:#0a0710}
+</style>
+<script>window.GIL_SHELL = {};</script>
+</head>
+<body>
+<div id="boot" role="status" aria-live="polite"><i aria-hidden="true">🕹</i><span>오락실 불러오는 중…</span><small hidden>오래 걸리고 있어요 — 인터넷 연결을 확인해 주세요</small></div>
+<iframe id="room" title="오락실" allow="autoplay; fullscreen; encrypted-media; picture-in-picture; gamepad; clipboard-write; screen-wake-lock" allowfullscreen></iframe>
+<script src="music.js"></script>
+<script src="gilboard.js"></script>
+<script src="clock.js"></script>
+<script src="shell.js"></script>
+<script src="app_update.js"></script>
+<script src="phone_shell.js"></script>
+</body>
+</html>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 345" width="760" height="345">
+<title>상태 기계</title>
+<rect width="760" height="345" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">MINI STRIKE 상태 기계 (mini.c) — 화살표 위 글자가 바뀌는 조건</text>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="35" y="92" width="150" height="56" rx="28" fill="#e8f0fe" stroke="#333" stroke-width="2"/>
+<text x="110" y="126" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Consolas,'D2Coding',monospace">TITLE</text>
+<rect x="305" y="92" width="150" height="56" rx="28" fill="#e6f4ea" stroke="#333" stroke-width="2"/>
+<text x="380" y="126" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Consolas,'D2Coding',monospace">PLAY</text>
+<rect x="575" y="92" width="150" height="56" rx="28" fill="#fde2e1" stroke="#333" stroke-width="2"/>
+<text x="650" y="126" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Consolas,'D2Coding',monospace">GAMEOVER</text>
+<rect x="305" y="242" width="150" height="56" rx="28" fill="#fef7e0" stroke="#333" stroke-width="2"/>
+<text x="380" y="276" font-size="16" text-anchor="middle" fill="#222" font-weight="bold" font-family="Consolas,'D2Coding',monospace">NAME</text>
+<path d="M187 112 L302 112" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="245" y="102" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">FIRE·START 눌린 순간</text>
+<path d="M457 112 L572 112" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="515" y="102" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">목숨 0</text>
+<path d="M650 150 C650 300, 520 290, 457 280" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="640" y="250" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">120틱 뒤 FIRE 또는 300틱</text>
+<path d="M302 280 C150 290, 110 220, 110 150" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="170" y="300" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">세 글자 확정 → 기록·저장</text>
+<path d="M600 92 C520 40, 200 40, 140 90" fill="none" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<text x="380" y="52" font-size="12" text-anchor="middle" fill="#333" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">순위 밖이면 타이틀로</text>
+<text x="380" y="330" font-size="12" text-anchor="middle" fill="#444" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">들어갈 때 한 번: enter_state()   ·   틱마다: mini_tick() 의 switch</text>
+</svg>

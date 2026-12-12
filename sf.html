@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 스트리트 파이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 스트리트 파이터 방 — 오락실 기판(JAMMA)을 방 안 TV 에 물려 놓고 해마다 그 기판에 한 판씩 꽂는다 ===== */
+.machine{left:600px;top:436px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#c4372f transparent transparent transparent}
+.tv .boot{background:#000;color:#ffe27a;text-align:center;font:700 22px/1.6 "Press Start 2P";padding-top:70px;letter-spacing:1px}
+/* 소품 */
+.coin{left:1216px;top:540px;width:90px;height:70px}
+.jamma{left:300px;top:640px;width:110px;height:76px}
+.stick{left:1120px;top:480px;width:120px;height:80px}
+.sfcart{left:470px;top:652px;width:80px;height:70px;transform:rotate(-6deg)}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 기판별 윗띠 색 */
+.rom.case{border-top:6px solid #d8232a}
+.m-sf1{background:linear-gradient(160deg,#2c7a4b,#0f3a22)}.m-cps1{background:linear-gradient(160deg,#2a8a53,#10432a)}
+.m-cps2{background:linear-gradient(160deg,#2f56b8,#122a6a)}.m-cps3{background:linear-gradient(160deg,#2a7f78,#0f3d3a)}
+.m-zn{background:linear-gradient(160deg,#6c7078,#2c2e33)}.m-naomi{background:linear-gradient(160deg,#3d4ab0,#1a1f5a)}
+.m-it{background:linear-gradient(160deg,#5a47a3,#272046)}.m-tx{background:linear-gradient(160deg,#2a2b30,#09090b)}
+.m-home{background:linear-gradient(160deg,#c43a30,#5c1410)}.m-col{background:linear-gradient(160deg,#c9962a,#5c3d08)}
+.rom.m-cps1.case{border-top-color:#2fbf6a}.rom.m-cps2.case{border-top-color:#4a7bf0}.rom.m-cps3.case{border-top-color:#2fc9bd}.rom.m-zn.case{border-top-color:#b9bec8}
+.rom.m-naomi.case{border-top-color:#6b7bff}.rom.m-tx.case{border-top-color:#f0f0f0}.rom.m-home.case{border-top-color:#ff8a50}.rom.m-col.case{border-top-color:#ffd24d}
+.cal .top::after{content:" · 동네 오락실"}
+/* 기술집·자세히 단추가 쪽지에 붙는다(sf_detail.js) */
+.note{min-height:0}
+/* 박물관: 표 */
+#muBody table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+#muBody th,#muBody td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+#muBody th{background:#2a1a0e;color:#f2c14e;font-weight:700;white-space:nowrap}
+#muBody td b{color:#fff}
+#muBody .sfw{overflow-x:auto}
+#muBody .sfbtn{margin:2px 4px 2px 0;padding:6px 11px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer}
+#muBody .sfbtn:hover{background:#f2c14e;color:#2b1d12}
+#muBody .sfcard{padding:10px 14px;margin:8px 0;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .sfcard b{color:#f2c14e}
+/* 인트로 상자: 빨강·노랑(스트리트 파이터 로고 색) */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 34px/1 "Arial Black",Arial;color:#ffd24d;top:26px;text-shadow:2px 2px 0 #d8232a}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#fff;margin-bottom:6px;font-style:normal;text-shadow:none}
+.gift .box .st{top:76px;width:220px;height:8px;background:linear-gradient(90deg,#d8232a,#ffd24d)}
+.gift .box .he{top:96px;color:#ccc}.gift .box .jp{top:114px;color:#fff}
+.gift .box .nec{color:#d8232a}
+.gift .box .band{background:linear-gradient(#d8232a,#8e1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#ffd24d}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#ffd24d}
+</style>
+</head>
+<body>
+<script src="sf.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="sf_covers.js"></script>
+<script src="cover_snap.js" data-years="SF_YEARS" data-covers="SF_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="sf_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    sf1: {kind: "sf1", sub: "스트리트 파이터 전용 기판 · 1987 · 68000 + Z80 ×2 · 한 게임 전용"},
+    cps1: {kind: "cps1", sub: "CP 시스템(CPS-1) · 1988 · A보드 + B보드 · 스트리트 파이터 II 의 기판"},
+    cps2: {kind: "cps2", sub: "CP 시스템 II(CPS-2) · 1993 · 큐사운드 입체 음향 · 암호화 롬과 자살 배터리"},
+    cps3: {kind: "cps3", sub: "CP 시스템 III(CPS-3) · 1996 · SH-2 · CD 와 보안 카트리지"},
+    zn: {kind: "zn", sub: "소니 ZN-1·2 (캡콤 ZN) · 플레이스테이션과 같은 칩 위의 오락실 기판 · 폴리곤"},
+    naomi: {kind: "naomi", sub: "세가 NAOMI GD-ROM · 드림캐스트와 같은 구조 · 일본 한정 제로 3 업퍼"},
+    it: {kind: "it", sub: "아이티(Incredible Technologies) 전용 기판 · 영화 배우를 찍어 넣은 스트리트 파이터"},
+    tx: {kind: "tx", sub: "타이토 Type X2 · PC 부품 기판 · NESiCAxLive 로 인터넷에서 게임을 받아 깐다"},
+    home: {kind: "home", sub: "가정용 — 기판 없이 게임기에 디스크·카트리지를"},
+  };
+  const MY_YEAR = 1992;
+  window.ROOM = {
+    key: "sf", YEARS: window.SF_YEARS, LIST: window.SF_LIST, COVERS: window.SF_COVERS, R: window.SF_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.cps1), sub: "오락실 기판을 집에 — " + (MACHINES[Y.machine] || MACHINES.cps1).sub}),
+    yTitle: Y => `${Y.year}년 · 스트리트 파이터`,
+    MEDIA: {sf1: "SF", cps1: "CPS-1", cps2: "CPS-2", cps3: "CPS-3", zn: "ZN", naomi: "NAOMI", it: "IT", tx: "TYPE X", home: "가정용", col: "모음"},
+    TAGS: {sf1: "스트리트 파이터 전용 기판", cps1: "CPS-1 기판", cps2: "CPS-2 기판", cps3: "CPS-3 기판", zn: "소니 ZN 기판", naomi: "NAOMI 기판", it: "아이티 기판", tx: "타이토 Type X 기판", home: "가정용", col: "모음집"},
+    insert: () => "cart",
+    boot: (g, Y) => ({sf1: ["CAPCOM", "STREET FIGHTER", "", "INSERT COIN"], cps1: ["CP SYSTEM", "", "CAPCOM 1991", "PUSH 1P START"], cps2: ["CP SYSTEM II", "QSound", "", "INSERT COIN"],
+      cps3: ["CP SYSTEM III", "NOW LOADING CD", "", "..."], zn: ["CAPCOM ZN", "SONY ZN-1", "", "INSERT COIN"], naomi: ["SEGA NAOMI", "GD-ROM", "", "..."], it: ["INCREDIBLE", "TECHNOLOGIES", "", "INSERT COIN"], tx: ["TAITO Type X2", "NESiCAxLive", "", "LOADING"], home: ["", "GAME START", "", ""]})[g.media === "col" ? "home" : g.media] || ["INSERT COIN"],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "오락실 레버와 여섯 버튼 — 약·중·강 펀치와 킥",
+    rackTitle: "내 기판 꽂이", noteTitle: "게임을 골라 보세요", noteHint: "왼쪽 꽂이의 기판을 누르면 JAMMA 기판에 「철컥」 꽂혀 TV 에 나옵니다. 쪽지 아래 「자세히」 에 기판·이식판·바뀐 점, 「기술집」 에 필살기 커맨드가 있습니다.",
+    runList: ["실행판 없음", "영상으로만", "이 판은 브라우저에서 돌릴 수 있는 판이 없어 영상으로 봅니다"],
+    ITEMS: {coin: [1987, 2100], jamma: [1987, 2003], stick: [1993, 2100], sfcart: [1992, 1997], mag: [1992, 2100]},
+    ITEM_TAG: {coin: "100원 동전 — 한 판 값", jamma: "JAMMA 배선 — 기판과 기계를 잇는 56핀", stick: "아케이드 스틱 — 오락실 그대로의 레버와 여섯 버튼", sfcart: "슈퍼 패미컴 스트리트 파이터 II 팩", mag: "게임 잡지 — 스파 기술표 부록"},
+    ITEM_TXT: {
+      coin: "100원 — 스트리트 파이터 II 한 판 값. 이기면 앉은 채로 다음 사람과 한 판 더, 지면 뒤에 줄 선 사람 차례.",
+      jamma: "JAMMA(1985) — 오락실 기판과 캐비닛을 56핀 하나로 잇는 규격. 이 규격 덕에 기판만 바꾸면 같은 기계에서 스트리트 파이터 II 도 알파도 돌았다.",
+      stick: "아케이드 스틱 — 가정용에서도 오락실처럼 레버와 여섯 버튼으로 하고 싶어서. SF IV 이후 격투 게임 대회의 기본 도구가 됐다.",
+      sfcart: "슈퍼 패미컴 SF II 팩 — 오락실 그대로라는 소문에 친구 집에서 부러워하던 기계. 이 방에서는 「슈퍼 패미컴판」 으로 해 볼 수 있다.",
+      mag: "게임 잡지 — 90년대 게임잡지가 SF II 캐릭터별 필살기 커맨드를 부록으로 붙였다. 이 방의 「기술집」 이 그 표의 후손.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 스트리트 파이터", h2: "CAPCOM STREET FIGHTER · CPS-1 / 2 / 3 · ZN · TYPE X · 1987 – 2025",
+      box: `<div class="side"><span>STREET FIGHTER</span></div>
+        <div class="box"><span class="lg"><small>CAPCOM · 1987 – 2025</small>STREET FIGHTER</span><i class="st"></i><span class="he">ARCADE BOARD COLLECTION · CPS-1 · CPS-2 · CPS-3</span><span class="jp">ストリートファイター · 스트리트 파이터</span>
+          <img class="ph" src="img/sf/sf2-pcb.jpg" alt="스트리트 파이터 II 기판 사진"><span class="nec">CAPCOM</span><div class="band"><b>CPS</b>류와 켄의 서른여섯 해 · 오락실 기판과 함께</div>
+          <div class="label2">동전<br>한 판</div></div>
+        <div class="lid"><span>STREET FIGHTER</span></div>`,
+      note2: "해마다 오락실 기판에 스트리트 파이터가 꽂힙니다 · 「▶ 실행하기」 는 브라우저 안에서 바로(오락실 원판 롬·가정용 이식판 — 300MB 이하만) · 문에서 기판 박물관(CPS-1·2·3·ZN·Type X 사양표, 기술집, 캐릭터 도감)",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1991년, 역전 전자 오락실 구석 — 기계 앞마다 줄이 선 곳에는 늘 「스트리트 파이터 II」 가 있었다. 100원이면 한 판, 이기면 앉은 채로 다음 판.",
+      "집에는 MSX 뿐이라 오락실 기판을 가져올 수는 없었다. 그래서 이 방에서라도 해마다 JAMMA 기판에 스트리트 파이터를 꽂아 본다 — CPS-1, CPS-2, CPS-3, 그리고 PC 부품 기판까지.",
+      "류의 파동권은 처음부터 지금까지 똑같다 — ↓↘→ + 펀치. 기판만 바뀌었다. 지금 가진 PS3·Xbox 360 에서도 IV 가 돌아가고, 이 방은 6 까지 이어진다.",
+    ],
+    museum: {
+      title: "기판 박물관", plate: "SF 기판<br>박물관", sub: "CPS·ZN·Type X · 사양표 · 기술집 · 도감",
+      sections: M => {
+        const BD = window.SF_BOARDS || {}, EX = window.SF_EXTRA || {};
+        const svgImg = k => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.SF_RENDER.console(k).svg);
+        const PH = (window.MUSEUM_PHOTOS || {}).sf || {}, has = f => f.includes("/") ? !!((window.MUSEUM_PHOTOS || {})[f.split("/")[0]] || {})[f.split("/")[1]] : !!PH[f];   // 내려받은 사진만(fetch_museum.py sf 가 museum_photos.js 에 적은 것) — 없으면 그림으로
+        const photoKinds = {   // 박물관에 실물 사진이 있는 기판(img/sf/) — 없는 기판은 그림
+          sf1: ["sf1-console.jpg", "sf1-cabinet.jpg"].filter(has), cps1: ["sf2-pcb.jpg", "cps1-cpu.jpg", "cps-a-top.jpg"].filter(has), naomi: ["vf/naomi2.jpg", "naomi-gpu.jpg"].filter(has), tx: ["typex2-cabinet.jpg"].filter(has)};
+        const order = ["sf1", "cps1", "cps2", "cps3", "zn", "naomi", "it", "tx"];
+        const boardCases = () => order.map(k => {
+          const b = BD[k]; if (!b) return "";
+          const ph = (photoKinds[k] || [])[0];
+          const first = (YEARS => { for (const Y of YEARS) for (const g of Y.games) if (g.media === k) return Y.year; return 0; })(window.SF_YEARS || []);
+          return M.caseHtml({y: b.years.slice(0, 4), go: first || 0, t: b.name, s: b.games, ...(ph ? {img: ph} : {src: svgImg(k)}), p: b.note, li: b.spec.map(([a, v]) => `<b>${a}</b> ${v}`)});
+        }).join("");
+        const photos = k => (photoKinds[k] || []).slice(1).map(f => M.caseHtml({t: BD[k].short + " — 사진", s: "", img: f, p: ""})).join("");
+        const extraCases = [
+          {t: "CPS 체인저", s: "1994 · 가정용 CPS-1(일본)", img: "cps-changer.jpg", p: "오락실 기판 CPS-1 을 집으로 — 네오지오처럼 오락실과 같은 게임을 가정용으로 돌리려던 시도(일본 한정). 〈스트리트 파이터 제로〉 같은 판이 나왔다."},
+          {t: "스트리트 파이터 II 캐비닛", s: "오락실 기계", img: "sf2-cabinet.jpg", p: "큼직한 마키(윗 간판)와 여섯 버튼 — 기판은 이 안의 JAMMA 단자에 꽂힌다."},
+          {t: "JAMMA 연결", s: "1985 규격 · 56핀", img: "jamma.jpg", p: "기판 가장자리의 금박 손가락과 캐비닛의 배선이 만나는 곳. 모든 기판이 같은 모양이라 기판만 바꿔 다른 게임을 돌릴 수 있었다."},
+          {t: "아케이드 스틱", s: "레버 + 여섯 버튼", img: "stick.jpg", p: "집에서도 오락실 그대로 — 격투 게임 대회의 도구."},
+          {t: "JAMMA 카드", s: "기판 가장자리 56핀", img: "jamma-card.jpg", p: "기판을 꽂는 쪽 — 다른 게임 기판도 같은 모양의 금박 손가락이라 캐비닛을 바꾸지 않고 게임만 갈아 끼웠다."},
+          {t: "스트리트 파이터 IV 스틱", s: "개조한 아케이드 스틱", img: "stick-sf4.jpg", p: "가정용 IV 의 전용 스틱을 손본 것 — 격투 게임 하는 사람들은 레버와 버튼을 직접 갈아 끼우곤 한다."},
+          {t: "캡콤 본사", s: "오사카", img: "capcom-hq.jpg", p: "스트리트 파이터를 만든 캡콤의 본사 건물(오사카)."},
+        ].filter(c => has(c.img)).map(c => M.caseHtml(c)).join("");
+        const rows = [
+          ["SF 기판", "1987", "68000 8MHz + Z80 ×2", "YM2151 + MSM5205 ×2", "384×224 · 1,024색", "전용(한 게임)"],
+          ["CPS-1", "1988", "68000 10~12MHz + Z80 3.58MHz", "YM2151 + OKI M6295", "384×224 · 4,096색(팔레트 192×16)", "A+B 보드 · 롬"],
+          ["CPS-2", "1993", "68000 16MHz + Z80 8MHz", "큐사운드(QSound)", "384×224 · 4,096색", "A+B · 암호화 롬 · 자살 배터리"],
+          ["CPS-3", "1996", "SH-2 25MHz", "16채널 8비트 샘플", "384×224(와이드 가능) · 32,768색", "CD + 보안 카트리지"],
+          ["ZN-1 / ZN-2", "1995~", "R3000A 33.8MHz(ZN-1) · 더 빠른 ZN-2", "큐사운드(캡콤 ZN)", "폴리곤(PS1 GPU, 2MB VRAM)", "롬 보드"],
+          ["NAOMI", "1998~", "SH-4 200MHz", "AICA", "PowerVR2 · 640×480", "롬 보드 · GD-ROM"],
+          ["Type X2", "2006~", "PC (Pentium 4/Core 2 Duo)", "7.1채널", "640×480 · 720p · 1080p", "HDD · NESiCAxLive"],
+        ];
+        const games = (YEARS => YEARS.flatMap(Y => Y.games.map(g => ({g, y: Y.year}))))(window.SF_YEARS || []);
+        const mvList = games.filter(x => x.g.mv || /Street Fighter|X-Men|Pocket/.test(x.g.en));
+        const P = window.SF_PICS.init({M, has, EX, games});   // sf_pics.js — 칸마다 그림(상자 그림·사진·카드)
+        const specKinds = ["sf1", "cps1", "cps2", "cps3", "zn", "naomi", "tx"];
+        const specPic = k => { const f = (photoKinds[k] || [])[0]; return `<span class="sfpic">${P.tlImg(f ? M.src(f) : svgImg(k), k, !f).replace("<img ", '<img style="position:absolute;inset:0;width:100%;height:100%;object-fit:' + (f ? "cover" : "contain") + '" ')}</span>`; };
+        return [
+          ["boards", "오락실 기판", () => `<p>스트리트 파이터는 <b>기판</b>이 바뀔 때마다 한 걸음씩 나아갔습니다. 아래는 이 시리즈를 돌린 기판 여덟 가지 — 누르면 크게 봅니다. CPS-2·3·ZN 의 실물 사진은 위키미디어 공용에 없어 이 방이 직접 그린 그림입니다.</p>
+            <div class="cases">${boardCases()}</div><h3>사진으로 더</h3><div class="cases">${Object.keys(photoKinds).map(photos).join("")}${extraCases}</div>`],
+          ["spec", "기판 사양표", () => `<p>같은 384×224 화면에서 시작해 PC 부품까지 — 기판의 힘을 한눈에.</p><div class="sfw"><table><tr><th>그림</th><th>기판</th><th>해</th><th>CPU</th><th>소리</th><th>화면·색</th><th>매체</th></tr>${rows.map((r, i) => `<tr><td>${specPic(specKinds[i])}</td><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>
+            <p style="font-size:13px;color:#c8b48f">출처: 영어 위키백과 CP System·CP System II·CP System III·Taito Type X 문서, MAME 소스의 기판 설명. 칩 이름은 부품 표시 그대로.</p>`],
+          ["tl", "연표", () => `<h3>기판 연표</h3>${P.boardTimeline(EX.boardTl || [], svgImg)}<h3>스트리트 파이터 연표</h3>${P.gameTimeline()}`],
+          ["moves", "기술집", () => `<p>필살기 커맨드표 — <b>본관 홀이 쓰는 것과 같은 데이터</b>입니다(StrategyWiki, CC BY-SA 3.0). 편을 고르면 캐릭터별 필살기·슈퍼 콤보·커맨드가 나옵니다. 방에서 칸을 고른 뒤 쪽지 아래 「기술집」 으로도 열립니다.</p>
+            ${P.moveGrid(mvList)}`],
+          ["news", "그 시절 뉴스·화제", () => `<p>해마다 이 시리즈를 둘러싸고 있었던 일 — 출시 반응·해적판·소송·영화·대회·소문. 확실치 않은 것은 「소문」·「미확인」 으로 밝혔고, 한국 쪽 기사·잡지는 이 방이 확인하지 못해 비워 둔 칸이 있습니다(직접 보강할 곳).</p>${(EX.news || []).map((n, i) => P.newsBlock(n, i)).join("")}`],
+          ["chars", "캐릭터 도감", () => P.charTable()],
+          ["sys", "시스템 변천", () => (EX.systems || []).map(s => P.sysBlock(s)).join("")],
+          ["ports", "이식판 한눈에", () => `<p>오락실에서 집으로 — 칸마다 「자세히」 에 있는 가정용 이식판을 한 표로.</p><div class="sfw"><table><tr><th>그림</th><th>해</th><th>게임</th><th>기판</th><th>가정용 이식판·다시 나온 곳</th></tr>${games.map(x => `<tr><td>${P.gameThumb(x.g.en, {alt: x.g.ko}) || P.card(String(x.y), "")}</td><td>${x.y}</td><td><b>${x.g.ko}</b></td><td>${(BD[x.g.media] || {}).short || ""}</td><td>${(x.g.ports || []).join(" · ")}</td></tr>`).join("")}</table></div>`],
+          ["tour", "대회 이야기", () => `${(EX.tourney || []).map(t => P.tourBlock(t)).join("")}<div class="cases">${[["evo2008.jpg", "EVO 2008 — SF IV"], ["evo2011.jpg", "EVO 2011 — 관객석"], ["evo2017.jpg", "EVO 2017 — SF V 결승"], ["evo2023.jpg", "EVO 2023 — SF 6 우승자"], ["capcom-cup.jpg", "캡콤 컵 2018 — 우메하라 다이고"]].filter(([f]) => has(f)).map(([f, t]) => M.caseHtml({t, s: "", img: f, p: ""})).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판·기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과·TheGamesDB(저작권은 각 게임 권리자). 기판 사양은 영어 위키백과·MAME 문서, 기술집은 StrategyWiki(CC BY-SA 3.0). 「▶ 실행하기」 는 오락실 원판 롬(vizzed·인터넷 아카이브 Internet Arcade)과 가정용 이식판(인터넷 아카이브 브라우저 에뮬레이터) · <a href=\"neogeo.html\">네오지오</a> · <a href=\"sfc.html\">슈퍼 패미컴</a> · <a href=\"index.html\">역전 전자 오락실</a>",
+    },
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mv]"); if (b && window.SFDetail) SFDetail.open(b.dataset.mv, "moves"); });
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="sf_pics.js"></script>
+<script src="home_room.js"></script>
+<script src="sf_detail.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

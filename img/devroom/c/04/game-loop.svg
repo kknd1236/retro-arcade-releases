@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 280" width="720" height="280" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="720" height="280" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2328">게임 루프 — 한 바퀴가 한 틱(1/60초)</text>
+  <defs><marker id="m" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#1f2328"/></marker></defs>
+  <g font-size="14" text-anchor="middle" fill="#1f2328">
+    <rect x="40" y="90" width="140" height="56" rx="8" fill="#fff3c4" stroke="#8a6d00"/>
+    <text x="110" y="114" font-weight="bold">1. 입력</text><text x="110" y="134" font-size="12">키 상태 → 비트 묶음</text>
+    <rect x="230" y="90" width="140" height="56" rx="8" fill="#e0ecfb" stroke="#1f5fa8"/>
+    <text x="300" y="114" font-weight="bold">2. 갱신</text><text x="300" y="134" font-size="12">규칙대로 상태 바꾸기</text>
+    <rect x="420" y="90" width="140" height="56" rx="8" fill="#e3f4e1" stroke="#2e7d32"/>
+    <text x="490" y="114" font-weight="bold">3. 그리기</text><text x="490" y="134" font-size="12">상태 → 화면</text>
+    <rect x="600" y="90" width="90" height="56" rx="8" fill="#fde2e0" stroke="#b3261e"/>
+    <text x="645" y="114" font-weight="bold">4. 끝?</text><text x="645" y="134" font-size="12">tick++</text>
+    <line x1="180" y1="118" x2="228" y2="118" stroke="#1f2328" stroke-width="1.5" marker-end="url(#m)"/>
+    <line x1="370" y1="118" x2="418" y2="118" stroke="#1f2328" stroke-width="1.5" marker-end="url(#m)"/>
+    <line x1="560" y1="118" x2="598" y2="118" stroke="#1f2328" stroke-width="1.5" marker-end="url(#m)"/>
+    <path d="M645,146 L645,190 L110,190 L110,148" fill="none" stroke="#1f2328" stroke-width="1.5" marker-end="url(#m)"/>
+    <text x="380" y="210" font-size="13">아니면 다음 틱</text>
+    <line x1="690" y1="118" x2="712" y2="118" stroke="#1f2328" stroke-width="1.5"/>
+    <text x="700" y="80" font-size="12">running = 0</text>
+  </g>
+  <text x="20" y="245" font-size="13" fill="#5d6470">04 장: 입력은 대본, 그리기는 printf 한 줄 → 15 장: GetAsyncKeyState 와 60Hz 시간 맞추기</text>
+  <text x="20" y="265" font-size="13" fill="#5d6470">→ 16 장: 화면 버퍼와 WriteConsoleOutputW → 18·19 장: PIXEL STRIKE 의 strike_tick() 이 '2. 갱신'이 된다.</text>
+</svg>

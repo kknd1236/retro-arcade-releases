@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 애플 II</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 애플 II 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* 베이지 「모니터 II」(초록 화면 12인치)가 디스크 II 드라이브 두 대 위에 얹힌다. 본체(자판이 붙은 쐐기)는 그 왼쪽 앞.
+   아래 턱 왼쪽 무지개 사과와 「Monitor ][」, 오른쪽 초록 불 */
+.tv{left:766px;top:150px;width:330px;height:290px;z-index:5;border-radius:10px 10px 6px 6px;background:linear-gradient(#e9ddc0,#d8c8a5 60%,#c6b38c);
+  box-shadow:0 8px 0 #a8956f,0 22px 34px #0009,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002,inset 3px 0 0 #fff5,inset -3px 0 0 #0001}
+.tv::before{left:0;right:0;top:auto;bottom:-18px;height:14px;margin:0 auto;width:160px;border-radius:2px;background:linear-gradient(#d4c39f,#b09c74);box-shadow:0 4px 6px #0006}
+.tv .bezel{left:18px;top:16px;width:294px;height:220px;border-radius:8px;background:linear-gradient(#3a352b,#1f1c16);
+  box-shadow:0 0 0 2px #cdbb95,0 0 0 4px #a8956f,inset 0 0 0 2px #514a3c,inset 0 8px 16px #000}
+.tv .scr{left:12px;top:11px;right:12px;bottom:11px;border-radius:22px/16px}
+.tv .sony{left:44px;right:auto;top:252px;text-align:left;color:#5b4d34;text-shadow:0 1px 0 #fff8;font:700 13px/1 Helvetica,Arial;letter-spacing:.5px}
+.tv .sony::before{content:"";position:absolute;left:-22px;top:-3px;width:16px;height:17px;border-radius:45% 45% 50% 50%;
+  background:linear-gradient(#61bb46 0 17%,#fdb827 17% 34%,#f5821f 34% 50%,#e03a3e 50% 67%,#963d97 67% 84%,#009ddc 84%)}
+.tv .trin{left:auto;right:48px;top:250px;color:#5b4d34;font:700 9px/1 Arial;letter-spacing:.5px;font-style:normal}
+.tv .kv{left:auto;right:26px;top:264px;color:#7b6d52;font:700 7px/1 Arial;letter-spacing:1px}
+.tv .ctrl{left:0;right:0;bottom:8px;margin:0 auto;width:110px;height:16px;border-radius:4px;background:linear-gradient(#cdbb95,#e2d4b4);box-shadow:inset 0 1px 2px #0003,0 1px 0 #fff}
+.tv .ctrl .spk,.tv .btns{display:none}
+.tv .knob{left:8px;top:1px;width:62px;height:14px;padding:0;border-radius:3px;font-size:9px;white-space:nowrap;background:linear-gradient(#efe6d0,#c9b893);color:#4b3f2a;box-shadow:0 1px 1px #0005}
+.tv .pwr{left:auto;right:-88px;top:0;width:14px;height:14px;border-radius:2px;background:linear-gradient(#efe6d0,#c9b893);box-shadow:0 1px 1px #0005,inset 0 0 0 1px #9c8c6a}.tv .pwr::after{display:none}
+.tv .led{left:auto;right:-66px;top:5px;width:5px;height:5px;background:#253}
+.tv.on .led{background:#4f6;box-shadow:0 0 6px #4f6}
+.tv .osd{left:auto;right:46px;top:auto;bottom:70px;color:#5dff7a}
+.tv .boot{padding:16px 22px;font-size:15px;color:#5dff7a;font-family:"Courier New",monospace;font-weight:700;text-shadow:0 0 6px #3fdc5c}
+.tvglow{background:radial-gradient(closest-side,#5dff7a30,#0000)}
+.doily,.antenna{display:none}
+/* IIc 해 — 드라이브가 몸 안에 있어 모니터를 받침대(애플 IIc 모니터 스탠드)에 올린다 */
+body[data-kind="c"] .tv,body[data-kind="cplus"] .tv{left:660px;top:120px;background:linear-gradient(#fbfaf6,#ecebe4 60%,#d9d6cc);box-shadow:0 8px 0 #b9b5a9,0 22px 34px #0009,inset 0 2px 0 #fff}
+body[data-kind="c"] .tv::before,body[data-kind="cplus"] .tv::before{width:220px;height:40px;bottom:-44px;background:linear-gradient(#eeece5,#c9c6bb)}
+/* IIgs 디스크를 고르면 — AppleColor RGB 모니터(플래티넘, 컬러 화면)가 AppleDisk 3.5 위에 */
+body[data-kind="gs"] .tv{top:182px;background:linear-gradient(#efeee9,#dddbd3 60%,#c9c6bc);box-shadow:0 8px 0 #a9a69c,0 22px 34px #0009,inset 0 2px 0 #fff8,inset 0 -3px 0 #0002}
+body[data-kind="gs"] .tv::before{background:linear-gradient(#d6d4cc,#aeaba1)}
+body[data-kind="gs"] .tv .bezel{background:linear-gradient(#3b3a37,#1e1d1b);box-shadow:0 0 0 2px #cfccc3,0 0 0 4px #a9a69c,inset 0 0 0 2px #4b4a46,inset 0 8px 16px #000}
+body[data-kind="gs"] .tv .sony,body[data-kind="gs"] .tv .trin{color:#4a4842}
+body[data-kind="gs"] .tv .kv{color:#77746c}
+body[data-kind="gs"] .tv .ctrl{background:linear-gradient(#cfccc3,#e6e4dd)}
+body[data-kind="gs"] .tv .knob,body[data-kind="gs"] .tv .pwr{background:linear-gradient(#f3f2ee,#cfccc3);color:#4a4842}
+body[data-kind="gs"] .tv .boot{color:#fff;background:#2d47a6;text-shadow:none;font-weight:400}
+body[data-kind="gs"] .tv .osd{color:#fff}
+body[data-kind="gs"] .tvglow{background:radial-gradient(closest-side,#7fa8ff30,#0000)}
+/* 꽂이의 IIgs 디스크 — 모서리에 「GS」 */
+.rom.k-gs::after{content:"GS";position:absolute;right:3px;top:3px;z-index:3;padding:1px 3px;border-radius:2px;font:700 9px/1 Helvetica,Arial;color:#fff;
+  background:linear-gradient(90deg,#61bb46,#fdb827,#f5821f,#e03a3e,#963d97,#009ddc);text-shadow:0 1px 1px #0008}
+/* 책상 */
+.cabinet{left:440px;top:584px;width:720px;height:160px;border-radius:4px;background:repeating-linear-gradient(0deg,#a9845a 0 3px,#a37e54 3px 6px);box-shadow:0 18px 30px #0008,inset 0 6px 0 #c6a47a,inset 0 -4px 0 #6a4a2a}
+.cabinet::before{left:260px;right:260px;top:40px;height:96px;background:linear-gradient(#8c6a3e,#75562c);box-shadow:inset 0 0 0 3px #5e4220}
+.cabinet::after{left:352px;top:80px;width:16px;height:8px;border-radius:4px}
+.machine{left:600px;top:420px}
+.machine .sub{top:176px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.cord{display:none}
+.joy.pad{left:610px;top:600px;width:380px;height:104px;transform:none;z-index:5}
+.joy.pad svg{width:100%;height:100%}
+/* 소품 자리 */
+.disks{left:120px;top:640px;width:130px;height:100px}
+.copy{left:286px;top:654px;width:130px;height:100px;transform:rotate(-4deg)}
+.notch{left:1250px;top:820px;width:110px;height:76px}
+.mag{left:1050px;top:770px;width:90px;height:115px;transform:rotate(-8deg)}
+.fan{left:470px;top:500px;width:110px;height:76px}
+.manual{left:200px;top:790px;width:110px;height:80px;transform:rotate(5deg)}
+.card{left:1150px;top:500px;width:150px;height:70px;transform:rotate(3deg)}
+.mouse{left:1010px;top:612px;width:110px;height:76px}
+body.bigscr .item.mouse{left:1402px;top:744px;z-index:9}
+.d35{left:1170px;top:640px;width:130px;height:100px;transform:rotate(5deg)}
+.pricetag{left:1036px;top:500px;width:120px;height:80px}
+/* 꽂이: 5.25인치 디스크 · 3.5인치 · 카세트테이프 */
+.m-fd5,.m-fd3,.m-tape{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-fd5::before,.m-fd3::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;background:#f3f0e6;border-radius:1px}
+.m-fd3::before{top:auto;bottom:24px}
+.m-tape{background:linear-gradient(160deg,#4a4740,#1e1c18)}
+.m-tape::before{content:"";position:absolute;left:10px;right:10px;top:10px;height:22px;background:#f3e3b0;border-radius:2px}
+.m-fd5 .b{color:#5dff7a}.m-fd3 .b{color:#9fc3ff}.m-tape .b{color:#fdb827}
+.cal .top::after{content:" · 세운상가"}
+/* 인트로 상자: 베이지 애플 IIe 상자(무지개 띠) */
+.gift .box .lg{font:700 40px/1 Helvetica,Arial;color:#3a3226;top:26px;font-style:normal;letter-spacing:-1px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#6a6252;margin-bottom:6px}
+.gift .box .st{top:82px;width:220px;height:10px;background:linear-gradient(90deg,#61bb46 0 17%,#fdb827 17% 34%,#f5821f 34% 50%,#e03a3e 50% 67%,#963d97 67% 84%,#009ddc 84%)}
+.gift .box .he{top:100px}.gift .box .jp{top:118px}
+.gift .box .band b{color:#fdb827}
+.gift .side span{color:#3a3226}
+.gift .lid span{color:#3a3226}
+</style>
+</head>
+<body>
+<script src="apple2.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="apple2_covers.js"></script>
+<script src="cover_snap.js" data-years="APPLE2_YEARS" data-covers="APPLE2_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="apple2_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    ii: {kind: "ii", sub: "애플 II · 1977 · 6502 1MHz · 4K~48K · 카세트테이프"},
+    plus: {kind: "plus", sub: "애플 II+ · 1979 · 애플소프트 베이직 롬 · 48K · 디스크 II"},
+    clone: {kind: "clone", sub: "세운상가 애플 II 호환기 · 1981~ · 64K · 한글 롬 · 드라이브 두 대"},
+    e: {kind: "e", sub: "애플 IIe · 1983 · 6502 1MHz · 64K · 대소문자 자판 · 80열 카드"},
+    c: {kind: "c", sub: "애플 IIc · 1984 · 65C02 · 128K · 5.25인치 드라이브 내장"},
+    ee: {kind: "ee", sub: "확장 애플 IIe · 1985 · 65C02 · 128K · 마우스 글자"},
+    cplus: {kind: "cplus", sub: "애플 IIc Plus · 1988 · 65C02 4MHz · 3.5인치 800K 내장"},
+    gs: {kind: "gs", sub: "애플 IIgs · 1986 · 65C816 16비트 · 4096색 · 엔소닉 32음 · AppleDisk 3.5"},
+  };
+  const TV2 = {brand: "AppleColor RGB", model: "A2M6014", sub: "RGB · 640×200", knob: "다음 ▶", osd: "RGB"};
+  const MY_YEAR = 1985;
+  const exe = g => g.en.toUpperCase().replace(/^THE /, "").replace(/[^A-Z0-9]/g, "").slice(0, 10) || "GAME";
+  const head = k => k === "gs" ? "Apple IIGS" : k === "c" || k === "cplus" ? "Apple //c" : k === "e" || k === "ee" ? "Apple //e" : "APPLE ][";
+  // 그해 기계 — 다만 IIgs 디스크(g.machine === "gs")를 고르면 책상 기계가 IIgs 로 (IIe 의 연장선)
+  const mine = Y => { const M = MACHINES[Y.machine] || MACHINES.e; return {...M, sub: (M.kind === "gs" ? "애플의 마지막 II — " : Y.year < 1981 ? "잡지 사진 속 — " : Y.year < 1990 ? "학교 컴퓨터실 · 세운상가 — " : "끝 무렵의 애플 — ") + M.sub}; };
+  window.ROOM = {
+    key: "apple2", YEARS: window.APPLE2_YEARS, LIST: window.APPLE2_LIST, COVERS: window.APPLE2_COVERS, R: window.APPLE2_RENDER, MY_YEAR, MACHINES,
+    mine,
+    mineOf: (Y, g) => g && g.machine === "gs" ? {...MACHINES.gs, sub: "16비트 애플 — " + MACHINES.gs.sub} : (Y.machine === "gs" ? {...MACHINES.ee, sub: "끝 무렵의 애플 — " + MACHINES.ee.sub} : mine(Y)),
+    tvOf: k => k === "gs" ? TV2 : null,
+    yTitle: Y => `${Y.year}년 · 컴퓨터실의 애플`,
+    MEDIA: {fd5: "5¼", fd3: "3.5", tape: "테이프"},
+    TAGS: {fd5: "5.25인치 디스크(140K)", fd3: "3.5인치 디스크(800K)", tape: "카세트테이프"},
+    insert: (kind, g) => g.media === "tape" ? "none" : g.media === "fd3" || kind === "cplus" || kind === "gs" ? "fd3" : "fd5",
+    boot: (g, Y) => {
+      const k = g.machine === "gs" ? "gs" : (MACHINES[Y.machine] || MACHINES.e).kind;
+      if (k === "gs") return [head(k), "", "(3.5인치 드라이브 「찰칵 . . . 위잉」)", "", "ProDOS 16 / GS/OS", "", `Launching ${exe(g)} . . .`];
+      if (g.media === "tape") return [head(k), "", "]LOAD", "(테이프 「삐———」 . . .)", "]RUN"];
+      return [head(k), "", "(드라이브 「드르륵 드르륵」 . . .)", "", Y.year < 1980 ? `>RUN` : `]BRUN ${exe(g)}`];
+    },
+    beepOnEnter: true,
+    dev: {key: "apple2", big: {left: 14, top: 596, scale: .78}, desk: {left: 560, top: 760, scale: .9, books: ["애플소프트 베이직", "6502 기계어 · 모니터", "HGR · 스피커 딸깍"], title: "애플 II 게임", sub: "만들기 노트 · Apple ]["},
+      byKind: {gs: {key: "apple2gs", books: ["65816 · 16비트", "슈퍼 하이레스", "별똥비 GS"], title: "애플 IIgs 게임", sub: "만들기 노트 · Apple IIGS"}}},   // GS 디스크를 고르면 IIgs 책장(2026-12-09)
+    tv: {brand: "Monitor ][", model: "A2M2010", sub: "GREEN PHOSPHOR", knob: "다음 ▶", osd: "40×24"},
+    padTitle: "애플 패들 한 쌍과 조이스틱 — 돌리는 손잡이(PDL 0·1)와 빨간 버튼, 막대 조이스틱",
+    rackTitle: "내 디스크 상자", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 상자의 디스크를 누르면 디스크 II 드라이브에 들어가 모니터에 나옵니다.",
+    runList: ["아카이브 애플 II 목록", "실행판 없음", "인터넷 아카이브의 애플 II 소프트웨어 라이브러리를 엽니다 — 이 게임은 브라우저 실행판을 찾지 못했습니다"],
+    ITEMS: {disks: [1978, 2100], copy: [1981, 1991], notch: [1980, 1993], mag: [1983, 2100], fan: [1979, 1988], manual: [1977, 2100], card: [1982, 2100], mouse: [1984, 2100], d35: [1986, 2100], pricetag: [1981, 1990]},
+    ITEM_TAG: {disks: "5.25인치 디스크 통", copy: "세운상가 복사 디스크", notch: "디스크 펀치", mag: "컴퓨터 잡지", fan: "냉각 팬", manual: "애플소프트 설명서·DOS 3.3", card: "80열·한글 카드", mouse: "애플 마우스", d35: "3.5인치 디스크", pricetag: "세운상가 가게 쪽지"},
+    ITEM_TXT: {
+      disks: "5.25인치 디스크 — 애플 II 는 한 면 140K(DOS 3.3). 게임 하나가 디스크 한두 장, 큰 롤플레잉은 「디스크를 뒤집으세요」.",
+      copy: "세운상가 복사 디스크 — 손글씨 라벨, 고무줄로 묶은 몇 장. 「로드 런너」·「카라테카」 를 그렇게 처음 만났다. 상자 그림은 한참 뒤에야 봤다.",
+      notch: "디스크 펀치 — 한 면짜리 디스크 오른쪽에 쓰기 홈을 하나 더 뚫으면 뒤집어서 뒷면도 쓸 수 있었다. 140K 를 280K 로.",
+      mag: "『마이크로소프트웨어』 같은 컴퓨터 잡지 — 뒤쪽에 실린 애플소프트 베이직 리스트를 밤새 쳐 넣고, 오타 하나에 「?SYNTAX ERROR」.",
+      fan: "냉각 팬 — 애플 II 는 팬이 없어 소리는 조용했지만 여름엔 뜨거웠다. 옆구리에 끼우는 팬을 따로 사서 달았다.",
+      manual: "애플소프트 베이직 설명서와 DOS 3.3 시스템 마스터 디스크 — 켜면 「]」, 거기서 CATALOG·RUN·BRUN.",
+      card: "확장 카드 — 슬롯 여덟 개(IIe 는 일곱 + 보조 슬롯). 80열 카드로 글자 80칸, 호환기엔 한글 카드·한글 롬이 꽂혀 있었다.",
+      mouse: "애플 마우스 — 1984년 IIc 와 함께. 단추 하나, 마우스로 그림을 그리던 「마우스페인트」.",
+      d35: "3.5인치 800K 디스크 — 1988년 IIc Plus 는 3.5인치 드라이브를 몸에 품었다. 유니디스크 3.5 로 IIe 에도.",
+      pricetag: "세운상가 가게 쪽지 — 「애플 호환 · 64K · 드라이브 2대」, 그리고 「게임 디스크 복사 해 드림」.",
+    },
+    intro: {
+      h1: "내집 오락실 · 애플 II", h2: "애플 II · II+ · IIe · IIc · IIgs · 세운상가 호환기 · 1977 – 1993",
+      box: `<div class="side"><span>apple //e</span></div>
+        <div class="box"><span class="lg"><small>PERSONAL COMPUTER</small>apple //e</span><i class="st"></i><span class="he">6502 · 64K · 80 COLUMN · DISK II</span><span class="jp">애플 컴퓨터 · 쿠퍼티노</span>
+          <img class="ph" src="img/apple2/apple2e.jpg" alt="애플 IIe 사진"><span class="nec"></span><div class="band"><b>//e</b>Apple IIe · 1983</div>
+          <div class="label2">컴퓨터실<br>뒷자리의<br>기계</div></div>
+        <div class="lid"><span>apple //e</span></div>`,
+      note2: "한 시대를 풍미한 8비트 — 해마다 애플 II 게임이 초록 모니터에 나옵니다 · 1987년부터는 「GS」 표시가 붙은 16비트 애플 IIgs 디스크도 같은 상자에 · 「▶」 는 인터넷 아카이브 애플 II·IIgs 에뮬레이터로 바로 · 문에서 애플 II 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    STORY: [
+      "1980년대 중반, 학교 컴퓨터실과 동네 학원에 줄지어 놓인 베이지색 컴퓨터 — 「애플」. 진짜 애플보다 세운상가에서 만든 호환기가 더 많았다.",
+      "형들은 초록 화면에 「]」 가 뜨면 CATALOG 를 치고, 복사 디스크를 넣어 로드 런너와 카라테카를 했다. 드라이브가 「드르륵 드르륵」.",
+      "우리 집엔 MSX 뿐. 그래서 이 방에서라도 디스크를 밀어 넣고 문을 내려 닫아 본다. 「삑」, APPLE ][ .",
+    ],
+    popSvg: () => window.APPLE2_RENDER.showcase("e"),
+    museum: {
+      title: "애플 II 박물관", plate: "애플 II<br>박물관", sub: "기계·칩·한국의 애플·연표",
+      sections: M => {
+        // 아직 못 받은 사진은 진열장에서 뺀다(fetch_museum.py apple2 를 다시 돌리면 이어 받음)
+        const has = c => !c.img || !!((window.MUSEUM_PHOTOS || {}).apple2 || {})[c.img];
+        const KINDS = [
+          {y: 1976, go: 1977, t: "애플 I", s: "1976 · 워즈니악이 손으로 만든 기판", img: "apple1.jpg", p: "케이스도 자판도 없는 기판 한 장 — 666.66달러. 차고에서 조립해 팔던 애플의 시작."},
+          {y: 1977, go: 1977, t: "애플 II", s: "1977 · 6502 1MHz · 4K", img: "apple2.jpg", p: "플라스틱 케이스·자판·컬러 그래픽·소리·확장 슬롯 여덟 개. 「켜면 바로 쓰는」 개인용 컴퓨터의 시작. 처음엔 카세트테이프에 저장했다."},
+          {y: 1978, go: 1978, t: "디스크 II", s: "1978 · 5.25인치 · 113K→140K", img: "disk2.jpg", p: "워즈니악이 칩 몇 개로 만든 디스크 컨트롤러 — 다른 회사 것보다 훨씬 싸고 빨랐다. 애플 II 가 게임기·사무기가 된 결정적 장치."},
+          {y: 1979, go: 1979, t: "애플 II+", s: "1979 · 애플소프트 베이직 · 48K", img: "apple2plus.jpg", p: "소수점 계산이 되는 애플소프트 베이직을 롬에. 세운상가 호환기가 그대로 베낀 것이 바로 이 II+."},
+          {y: 1983, go: 1983, t: "애플 IIe", s: "1983 · 64K · 대소문자 자판", img: "apple2e.jpg", p: "「e」 는 enhanced(나아진). 소문자·방향키 넷·열린 사과/닫힌 사과 키, 80열 카드 보조 슬롯. 10년 넘게 팔린 가장 많이 팔린 애플 II."},
+          {y: 1984, go: 1984, t: "애플 IIc", s: "1984 · 「c」 = compact · 드라이브 내장", img: "apple2c.jpg", p: "흰 몸(스노 화이트)에 드라이브를 품은 들고 다니는 애플 II. 같은 해 매킨토시가 나왔다."},
+          {y: 1987, go: 1987, t: "플래티넘 IIe", s: "1987 · 회색 몸 · 숫자판", img: "apple2e-platinum.jpg", p: "1985년 확장 IIe 로 CPU 를 65C02 로, 롬에 마우스 글자(마우스텍스트)를 넣었고, 1987년엔 회색 「플래티넘」 몸에 숫자판까지 붙였다."},
+          {y: 1986, go: 1987, t: "애플 IIgs", s: "1986 · 65C816 16비트 · 4096색", img: "apple2gs.jpg", p: "IIe 의 연장선 — 8비트 애플 II 소프트웨어를 그대로 돌리면서 16비트 CPU, 4096색 가운데 256색, 엔소닉 32음 소리 칩, 매킨토시를 닮은 마우스 데스크톱을 더했다. 「GS」 는 그래픽(Graphics)·소리(Sound). 처음 나온 기계들 앞판엔 워즈니악의 서명(「워즈 한정판」). 1992년 12월 단종 — 이 방의 「GS」 디스크가 IIgs 게임."},
+          {y: 1986, go: 1987, t: "IIgs 워즈 한정판", s: "1986 · 앞판에 워즈니악 서명", img: "apple2gs-woz.jpg", p: "처음 나온 IIgs 앞판엔 워즈니악의 서명이 찍혀 있었다. 사진은 본체 위에 AppleDisk 3.5 드라이브, 그 위에 AppleColor RGB 모니터 — 이 방 책상의 IIgs 차림 그대로."},
+          {y: 1987, go: 1989, t: "IIgs 한 벌", s: "ADB 자판·마우스·조이스틱·드라이브", img: "apple2gs-set.jpg", p: "자판이 본체에서 떨어져 나왔다 — IIgs 가 처음 쓴 ADB 자판·마우스는 이듬해 매킨토시 SE·II 도 썼다. 옆에 3.5인치(800K)와 5.25인치 드라이브를 같이 두면 IIgs 게임도 옛 애플 II 디스크도 다 돌았다."},
+          {y: 1988, go: 1988, t: "애플 IIc Plus", s: "1988 · 4MHz · 3.5인치 내장", img: "apple2c-plus.jpg", p: "마지막으로 새로 나온 애플 II. 3.5인치 800K 드라이브를 몸에 품었다. 1993년 IIe 판매가 끝나며 애플 II 의 16년이 끝났다."},
+        ];
+        const CHIPS = [
+          {t: "MOS 6502", s: "1975 · 25달러 CPU", img: "6502.jpg", p: "값이 싼 8비트 CPU. 애플 II·코모도어 64·아타리·패미컴(변형)까지 — 1980년대 게임을 돌린 칩."},
+          {t: "디스크 II 컨트롤러 카드", s: "워즈니악 · 칩 여덟 개", img: "disk-card.jpg", p: "다른 회사 컨트롤러가 칩 수십 개를 쓸 때, 소프트웨어로 타이밍을 맞춰 칩 몇 개로 해냈다. 그래서 복사 방지와 「니블 복사」 의 싸움도 여기서."},
+          {t: "6502 칩 속", s: "트랜지스터 3,510개", img: "6502-die.jpg", p: "칩 뚜껑 속 실리콘 — 손으로 그린 회로가 그대로 보인다. 이 작은 판이 1980년대 게임을 돌렸다."},
+          {t: "80열 카드", s: "IIe 보조 슬롯", img: "card-80col.jpg", p: "글자 40칸을 80칸으로, 램 64K 를 더. 워드프로세서·한글 프로그램이 이 카드를 바랐다."},
+          {t: "Z-80 소프트카드", s: "마이크로소프트 · CP/M", img: "card-z80.jpg", p: "슬롯에 꽂으면 애플 안에 Z-80 컴퓨터가 하나 더 — CP/M 프로그램이 돌았다. 마이크로소프트의 첫 하드웨어."},
+          {t: "모니터 II", s: "초록 화면 12인치", img: "monitor2.jpg", p: "컴퓨터실의 그 초록 화면. 컬러 그래픽도 초록 줄무늬로 보였다 — 홀짝 칸의 색 번짐이 무늬로."},
+          {t: "패들", s: "PDL(0)·PDL(1)", img: "paddle.jpg", p: "돌리는 패들 한 쌍이 기본 — 「리틀 브릭 아웃」 의 손잡이, 빨간 버튼은 쏘기."},
+          {t: "조이스틱", s: "따로 사던 막대", img: "joystick.jpg", p: "막대 조이스틱은 따로 샀다. 「초플리프터」·「로드 런너」 는 조이스틱이 있어야 제맛."},
+          {t: "65C816", s: "IIgs 의 16비트 CPU · 2.8MHz", img: "65c816.jpg", p: "6502 를 그대로 품은 16비트 CPU(웨스턴 디자인 센터) — 켜면 6502 처럼 굴다가 16비트로 넘어간다. 그래서 IIgs 가 옛 애플 II 디스크를 그대로 돌렸다. 슈퍼 패미컴의 CPU(리코 5A22)도 이 칩을 바탕으로 했다."},
+          {t: "IIgs 속", s: "슬롯 일곱 · 엔소닉 소리 칩", img: "apple2gs-inside.jpg", p: "IIe 처럼 확장 슬롯이 일곱 — 사진은 가속 카드·하드 카드를 꽂은 IIgs. 판 위엔 신시사이저 회사 엔소닉의 32음 소리 칩(DOC 5503)이 있어 게임 음악이 8비트 애플과 딴판이었다."},
+          {t: "스티브 워즈니악", s: "애플 II 를 혼자 설계", img: "woz.jpg", p: "회로·베이직·디스크 컨트롤러를 거의 혼자 만든 사람. 컬러 그래픽을 칩 몇 개로 낸 「색 번짐」 의 꾀도 그의 것."},
+        ];
+        const TL = [["1976", "애플 I — 워즈니악·잡스, 차고의 기판"], ["1977.6", "애플 II(1,298달러) · 컬러·소리·슬롯 여덟"], ["1978", "디스크 II · 「애플소프트」 · 「브레이크아웃」"],
+          ["1979", "애플 II+ · 비지칼크(스프레드시트) — 「애플을 사는 이유」"], ["1980", "「울티마」·「미스터리 하우스」 · 애플 III(실패)"], ["1981", "「위저드리」·「울티마 II」 · 한국 세운상가 호환기 · 삼보 SE-8001"],
+          ["1982", "「초플리프터」·「캐슬 울펜슈타인」 · 교육용 컴퓨터로 학교에"], ["1983", "애플 IIe · 「로드 런너」 · 한국 학교 컴퓨터 보급 · 『마이크로소프트웨어』 창간"], ["1984", "애플 IIc · 매킨토시 · 「카라테카」·「킹스 퀘스트」"],
+          ["1985", "확장 IIe · 「바즈 테일」·「울티마 IV」"], ["1986.9", "애플 IIgs(999달러, 모니터 빼고) · 「카르멘 샌디에이고」"], ["1987", "플래티넘 IIe · 국산 롤플레잉 「신검의 전설」"],
+          ["1988", "애플 IIc Plus · IIgs 「제이니 골프」·「건틀릿」"], ["1989", "「프린스 오브 페르시아」 — 애플 II 가 원판 · IIgs 「던전 마스터」"], ["1990", "IIgs 「이모탈」·「라스탄」"], ["1992.12", "애플 IIgs 단종 · 「아웃 오브 디스 월드」 IIgs 판"], ["1993.11", "애플 IIe 판매 끝 — 16년의 애플 II"],
+          ["2000년대", "인터넷 아카이브 애플 II 라이브러리 — 브라우저에서 다시 켜는 애플"]];
+        return [
+          ["kr", "한국의 애플 II", () => `<p>1980년대 한국에서 「애플」 은 회사 이름이 아니라 <b>컴퓨터 이름</b>이었습니다. 진짜 애플 II 는 비쌌고, 세운상가·청계천에서 애플 II+ 를 본떠 만든 <b>호환기</b>가 학교·학원·사무실을 채웠습니다 — 1981년 삼보의 SE-8001 이 한국에서 만든 첫 상업용 개인 컴퓨터로 꼽히고, 그 뒤 트라이젬 같은 이름들이 이어졌습니다.</p>
+            <p>1983년 무렵부터 정부가 학교에 교육용 컴퓨터를 보급하면서 컴퓨터실에는 애플 호환기와 MSX 가 나란히 놓였습니다. 게임은 대부분 <b>세운상가 복사 디스크</b>로 돌았고, 잡지 뒤쪽의 애플소프트 베이직 리스트를 쳐 넣던 기억도 많습니다. 한국 사람이 만든 애플 II 게임도 나왔습니다 — 1987년 「신검의 전설」 은 국산 상업 롤플레잉의 첫머리로 꼽힙니다.</p>
+            <p>우리 집엔 MSX 뿐 — 애플은 컴퓨터실 뒷자리와 학원에서 형들 어깨 너머로 보던 기계입니다.</p>
+            <p>애플 II 호환기는 한국만의 일이 아니었습니다 — 대만·미국에서도 애플을 본뜬 기계가 쏟아졌습니다. 아래는 위키미디어 공용에 사진이 있는 다른 나라의 호환기입니다(한국 호환기 사진은 자유 라이선스로 찾지 못했습니다).</p>
+            <div class="cases">${[{t: "대만 호환기 「코스모」", s: "1980년대 · 대만", img: "clone-cosmo.jpg", p: "애플 II+ 를 거의 그대로 본뜬 대만 호환기 — 1980년대 초 대만은 애플 호환기를 많이 만들어 내보냈다."}, {t: "프랭클린 에이스 1000", s: "1982 · 미국", img: "clone-franklin.jpg", p: "애플 롬을 베꼈다가 소송에서 져 — 「롬도 저작권이 있다」 는 판결(1983)을 남긴 호환기."}, {t: "레이저 128", s: "1986 · VTech", img: "clone-laser128.jpg", p: "IIc 를 닮은 호환기. 롬을 새로 짜서 소송을 피했다."}].filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["kind", "기종 계보", () => `<p>1977년 애플 II 부터 1988년 IIc Plus 까지, 거의 모든 모델이 처음 애플 II 의 소프트웨어를 그대로 돌렸습니다 — 그래서 한 디스크가 16년을 갔습니다. 16비트 IIgs(1986)도 IIe 를 통째로 품은 연장선이라, 이 방은 IIgs 게임을 같은 해 상자에 「GS」 디스크로 같이 꽂습니다. 사진을 누르면 크게 봅니다.</p><div class="cases">${KINDS.filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["chip", "칩·드라이브·사람", () => `<p>값싼 6502 와 워즈니악의 꾀 — 칩 수를 줄여 컬러와 디스크를 싸게 낸 것이 애플 II 의 무기였습니다.</p><div class="cases">${CHIPS.filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "게임·연도·회사는 MobyGames·위키백과(IIgs 는 「List of Apple IIGS games」), 실행판은 인터넷 아카이브의 애플 II 소프트웨어 라이브러리(MAME apple2e·apple2gs 에뮬레이터)입니다. 기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(없는 게임은 유튜브 영상 화면 캡처)입니다. · <a href=\"ultima.html\">📜 울티마 시리즈 방</a>",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

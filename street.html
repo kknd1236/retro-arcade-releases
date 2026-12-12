@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<script src="shell_boot.js"></script>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>추억의 오락실 — 가게 앞 거리</title>
+<!--
+  가게 앞 거리(2026-12-04) — 앱을 처음 켜면 오락실 안(index.html 입구)보다 먼저 보이는 바깥 풍경.
+  시안 넷(street/ 폴더, 시안마다 단독 HTML)을 다 쓰고, 계절·시간에 따라 번갈아 띄운다.
+    a 1980년대 문방구 옆 역전 전자 오락실 · b 1990년대 지하 역전 전자 오락실 · c 2000년대 초 2층 플스방 · d 2000년대 블리자드 PC방 + 1층 역전 전자 오락실
+  고르는 법(「풍경」 창, localStorage arcade.street.mode)
+    time(기본) — 하루 네 토막(아침 05~11 · 낮 11~17 · 저녁 17~21 · 밤 21~05)마다 바뀌고 날마다 한 칸씩 밀림(사용자 규칙)
+    season     — 계절마다:   봄 a · 여름 c · 가을 b · 겨울 d
+    turn       — 올 때마다 차례로 a → b → c → d
+    a|b|c|d    — 한 풍경으로 고정
+  어느 법이든 장면 안의 계절·낮밤은 지금 날짜·시각을 따른다(시안 쪽 ?embed=1&s=&t=, 바뀌면 postMessage street-set).
+  가게 입구를 누르면 시안이 street-enter 를 보내고, 그 시대의 해로 입구(index.html#해)에 들어간다.
+-->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#000;overflow:hidden;color:#f2ece0;font-family:"Noto Sans KR","Malgun Gothic","Apple SD Gothic Neo",sans-serif;-webkit-tap-highlight-color:transparent}
+#stage{position:fixed;inset:0;background:#000}
+#stage iframe{position:absolute;inset:0;width:100%;height:100%;border:0;opacity:0;transition:opacity 1.4s ease}
+#stage iframe.on{opacity:1}
+@media (prefers-reduced-motion:reduce){#stage iframe{transition:none}}
+
+/* 위 왼쪽: 지금 풍경 이름표 */
+#cap{position:fixed;left:max(14px,env(safe-area-inset-left));top:max(12px,env(safe-area-inset-top));z-index:5;max-width:min(560px,calc(100vw - 130px));
+  padding:8px 14px 9px;border-radius:10px;background:#0009;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border:1px solid #ffffff1f;
+  pointer-events:none;transition:opacity .6s}
+#cap b{display:block;font-size:15px;letter-spacing:-.3px;line-height:1.35}
+#cap small{display:block;margin-top:2px;font-size:12px;color:#d6ccb8}
+#cap small i{font-style:normal;color:#f0c36a}
+#cap.wait small::after{content:" · 불 켜는 중…";color:#a99f8b}
+
+/* 위 오른쪽: 풍경 고르기 · 둘러보기 */
+#tools{position:fixed;right:max(12px,env(safe-area-inset-right));top:max(12px,env(safe-area-inset-top));z-index:6;display:flex;gap:6px}
+#tools button{font:inherit;font-size:14px;min-width:44px;min-height:44px;padding:0 14px;border-radius:10px;border:1px solid #ffffff2a;background:#000a;color:#f2ece0;cursor:pointer;
+  backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+#tools button:hover{border-color:#f0c36a}
+#tools button:focus-visible,#enter:focus-visible,#panel :focus-visible{outline:3px solid #f0c36a;outline-offset:2px}
+
+/* 아래 가운데: 들어가기 */
+#enter{position:fixed;left:50%;bottom:max(26px,calc(env(safe-area-inset-bottom) + 18px));z-index:5;transform:translateX(-50%);
+  display:flex;align-items:center;gap:10px;padding:13px 26px 13px 20px;border-radius:999px;border:2px solid #f0c36a;cursor:pointer;
+  background:linear-gradient(#ffd36e,#e8a52c);color:#2a1602;font:800 18px/1 "Noto Sans KR","Malgun Gothic",sans-serif;letter-spacing:-.3px;
+  box-shadow:0 6px 24px #000a,0 0 0 4px #0006;white-space:nowrap}
+#enter:hover{filter:brightness(1.08)}
+#enter span{font-size:22px}
+#enter small{font-weight:500;font-size:12px;opacity:.75}
+/* 휴대폰: 아래 왼쪽 길보드 단추(바깥 틀)를 비켜 위로 */
+@media (max-width:640px){#enter{bottom:max(86px,calc(env(safe-area-inset-bottom) + 78px));font-size:16px;padding:12px 20px 12px 16px}#enter small{display:none}}
+
+/* 둘러보기 화살표 */
+.nav{position:fixed;top:50%;z-index:4;transform:translateY(-50%);width:48px;height:72px;border-radius:12px;border:1px solid #ffffff22;background:#0007;color:#fff;
+  font-size:26px;cursor:pointer;opacity:0;transition:opacity .3s}
+body:hover .nav,.nav:focus-visible{opacity:.85}
+@media (hover:none){.nav{opacity:.6}}
+#prev{left:max(10px,env(safe-area-inset-left))}#next{right:max(10px,env(safe-area-inset-right))}
+/* 휴대폰: 화살표가 가운데 높이에서 간판 글자를 가렸다(QA P3-5) → 아래쪽 「들어가기」 줄 양옆으로 내리고 작게 */
+@media (max-width:640px){.nav{top:auto;bottom:max(86px,calc(env(safe-area-inset-bottom) + 78px));transform:none;width:40px;height:48px;font-size:22px}}
+.nav:hover{opacity:1;border-color:#f0c36a}
+
+/* 풍경 창 */
+#panel{position:fixed;right:max(12px,env(safe-area-inset-right));top:calc(max(12px,env(safe-area-inset-top)) + 54px);z-index:7;width:min(380px,calc(100vw - 24px));
+  max-height:calc(100vh - 90px);max-height:calc(100dvh - 90px);overflow:auto;padding:16px 16px 14px;border-radius:14px;background:#15120ef2;border:1px solid #ffffff22;box-shadow:0 14px 40px #000c;display:none}
+#panel.open{display:block}
+#panel h2{margin:0 0 4px;font-size:16px}
+#panel p{margin:0 0 10px;font-size:12.5px;color:#bfb5a2;line-height:1.55}
+#panel label{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:9px;cursor:pointer;font-size:14px;line-height:1.4}
+#panel label:hover{background:#ffffff0d}
+#panel label small{display:block;font-size:12px;color:#a99f8b}
+#panel input[type=radio],#panel input[type=checkbox]{margin-top:3px;accent-color:#f0c36a;width:18px;height:18px;flex:0 0 auto}
+#panel .pick{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin:4px 0 10px 38px}
+#panel .pick button{font:inherit;font-size:12.5px;text-align:left;padding:8px 9px;border-radius:8px;border:1px solid #ffffff22;background:#ffffff0a;color:#eee5d4;cursor:pointer;line-height:1.35}
+#panel .pick button b{display:block;font-size:13px}
+#panel .pick button.on{border-color:#f0c36a;background:#f0c36a22}
+#panel hr{border:0;border-top:1px solid #ffffff1a;margin:10px 0}
+#miss{position:fixed;inset:0;display:none;place-items:center;text-align:center;font-size:15px;color:#bfb5a2;padding:20px}
+</style>
+</head>
+<body>
+<div id="stage" aria-hidden="false"></div>
+<div id="miss">풍경을 불러오지 못했어요. 「오락실로 들어가기」는 그대로 됩니다.</div>
+
+<div id="cap" aria-live="polite"><b id="capName">가게 앞 거리</b><small id="capSub"></small></div>
+
+<div id="tools">
+  <button id="cfgBtn" aria-haspopup="dialog" aria-expanded="false" aria-controls="panel" title="풍경 고르기">🌆 풍경</button>
+</div>
+<button class="nav" id="prev" aria-label="이전 풍경 둘러보기" title="이전 풍경 (←)">‹</button>
+<button class="nav" id="next" aria-label="다음 풍경 둘러보기" title="다음 풍경 (→)">›</button>
+
+<button id="enter"><span>▶</span> 오락실로 들어가기 <small id="enterYear"></small></button>
+
+<div id="panel" role="dialog" aria-label="가게 앞 풍경 고르기">
+  <h2>가게 앞 풍경</h2>
+  <p>그 시절 동네 오락실 넷 — 문방구 옆 오락실(80년대) · 지하 오락실(90년대) · 2층 플스방 · PC방 아래 1층 오락실(2000년대). 풍경 안의 계절과 낮·밤은 지금 날짜와 시각을 따릅니다.</p>
+  <div role="radiogroup" aria-label="풍경 고르는 법">
+    <label><input type="radio" name="mode" value="time"><span>시간대마다 바꾸기<small>아침(05~11시) · 낮(11~17시) · 저녁(17~21시) · 밤(21~05시) 토막마다 다른 풍경, 날마다 한 칸씩 밀려요</small></span></label>
+    <label><input type="radio" name="mode" value="season"><span>계절마다 바꾸기<small>봄 문방구 옆 · 여름 플스방 · 가을 지하 오락실 · 겨울 PC방</small></span></label>
+    <label><input type="radio" name="mode" value="turn"><span>올 때마다 차례로<small>켤 때마다 다음 풍경</small></span></label>
+    <label><input type="radio" name="mode" value="fix"><span>한 풍경으로 고정<small>아래에서 고르기</small></span></label>
+  </div>
+  <div class="pick" id="pick"></div>
+  <hr>
+  <label><input type="checkbox" id="skip"><span>다음부터 거리는 건너뛰고 바로 오락실 입구로<small>오락실 안 「⋯ 더 보기 → 🌆 가게 앞 거리」로 다시 나올 수 있어요</small></span></label>
+</div>
+
+<script>
+(() => {
+  "use strict";
+  const SCENES = {
+    a: { file: "street/a-1980s-orakshil.html",          name: "문방구 옆 역전 전자 오락실", era: "1980년대", year: 1984 },
+    b: { file: "street/b-1990s-underground.html",       name: "지하 역전 전자 오락실",      era: "1990년대", year: 1993 },
+    c: { file: "street/c-2000s-psbang.html",            name: "2층 플스방",                era: "2000년대 초", year: 2002 },
+    d: { file: "street/d-2000s-pcbang-gamecenter.html", name: "블리자드 PC방 · 1층 역전 전자 오락실", era: "2000년대", year: 2005 },
+  };
+  const ORDER = ["a", "b", "c", "d"];
+  const S_KO = { spring: "봄", summer: "여름", autumn: "가을", winter: "겨울" };
+  const T_KO = { day: "낮", dusk: "해 질 녘", night: "밤" };
+  const BY_SEASON = { spring: "a", summer: "c", autumn: "b", winter: "d" };
+  const LS = { mode: "arcade.street.mode", fix: "arcade.street.fix", turn: "arcade.street.turn", skip: "arcade.street.skip" };
+  const get = k => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+  const put = (k, v) => { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch (e) {} };
+  const $ = id => document.getElementById(id);
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  // ---- 지금 계절·낮밤 ----
+  function season(d){ const m = d.getMonth() + 1; return m >= 3 && m <= 5 ? "spring" : m <= 8 && m >= 6 ? "summer" : m >= 9 && m <= 11 ? "autumn" : "winter"; }
+  // 해 뜨고 지는 때(목포 어림, 시 단위) — 계절마다
+  const SUN = { spring: [6.0, 18.9], summer: [5.4, 19.7], autumn: [6.5, 18.0], winter: [7.4, 17.5] };
+  function phase(d, s){
+    const h = d.getHours() + d.getMinutes() / 60, [up, down] = SUN[s];
+    if (h >= up + 0.6 && h < down - 0.6) return "day";
+    if ((h >= down - 0.6 && h < down + 0.7) || (h >= up - 0.6 && h < up + 0.6)) return "dusk";
+    return "night";
+  }
+  // 시간대 법(사용자가 정한 규칙, 12-04): 하루를 아침 05~11 · 낮 11~17 · 저녁 17~21 · 밤 21~05 네 토막으로 나눠 토막마다 풍경이 바뀌고,
+  // 날마다 한 칸씩 밀린다(오늘 아침이 a 면 내일 아침은 b). 0~5시는 앞날 밤 토막.
+  const SLOT_KO = ["아침", "낮", "저녁", "밤"];
+  function slotOf(d){ const h = d.getHours(); return h >= 5 && h < 11 ? 0 : h >= 11 && h < 17 ? 1 : h >= 17 && h < 21 ? 2 : 3; }
+  function dayNo(d){ const x = new Date(d.getTime() - 5 * 3600e3); return Math.floor(Date.UTC(x.getFullYear(), x.getMonth(), x.getDate()) / 864e5); }
+  function byTime(d){ return ORDER[(slotOf(d) + dayNo(d)) % ORDER.length]; }
+  // 다음에 풍경이 바뀌는 시각(시간대 법일 때 이름표에 적음)
+  function nextSwitch(d){ const h = d.getHours(), n = [5, 11, 17, 21].find(x => x > h); return (n == null ? 5 : n) + ":00"; }
+
+  // ---- 고르기 ----
+  let mode = get(LS.mode) || "time";
+  if (!["time", "season", "turn", "fix"].includes(mode)) mode = "time";
+  let turnPick = null;   // 이번에 켰을 때 차례로 고른 것(한 번 켠 동안은 그대로)
+  if (mode === "turn"){
+    const i = (ORDER.indexOf(get(LS.turn)) + 1) % ORDER.length;
+    turnPick = ORDER[i]; put(LS.turn, turnPick);
+  }
+  let browse = null;     // ←·→ 로 잠깐 둘러보는 중이면 그 풍경(고르는 법은 그대로)
+  function chosen(now){
+    if (browse) return browse;
+    if (mode === "season") return BY_SEASON[season(now)];
+    if (mode === "turn") return turnPick || "a";
+    if (mode === "fix") return SCENES[get(LS.fix)] ? get(LS.fix) : "a";
+    return byTime(now);
+  }
+
+  // ---- 무대: iframe 둘을 번갈아(바뀔 때 겹쳐 사라지게) ----
+  const stage = $("stage");
+  let cur = null, curKey = "", curS = "", curT = "";
+  function src(k, s, t){ return SCENES[k].file + "?embed=1&s=" + s + "&t=" + t; }
+  function show(k, s, t){
+    if (cur && curKey === k){
+      if (s !== curS || t !== curT){ try { cur.contentWindow.postMessage({ type: "street-set", s, t }, "*"); } catch (e) {} curS = s; curT = t; }
+      return;
+    }
+    const f = document.createElement("iframe");
+    f.title = SCENES[k].era + " " + SCENES[k].name + " — 가게 입구를 누르면 들어갑니다";
+    f.setAttribute("allow", "autoplay");
+    f.src = src(k, s, t);
+    const old = cur;
+    f.addEventListener("load", () => {
+      $("miss").style.display = "none";
+      // load 뒤에도 사진 질감·SVG 필터를 처음 그리는 데 시간이 걸린다(휴대폰에서 몇 초) — 그동안은 앞 풍경을 그대로 두고,
+      // 장면 안 그림이 풀리고 두 번 그려진 뒤에 겹쳐 바꾼다(검은 틈 없이)
+      let doc = null; try { doc = f.contentDocument; } catch (e) {}
+      const imgs = doc ? [...doc.querySelectorAll("img")].map(i => i.decode ? i.decode().catch(() => {}) : 0) : [];
+      Promise.race([Promise.all(imgs), new Promise(r => setTimeout(r, 2500))]).then(() =>
+        requestAnimationFrame(() => requestAnimationFrame(() => setTimeout(() => {
+          if (cur !== f) return;   // 그새 다른 풍경으로 넘어갔으면
+          f.classList.add("on"); $("cap").classList.remove("wait");
+          stage.querySelectorAll("iframe").forEach(x => { if (x !== f){ x.classList.remove("on"); setTimeout(() => x.remove(), reduce ? 0 : 1500); } });   // 빨리 넘겨 건너뛴 것까지
+        }, 400))));
+    }, { once: true });
+    if (!old) $("cap").classList.add("wait");
+    f.addEventListener("error", () => { $("miss").style.display = "grid"; });
+    stage.appendChild(f);
+    cur = f; curKey = k; curS = s; curT = t;
+  }
+
+  function caption(k, s, t, now){
+    const sc = SCENES[k];
+    $("capName").textContent = sc.era + " · " + sc.name;
+    let sub = "<i>" + S_KO[s] + " " + T_KO[t] + "</i>";
+    if (browse) sub += " · 둘러보는 중 (Esc 로 돌아가기)";
+    else if (mode === "time") sub += " · " + SLOT_KO[slotOf(now)] + " 풍경, " + nextSwitch(now) + "에 바뀜";
+    else if (mode === "season") sub += " · 계절마다 바뀜";
+    else if (mode === "turn") sub += " · 다음에 켜면 다른 풍경";
+    $("capSub").innerHTML = sub;
+    $("enterYear").textContent = sc.year + "년";
+    $("enter").setAttribute("aria-label", sc.year + "년 오락실로 들어가기");
+  }
+
+  function tick(){
+    const now = new Date(), s = season(now), t = phase(now, s), k = chosen(now);
+    show(k, s, t); caption(k, s, t, now); syncPanel();
+  }
+
+  // ---- 들어가기 ----
+  function enter(){
+    const k = curKey || "a";
+    location.href = "index.html#" + SCENES[k].year;
+  }
+  $("enter").addEventListener("click", enter);
+  addEventListener("message", e => {
+    const m = e.data;
+    if (m && m.type === "street-enter" && cur && e.source === cur.contentWindow) enter();
+  });
+
+  // ---- 둘러보기 ----
+  function step(dir){
+    const base = browse || curKey || "a";
+    browse = ORDER[(ORDER.indexOf(base) + dir + ORDER.length) % ORDER.length];
+    tick();
+  }
+  $("prev").addEventListener("click", () => step(-1));
+  $("next").addEventListener("click", () => step(1));
+
+  // ---- 풍경 창 ----
+  const panel = $("panel"), cfgBtn = $("cfgBtn");
+  $("pick").innerHTML = ORDER.map(k => `<button type="button" data-k="${k}"><b>${SCENES[k].name}</b>${SCENES[k].era}</button>`).join("");
+  function syncPanel(){
+    panel.querySelectorAll("input[name=mode]").forEach(r => r.checked = r.value === mode);
+    const fx = get(LS.fix) || "a";
+    $("pick").querySelectorAll("button").forEach(b => { const on = mode === "fix" && b.dataset.k === fx; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    $("skip").checked = get(LS.skip) === "1";
+  }
+  function openPanel(open){
+    panel.classList.toggle("open", open); cfgBtn.setAttribute("aria-expanded", open);
+    if (open){ syncPanel(); (panel.querySelector("input[name=mode]:checked") || panel.querySelector("input")).focus(); }
+  }
+  cfgBtn.addEventListener("click", () => openPanel(!panel.classList.contains("open")));
+  panel.addEventListener("change", e => {
+    const el = e.target;
+    if (el.name === "mode"){
+      mode = el.value; put(LS.mode, mode); browse = null;
+      if (mode === "turn" && !turnPick){ turnPick = curKey || "a"; put(LS.turn, turnPick); }
+      if (mode === "fix" && !get(LS.fix)) put(LS.fix, curKey || "a");
+      tick();
+    } else if (el.id === "skip") put(LS.skip, el.checked ? "1" : null);
+  });
+  $("pick").addEventListener("click", e => {
+    const b = e.target.closest("button[data-k]"); if (!b) return;
+    put(LS.fix, b.dataset.k); mode = "fix"; put(LS.mode, mode); browse = null; tick();
+  });
+  document.addEventListener("click", e => {
+    if (panel.classList.contains("open") && !panel.contains(e.target) && !cfgBtn.contains(e.target)) openPanel(false);
+  });
+
+  // ---- 자판 ----
+  addEventListener("keydown", e => {
+    if (e.defaultPrevented || e.altKey || e.ctrlKey || e.metaKey) return;
+    if (e.key === "Escape"){
+      if (panel.classList.contains("open")){ openPanel(false); cfgBtn.focus(); e.preventDefault(); }
+      else if (browse){ browse = null; tick(); e.preventDefault(); }
+      return;
+    }
+    if (panel.contains(document.activeElement)) return;
+    if (e.key === "Enter" && document.activeElement === document.body){ e.preventDefault(); enter(); }
+    else if (e.key === "ArrowLeft"){ e.preventDefault(); step(-1); }
+    else if (e.key === "ArrowRight"){ e.preventDefault(); step(1); }
+  });
+
+  tick();
+  setInterval(() => { if (!browse) tick(); }, 30000);   // 시간대·낮밤이 넘어가면 바꿈
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && !browse) tick(); });
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,74 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 245" width="860" height="245">
+<title>반 블록으로 한 칸에 두 픽셀</title>
+<rect width="860" height="245" fill="#ffffff"/>
+<text x="20" y="24" font-size="15" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">콘솔 한 칸 = 픽셀 두 개: '▀' 의 글자색이 위, 배경색이 아래</text>
+<rect x="40" y="50" width="40" height="40" fill="#e74856" stroke="#888"/>
+<rect x="80" y="50" width="40" height="40" fill="#e74856" stroke="#888"/>
+<rect x="120" y="50" width="40" height="40" fill="#f2f2f2" stroke="#888"/>
+<rect x="160" y="50" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<rect x="40" y="90" width="40" height="40" fill="#e74856" stroke="#888"/>
+<rect x="80" y="90" width="40" height="40" fill="#e74856" stroke="#888"/>
+<rect x="120" y="90" width="40" height="40" fill="#3b78ff" stroke="#888"/>
+<rect x="160" y="90" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<rect x="40" y="130" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<rect x="80" y="130" width="40" height="40" fill="#f9f1a5" stroke="#888"/>
+<rect x="120" y="130" width="40" height="40" fill="#f9f1a5" stroke="#888"/>
+<rect x="160" y="130" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<rect x="40" y="170" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<rect x="80" y="170" width="40" height="40" fill="#16c60c" stroke="#888"/>
+<rect x="120" y="170" width="40" height="40" fill="#f9f1a5" stroke="#888"/>
+<rect x="160" y="170" width="40" height="40" fill="#0c0c0c" stroke="#888"/>
+<text x="120" y="230" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">화면 버퍼 px[y][x] (4×4 일부)</text>
+<text x="32" y="75" font-size="11" text-anchor="end" fill="#555" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">y=0</text>
+<text x="32" y="115" font-size="11" text-anchor="end" fill="#555" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">y=1</text>
+<text x="32" y="155" font-size="11" text-anchor="end" fill="#555" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">y=2</text>
+<text x="32" y="195" font-size="11" text-anchor="end" fill="#555" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">y=3</text>
+<path d="M215 130 L285 130" stroke="#333" stroke-width="2" marker-end="url(#a)"/>
+<defs><marker id="a" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="250" y="120" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-family="Consolas,'D2Coding',monospace">cv_compose</text>
+<rect x="300" y="50" width="40" height="40" fill="#e74856"/>
+<rect x="300" y="90" width="40" height="40" fill="#e74856"/>
+<rect x="300" y="50" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="320" y="146" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="340" y="50" width="40" height="40" fill="#e74856"/>
+<rect x="340" y="90" width="40" height="40" fill="#e74856"/>
+<rect x="340" y="50" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="360" y="146" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="380" y="50" width="40" height="40" fill="#f2f2f2"/>
+<rect x="380" y="90" width="40" height="40" fill="#3b78ff"/>
+<rect x="380" y="50" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="400" y="146" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="420" y="50" width="40" height="40" fill="#0c0c0c"/>
+<rect x="420" y="90" width="40" height="40" fill="#0c0c0c"/>
+<rect x="420" y="50" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="440" y="146" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="300" y="130" width="40" height="40" fill="#0c0c0c"/>
+<rect x="300" y="170" width="40" height="40" fill="#0c0c0c"/>
+<rect x="300" y="130" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="320" y="228" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="340" y="130" width="40" height="40" fill="#f9f1a5"/>
+<rect x="340" y="170" width="40" height="40" fill="#16c60c"/>
+<rect x="340" y="130" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="360" y="228" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="380" y="130" width="40" height="40" fill="#f9f1a5"/>
+<rect x="380" y="170" width="40" height="40" fill="#f9f1a5"/>
+<rect x="380" y="130" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="400" y="228" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<rect x="420" y="130" width="40" height="40" fill="#0c0c0c"/>
+<rect x="420" y="170" width="40" height="40" fill="#0c0c0c"/>
+<rect x="420" y="130" width="40" height="80" fill="none" stroke="#333" stroke-width="2"/>
+<text x="440" y="228" font-size="1" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif"></text>
+<text x="380" y="230" font-size="12" text-anchor="middle" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">콘솔 칸 (글자 + 색 속성) 4×2</text>
+<text x="500" y="70" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">칸 (0,0)</text>
+<text x="570" y="70" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">위 12 = 아래 12</text>
+<text x="570" y="86" font-size="12" text-anchor="start" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">' ' , 속성 0xC0 (배경만 빨강)</text>
+<text x="500" y="104" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">칸 (2,0)</text>
+<text x="570" y="104" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">위 15, 아래 9</text>
+<text x="570" y="120" font-size="12" text-anchor="start" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">'▀', 속성 0x9F (글자 하양, 배경 파랑)</text>
+<text x="500" y="138" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">칸 (1,1)</text>
+<text x="570" y="138" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">위 14, 아래 10</text>
+<text x="570" y="154" font-size="12" text-anchor="start" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">'▀', 속성 0xAE (글자 노랑, 배경 연두)</text>
+<text x="500" y="172" font-size="13" text-anchor="start" fill="#222" font-weight="bold" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">칸 (3,1)</text>
+<text x="570" y="172" font-size="13" text-anchor="start" fill="#222" font-weight="normal" font-family="'Malgun Gothic','Noto Sans KR',sans-serif">위 0 = 아래 0</text>
+<text x="570" y="188" font-size="12" text-anchor="start" fill="#444" font-weight="normal" font-family="Consolas,'D2Coding',monospace">' ' , 속성 0x00</text>
+</svg>

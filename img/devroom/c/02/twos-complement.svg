@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 330" width="720" height="330" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="720" height="330" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2328">8비트 하나를 두 가지로 읽기 — uint8_t 와 int8_t</text>
+  <!-- 원 -->
+  <circle cx="200" cy="185" r="115" fill="none" stroke="#1f2328" stroke-width="2"/>
+  <g font-family="Consolas,'JetBrains Mono',monospace" font-size="12" text-anchor="middle">
+    <!-- 0 위 -->
+    <circle cx="200" cy="70" r="4" fill="#1f2328"/><text x="200" y="58" fill="#1f2328">00000000</text>
+    <text x="200" y="88" fill="#1f5fa8">0</text>
+    <!-- 오른쪽 64 -->
+    <circle cx="315" cy="185" r="4" fill="#1f2328"/><text x="370" y="180" fill="#1f2328">01000000</text>
+    <text x="295" y="189" fill="#1f5fa8">64</text>
+    <!-- 아래 128 / -128 -->
+    <circle cx="200" cy="300" r="4" fill="#b3261e"/><text x="200" y="322" fill="#1f2328">10000000</text>
+    <text x="200" y="284" fill="#1f5fa8">128</text>
+    <text x="250" y="284" fill="#b3261e">-128</text>
+    <!-- 왼쪽 192 / -64 -->
+    <circle cx="85" cy="185" r="4" fill="#1f2328"/><text x="40" y="180" fill="#1f2328">11000000</text>
+    <text x="108" y="176" fill="#1f5fa8">192</text>
+    <text x="108" y="200" fill="#b3261e">-64</text>
+    <!-- 왼쪽 위 255 / -1 -->
+    <circle cx="170" cy="74" r="4" fill="#1f2328"/><text x="130" y="62" fill="#1f2328">11111111</text>
+    <text x="168" y="96" fill="#1f5fa8">255</text>
+    <text x="140" y="110" fill="#b3261e">-1</text>
+    <!-- 오른쪽 아래 127 -->
+    <circle cx="230" cy="296" r="4" fill="#1f2328"/>
+  </g>
+  <text x="248" y="312" font-family="Consolas,monospace" font-size="12" fill="#1f5fa8">127 →</text>
+  <!-- 설명 -->
+  <g font-size="14" fill="#1f2328">
+    <text x="420" y="80"><tspan fill="#1f5fa8" font-weight="bold">파란 수</tspan>: uint8_t 로 읽은 값 0 ~ 255</text>
+    <text x="420" y="106"><tspan fill="#b3261e" font-weight="bold">빨간 수</tspan>: int8_t 로 읽은 값 -128 ~ 127</text>
+    <text x="420" y="140">시계 방향으로 한 칸 = +1.</text>
+    <text x="420" y="164">255 에서 +1 → 0 으로 돌아온다(감싸기).</text>
+    <text x="420" y="198">음수 = "몇 칸 모자라서 한 바퀴"</text>
+    <text x="420" y="222">-1 = 11111111, -2 = 11111110 …</text>
+    <text x="420" y="256">맨 왼쪽 비트가 1 이면 int8_t 로는 음수.</text>
+    <text x="420" y="280">덧셈 회로는 둘을 구별하지 않는다 —</text>
+    <text x="420" y="302">어떻게 읽을지는 '형'이 정한다.</text>
+  </g>
+</svg>

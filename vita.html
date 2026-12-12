@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — PS Vita</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== PS Vita 방 — 게임보이 어드밴스 방처럼 TV 대신 커다란 비타(가로로 넓은 5인치 16:9 화면)가 화면이다 ===== */
+body{--g1:#2a2b31;--g2:#07070a;--btn:#16171b;--rim:#3a3b42}
+body[data-kind=slim]{--g1:#34353b;--g2:#121317}
+.tv{left:505px;top:230px;width:680px;height:320px;border-radius:150px / 160px;background:linear-gradient(var(--g1),var(--g2));
+  box-shadow:0 14px 0 #0005,0 26px 40px #000a,inset 0 2px 0 #fff3,inset 0 -4px 0 #0006;z-index:3}
+body[data-kind=slim] .tv{border-radius:156px / 150px;height:312px}
+.tv::before{left:110px;right:110px;top:6px;height:2px;background:#fff3}
+/* 앞면 유리 — 화면 둘레까지 까만 OLED 판(16:9, 420×236) */
+.tv .bezel{left:120px;top:34px;width:440px;height:250px;border-radius:8px;background:#000;box-shadow:inset 0 0 0 1px #26272c,0 0 0 1px #000}
+.tv .scr{left:20px;top:12px;right:20px;bottom:12px;border-radius:1px;background:#000}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(160deg,#fff1,#0000 40%);box-shadow:none;mix-blend-mode:normal;opacity:1}
+body[data-kind=slim] .tv .scr::after{background:linear-gradient(160deg,#fff1,#0000 40%),#ffffff06}
+.tv .sony{left:0;right:0;top:291px;text-align:center;font:italic 700 11px/1 Arial;letter-spacing:2px;color:#9a9ca3;text-shadow:none}
+body[data-kind=slim] .tv .sony{top:288px}
+.tv .osd{left:144px;top:56px;color:#fff;text-shadow:0 0 4px #000;font-size:10px}
+/* 조작부: 왼쪽 십자 버튼·왼 스틱 · 오른쪽 △○✕□·오른 스틱 · PS 단추 · SELECT START · 앞 카메라 */
+.tv .ctrl{left:0;right:0;top:0;bottom:0;height:auto;background:none;box-shadow:none;border-radius:inherit}
+.tv .ctrl::before{content:"";position:absolute;left:27px;top:74px;width:64px;height:64px;background:
+  linear-gradient(var(--rim),var(--rim)) 50% 50%/21px 64px no-repeat,linear-gradient(var(--rim),var(--rim)) 50% 50%/64px 21px no-repeat;filter:drop-shadow(0 2px 0 #000a)}
+.tv .ctrl::after{content:"□";position:absolute;left:580px;top:91px;width:30px;height:30px;border-radius:50%;background:var(--btn);box-shadow:0 2px 0 #000a,inset 0 0 0 1px #3334;
+  color:#e88ad0;font:400 15px/30px Arial;text-align:center}
+.tv .knob{left:632px;top:91px;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#f0556a;font:400 18px/28px Arial;box-shadow:0 2px 0 #000a,inset 0 0 0 1px #3334;padding:0}
+.tv .knob::after{content:none}
+.tv .btns{left:606px;top:65px;width:30px;height:82px;border-radius:0;box-shadow:none;
+  background:radial-gradient(circle 15px at 15px 15px,var(--btn) 95%,#0000),radial-gradient(circle 15px at 15px 67px,var(--btn) 95%,#0000)}
+.tv .btns::before,.tv .btns::after{position:absolute;left:0;width:30px;height:30px;text-align:center;font:400 14px/30px Arial}
+.tv .btns::before{content:"△";top:0;color:#3fc6a0}
+.tv .btns::after{content:"✕";top:52px;bottom:auto;color:#7aa7ff}
+.tv .spk{display:block;top:192px;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle at 46% 42%,#3a3b42 0 38%,#1b1c20 40% 62%,#0b0b0d 64%);box-shadow:0 2px 0 #000a}
+.tv .spk.l{left:66px}.tv .spk.r{left:auto;right:66px}
+.tv .pwr{left:80px;top:262px;width:24px;height:24px;border-radius:50%;background:var(--btn);box-shadow:inset 0 0 0 1px #555}
+.tv .pwr::after{content:none}
+.tv.on .pwr{box-shadow:inset 0 0 0 1px #6aa0ff,0 0 10px #2b6fd6}
+.tv .trin{left:80px;top:262px;width:24px;font:700 8px/24px Arial;text-align:center;color:#c9ccd3;font-style:normal;letter-spacing:0;pointer-events:none}
+.tv .kv{left:548px;top:262px;width:80px;height:24px;padding-top:12px;box-sizing:border-box;white-space:pre;text-align:center;font:700 6px/1 Arial;letter-spacing:1px;color:#7a7c84;
+  background:radial-gradient(ellipse 9px 3.5px at 18px 5px,var(--rim) 96%,#0000),radial-gradient(ellipse 9px 3.5px at 62px 5px,var(--rim) 96%,#0000)}
+.tv .led,.tv.on .led{left:572px;top:46px;width:8px;height:8px;background:#0b0b0d;box-shadow:inset 0 0 0 2px #2e2f35}
+.tv .boot{background:radial-gradient(ellipse at 50% 30%,#1d4fb8,#050f2e 70%);color:#fff;text-align:center;font:400 16px/1.8 Arial;letter-spacing:1px;padding-top:56px}
+.tvglow,.antenna,.doily,.cabinet,.cord{display:none}
+/* 윗변 게임 카드 틈 — 우표만 한 카드가 「톡」 들어간다 */
+.machine{left:645px;top:68px;z-index:2}
+.media.cart .lb{left:0;right:0;height:58px;border-radius:3px 3px 1px 1px;background:#1b1c20;box-shadow:0 4px 8px #0008,inset 0 0 0 2px #2e2f35}
+.media.cart .lb img{left:5px;right:5px;top:5px;width:calc(100% - 10px);height:40px}
+.media.cart .lb span{left:5px;right:5px;top:5px;height:40px;font-size:9px;line-height:1.15;background:#1d4fb8}
+.machine .sub{top:-26px;left:-200px;right:-200px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.joy.pad{left:1010px;top:640px;width:240px;height:110px;transform:none}
+.joy.pad svg{width:100%;height:100%}
+/* 게임 창(플레이 단추)은 없다 — 비타는 브라우저 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{left:1200px;top:232px}
+/* 소품 */
+.cardcase{left:430px;top:620px;width:100px;height:110px;transform:rotate(-6deg)}
+.memcard{left:560px;top:646px;width:90px;height:60px}
+.charger{left:300px;top:660px;width:110px;height:60px}
+.pstv{left:680px;top:640px;width:120px;height:70px}
+.ps4{left:830px;top:610px;width:140px;height:80px}
+.arcard{left:160px;top:648px;width:100px;height:70px}
+.subway{left:990px;top:84px;width:120px;height:80px;transform:rotate(2deg)}
+.psplus{left:1270px;top:560px;width:90px;height:60px}
+.mag{left:130px;top:720px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 게임 카드(흰 케이스에 파란 띠) · PSN 내려받기(검정) */
+.m-card{background:linear-gradient(160deg,#eef1f6,#c9cfda);color:#1d2a4a}
+.m-card .t{color:#111;text-shadow:none}.m-card .b{color:#1d4fb8}
+.m-psn{background:linear-gradient(160deg,#2a2b30,#0b0b0d)}
+.m-psn .b{color:#7fc1ff}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#1d4fb8;z-index:1}
+.rom.m-psn.case::after{background:#0b0b0c}
+.gift .box{background:linear-gradient(#f4f6fa,#dde2ec)}
+.gift .box .lg{font:italic 700 30px/1 Arial;color:#111;top:24px;letter-spacing:1px;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;font-style:normal;letter-spacing:4px;color:#888;margin-bottom:8px}
+.gift .box .st{top:80px;width:220px;height:6px;background:linear-gradient(90deg,#1d4fb8,#0b2a6e)}
+.gift .box .nec{color:#111;font:700 22px Arial}
+.gift .box .band{background:linear-gradient(#1d4fb8,#0b2a6e)}
+.gift .side{background:linear-gradient(90deg,#dde2ec,#b9c0cc)}.gift .side span{color:#1d4fb8}
+.gift .lid{background:linear-gradient(#eef1f6,#cfd5df)}.gift .lid span{color:#1d4fb8}
+.gift .pop{left:110px;width:240px;height:156px;bottom:150px}
+</style>
+</head>
+<body>
+<script src="vita.js"></script>
+<script src="broken.js"></script>
+<script src="vita_covers.js"></script>
+<script src="cover_snap.js" data-years="VITA_YEARS" data-covers="VITA_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="vita_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    oled: {kind: "oled", sub: "PS Vita PCH-1000 · 2011 · 5인치 OLED 960×544 · 뒷면 터치 패드 · 앞뒤 카메라"},
+    slim: {kind: "slim", sub: "PS Vita PCH-2000 · 2013 · 얇아진 5인치 LCD · 마이크로 USB · 내장 메모리 1GB"},
+  };
+  const MY_YEAR = 2012;
+  // 비타 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "vita", YEARS: window.VITA_YEARS, LIST: window.VITA_LIST, COVERS: window.VITA_COVERS, R: window.VITA_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.oled), sub: "전자상가 시연대에 묶여 있던 " + (MACHINES[Y.machine] || MACHINES.oled).sub}),
+    yTitle: Y => `${Y.year}년 · 시연대의 PS 비타`,
+    MEDIA: {card: "CARD", psn: "PSN"},
+    TAGS: {card: "PS Vita 게임 카드", psn: "PSN 내려받기"},
+    insert: () => "cart",
+    boot: () => ["", "PS Vita", "", "LiveArea ▸ 게임 카드"],
+    tv: {brand: "PS Vita", model: "PS", sub: "SELECT  START", knob: "○", osd: "LIVEAREA"},
+    padTitle: "옆에 놓인 다른 비타와 충전 줄",
+    rackTitle: "게임 카드 꽂이", noteTitle: "카드를 골라 보세요", noteHint: "왼쪽 꽂이의 게임 카드를 누르면 커다란 비타 윗변 틈에 「톡」 들어가 화면에 나옵니다. 「○」 단추는 다음 카드.",
+    runList: ["실행판 없음", "영상으로만", "PS 비타는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {cardcase: [2011, 2100], memcard: [2011, 2100], charger: [2011, 2100], arcard: [2011, 2013], subway: [2011, 2100], psplus: [2012, 2100], pstv: [2013, 2100], ps4: [2013, 2100], mag: [2011, 2100]},
+    ITEM_TAG: {cardcase: "게임 카드 케이스", memcard: "전용 메모리 카드", charger: "충전기", arcard: "AR 카드", subway: "지하철 노선도", psplus: "PS 플러스", pstv: "PS 비타 TV", ps4: "PS4 리모트 플레이", mag: "게임 잡지"},
+    ITEM_TXT: {
+      cardcase: "게임 카드 케이스 — UMD 보다 훨씬 작은 케이스, 안에는 우표만 한 게임 카드 한 장.",
+      memcard: "전용 메모리 카드 — SD 카드를 못 써서 따로 사야 했던 작은 카드. 값이 비싸기로 이름났다.",
+      charger: "충전기 — 처음 비타(PCH-1000)는 전용 단자, 비타 2000 부터는 마이크로 USB.",
+      arcard: "AR 카드 — 첫 비타 상자에 들어 있던 카드. 뒷면 카메라로 비추면 책상 위로 게임이 솟아오른다.",
+      subway: "지하철 노선도 — 맞은편 자리에서 고개를 숙인 사람의 손에서 빛나던 까만 화면.",
+      psplus: "PS 플러스(2012.11 비타) — 다달이 공짜로 내려받던 게임 모음.",
+      pstv: "PS 비타 TV(2013) — 손바닥만 한 하얀 상자. 비타 게임 카드를 꽂아 TV 와 패드로.",
+      ps4: "PS4 와 리모트 플레이 — 거실 TV 의 PS4 게임을 와이파이로 비타 화면에. 뒷면 터치가 L2·R2 를 대신했다.",
+      mag: "게임 잡지 — PS 비타 특집 · 한글판 소식.",
+    },
+    intro: {
+      h1: "내집 오락실 · PS Vita", h2: "SONY PLAYSTATION VITA · 5\" OLED · REAR TOUCH · 2011 – 2019",
+      box: `<div class="side"><span>PS Vita</span></div>
+        <div class="box"><span class="lg"><small>SONY COMPUTER ENTERTAINMENT</small>PS Vita</span><i class="st"></i><span class="he">5" OLED · 960×544 · REAR TOUCH · Wi-Fi</span><span class="jp">プレイステーション ヴィータ · 플레이스테이션 비타</span>
+          <img class="ph" src="img/vita/pch1000.jpg" alt="PS Vita 사진"><span class="nec">SONY</span><div class="band"><b>NEW</b>2012.2.11 한국 정식 발매 · Wi-Fi 368,000원</div>
+          <div class="label2">지하철<br>맞은편</div></div>
+        <div class="lid"><span>PS Vita</span></div>`,
+      note2: "지하철 맞은편·전자상가 시연대에서 보던 가로로 넓은 휴대기 — 해마다 나온 게임이 커다란 비타 화면에 나옵니다 · 비타는 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 비타 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    popSvg: () => window.VITA_RENDER.hand("oled"),
+    STORY: [
+      "2011년 겨울, 전자상가 유리 진열대 — 꺼진 듯 까만 화면이 켜지자 색이 튀어나왔다. 5인치 OLED 속 「언차티드」.",
+      "평화반점 옥탑방엔 MSX 와 지금도 가진 PS2·PS3 — 비타는 내 것이 된 적 없는 기계. 지하철 맞은편 자리, 남의 손에서 빛나던 화면.",
+      "윗변 틈에 우표만 한 게임 카드를 「톡」 꽂고 뒷면을 손가락으로 밀면 — 화면 속 세상이 앞으로 밀려 나온다.",
+    ],
+    museum: {
+      title: "비타 박물관", plate: "PS Vita<br>박물관", sub: "기계·카드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2011, go: 2011, t: "PS Vita PCH-1000", s: "2011.12.17 일본 · Wi-Fi 24,980엔 · 3G/Wi-Fi 29,980엔", img: "pch1000.jpg", p: "PSP 의 뒤를 이은 휴대기. 아날로그 스틱이 둘이 되고, 앞 화면에 더해 뒷면에도 터치 패드를 달았다.",
+           li: ["CPU ARM Cortex-A9 4코어", "GPU PowerVR SGX543MP4+", "화면 5인치 OLED 960×544 · 멀티 터치", "뒷면 터치 패드 · 앞뒤 카메라 · 6축 센서 · 마이크", "Wi-Fi · 블루투스 · 3G(3G 모델)"]},
+          {y: 2011, t: "PCH-1000 뒷면", s: "손가락 자리를 판 넓은 터치 패드", img: "pch1000-back.jpg", p: "△○✕□ 무늬가 새겨진 뒷면 가운데가 넓은 터치 패드 — 「테어어웨이」 는 이 뒷면으로 화면 속 땅을 뚫었다."},
+          {y: 2011, t: "켜진 OLED", s: "까만색이 정말 까만 화면", img: "pch1000-on.jpg", p: "글자 하나하나가 스스로 빛나는 유기 EL — 까만 바탕 위의 색이 또렷했다."},
+          {y: 2012, t: "여러 색 비타", s: "크리스털 블랙 · 화이트 · 블루 …", img: "pch1000-blue.jpg", p: "처음엔 검정뿐이다가 하양·파랑 같은 한정 색이 나왔다."},
+          {y: 2013, go: 2014, t: "PS Vita PCH-2000", s: "2013.10.10 일본 · 5인치 LCD", img: "pch2000.jpg", p: "20% 얇고 15% 가벼워진 둥근 몸. 화면은 OLED 대신 LCD 로 바뀌고, 충전은 마이크로 USB, 메모리 카드 없이도 1GB 를 쓸 수 있게 됐다."},
+          {y: 2013, t: "PCH-2000 뒷면", s: "작아진 터치 패드", img: "pch2000-back.jpg", p: "몸이 얇아지며 뒷면 모양도 둥글게."},
+          {y: 2013, t: "PS 비타 TV", s: "VTE-1000 · 2013.11.14 일본 · 서양 이름 PlayStation TV", img: "pstv.jpg", p: "화면 없는 비타. 게임 카드를 꽂고 TV 에 이어 듀얼 쇼크 3·4 로 한다. PS4 리모트 플레이도 된다."},
+          {y: 2013, t: "PS 비타 TV 와 듀얼 쇼크 4", s: "하얀 상자 하나와 패드", img: "pstv-ds4.jpg", p: "손바닥보다 작은 몸."},
+          {y: 2013, t: "PS 비타 TV 속", s: "기판", img: "pstv-board.jpg", p: "비타의 칩이 작은 기판 한 장에."},
+        ];
+        const STUFF = [
+          {t: "게임 카드", s: "PS Vita 카드 · 우표만 한 크기", img: "card.jpg", p: "UMD 디스크 대신 플래시 메모리 카드. 윗변 틈에 꽂는다."},
+          {t: "게임 카드와 케이스", s: "", img: "cart.jpg", p: "작은 케이스 안에 카드 한 장."},
+          {t: "전용 메모리 카드", s: "4·8·16·32GB(일본엔 64GB 도)", img: "memcard.jpg", p: "SD 카드를 못 쓰게 한 전용 카드 — 값이 비싸 불만이 많았다. 세이브와 내려받은 게임이 여기에."},
+          {t: "64GB 메모리 카드", s: "가장 큰 카드", img: "memcard64.jpg", p: "내려받기 게임이 늘면서 큰 카드가 필요해졌다."},
+          {t: "E3 2011", s: "이름이 「PS Vita」 로", img: "e3.jpg", p: "1월에 「NGP」 로 발표된 기계가 6월 E3 에서 이름과 값(249달러)을 받았다."},
+          {t: "E3 2012", s: "시연대의 비타", img: "e3-gamer.jpg", p: "게임쇼마다 줄지어 놓이던 시연대."},
+          {t: "도쿄 게임쇼 2013", s: "PS 비타 TV 시연", img: "tgs.jpg", p: "비타 TV 가 처음 나온 해의 게임쇼."},
+        ];
+        const TL = [["2004", "PSP — 플레이스테이션의 첫 휴대기"], ["2011.1.27", "「NGP(Next Generation Portable)」 발표"], ["2011.6", "E3 — 이름 「PlayStation Vita」 · 249달러부터"],
+          ["2011.12.17", "일본 발매 · 「언차티드 골든 어비스」 「모두의 골프 6」"], ["2012.2.11", "한국 정식 발매 · Wi-Fi 모델 368,000원"], ["2012.2.22", "북미·유럽 발매"],
+          ["2012.6", "「페르소나 4 더 골든」"], ["2012.11", "PS 플러스가 비타로"], ["2013.10.10", "PS 비타 2000(일본) — 얇아진 LCD"],
+          ["2013.11", "PS 비타 TV(일본) · PS4 발매(북미) — 리모트 플레이"], ["2019.3", "일본 출하 끝 — 마지막 PS 휴대기"]];
+        return [
+          ["kr", "한국의 PS 비타", () => `<p>PS 비타는 일본보다 두 달쯤 늦은 <b>2012년 2월 11일</b> 소니컴퓨터엔터테인먼트코리아(SCEK)가 정식으로 내놓았습니다. Wi-Fi 모델 값은 <b>368,000원</b> — 북미·유럽(2월 22일)보다 열하루 빨랐습니다.</p>
+            <p>정식판과 함께 한글 자막판 게임도 나왔지만, 많은 사람에게 비타는 전자상가 시연대나 지하철 맞은편 자리에서 보던 기계였습니다. 끝무렵에는 PS3 다음 기계인 PS4 의 게임을 방 밖에서 하는 <b>리모트 플레이</b> 단짝으로, 그리고 인디 게임과 일본 게임을 들고 다니며 하는 기계로 사랑받았습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(KINDS[1])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "카드·메모리·게임쇼", () => `<p>방에도 해마다 놓입니다(AR 카드 2011~2013, PS 플러스 2012~, PS 비타 TV·PS4 리모트 플레이 2013~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과 문서 그림·TheGamesDB(저작권은 각 게임 권리자), 그림이 없는 게임은 유튜브 영상 화면입니다. PS 비타는 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다. · <a href=\"ps1.html\">플레이스테이션</a> · <a href=\"gba.html\">게임보이 어드밴스</a>",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

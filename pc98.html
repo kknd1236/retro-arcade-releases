@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — PC-98</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== PC-98 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* NEC 흰 14인치 모니터(PC-KD854 같은)가 납작한 본체 위에 얹힌다 — DOS 방과 같은 「본체 위 모니터」 배치.
+   아래 턱 왼쪽 NEC 파란 글자, 오른쪽 모델 이름·초록 불·전원 */
+.tv{left:612px;top:116px;width:376px;height:318px;z-index:5;border-radius:12px 12px 8px 8px;background:linear-gradient(#f1efe8,#e0ddd3 55%,#cdc9bd);
+  box-shadow:0 8px 0 #aca89c,0 22px 34px #0009,inset 0 2px 0 #fff,inset 0 -3px 0 #0002,inset 3px 0 0 #fff6,inset -3px 0 0 #0001}
+.tv::before{left:0;right:0;top:auto;bottom:-20px;height:16px;margin:0 auto;width:220px;border-radius:2px;background:linear-gradient(#dcd9cf,#b9b5a9);box-shadow:0 4px 6px #0006}
+.tv .bezel{left:20px;top:18px;width:336px;height:244px;border-radius:8px;background:linear-gradient(#3a3b3f,#1d1e21);
+  box-shadow:0 0 0 2px #d6d3c9,0 0 0 4px #b7b3a7,inset 0 0 0 2px #55565b,inset 0 8px 16px #000}
+.tv .scr{left:12px;top:11px;right:12px;bottom:11px;border-radius:20px/14px}
+.tv .sony{left:26px;right:auto;top:280px;text-align:left;color:#1c3f94;text-shadow:0 1px 0 #fff8;font:900 15px/1 "Arial Black",Arial;letter-spacing:3px}
+.tv .trin{left:auto;right:52px;top:276px;color:#3d4152;font:700 9px/1 Arial;letter-spacing:.5px;font-style:normal}
+.tv .kv{left:auto;right:28px;top:290px;color:#6d6f78;font:700 7px/1 Arial;letter-spacing:1px}
+.tv .ctrl{left:0;right:0;bottom:12px;margin:0 auto;width:120px;height:20px;border-radius:4px;background:linear-gradient(#d5d2c8,#e9e7e0);box-shadow:inset 0 1px 2px #0003,0 1px 0 #fff}
+.tv .ctrl .spk,.tv .btns{display:none}
+.tv .knob{left:8px;top:2px;width:62px;height:16px;padding:0;border-radius:3px;font-size:9px;white-space:nowrap;background:linear-gradient(#f2f1eb,#c9c6bb);color:#3d4152;box-shadow:0 1px 1px #0005}
+.tv .pwr{left:auto;right:-104px;top:0;width:16px;height:16px;border-radius:2px;background:linear-gradient(#f2f1eb,#c9c6bb);box-shadow:0 1px 1px #0005,inset 0 0 0 1px #9c998f}.tv .pwr::after{display:none}
+.tv .led{left:auto;right:-80px;top:6px;width:5px;height:5px;background:#253}
+.tv.on .led{background:#4f6;box-shadow:0 0 6px #4f6}
+.tv .osd{left:auto;right:46px;top:auto;bottom:80px;color:#7cff4f}
+.tv .boot{padding:16px 22px;font-size:15px;font-family:"MS Gothic","Courier New",monospace}
+.tvglow{background:radial-gradient(closest-side,#9fc3ff40,#0000)}
+.doily,.antenna{display:none}
+/* 책상 */
+.cabinet{left:440px;top:584px;width:720px;height:160px;border-radius:4px;background:repeating-linear-gradient(0deg,#b9946a 0 3px,#b38d62 3px 6px);box-shadow:0 18px 30px #0008,inset 0 6px 0 #d6b48a,inset 0 -4px 0 #7a5a3a}
+.cabinet::before{left:260px;right:260px;top:40px;height:96px;background:linear-gradient(#9c7a4e,#85663c);box-shadow:inset 0 0 0 3px #6e5230}
+.cabinet::after{left:352px;top:80px;width:16px;height:8px;border-radius:4px}
+.machine{left:600px;top:420px}
+.machine .sub{top:176px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.cord{display:none}
+.joy.pad{left:610px;top:600px;width:380px;height:104px;transform:none;z-index:5}
+.joy.pad svg{width:100%;height:100%}
+/* 소품 자리 */
+.disks{left:120px;top:640px;width:130px;height:100px}
+.d35{left:290px;top:660px;width:130px;height:100px;transform:rotate(-4deg)}
+.login{left:1050px;top:770px;width:90px;height:115px;transform:rotate(-8deg)}
+.trans{left:1250px;top:820px;width:110px;height:76px}
+.mouse{left:1010px;top:612px;width:110px;height:76px}
+body.bigscr .item.mouse{left:1402px;top:744px;z-index:9}
+.fm{left:450px;top:510px;width:150px;height:70px}
+.manual{left:200px;top:790px;width:110px;height:80px;transform:rotate(5deg)}
+.cdrom{left:1160px;top:478px;width:100px;height:90px;transform:rotate(4deg)}
+.pricetag{left:1036px;top:500px;width:120px;height:80px}
+/* 꽂이: 5.25인치 2HD · 3.5인치 · CD · 동인 디스크 */
+.m-fd5,.m-fd3,.m-dj{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-fd5::before,.m-fd3::before,.m-dj::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;background:#f3f0e6;border-radius:1px}
+.m-fd3::before{top:auto;bottom:24px}
+.m-dj::before{background:#ffb3c8}
+.m-cd{background:radial-gradient(circle at 50% 45%,#fff 0 8%,#aaa 9% 11%,#0000 12%),conic-gradient(#d8d8de,#9fd4ff,#f4b6e8,#fff2a8,#d8d8de)}
+.m-cd .t{color:#222;text-shadow:none}
+.m-fd5 .b{color:#9fc3ff}.m-fd3 .b{color:#7cff4f}.m-dj .b{color:#ff8fb0}.m-cd .b{color:#c22}
+.cal .top::after{content:" · 용산전자상가"}
+/* 인트로 상자: 일본에서 온 98 상자(흰 상자 · NEC 파랑) */
+.gift .box .lg{font:900 38px/1 "Arial Black",Arial;color:#1c3f94;top:26px;font-style:normal}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#6a6252;margin-bottom:6px}
+.gift .box .st{top:82px;width:220px;height:8px;background:linear-gradient(90deg,#1c3f94 0 70%,#d6262f 70%)}
+.gift .box .he{top:100px}.gift .box .jp{top:118px}
+.gift .box .band b{color:#ffd34d}
+.gift .side span{color:#1c3f94}
+.gift .lid span{color:#1c3f94}
+</style>
+</head>
+<body>
+<script src="pc98.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="pc98_covers.js"></script>
+<script src="cover_snap.js" data-years="PC98_YEARS" data-covers="PC98_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="pc98_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    f: {kind: "f", sub: "PC-9801F · 1983 · 8086 8MHz · 5.25인치 드라이브 두 대"},
+    vm: {kind: "vm", sub: "PC-9801VM · 1985 · V30 10MHz · 640×400 16색"},
+    vx: {kind: "vx", sub: "PC-9801VX · 1986 · 80286 · EGC 그래픽"},
+    ra: {kind: "ra", sub: "PC-9801RA · 1988 · 80386 16MHz · 5.25인치 2HD 두 대"},
+    dx: {kind: "dx", sub: "PC-9801DX · 1990 · 80286 12MHz · FM 음원 보드 26K"},
+    mate: {kind: "mate", sub: "PC-9821Ap 「98MATE」 · 1993 · 486 · 256색 · 3.5인치 두 대"},
+    xa: {kind: "xa", sub: "PC-9821Xa · 1995 무렵 · 펜티엄 · CD-ROM · 윈도 95"},
+  };
+  const MY_YEAR = 1988;
+  const exe = g => g.en.toUpperCase().replace(/^THE /, "").replace(/[^A-Z0-9]/g, "").slice(0, 8) || "GAME";
+  window.ROOM = {
+    key: "pc98", YEARS: window.PC98_YEARS, LIST: window.PC98_LIST, COVERS: window.PC98_COVERS, R: window.PC98_RENDER, MY_YEAR, MACHINES,
+    mine: Y => { const M = MACHINES[Y.machine] || MACHINES.vm; return {...M, sub: (Y.year < 1990 ? "용산 수입상 유리장 속 — " : "일본 잡지 사진 속 — ") + M.sub}; },
+    yTitle: Y => `${Y.year}년 · 유리장 너머의 98`,
+    MEDIA: {fd5: "5\"", fd3: "3.5", cd: "CD", dj: "동인"},
+    TAGS: {fd5: "5.25인치 2HD 디스크", fd3: "3.5인치 디스크", cd: "CD-ROM", dj: "동인 소프트 · 코미케"},
+    insert: (kind, g) => g.media === "cd" ? "disc" : (kind === "mate" || kind === "xa") ? "fd3" : "fd5",
+    boot: (g, Y) => Y.year < 1986
+      ? ["NEC PC-9801  N88-BASIC(86)", "Copyright (C) 1983 by NEC/Microsoft", "", "디스크에서 바로 켜집니다 . . ."]
+      : [`Microsoft MS-DOS version ${Y.year >= 1993 ? "5.00A" : "3.30D"}`, `Copyright (C) 1981,${Y.year >= 1993 ? "1991" : "1987"} Microsoft Corp. / NEC Corporation`, "", `A>${exe(g)}`],
+    beepOnEnter: true,
+    tv: {brand: "NEC", model: "PC-KD854N", sub: "COLOR DISPLAY", knob: "다음 ▶", osd: "640×400"},
+    padTitle: "PC-98 키보드 — STOP·COPY, f·1~f·10, XFER·NFER, 카나 키",
+    rackTitle: "내 디스크 상자", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 상자의 디스크를 누르면 본체 드라이브에 들어가 모니터에 나옵니다.",
+    runList: ["MAME에서 찾기", "브라우저 실행판 없음", "인터넷 아카이브에 PC-98 브라우저 에뮬레이터가 없어 MAME 의 PC-98 소프트웨어 목록을 엽니다 — PC-98 에뮬레이터는 NEC BIOS·글꼴 롬이 따로 있어야 해서 게임 창은 넣지 않았습니다"],
+    ITEMS: {disks: [1983, 1994], d35: [1990, 2100], login: [1983, 2100], trans: [1983, 2100], mouse: [1987, 2100], fm: [1986, 2100], manual: [1986, 2100], cdrom: [1993, 2100], pricetag: [1983, 1996]},
+    ITEM_TAG: {disks: "5.25인치 2HD 디스크 통", d35: "3.5인치 디스크 상자", login: "일본 PC 게임 잡지", trans: "강압기 — 220V 를 100V 로", mouse: "98 마우스", fm: "FM 음원 보드 26K", manual: "MS-DOS 설명서·시스템 디스크", cdrom: "CD-ROM 케이스", pricetag: "용산 수입상 가격표"},
+    ITEM_TXT: {
+      disks: "5.25인치 2HD 디스크 — 98 은 한 장 1.2MB 를 일찍부터 썼다. 게임 상자를 열면 디스크가 너덧 장, 「디스크 B 를 넣으세요」.",
+      d35: "3.5인치 디스크 — 98 의 3.5인치는 1.25MB(일본식 2HD). 그래서 한국 PC 의 1.44MB 디스크와 섞어 쓰면 애를 먹었다.",
+      login: "『LOGiN』·『테크노폴리스』·『포푸콤』 같은 일본 PC 게임 잡지 — 용산·청계천 서점 구석에 들어온 일본 잡지로 98 게임 화면을 처음 봤다.",
+      trans: "강압기 — 일본 기계는 100V. 한국 220V 에 그대로 꽂으면 탄다. 용산 수입상에서 기계와 함께 사 오던 필수품.",
+      mouse: "98 마우스 — 두 단추 버스 마우스. 「브랜디시」·「레밍스」·「심시티」 는 마우스로 했다.",
+      fm: "FM 음원 보드 PC-9801-26K — 야마하 YM2203(OPN). 처음 98 은 「삑」 소리뿐이라, 이 보드를 꽂아야 이스·소서리안의 FM 음악이 울렸다. 1991년엔 스테레오 86 보드.",
+      manual: "MS-DOS(NEC판) — 한국 PC 의 도스와 이름은 같아도 기계가 달라 서로 안 돌았다. 「A>」 에서 게임 이름을 쳤다.",
+      cdrom: "CD-ROM — 1990년대 중반 PC-9821 부터 CD 게임. 「폴리스노츠」 는 98 CD-ROM 으로 처음 나왔다.",
+      pricetag: "용산 수입상 유리장의 가격표 — 「일본 직수입」. 국산 XT 몇 대 값이라 값은 써 있지 않고 「문의」.",
+    },
+    intro: {
+      h1: "내집 오락실 · PC-98", h2: "NEC PC-9801 · PC-9821 · 1982 – 2000",
+      box: `<div class="side"><span>PC-9800 SERIES</span></div>
+        <div class="box"><span class="lg"><small>PERSONAL COMPUTER</small>PC-9801</span><i class="st"></i><span class="he">16-BIT · 640×400 · KANJI ROM</span><span class="jp">日本電気 PC-9800</span>
+          <img class="ph" src="img/pc98/pc9801vm.jpg" alt="PC-9801VM 사진"><span class="nec">NEC</span><div class="band"><b>VM</b>PC-9801VM · 1985</div>
+          <div class="label2">유리장<br>너머의<br>기계</div></div>
+        <div class="lid"><span>PC-9800 SERIES</span></div>`,
+      note2: "일본 「국민기」, 한국엔 들어오지 않은 기계 — 해마다 PC-98 게임이 모니터에 나옵니다 · 「▶」 는 브라우저 실행판이 없어 MAME 목록으로 · 문에서 PC-98 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    STORY: [
+      "1980년대 말, 용산 전자상가 수입상 유리장 안에 일본 글자 자판이 달린 흰 컴퓨터 — 「NEC PC-9801」.",
+      "가게 아저씨는 「일본 사람들은 다 이거 써」 라고 했다. 일본 잡지에서 이스·소서리안 화면을 오려 보던 그 기계였다.",
+      "우리 집엔 MSX 뿐. 그래서 이 방에서라도 5.25인치 디스크를 밀어 넣고 손잡이를 돌려 본다. 「삑」, A> .",
+    ],
+    popSvg: () => window.PC98_RENDER.showcase("vm"),
+    museum: {
+      title: "PC-98 박물관", plate: "PC-98<br>박물관", sub: "기계·칩·소프트·연표",
+      sections: M => {
+        // 아직 못 받은 사진(위키미디어 429 — fetch_museum.py pc98 을 다시 돌리면 이어 받음)은 진열장에서 뺀다
+        const has = c => !c.img || !!((window.MUSEUM_PHOTOS || {}).pc98 || {})[c.img];
+        const KINDS = [
+          {y: 1982, go: 1983, t: "PC-9801", s: "1982 · 8086 5MHz · 298,000엔", img: "pc9801.jpg", p: "첫 PC-98. 드라이브가 없어 디스크 장치를 따로 붙였다. 한자 글꼴을 롬에 담아 일본어를 빠르게 보여 준 것이 무기였다."},
+          {y: 1983, go: 1983, t: "PC-9801E", s: "1983 · 8086 8MHz", img: "pc9801e.jpg", p: "같은 해 나온 F 는 5.25인치 드라이브 두 대를 몸에 품었다 — 그 뒤 98 의 얼굴이 된 「넓적한 몸 + 드라이브 둘」."},
+          {y: 1984, go: 1983, t: "PC-9801M", s: "1984 · 2HD 드라이브", img: "pc9801m.jpg", p: "한 장 1MB 남짓의 2HD 디스크. 98 게임이 디스크 여러 장으로 커질 수 있었던 바탕."},
+          {y: 1985, go: 1985, t: "PC-9801VM", s: "1985 · V30 10MHz · 16색", img: "pc9801vm.jpg", p: "NEC 가 만든 V30 CPU, 4096색 가운데 16색. 일본 PC 게임이 「98 기준」 으로 만들어지기 시작한 모델."},
+          {y: 1986, go: 1986, t: "PC-9801VX", s: "1986 · 80286", img: "pc9801vx.jpg", p: "286 과 그래픽 가속(EGC). 대전략·A열차 같은 시뮬레이션이 빨라졌다."},
+          {y: 1986, go: 1987, t: "PC-9801UV", s: "1986 · 3.5인치", img: "pc9801uv.jpg", p: "3.5인치 드라이브를 단 작은 98. 일본식 3.5인치 2HD 는 1.25MB 였다."},
+          {y: 1988, go: 1988, t: "PC-9801RX", s: "1988 · 80286 12MHz", img: "pc9801rx.jpg", p: "같은 해 386 을 단 RA 도 나왔다. 엡손이 「98 호환기」 를 팔기 시작한 무렵."},
+          {y: 1989, go: 1989, t: "PC-9801N 「98NOTE」", s: "1989 · 노트북", img: "pc9801n.jpg", p: "책상 위 98 을 가방에. 노트북 98 은 1990년대 일본 회사원의 상징."},
+          {y: 1992, go: 1992, t: "PC-9801BX2", s: "1990년대 · 작은 몸", img: "pc9801bx2.jpg", p: "값을 낮춘 작은 데스크톱. 98 이 사무실의 「표준」 이던 시절."},
+          {y: 1993, go: 1993, t: "PC-9821Ap 「98MATE」", s: "1993 · 486 · 256색", img: "pc9821ap.jpg", p: "PC-9821 — 256색 그래픽과 CD-ROM. 98 의 두 번째 세대. 이 사진은 5.25인치 드라이브 모델."},
+          {y: 1995, go: 1995, t: "PC-9821Ce2 「CanBe」", s: "1995 · 모니터 일체형", img: "pc9821ce2.jpg", p: "집에서 쓰라고 만든 모니터 일체형 98 — TV 튜너를 단 모델도 있었다."},
+          {y: 1996, go: 1996, t: "PC-9821Ra40", s: "1990년대 후반 · 펜티엄 II", img: "pc9821ra40.jpg", p: "끝 무렵의 98. 1997년 NEC 는 IBM 호환 「PC98-NX」 로 바꾸기 시작했다."},
+        ];
+        const CHIPS = [
+          {t: "μPD7220 그래픽 칩", s: "NEC · GDC", img: "upd7220.jpg", p: "NEC 가 만든 그래픽 칩 두 개가 글자 화면과 그림 화면을 따로 그렸다. 98 의 「글자 위에 그림」 화면이 여기서."},
+          {t: "한자 롬 보드", s: "PC-9801F", img: "kanji-rom.jpg", p: "수천 개의 한자 글꼴을 롬에 담았다 — 일본어 워드프로세서 「一太郎」 가 98 을 국민기로 만든 이유."},
+          {t: "FM 음원 보드 PC-9801-26K", s: "YM2203 · OPN", img: "sound-26k.jpg", p: "FM 3음 + SSG 3음. 98 게임 음악의 표준이 된 보드. 나중엔 스테레오 86 보드(OPNA)."},
+          {t: "PC-98 키보드", s: "STOP · COPY · f·1~f·10", img: "keyboard.jpg", p: "맨 윗줄 넓적한 기능 키, XFER·NFER, 「カナ」 잠금 키 — IBM PC 키보드와 생김새부터 다르다."},
+          {t: "MS-DOS 3.3C (NEC판)", s: "98 전용 도스", img: "msdos33c.jpg", p: "이름은 MS-DOS 지만 98 에서만 돈다. 한국 도스 PC 와 디스크·프로그램을 바꿔 쓸 수 없었다."},
+          {t: "N88-BASIC(86)", s: "롬 베이직", img: "n88basic.png", p: "디스크 없이 켜면 나오는 베이직. 잡지에 실린 프로그램을 쳐 넣던 화면 — MSX 베이직과 닮은 형."},
+        ];
+        const TL = [["1979", "PC-8001 — NEC 8비트, 일본 PC 의 시작"], ["1981", "PC-8801 — 「88」, 나중까지 98 과 함께"], ["1982.10", "PC-9801(298,000엔) · 8086 · 한자 롬"],
+          ["1983", "PC-9801F·E · 「노부나가의 야망」"], ["1985", "PC-9801VM(V30) · 「하이드라이드」·「위저드리」"], ["1986", "VX·UV · 「재너두」·「테그자」·「삼국지」"],
+          ["1987", "엡손 PC-286(98 호환기) · 「대전략 II」·「A열차로 가자」"], ["1988", "RA(386) · 「이스」·「소서리안」·「로도스도 전기」"], ["1989", "98NOTE · 「이스 III」·「샤크」·「에메랄드 드래곤」"],
+          ["1990", "「영웅전설」·「심시티」·「대항해시대」"], ["1991", "86 음원 보드 · 「브랜디시」·「프린세스 메이커」·「레밍스」"], ["1992", "「포플 메일」·「영웅전설 II」 · PC-9821(98MULTi)"],
+          ["1993", "98MATE · 윈도 3.1 · 「프린세스 메이커 2」·「뿌요뿌요」"], ["1994", "「폴리스노츠」(CD-ROM)"], ["1995", "윈도 95 · 98 CanBe · 「리바이벌 재너두」"],
+          ["1996", "「영웅전설 IV」"], ["1997", "PC98-NX(IBM 호환)로 바뀜 · 동인 「동방영이전」·「봉마록」·「몽시공」"], ["1998", "「동방환상향」·「동방괴기담」 — 98 동방의 끝"],
+          ["2000년대", "PC-9821 판매 끝 · 에뮬레이터 「Neko Project II」 로 다시 보는 98"]];
+        return [
+          ["kr", "한국의 PC-98", () => `<p>PC-98 은 한국에 정식으로 들어오지 않았습니다. 한국의 16비트 PC 는 IBM 호환기(XT·AT)로 갔고, 98 은 <b>일본에서만 「국민기」</b> 였습니다 — 1990년 무렵 일본 PC 의 절반이 넘었습니다.
+            이름이 같은 MS-DOS 를 써도 기계 속(그래픽·한자 롬·디스크 형식)이 달라 한국 PC 에서는 98 게임이 돌지 않았습니다.</p>
+            <p>그래서 우리에게 98 은 <b>용산 수입상 유리장</b>과 서점 구석의 <b>일본 잡지 사진</b>, 그리고 일본에서 온 사람 집에서나 보던 기계였습니다. 98 게임은 대부분 나중에 도스판·한국어판이나 다른 게임기 이식판으로 다시 만났습니다 — 1994년 도스로 다시 만든 「이스 II 스페셜」, 한국어판 「프린세스 메이커 2」, 그리고 2000년대 윈도로 넘어온 「동방 프로젝트」 의 처음 다섯 편이 98 동인 게임이었다는 것도 나중에야 알았습니다.</p>
+            <p>우리 집엔 MSX 뿐 — 이 방은 끝까지 「유리장 너머의 기계」 입니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[3])}${M.caseHtml({t: "옛 초등학교 교실의 PC-9821", s: "일본 · 사쿠마 옛 초등학교", img: "school.jpg", p: "교실 시계·풍금 옆의 98 — 일본에서는 학교에도 98 이 있었다."})}</div>`],
+          ["kind", "기종 계보", () => `<p>1982년 첫 98 부터 1990년대 끝의 PC-9821 까지, 거의 모든 모델이 앞 모델의 소프트웨어를 그대로 돌렸습니다 — 그래서 일본 회사들은 「98 판」 을 먼저 만들었습니다. 사진을 누르면 크게 봅니다.</p><div class="cases">${KINDS.filter(has).map(c => M.caseHtml(c)).join("")}</div>
+            <div class="cases">${M.caseHtml({t: "PC-9801 한 벌", s: "본체 · 모니터 · 키보드", img: "pc9801-set.jpg", p: "넓적한 본체 위에 모니터, 앞에 키보드 — 이 방의 책상 그대로."})}</div>`],
+          ["chip", "칩·소리·도스", () => `<p>한자를 롬에 담고 640×400 고해상도 글자 화면을 쓴 것이 98 의 무기였습니다. 게임에는 따로 꽂는 <b>FM 음원 보드</b>가 소리를 맡았습니다.</p><div class="cases">${CHIPS.filter(has).map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "내용은 MAME 의 PC-98 소프트웨어 목록(연도·회사)과 위키백과를 정리한 것입니다. 기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(없는 게임은 유튜브 영상 화면 캡처)입니다. PC-98 은 인터넷 아카이브 브라우저 실행판이 없어 「▶」 는 MAME 목록으로 갑니다.",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

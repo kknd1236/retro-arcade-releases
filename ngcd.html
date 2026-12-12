@@ -1,0 +1,173 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 네오지오 CD</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 네오지오 CD 방 — 공용 방(home_room_css.js)과 다른 부분. 네오지오 방(neogeo.html)과 같은 틀, 매체는 CD ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#111 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:700 20px/1.5 "Press Start 2P";padding-top:90px}
+/* 소품 */
+.trans{left:300px;top:640px;width:110px;height:76px}
+.audiocd{left:460px;top:640px;width:92px;height:84px;transform:rotate(-6deg)}
+.price{left:1100px;top:470px;width:120px;height:90px}
+.loading{left:1222px;top:540px;width:112px;height:76px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.cdcase{left:200px;top:600px;width:100px;height:90px;transform:rotate(8deg)}
+/* 꽂이: 모두 CD — 롬팩도 있던 게임(은빛) · CD 로만 나온 게임(금빛 띠) · 오락실 기판에서 온 게임(빨간 띠) */
+.m-cd,.m-only,.m-mvs{background:conic-gradient(#d8d8de,#9fd4ff,#f4b6e8,#fff2a8,#d8d8de)}
+.m-only::before,.m-mvs::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:#e8c46a}
+.m-mvs::before{background:#d8232a}
+.m-cd .b,.m-only .b,.m-mvs .b{color:#222}
+.rom.case{border-top:6px solid #d8232a}
+.cal .top::after{content:" · 용산 유리장"}
+/* 인트로 상자: 검은 상자, 은빛 CD 띠 */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 40px/1 "Arial Black",Arial;color:#fff;top:26px;white-space:nowrap}
+.gift .box .lg em{font-size:.62em;color:#d8232a;margin-left:4px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#d8232a;margin-bottom:6px;font-style:normal}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#d8d8de,#9fd4ff,#f4b6e8,#fff2a8)}
+.gift .box .he{top:100px;color:#ccc}.gift .box .jp{top:118px;color:#fff}
+.gift .box .nec{color:#d8232a}
+.gift .box .band{background:linear-gradient(#d8232a,#8e1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#d8232a}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+/* 박물관: CD 로만 나온 게임 표 */
+.onlyList{width:100%;border-collapse:collapse;margin:10px 0 18px;font-size:14px}
+.onlyList th,.onlyList td{border-bottom:1px solid #4a3a28;padding:6px 8px;text-align:left;vertical-align:top}
+.onlyList th{color:#c8b48f;font-weight:700;white-space:nowrap}
+.onlyList td small{color:#a8977a}
+</style>
+</head>
+<body>
+<script src="ngcd.js"></script>
+<script src="ngcd_covers.js"></script>
+<script src="cover_snap.js" data-years="NGCD_YEARS" data-covers="NGCD_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="neogeo_render.js"></script>
+<script src="ngcd_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    front: {kind: "front", sub: "네오지오 CD 프런트 로더 · 1994.9.9 · 49,800엔 · 앞으로 트레이가 나오는 첫 판(일본에만 약 2만 5천 대)"},
+    top: {kind: "top", sub: "네오지오 CD 톱 로더 · 1994.11 · 위로 여는 뚜껑, 세계로 나간 모양"},
+    cdz: {kind: "cdz", sub: "네오지오 CDZ · 1995.12.29 · 작아진 몸, 로딩이 조금 빨라짐(일본만)"},
+  };
+  const MY_YEAR = 1994;
+  window.ROOM = {
+    dev: {key: "neogeo", big: {left: 14, top: 572, scale: .78}, desk: {left: 560, top: 760, scale: .9, books: ["68000 · Z80 어셈블리", "ngdevkit · C", "CD-ROM · 56메가비트 램"], title: "네오지오 게임", sub: "만들기 노트 · NEO·GEO CD"}},
+    key: "ngcd", YEARS: window.NGCD_YEARS, LIST: window.NGCD_LIST, COVERS: window.NGCD_COVERS, R: window.NGCD_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.top), sub: "용산 유리장 속 — " + (MACHINES[Y.machine] || MACHINES.top).sub}),
+    yTitle: Y => `${Y.year}년 · 유리장 속 네오지오 CD`,
+    MEDIA: {cd: "CD", only: "CD 전용", mvs: "MVS→CD"},
+    TAGS: {cd: "네오지오 CD 판(롬팩으로도 나옴)", only: "CD 로만 나온 게임(롬팩 없음)", mvs: "가정용 롬팩 없이 오락실 기판에서 CD 로"},
+    insert: () => "disc",
+    boot: () => ["NEO·GEO CD", "", "NOW LOADING", "▮▮▮▯▯▯"],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "네오지오 CD 패드 — 「딸깍」 엄지 스틱과 A·B·C·D",
+    rackTitle: "유리장 속 CD", noteTitle: "CD 를 골라 보세요", noteHint: "왼쪽 꽂이의 CD 를 누르면 네오지오 CD 에 올라가 「NOW LOADING」 뒤에 TV 에 나옵니다.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "네오지오 CD 판은 브라우저 실행판이 없어 인터넷 아카이브 검색을 엽니다 — 같은 게임의 오락실판은 네오지오 방에서 실행"],
+    ITEMS: {trans: [1994, 2100], audiocd: [1994, 2100], price: [1994, 2100], loading: [1994, 2100], mag: [1994, 2100], cdcase: [1994, 2100]},
+    ITEM_TAG: {trans: "강압기 — 220V 를 100V 로", audiocd: "음악 CD", price: "가격표", loading: "NOW LOADING", mag: "게임 잡지 — 신작 사진", cdcase: "네오지오 CD 케이스"},
+    ITEM_TXT: {
+      trans: "강압기 — 일본판 네오지오 CD 는 100V. 용산 가게는 기계 옆에 강압기를 같이 놓고 팔았다.",
+      audiocd: "음악 CD — 네오지오 CD 는 음악 CD 도 틀었다. 게임 배경 음악도 CD 트랙(CD-DA)으로 나오는 것이 많아, 롬팩 판과 소리가 달랐다.",
+      price: "가격표 — 롬팩 하나 3만 엔쯤 하던 게임이 CD 판은 7천 엔쯤(일본). 기계도 49,800엔으로 AES 보다 쌌다. 그래도 용산 유리장 앞의 학생에게는 먼 값.",
+      loading: "NOW LOADING — CD 를 1배속으로 읽어 판이 바뀔 때마다 기다렸다. 램은 56메가비트(7MB) — 그보다 큰 게임은 판 사이마다 다시 읽었다.",
+      mag: "게임 잡지 — 네오지오 CD 를 처음 본 곳. 신작 소개 사진 속 검은 상자와 「NOW LOADING」 화면.",
+      cdcase: "네오지오 CD 케이스 — 두꺼운 플라스틱 롬팩 상자 대신 얇은 CD 케이스 한 장.",
+    },
+    intro: {
+      h1: "내집 오락실 · 네오지오 CD", h2: "SNK NEO·GEO CD · CD-ROM · 1994 – 1999",
+      box: `<div class="side"><span>NEO·GEO CD</span></div>
+        <div class="box"><span class="lg"><small>CD-ROM · 56M BIT RAM</small>NEO·GEO<em>CD</em></span><i class="st"></i><span class="he">ADVANCED ENTERTAINMENT SYSTEM</span><span class="jp">ネオジオCD</span>
+          <img class="ph" src="img/ngcd/front.jpg" alt="네오지오 CD 프런트 로더 사진"><span class="nec">SNK</span><div class="band"><b>CD</b>1994.9.9 · 49,800円</div>
+          <div class="label2">유리장<br>속에서</div></div>
+        <div class="lid"><span>NEO·GEO CD</span></div>`,
+      note2: "용산 유리장 속에서만 보던 CD 네오지오 — 해마다 나온 CD 판 게임이 TV 에 나옵니다 · CD 판은 브라우저 실행판이 없어 「▶」 대신 영상으로 · 같은 게임의 오락실판은 <a href=\"neogeo.html\" style=\"color:#ffd34d\">네오지오 방</a>에서 · 문에서 네오지오 CD 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1994년 가을, 게임 잡지에 실린 검은 상자 — 「네오지오가 CD 로 나온다, 게임값은 롬팩의 몇 분의 일」.",
+      "용산 전자상가 유리장 안, KOF 상자 옆에 놓인 네오지오 CD. 값만 물어보고 평화반점 계단을 오르며 셈을 해 봤다 — 옥탑방 내 책상엔 여전히 MSX 뿐.",
+      "「로딩이 그렇게 길대」 라는 말마저 부럽게 들리던 기계 — 이 방에서는 뚜껑을 열고 CD 를 얹어 본다. NOW LOADING…",
+    ],
+    museum: {
+      title: "네오지오 CD 박물관", plate: "NEO·GEO CD<br>박물관", sub: "CD 판·기계·CD 전용작·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1994, go: 1994, t: "프런트 로더", s: "1994.9.9 · 49,800엔 · 일본만", img: "front.jpg", p: "첫 판은 앞으로 트레이가 나오는 큰 상자. 처음 찍은 몫(약 2만 5천 대)만 팔고 곧 톱 로더로 바뀌었다.",
+           li: ["CPU 68000 12MHz + Z80 4MHz — 롬팩 네오지오와 같은 속", "램 56메가비트(7MB): 프로그램 2MB · 그림 4MB · 소리 1MB …", "CD-ROM 1배속(초당 150KB)", "기록은 본체 안 메모리 — AES·MVS 메모리 카드와 안 맞음"]},
+          {y: 1994, t: "프런트 로더 뒷면", s: "AV 단자", img: "front-back.jpg", p: "영상·소리 단자와 전원."},
+          {y: 1994, go: 1995, t: "톱 로더", s: "1994.11 · 위로 여는 뚜껑", img: "neogeo/cd.jpg", p: "작고 싼 몸으로 바꾼 판 — 유럽(1994.12)·북미(1996.1, 399달러)에도 나간, 가장 흔한 네오지오 CD."},
+          {y: 1994, t: "톱 로더 뒷면", s: "단자", img: "top-back.jpg", p: "뚜껑 쪽이 둥글게 솟은 뒷모습."},
+          {y: 1995, go: 1996, t: "네오지오 CDZ", s: "1995.12.29 · 일본만", img: "neogeo/cdz.jpg", p: "작아진 몸과 새 CD 회로로 로딩을 줄였다 — 그래도 「조금」 빨라졌을 뿐이라는 평."},
+          {y: 1995, t: "CDZ 속", s: "뚜껑을 연 모습", img: "neogeo/cdz-open.jpg", p: "CD 드라이브."},
+        ];
+        const STUFF = [
+          {t: "유리장 속 네오지오 CD", s: "전시 · KOF '95", img: "kof95-show.jpg", p: "유리장 안의 기계와 KOF '95 상자 — 「구경만 하던」 모습 그대로."},
+          {t: "CD 패드", s: "「딸깍」 스틱", img: "neogeo/cd-pad.jpg", p: "롬팩 네오지오의 큰 조이스틱 대신 작은 패드 — 엄지 스틱이 딸깍딸깍 소리를 냈다."},
+          {t: "전원 어댑터", s: "일본판 · 100V", img: "power.jpg", p: "프런트·톱 로더가 같이 쓰던 일본판 어댑터. 한국에선 강압기가 필요했다."},
+          {t: "프런트 로더 속", s: "덮개를 연 모습", img: "front-open.jpg", p: "가운데 큰 CD 드라이브 — 롬팩 틈 대신."},
+          {t: "톱 로더 속", s: "덮개를 연 모습", img: "top-open.jpg", p: "본체 기판과 드라이브가 들어앉은 자리."},
+          {t: "톱 로더 기판", s: "딸림 기판", img: "daughter.jpg", p: "단자가 달린 기판."},
+        ];
+        const ONLY = [["1995.5.2", "크로스 소드 II", "Crossed Swords II", "ADK", "롬팩 없이 CD 로만 나온 첫 게임 — 칼싸움 롤플레잉"],
+          ["1995.8.25", "대전 아이돌 마작 파이널 로맨스 2", "Idol Mahjong Final Romance 2", "비디오 시스템", "마작 — 방 목록에는 넣지 않음"],
+          ["1995.11.10", "ADK 월드", "ADK World", "ADK", "ADK 캐릭터가 모두 나오는 놀이 모음"],
+          ["1995.12.22", "네오지오 CD 스페셜", "Neo Geo CD Special", "SNK", "SNK 가 CD 로만 낸 특별 디스크"],
+          ["1996.3.22", "오시다시 진트릭", "ZinTrick", "ADK", "밀어내기 퍼즐(영어 위키백과는 9.27)"],
+          ["1996.9.20", "초철 브리킨거", "Ironclad", "사우루스", "가로 슈팅"],
+          ["1997.2.14", "KOF '96 네오지오 컬렉션", "The King of Fighters '96 Neo Geo Collection", "SNK", "그림·음악·목소리 모음"],
+          ["1997.6.27", "진설 사무라이 스피리츠 무사도열전", "Shinsetsu Samurai Spirits: Bushido Retsuden", "SNK", "사무라이 쇼다운 롤플레잉"]];
+        const TL = [["1990", "네오지오(롬팩 AES·오락실 MVS) — <a href=\"neogeo.html\">← 네오지오 방</a>"], ["1994.9.9", "네오지오 CD 프런트 로더 발매(49,800엔) · 첫날 19편"], ["1994.11.2", "톱 로더 · 「KOF '94」 CD"],
+          ["1994.12", "유럽 발매 · 「진 사무라이 스피리츠」 CD"], ["1995.5.2", "「크로스 소드 II」 — CD 로만 나온 첫 게임"], ["1995.11.10", "「ADK 월드」"], ["1995.12.29", "네오지오 CDZ(일본) · 「참홍랑무쌍검」"],
+          ["1996.1.15", "북미 발매(399달러)"], ["1996.7.5", "「메탈 슬러그」 CD"], ["1996.10.25", "「KOF '96」 CD — 긴 로딩"], ["1997", "네오지오 기계 생산 끝 · 9월까지 세계 57만 대(일본 45만)"],
+          ["1997.6.27", "「진설 사무라이 스피리츠 무사도열전」 — CD 로만 나온 롤플레잉"], ["1998", "「월화의 검사」·「메탈 슬러그 2」·「KOF '98」 CD"], ["1999.12.2", "「KOF '99」 — 마지막 네오지오 CD 게임(모두 97편)"]];
+        return [
+          ["cd", "CD 판 이야기", () => `<p>네오지오 롬팩(AES)은 게임 하나가 3만 엔 안팎 — 게임기보다 비싼 롬팩도 있었습니다. SNK 는 1994년 9월 9일, 같은 속(68000·Z80·YM2610)에 <b>CD-ROM</b> 을 단 <b>네오지오 CD</b> 를 내놓았습니다. 게임값은 CD 한 장 7천 엔쯤으로 내려갔고, 첫날부터 롬팩 게임 19편이 CD 로 나왔습니다.</p>
+            <p>대신 CD 는 <b>1배속</b>이었습니다. 램 56메가비트(7MB)에 게임을 읽어 들인 뒤 돌리는 방식이라, 판이 바뀔 때마다 「NOW LOADING」 을 기다렸고 KOF 처럼 큰 게임일수록 길었습니다. 그림 장수를 줄인 판도 있었지만, 배경 음악을 CD 트랙(CD-DA)으로 새로 편곡해 넣거나 그림 모음을 더한 게임도 있었습니다. 기록은 본체 안 메모리에 남아 롬팩용 메모리 카드와는 맞지 않았습니다.</p>
+            <p>1995년 연말에는 몸을 줄이고 로딩을 조금 줄인 <b>CDZ</b> 가 일본에 나왔습니다. 1997년 네오지오 기계 생산이 끝날 때까지 세계에서 57만 대쯤(일본 45만) 팔렸고, CD 게임은 1999년 12월 「KOF '99」 까지 모두 97편 나왔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>
+            <p>한국에서 네오지오 CD 는 정식으로 나오지 않았습니다 — 용산 전자상가 유리장의 일본판(100V)으로나 볼 수 있었습니다. 롬팩·오락실(MVS) 이야기는 <a style="color:#c8b48f" href="neogeo.html">네오지오 방</a>에, 같은 게임의 오락실판 「▶ 실행하기」 도 그 방에 있습니다.</p>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["only", "CD 로만 나온 게임", () => `<p>네오지오 CD 게임 97편 가운데 롬팩(AES·MVS)으로는 나오지 않은 여덟 편입니다(날짜는 일본 발매, 영어 위키백과 「List of Neo Geo games」·일본 위키백과). 이 방 목록에는 마작 한 편과 특별 디스크 한 편을 뺀 여섯 편이 있습니다.</p>
+            <table class="onlyList"><tr><th>나온 날</th><th>게임</th><th>회사</th><th>어떤 게임</th></tr>${ONLY.map(([d, ko, en, mk, p]) => `<tr><td>${d}</td><td><b>${ko}</b><br><small>${en}</small></td><td>${mk}</td><td>${p}</td></tr>`).join("")}</table>
+            <p>「퍼즐 보블」·「네오 드리프트 아웃」 처럼 가정용 롬팩 없이 오락실 기판(MVS)에만 있던 게임이 집으로 온 길도 CD 였습니다(꽂이의 빨간 띠).</p>`],
+          ["stuff", "패드·속·주변기기", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 CD 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 의 네오지오 CD 스캔입니다. 날짜·대수는 영어·일본어 위키백과의 「Neo Geo CD」·「ネオジオCD」·게임 목록 문서를 보고 적었습니다. CD 판은 BIOS 가 있어야 돌고 브라우저 실행판이 없어 게임 창을 넣지 않았습니다 — 같은 게임의 오락실판은 네오지오 방에서 실행합니다.",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

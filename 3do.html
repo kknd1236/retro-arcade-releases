@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 3DO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 3DO 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:970px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#1a1a1d transparent transparent transparent}
+.tv .boot{background:#000;color:#e8c21a;text-align:center;font:900 italic 20px/1.6 "Arial Black",Arial;padding-top:84px;letter-spacing:1px}
+/* 소품 */
+.cdcase{left:1110px;top:480px;width:120px;height:100px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.cafe{left:1430px;top:22px;width:130px;height:80px}
+.capcom{left:300px;top:650px;width:120px;height:60px}
+.vcd{left:460px;top:648px;width:110px;height:76px}
+.price{left:1250px;top:560px;width:100px;height:80px;transform:rotate(8deg)}
+/* 꽂이: CD 케이스 — 국산(LG)은 붉은 띠, 한글판은 푸른 띠 */
+.m-cd,.m-cd2,.m-kr,.m-han{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-cd::before,.m-cd2::before,.m-kr::before,.m-han::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#111;border-right:1px solid #444}
+.m-cd2 .b{color:#ffd34d}
+.m-kr::before{background:#c8103e}.m-kr .b{color:#ff8aa6}
+.m-han::before{background:#1f5fc8}.m-han .b{color:#9fc4ff}
+.rom.case::after{content:"";position:absolute;left:0;top:0;bottom:0;width:6px;background:#000;z-index:1}
+.cal .top::after{content:" · 금성사"}
+.gift .box{background:linear-gradient(#26272c,#0b0b0d)}
+.gift .box .lg{font:900 italic 46px/1 "Arial Black",Arial;color:#e8c21a;top:22px;letter-spacing:-1px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;font-style:normal;letter-spacing:3px;color:#9a9ca3;margin-bottom:6px}
+.gift .box .st{top:82px;width:220px;height:5px;background:linear-gradient(90deg,#e8c21a,#c8103e 50%,#1f5fc8)}
+.gift .box .he,.gift .box .jp{color:#b9bcc4}
+.gift .box .nec{color:#d23a3a;font:700 22px Arial}
+.gift .box .band{background:linear-gradient(#c8103e,#7a0a26)}
+.gift .side{background:linear-gradient(90deg,#2a2b30,#111214)}.gift .side span{color:#e8c21a}
+.gift .lid{background:linear-gradient(#34353b,#16171a)}.gift .lid span{color:#e8c21a}
+</style>
+</head>
+<body>
+<script src="3do.js"></script>
+<script src="broken.js"></script>
+<script src="3do_covers.js"></script>
+<script src="cover_snap.js" data-years="TDO_YEARS" data-covers="TDO_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="3do_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    fz1: {kind: "fz1", sub: "파나소닉 3DO R·E·A·L FZ-1 · 1993 · 앞으로 나오는 트레이"},
+    alive: {kind: "alive", sub: "금성 3DO 얼라이브 · 1994 · 한국판(220V)"},
+    fz10: {kind: "fz10", sub: "파나소닉 3DO R·E·A·L II FZ-10 · 1995 · 위로 여는 뚜껑"},
+    alive2: {kind: "alive2", sub: "LG 3DO 얼라이브 II GDO-203 · 1995.12 · 한국에만 나온 모양"},
+  };
+  const MY_YEAR = 1994;
+  // 3DO 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  const at = Y => MACHINES[Y.machine] || MACHINES.alive;
+  window.ROOM = {
+    key: "3do", YEARS: window.TDO_YEARS, LIST: window.TDO_LIST, COVERS: window.TDO_COVERS, R: window.TDO_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...at(Y), sub: (Y.machine === "alive" || Y.machine === "alive2" ? "백화점 가전 매장 시연대의 " : "잡지 사진 속 ") + at(Y).sub}),
+    yTitle: Y => `${Y.year}년 · 유리장 속의 3DO`,
+    MEDIA: {cd: "CD", cd2: "CD×2+", kr: "국산", han: "한글판"},
+    TAGS: {cd: "CD-ROM", cd2: "CD 여러 장", kr: "국산 · LG 정발", han: "금성 한글판"},
+    insert: () => "disc",
+    boot: (g, Y) => ["", "3DO", "", "INTERACTIVE MULTIPLAYER", "", Y && (Y.machine === "alive" || Y.machine === "alive2") ? (Y.machine === "alive2" ? "LG Electronics" : "GoldStar") : "Panasonic"],
+    tv: {brand: "GoldStar", model: "COLOR TV", sub: "21인치 · 매장 시연용", osd: "VIDEO", knob: "CH ▲"},
+    padTitle: "3DO 패드 — 십자키·A B C·L R·X P, 볼륨과 헤드폰 구멍이 패드에, 다음 패드는 꼬리에 줄줄이(데이지 체인)",
+    rackTitle: "3DO CD 꽂이", noteTitle: "CD 를 골라 보세요", noteHint: "왼쪽 꽂이의 CD 를 누르면 3DO 트레이(뚜껑)에 얹혀 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "3DO 는 브라우저 실행판이 없어(에뮬레이터는 BIOS 가 있어야 함) 영상으로 봅니다"],
+    ITEMS: {cdcase: [1993, 2100], mag: [1994, 2100], cafe: [1994, 2100], capcom: [1994, 2100], vcd: [1995, 2100], price: [1996, 2100]},
+    ITEM_TAG: {cdcase: "CD 케이스", mag: "3DO 잡지", cafe: "3DO 카페", capcom: "캡콤 6단추 패드", vcd: "비디오 CD 어댑터", price: "가격 인하 딱지"},
+    ITEM_TXT: {
+      cdcase: "CD 케이스 — 3DO 게임은 음악 CD 와 같은 케이스. 초기 북미판은 길쭉한 종이 상자(롱박스)에 들어 있었다.",
+      mag: "3DO 잡지 — 얼라이브가 나오자 3DO 만 다루는 잡지까지 나왔다. 사진으로만 보던 다각형 게임들.",
+      cafe: "3DO 카페 — 얼라이브를 몇 대 놓고 시간제로 하던 가게. 유리창 너머로 들여다보곤 했다.",
+      capcom: "캡콤 6단추 패드 — 「슈퍼 스트리트 파이터 II X」 를 위해 나온 격투용 패드.",
+      vcd: "비디오 CD 어댑터 — 꽂으면 3DO 로 영화 CD 를 볼 수 있었다. 「게임기 겸 멀티미디어 기계」 라는 3DO 의 꿈.",
+      price: "가격 인하 딱지(1996) — 새턴과 플레이스테이션에 밀려 얼라이브 II 가 20만원대로 내려왔다.",
+    },
+    intro: {
+      h1: "내집 오락실 · 3DO", h2: "3DO INTERACTIVE MULTIPLAYER · CD-ROM · 1993 – 1996",
+      box: `<div class="side"><span>3DO</span></div>
+        <div class="box"><span class="lg"><small>INTERACTIVE MULTIPLAYER</small>3DO</span><i class="st"></i><span class="he">32BIT · CD-ROM · ARM60</span><span class="jp">금성 3DO 얼라이브</span>
+          <img class="ph" src="img/3do/goldstar-set.jpg" alt="금성 3DO 사진"><span class="nec">GoldStar</span><div class="band"><b>NEW</b>1994 · 금성사 정식 발매</div>
+          <div class="label2">시연대<br>에서만</div></div>
+        <div class="lid"><span>3DO</span></div>`,
+      note2: "백화점 시연대와 용산 유리장 속에서만 보던 검은 기계 — 해마다 나온 3DO 게임이 TV 에 나옵니다 · 3DO 는 브라우저 실행판이 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 3DO 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1994년, 신문 광고 속 「3DO 얼라이브」 — 금성사가 내놓은 「CD 로 된 32비트 꿈의 게임기」.",
+      "백화점 가전 매장 시연대와 용산 유리장 속에서만 보던 검은 기계 — 우리 집엔 MSX 뿐.",
+      "동네 3DO 카페 유리창 너머로 들여다보던 화면. 이 방에서는 트레이를 열고 CD 를 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "3DO 박물관", plate: "3DO<br>박물관", sub: "기계·패드·칩·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1993, go: 1993, t: "파나소닉 3DO R·E·A·L FZ-1", s: "1993.10.4 북미 · 699.95달러", img: "fz1-set.jpg", p: "게임기를 직접 만들지 않고 설계만 팔겠다는 3DO 회사의 첫 기계. 파나소닉(마쓰시타)이 만들었다.",
+           li: ["CPU ARM60 32비트 12.5MHz", "그래픽 보조 칩 MADAM · CLIO", "램 2MB · 비디오 램 1MB", "CD-ROM 2배속 · 16비트 스테레오 DSP"]},
+          {y: 1993, t: "FZ-1 뒷면", s: "단자들", img: "fz1-back.jpg", p: "AV·S 단자와 확장 단자."},
+          {y: 1994, go: 1994, t: "금성 3DO (북미판 GDO-101M)", s: "1994 · 북미", img: "goldstar-set.jpg", p: "금성사가 만든 3DO 의 북미판. 한국에서는 같은 금성 3DO 가 220V 「얼라이브」 로 나왔다."},
+          {y: 1994, t: "금성 3DO 앞면", s: "트레이·단추", img: "goldstar-fr.jpg", p: "왼쪽 트레이, 오른쪽 전원·꺼내기."},
+          {y: 1995, go: 1995, t: "파나소닉 FZ-10", s: "1995 · 위로 여는 뚜껑", img: "fz10.jpg", p: "트레이 대신 윗뚜껑 — 작고 값싸게 다시 만든 3DO. LG 얼라이브 II 가 이 모양을 바탕으로 했다."},
+          {y: 1995, t: "R·E·A·L II", s: "일본판 FZ-10", img: "real2.jpg", p: "일본에서는 「R·E·A·L II」 라는 이름."},
+          {y: 1995, t: "산요 TRY", s: "1995 · 일본", img: "try.jpg", p: "산요가 만든 3DO. 여러 회사가 같은 설계로 만든 기계 — 3DO 의 방식."},
+          {y: 1997, t: "M2", s: "다음 세대 3DO · 나오지 못함", img: "m2.jpg", p: "3DO 회사가 마쓰시타에 판 다음 세대 설계. 게임기로는 끝내 나오지 않았다."},
+        ];
+        const STUFF = [
+          {t: "금성 3DO 패드", s: "볼륨·헤드폰 구멍이 패드에", img: "gs-pad.jpg", p: "금성 3DO 의 패드. 다음 패드를 이 패드 꼬리에 줄줄이 잇는다(데이지 체인)."},
+          {t: "캡콤 격투 패드", s: "6단추", img: "capcom-pad.jpg", p: "「슈퍼 스트리트 파이터 II X」 를 위한 패드."},
+          {t: "ARM60 CPU", s: "32비트 RISC", img: "cpu.jpg", p: "영국 ARM 의 칩 — 지금 휴대폰 칩의 조상 집안."},
+          {t: "MADAM", s: "그래픽 보조 칩", img: "madam.jpg", p: "그림 조각(셀)을 늘이고 비틀어 다각형처럼 보이게 하는 칩."},
+          {t: "CLIO", s: "그래픽·소리 칩", img: "clio.jpg", p: "화면 출력과 DSP 소리."},
+        ];
+        const TL = [["1991", "트립 호킨스(EA 를 만든 사람)가 3DO 회사를 세움"], ["1993.1", "CES 에서 3DO 발표"], ["1993.10.4", "북미 파나소닉 FZ-1 · 699.95달러 · 「크래시 앤 번」"],
+          ["1994.3.20", "일본 발매"], ["1994", "금성사 「3DO 얼라이브」 한국 발매 · 북미 금성 3DO"], ["1994", "「슈퍼 스파 II X」·「니드 포 스피드」·「사무라이 스피리츠」"],
+          ["1995", "FZ-10 · 산요 TRY · 「D 의 식탁」·「폴리스노츠」"], ["1995.12", "LG 「3DO 얼라이브 II」(GDO-203)"],
+          ["1996", "얼라이브 II 20만원대 · LG 국산 3DO 게임 셋(극초호권·배틀 블루스·아마게돈)"], ["1996", "M2 설계를 마쓰시타에 팖"], ["1997", "3DO 회사는 게임 회사로 · 기계는 끝"]];
+        return [
+          ["kr", "한국의 3DO", () => `<p>3DO 는 한국에 <b>정식으로 나온</b> 기계였습니다. 금성사(지금의 LG전자)가 라이선스를 받아 1994년 <b>「3DO 얼라이브」</b> 를 내놓았고(발매 달은 자료마다 10~12월로 엇갈림), 1995년 12월에는 한국에만 나온 모양의 <b>「얼라이브 II」</b>(GDO-203)가 뒤를 이었습니다. 동네에는 얼라이브를 몇 대 놓은 <b>3DO 카페</b>가 생기고, 3DO 만 다루는 잡지도 나왔습니다.</p>
+            <p>하지만 1996년이 되자 세가 새턴과 <a href="ps1.html">플레이스테이션</a>에 밀려 인기가 식었고, 얼라이브 II 는 20만원대로 값을 내렸습니다. LG 는 10억 원을 들여 <b>국산 3DO 게임</b> — 빅콤의 대전 격투 <b>「극초호권」</b>, 신즈데코의 전략 시뮬레이션 <b>「배틀 블루스」</b>, LG 소프트웨어가 중앙대 학생들과 만든 다각형 슈팅 <b>「아마게돈」</b>(이현세 만화 영화 바탕) — 을 어린이날에 맞춰 3만원대로 내놓으려 했습니다(전자신문 1996.4.6). 「10억 원을 되찾기는 사실상 어렵다」 는 LG 쪽 말처럼, 3DO 는 한국에서도 세계 다른 곳처럼 오래가지 못했습니다.</p>
+            <p>한글판도 있었습니다 — 「몬스터 매너 탈출」 은 영어·한국어가 함께 든 한국판이 나왔고, 「니드 포 스피드」·「쇼크 웨이브」·「토털 이클립스」 등 여러 게임이 한국판 상자로 나왔습니다(이 방의 상자 그림 가운데 한국판이 있는 것은 한국판으로).</p>
+            <div class="cases">${M.caseHtml(KINDS[2])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·칩", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(저작권은 각 게임 권리자)입니다. 3DO 는 인터넷 아카이브에 브라우저 실행판이 없고 에뮬레이터는 파나소닉·금성 BIOS 가 있어야 해서 게임 실행 단추가 없습니다. 한국 3DO 이야기는 전자신문 1996.4.6 기사와 Hardcore Gaming 101 「한국 게임」 자료를 참고했습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

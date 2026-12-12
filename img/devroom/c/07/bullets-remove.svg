@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="300" viewBox="0 0 860 300" role="img" aria-label="탄 배열에서 화면 밖 탄을 맨 뒤 탄으로 메워 지우기">
+<title>탄 배열에서 화면 밖 탄을 맨 뒤 탄으로 메워 지우기</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="300" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">shots_update: 지울 칸에 맨 뒤 탄을 복사하고 end 를 한 칸 당긴다 — p 는 그대로 두고 다시 본다</text>
+<text x="40" y="64" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="700">① p 가 가리킨 탄이 화면 밖(y = 60)</text>
+<rect x="40" y="76" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="96" y="102" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(30,26)</text>
+<rect x="160" y="76" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="216" y="102" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(34,26)</text>
+<rect x="280" y="76" width="112" height="40" fill="#fecaca" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="336" y="102" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(12,60)</text>
+<rect x="400" y="76" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="456" y="102" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(30,44)</text>
+<rect x="520" y="76" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="576" y="102" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(34,44)</text>
+<rect x="640" y="76" width="112" height="40" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" rx="3" stroke-dasharray="5 3"/>
+<polyline points="336,146 336,120" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="336" y="160" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">p</text>
+<line x1="636" y1="72" x2="636" y2="124" stroke="#b3261e" stroke-width="2.5"/>
+<text x="642" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#b3261e">end</text>
+<text x="40" y="184" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="700">② *p = *(end - 1); --end;  → 맨 뒤 (34,44) 가 그 자리로, 개수 4</text>
+<rect x="40" y="196" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="96" y="222" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(30,26)</text>
+<rect x="160" y="196" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="216" y="222" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(34,26)</text>
+<rect x="280" y="196" width="112" height="40" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="336" y="222" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(34,44)</text>
+<rect x="400" y="196" width="112" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="456" y="222" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328" font-weight="700">(30,44)</text>
+<rect x="520" y="196" width="112" height="40" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" rx="3" stroke-dasharray="5 3"/>
+<rect x="640" y="196" width="112" height="40" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" rx="3" stroke-dasharray="5 3"/>
+<polyline points="336,266 336,240" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="336" y="280" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">p</text>
+<line x1="516" y1="192" x2="516" y2="244" stroke="#b3261e" stroke-width="2.5"/>
+<text x="522" y="258" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#b3261e">end</text>
+</svg>

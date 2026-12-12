@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 버추어 파이터</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 버추어 파이터 방 — 오락실 기판(모델 1·2·3·NAOMI 2·린드버그·ALLS)을 방 안 TV 에 물려 놓고 해마다 그 기판에 한 판씩 꽂는다 ===== */
+.machine{left:600px;top:436px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#2a3fa8 transparent transparent transparent}
+.tv .boot{background:#000;color:#9fc4ff;text-align:center;font:700 22px/1.6 "Press Start 2P";padding-top:70px;letter-spacing:1px}
+/* 소품 */
+.coin{left:1216px;top:540px;width:90px;height:70px}
+.jamma{left:300px;top:640px;width:110px;height:76px}
+.card{left:1120px;top:480px;width:110px;height:78px}
+.doll{left:470px;top:640px;width:72px;height:84px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 기판별 색 */
+.rom.case{border-top:6px solid #2a5ad8}
+.m-m1{background:linear-gradient(160deg,#2c7a4b,#0f3a22)}.m-m2{background:linear-gradient(160deg,#2f56b8,#122a6a)}.m-stv{background:linear-gradient(160deg,#5a47a3,#272046)}
+.m-m3{background:linear-gradient(160deg,#6c7078,#2c2e33)}.m-n2{background:linear-gradient(160deg,#3d4ab0,#1a1f5a)}.m-lb{background:linear-gradient(160deg,#a23a1a,#4a1a0a)}
+.m-alls{background:linear-gradient(160deg,#0d3a8a,#061a40)}.m-apm3{background:linear-gradient(160deg,#1a7a5a,#0a3a2a)}
+.m-sat,.m-x32,.m-md,.m-gg,.m-sms,.m-dc,.m-ps2,.m-ps3,.m-x360,.m-ps5,.m-sw2,.m-pc,.m-mob,.m-tv{background:linear-gradient(160deg,#c43a30,#5c1410)}
+.rom.m-m1.case{border-top-color:#2fbf6a}.rom.m-m2.case{border-top-color:#4a7bf0}.rom.m-stv.case{border-top-color:#a78bff}.rom.m-m3.case{border-top-color:#b9bec8}
+.rom.m-n2.case{border-top-color:#6b7bff}.rom.m-lb.case{border-top-color:#ff7a4a}.rom.m-alls.case{border-top-color:#4a9aff}.rom.m-apm3.case{border-top-color:#3fe0a0}
+.rom.m-sat.case,.rom.m-x32.case,.rom.m-md.case,.rom.m-gg.case,.rom.m-sms.case,.rom.m-dc.case,.rom.m-ps2.case,.rom.m-ps3.case,.rom.m-x360.case,.rom.m-ps5.case,.rom.m-sw2.case,.rom.m-pc.case,.rom.m-mob.case,.rom.m-tv.case{border-top-color:#ff8a50}
+.cal .top::after{content:" · 동네 오락실"}
+.note{min-height:0}
+/* 박물관: 표 */
+#muBody table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+#muBody th,#muBody td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+#muBody th{background:#2a1a0e;color:#f2c14e;font-weight:700;white-space:nowrap}
+#muBody td b{color:#fff}
+#muBody .vfw{overflow-x:auto}
+#muBody .vfbtn{margin:2px 4px 2px 0;padding:6px 11px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer}
+#muBody .vfbtn:hover{background:#f2c14e;color:#2b1d12}
+#muBody .vfcard{padding:10px 14px;margin:8px 0;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .vfcard b{color:#f2c14e}
+#muBody .vfcard small{color:#b8a48a}
+#muBody .vfg{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:12px;margin:10px 0}
+#muBody .vfch{display:grid;grid-template-columns:118px 1fr;gap:10px;border:1px solid #4a3018;border-radius:10px;background:#1a110a;overflow:hidden}
+#muBody .vfch .pic{position:relative;min-height:150px}
+#muBody .vfch .pic i{position:absolute;left:8px;bottom:8px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font:900 22px "Black Han Sans","Noto Sans KR";font-style:normal;color:#fff;border:2px solid #ffe27a}
+#muBody .vfch .pic em{position:absolute;right:6px;top:6px;padding:1px 7px;border-radius:999px;background:#000b;color:#ffe27a;font:700 11px Arial;font-style:normal}
+#muBody .vfch .tx{padding:8px 10px 8px 0}#muBody .vfch .tx b{color:#f2c14e;font-size:15px}#muBody .vfch .tx small{display:block;color:#b8a48a;margin:2px 0 4px}#muBody .vfch .tx p{margin:0;font-size:13px;line-height:1.5}
+#muBody .vfth{width:46px;height:34px;object-fit:cover;border-radius:3px;vertical-align:middle;margin-right:6px;background:#000}
+#muBody .rm{display:inline-block;padding:0 7px;margin-left:6px;border-radius:999px;background:#5a2a2a;color:#ffb0a0;font-size:11px}
+/* 인트로 상자: 파랑·노랑(버추어 파이터 로고 색) */
+.gift .box{background:linear-gradient(#10131c,#06080d)}
+.gift .box .lg{font:italic 900 30px/1 "Arial Black",Arial;color:#ffd24d;top:26px;text-shadow:2px 2px 0 #2a5ad8;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#fff;margin-bottom:6px;font-style:normal;text-shadow:none}
+.gift .box .st{top:76px;width:220px;height:8px;background:linear-gradient(90deg,#2a5ad8,#ffd24d)}
+.gift .box .he{top:96px;color:#ccc}.gift .box .jp{top:114px;color:#fff}
+.gift .box .nec{color:#4a8cff}
+.gift .box .band{background:linear-gradient(#2a5ad8,#13307a)}
+.gift .side{background:linear-gradient(90deg,#1a1c26,#0a0b10)}.gift .side span{color:#ffd24d}
+.gift .lid{background:linear-gradient(#1f2230,#10121a)}.gift .lid span{color:#ffd24d}
+</style>
+</head>
+<body>
+<script src="vf.js"></script>
+<script src="broken.js"></script>
+<script src="vf_covers.js"></script>
+<script src="cover_snap.js" data-years="VF_YEARS" data-covers="VF_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="vf_render.js"></script>
+<script src="vf_pics.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    m1: {kind: "m1", sub: "세가 모델 1 · 1993 · NEC V60 · 세가 첫 3D 폴리곤 기판 · 초당 18만 폴리곤"},
+    m2: {kind: "m2", sub: "세가 모델 2A-CRX · 1994 · 무늬 입힌 폴리곤 · GE 에어로스페이스·록히드 마틴 기술"},
+    m3: {kind: "m3", sub: "세가 모델 3 Step 1.0 · 1996 · 파워PC · 록히드 마틴 리얼3D · 영화 같은 그래픽"},
+    n2: {kind: "n2", sub: "세가 NAOMI 2 · 2001 · SH-4 + 파워VR · VF.NET IC 카드로 온라인"},
+    lb: {kind: "lb", sub: "세가 린드버그 · 2006 · 펜티엄 4 · 엔비디아 · PC 부품으로 만든 기판"},
+    alls: {kind: "alls", sub: "세가 ALLS UX · 2021 · 윈도 10 IoT · 드래곤 엔진 · 현세대 버파"},
+  };
+  const MY_YEAR = 1994;
+  window.ROOM = {
+    key: "vf", YEARS: window.VF_YEARS, LIST: window.VF_LIST, COVERS: window.VF_COVERS, R: window.VF_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.m2), sub: "그해의 오락실 기판 — " + (MACHINES[Y.machine] || MACHINES.m2).sub}),
+    yTitle: Y => `${Y.year}년 · 버추어 파이터`,
+    MEDIA: {m1: "모델1", m2: "모델2", stv: "ST-V", m3: "모델3", n2: "NAOMI2", lb: "린드버그", alls: "ALLS", apm3: "APM3", sat: "새턴", x32: "32X", md: "MD", gg: "게임기어", sms: "SMS", dc: "DC", ps2: "PS2", ps3: "PS3", x360: "360", ps5: "PS5", sw2: "스위치2", pc: "PC", mob: "모바일", tv: "애니"},
+    TAGS: {m1: "세가 모델 1 기판", m2: "세가 모델 2 기판", stv: "세가 ST-V 기판", m3: "세가 모델 3 기판", n2: "세가 NAOMI 2 기판", lb: "세가 린드버그 기판", alls: "세가 ALLS 기판", apm3: "ALL.Net APM3", sat: "세가 새턴", x32: "세가 32X", md: "메가드라이브", gg: "게임기어", sms: "마스터 시스템", dc: "드림캐스트", ps2: "플레이스테이션 2", ps3: "플레이스테이션 3", x360: "Xbox 360", ps5: "PS5·Xbox 시리즈", sw2: "닌텐도 스위치 2", pc: "PC", mob: "휴대폰", tv: "TV 애니메이션"},
+    insert: () => "cart",
+    boot: (g, Y) => ({m1: ["SEGA MODEL 1", "", "VIRTUA FIGHTER", "INSERT COIN"], m2: ["SEGA MODEL 2", "", "TEXTURE MAPPING", "INSERT COIN"], stv: ["SEGA TITAN VIDEO", "ST-V", "", "INSERT COIN"], m3: ["SEGA MODEL 3", "LOCKHEED MARTIN", "", "INSERT COIN"],
+      n2: ["SEGA NAOMI 2", "VF.NET", "", "INSERT COIN"], lb: ["SEGA LINDBERGH", "", "VIRTUA FIGHTER 5", "INSERT COIN"], alls: ["SEGA ALLS", "", "WORLD FIGHTING", "TOURNAMENT"], apm3: ["ALL.Net P-ras", "MULTI Ver.3", "", "Aime"]})[g.media] || ["", "GAME START", "", ""],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "오락실 레버와 펀치·킥·가드 단추 — 버튼은 셋뿐(3편은 닷지 하나 더)",
+    rackTitle: "내 기판 꽂이", noteTitle: "게임을 골라 보세요", noteHint: "왼쪽 꽂이의 기판을 누르면 기판에 「철컥」 꽂혀 TV 에 나옵니다. 쪽지 아래 「자세히」 에 기판·이식판·바뀐 점, 「기술집」 에 커맨드가 있습니다.",
+    runList: ["실행판 없음", "영상으로만", "이 판은 브라우저에서 돌릴 수 있는 판이 없어 영상으로 봅니다 — 모델 1·3·NAOMI 2·린드버그 같은 기판은 브라우저 에뮬레이터가 없고, 새턴·PS2 이상은 300MB 를 넘습니다"],
+    ITEMS: {coin: [1993, 2100], jamma: [1993, 2000], card: [2001, 2100], doll: [1993, 2100], mag: [1993, 2100]},
+    ITEM_TAG: {coin: "100원 동전 — 한 판 값", jamma: "JAMMA 배선", card: "VF.NET IC 카드 → Aime 카드", doll: "UFO 캐처 인형 — 버파 첫 굿즈", mag: "게임 잡지 — 버파 특집"},
+    ITEM_TXT: {
+      coin: "100원 — 이기면 앉은 채로 다음 판, 지면 줄 뒤로. 폴리곤 격투도 스트리트 파이터 II 때의 오락실 규칙 그대로였다.",
+      jamma: "JAMMA(1985) 배선 — 모델 1·2 시절 오락실 기판과 기계를 잇던 56핀. 모델 3 부터는 세가 전용 배선이 늘었다.",
+      card: "VF.NET 의 IC 카드(2001) — 점수·랭킹·옷 아이템을 담고 어느 기계에서든 이어서. 2004 ALL.Net, 2010 말 Aime 카드로 이어졌다.",
+      doll: "UFO 캐처 인형 — 버파의 첫 굿즈는 인형이었다. 금세 동나서 세가가 더 찍었고, 이것이 캐릭터 상품의 시작이라고 한다.",
+      mag: "게임 잡지 — 『게임챔프』 독자 순위 1위(1994.8), 새턴 VF2 화보를 오려 붙이던 책.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 버추어 파이터", h2: "SEGA AM2 · VIRTUA FIGHTER · MODEL 1 / 2 / 3 · NAOMI 2 · LINDBERGH · ALLS · 1993 – 2027",
+      box: `<div class="side"><span>VIRTUA FIGHTER</span></div>
+        <div class="box"><span class="lg"><small>SEGA AM2 · 1993 – 2027</small>VIRTUA FIGHTER</span><i class="st"></i><span class="he">THE FIRST 3D FIGHTING GAME · MODEL 1 · 2 · 3 · NAOMI 2</span><span class="jp">バーチャファイター · 버추어 파이터</span>
+          <span class="nec">SEGA</span><div class="band"><b>VF</b>네모난 폴리곤에서 현세대까지 · 오락실 기판과 함께</div>
+          <div class="label2">첫 3D<br>격투</div></div>
+        <div class="lid"><span>VIRTUA FIGHTER</span></div>`,
+      note2: "해마다 오락실 기판에 버추어 파이터가 꽂힙니다 · 「▶ 실행하기」 는 브라우저 안에서 바로(오락실 VF2 Ver.2.1·키즈, 32X·메가드라이브·게임기어·마스터 시스템 판 — 300MB 이하만) · 문에서 기판 박물관(모델 1·2·3·NAOMI 2·린드버그 사양표, 기술집, 캐릭터 도감, 그 시절 뉴스)",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1994년, 역전 전자 오락실 구석 — 네모난 폴리곤 사람들이 주먹과 발로 싸우는 기계 앞에는 구경꾼이 둘러섰다. 버튼은 셋뿐인데 기술이 끝이 없었다.",
+      "집에는 MSX 뿐이라 새턴은 용산 유리장 너머의 기계였다. 그래서 이 방에서라도 해마다 오락실 기판에 버추어 파이터를 꽂아 본다 — 모델 1, 모델 2, 모델 3, NAOMI 2, 린드버그, 그리고 PC 부품 기판까지.",
+      "첫 3D 격투가 나온 지 서른 해. 지금 가진 PS3·Xbox 360 에서도 VF5 가 돌았고, 이 방은 R.E.V.O. 를 지나 발표된 신작 「크로스로즈」 까지 이어진다.",
+    ],
+    museum: {
+      title: "기판 박물관", plate: "VF 기판<br>박물관", sub: "모델 1·2·3·NAOMI 2·린드버그 · 사양표 · 기술집 · 뉴스",
+      sections: M => {
+        const BD = window.VF_BOARDS || {}, EX = window.VF_EXTRA || {};
+        const YEARS = window.VF_YEARS || [];
+        const svgImg = k => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.VF_RENDER.console(k).svg);
+        const PH = (window.MUSEUM_PHOTOS || {}).vf || {}, has = f => f.includes("/") || !!PH[f];   // 내려받은 사진만(fetch_museum.py vf)
+        const order = ["m1", "m2", "stv", "m3", "n2", "lb", "alls", "apm3"];
+        const photoOf = {m1: ["model1.jpg"], stv: ["stv.jpg"], m3: ["model3-cabinet.jpg"], n2: ["vf/naomi2.jpg"]};
+        const boardCases = () => order.map(k => {
+          const b = BD[k]; if (!b) return "";
+          const ph = (photoOf[k] || []).find(has);
+          const first = (() => { for (const Y of YEARS) for (const g of Y.games) if (g.media === k) return Y.year; return 0; })();
+          return M.caseHtml({y: b.years.slice(0, 4), go: first || 0, t: b.name, s: b.games, ...(ph ? {img: ph} : {src: svgImg(k)}), p: b.note, li: b.spec.map(([a, v]) => `<b>${a}</b> ${v}`)});
+        }).join("");
+        const extraCases = [
+          {t: "버추어 파이터 2 아케이드 기계", s: "1994~ · 모델 2A", img: "vf2-cabinet.jpg", p: "큼직한 마키와 레버·세 단추. 이 기계 안에 모델 2A 기판이 들어 있다."},
+          {t: "모델 1 — 래스터 보드", s: "버추어 파이터가 돌던 그 기판의 한 장", img: "model1-raster.jpg", p: "모델 1 은 여러 장의 보드를 한 틀에 끼웠다. 이 사진은 래스터(그림 출력) 보드."},
+          {t: "모델 1 — 메모리 보드", s: "버추어 파이터가 돌던 그 기판의 한 장", img: "model1-memory.jpg", p: "같은 모델 1 의 메모리 보드."},
+          {t: "모델 2 기계 — 데이토나 USA 트윈", s: "모델 2 기판 게임", img: "daytona-twin.jpg", p: "VF2 와 같은 모델 2 기판이 들어 있던 레이싱 기계 — 같은 기판이 이런 기계에도 돌았다."},
+          {t: "NAOMI 기계 — F355 챌린지", s: "NAOMI 기판 게임", img: "f355-naomi.jpg", p: "NAOMI 계열(NAOMI 2 의 아랫단계) 기판이 들어 있던 기계."},
+          {t: "세가 게임센터", s: "일본 오락실(참고 사진)", img: "samsho/arcade-sega.jpg", p: "버추어 파이터가 놓이던 일본 오락실의 모습."},
+          {t: "아키하바라 오락실", s: "일본 오락실(참고 사진)", img: "samsho/arcade-akiba.jpg", p: "대전 격투의 열기가 있던 동네 — 아키하바라."},
+          {t: "세가 조이폴리스", s: "도쿄 오다이바(참고 사진)", img: "joypolis.jpg", p: "VF3 베타 테스트 때 한 판을 위해 여섯 시간씩 줄을 섰다는 세가 조이폴리스."},
+          {t: "스즈키 유", s: "GDC 2011", img: "yu-suzuki.jpg", p: "버추어 파이터를 만든 세가 AM2 의 디자이너."},
+].filter(c => has(c.img)).map(c => M.caseHtml(c)).join("");
+        const rows = [
+          ["모델 1", "1992~", "NEC V60", "68000 + 멀티PCM", "플랫 셰이딩 · 초당 18만 폴리곤(프레임당 6,500)", "30→60fps"],
+          ["모델 2A-CRX", "1993~", "인텔 i960", "SCSP 계열", "텍스처 · 초당 30만 폴리곤", "60fps · 496×384"],
+          ["ST-V", "1994~", "SH-2 ×2", "SCSP", "새턴 VDP1·2 — 폴리곤 약함", "320×224급"],
+          ["모델 3 Step 1.0", "1996~", "파워PC(66MHz급 · 스텝마다 상승)", "68000 + DSP", "리얼3D 계열 — 밉맵·트라이리니어·스페큘러", "496×384"],
+          ["NAOMI 2", "2000~", "SH-4 200MHz", "AICA", "파워VR T&L · 채우기 20억 픽셀/초 · VF4: 캐릭터 1.2만 폴리곤 + 배경 5만 · 텍스처 128MB", "640×480"],
+          ["린드버그", "2005~", "펜티엄 4 3GHz · 램 1GB", "PC 음원", "엔비디아 GPU · 몬타비스타 리눅스", "VGA 이상"],
+          ["ALLS UX", "2018~", "PC 기반(윈도 10 IoT)", "PC 음원", "언리얼 엔진 4 가능 · VF5 US 는 드래곤 엔진", "고해상도"],
+        ];
+        const games = YEARS.flatMap(Y => Y.games.map(g => ({g, y: Y.year})));
+        const mvSeen = new Set(), mvList = games.filter(x => { const k = x.g.mv; if (!k || mvSeen.has(k)) return false; mvSeen.add(k); return true; });
+        const rumor = r => r ? `<span class="rm">소문</span>` : "";
+        const P = window.VF_PICS.make(M, window.VF_COVERS || {}, PH);
+        const grid = cs => `<div class="cases">${cs}</div>`;
+        return [
+          ["boards", "오락실 기판", () => `<p>버추어 파이터는 <b>기판</b>이 바뀔 때마다 한 걸음씩 나아갔습니다. 아래는 이 시리즈를 돌린 기판 여덟 가지 — 누르면 크게 봅니다. 실물 사진이 공용에 없는 기판은 이 방이 직접 그린 그림입니다. 모델 1(1993) → 모델 2(1994) → 모델 3(1996) → NAOMI 2(2001) → 린드버그(2006) → ALLS(2021). 이 시리즈는 늘 그 시대 세가 오락실 기판의 힘자랑이었습니다.</p>
+            <div class="cases">${boardCases()}</div>${extraCases ? `<h3>사진으로 더</h3><div class="cases">${extraCases}</div>` : ""}`],
+          ["spec", "기판 사양표", () => `<p>같은 격투 게임이 기판과 함께 얼마나 컸는지 한눈에.</p><div class="vfw"><table><tr><th>기판</th><th>해</th><th>CPU</th><th>소리</th><th>그림</th><th>화면</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>
+            <p style="font-size:13px;color:#c8b48f">출처: 영어 위키백과 「List of Sega arcade system boards」·「Virtua Fighter 2·3·4·5」 문서, 세가레트로, MAME 소스의 기판 설명(sega/model1·model2·model3·stv). 칩 이름은 부품 표시·위키 표기 그대로이고, 해상도·소리 칸은 공개 자료에 따라 다소 달라질 수 있습니다.</p>`],
+          ["tl", "연표", () => `<p>기판과 게임이 나란히 — 칸마다 그해의 사진(상자 그림·기계·기판)이 붙어 있습니다.</p><h3>기판 연표</h3>${grid((EX.boardTl || []).map(r => P.card({y: r[0].slice(0, 4), t: r[0], p: r[1], spec: r[2], key: "VF2", fbSub: "기판 연표"})).join(""))}<h3>버추어 파이터 연표</h3>${grid(games.map(x => P.card({y: x.y, go: x.y, t: x.g.ko, s: x.g.day || x.y, p: x.g.memo, spec: "cover:" + x.g.en, key: x.g.media === "m1" ? "VF1" : x.y < 1996 ? "VF2" : x.y < 2001 ? "VF3" : x.y < 2006 ? "VF4" : x.y < 2027 ? "VF5" : "NEW", fbSub: (window.ROOM.TAGS || {})[x.g.media] || ""})).join(""))}`],
+          ["news", "그 시절 뉴스·화제", () => `<p>편마다·해마다 화제가 된 일 — 출처를 달았고, 확실치 않은 소문에는 「소문」 표시를 했습니다. 사진은 그 일의 실물이 아니면 「참고 사진」 이라고 적었습니다.</p>${grid((EX.news || []).map(n => P.card({y: n[0].slice(0, 4), t: n[1], s: n[0] + (n[4] ? " · 소문" : ""), p: `${n[2]}<br><small style="color:#8d7c63">출처: ${n[3]}</small>`, spec: n[5], key: "VF2", fbSub: n[0]})).join(""))}`],
+          ["moves", "기술집", () => `<p>커맨드표 — <b>본관 홀이 쓰는 것과 같은 형식</b>입니다(StrategyWiki, CC BY-SA 3.0). 편을 고르면 캐릭터별 기술이 나옵니다. 칸을 고른 뒤 쪽지 아래 「기술집」 으로도 열립니다. 3편 이후는 수집할 수 있는 CC 위키가 없어 빠졌습니다.</p>
+            <div class="vfcard">${mvList.map(x => `<button class="vfbtn" data-mv="${x.g.en.replace(/"/g, "&quot;")}">${(window.VF_COVERS || {})[x.g.en] ? `<img class="vfth" src="${(window.VF_COVERS || {})[x.g.en]}" alt="" referrerpolicy="no-referrer">` : ""}${x.g.ko} <small style="opacity:.7">${x.y}</small></button>`).join("")}</div>`],
+          ["chars", "캐릭터 도감", () => `<p>시리즈를 대표하는 얼굴들 — 처음 나온 편·국적·격투 유파(공식 소개가 모호하면 비움). 그림은 공식 일러스트를 받지 않고, 처음 나온 편의 상자 그림(마키)을 깐 카드입니다(저작권은 각 권리자).</p><div class="vfg">${(EX.chars || []).map(c => P.charCard(c)).join("")}</div>`],
+          ["sys", "시스템 변천", () => `<p>규칙이 바뀐 편의 상자 그림과 함께.</p>${grid((EX.systems || []).map(x => P.card({t: x[0], s: x[1], p: x[2], spec: x[3], key: "VF3", fbSub: x[1]})).join(""))}`],
+          ["korea", "한국의 버파", () => `<p>한국 오락실과 새턴·잡지 이야기 — 확인한 것만 적고, 못 찾은 것은 그렇다고 적었습니다. 사진은 그 일의 실물이 아니면 「참고 사진」 입니다.</p>${grid((EX.korea || []).map(k => P.card({t: k[0], s: k[1], p: `${k[2]}<br><small style="color:#8d7c63">출처: ${k[3]}</small>`, spec: k[4], key: "VF2", fbSub: k[1]})).join(""))}`],
+          ["ports", "이식판 한눈에", () => `<p>오락실에서 집으로 — 칸마다 「자세히」 에 있는 이식판을 한 표로.</p><div class="vfw"><table><tr><th>해</th><th>게임</th><th>기판·기계</th><th>가정용 이식판·다시 나온 곳</th></tr>${games.map(x => `<tr><td>${x.y}</td><td>${(window.VF_COVERS || {})[x.g.en] ? `<img class="vfth" src="${(window.VF_COVERS || {})[x.g.en]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<b>${x.g.ko}</b></td><td>${(window.ROOM.TAGS || {})[x.g.media] || ""}</td><td>${(x.g.ports || []).join(" · ") || "—"}</td></tr>`).join("")}</table></div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판·기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과(저작권은 각 게임 권리자). 기판 사양은 영어 위키백과·세가레트로·MAME 문서, 기술집은 StrategyWiki(CC BY-SA 3.0), 뉴스는 영어 위키백과의 출처 인용을 따랐습니다. 「▶ 실행하기」 는 인터넷 아카이브 퍼가기 — ROM 파일을 저장소에 넣지 않았습니다. · <a href=\"saturn.html\">새턴 방</a> · <a href=\"index.html\">역전 전자 오락실</a>",
+    },
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mv]"); if (b && window.VFDetail) VFDetail.open(b.dataset.mv, "moves"); });
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="vf_detail.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>
