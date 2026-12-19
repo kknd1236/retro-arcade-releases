@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — FM TOWNS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== FM TOWNS 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+/* 밝은 회색 전용 모니터 + 오른쪽에 세워 둔 본체(맨 위 CD-ROM 트레이) */
+.tv{left:560px;top:140px;width:440px;height:360px;border-radius:12px;background:linear-gradient(#d9d6cf,#bdb9b0 70%,#a7a399);
+  box-shadow:0 10px 0 #7d7a72,0 22px 40px #000b,inset 0 1px 0 #f4f2ec}
+.tv::before{left:0;right:0;top:auto;bottom:-26px;height:22px;margin:0 auto;width:180px;border-radius:0 0 20px 20px;background:linear-gradient(#b4b0a6,#7d7a72)}
+.tv .bezel{left:22px;top:24px;width:396px;height:282px;border-radius:8px;background:#26272b}
+.tv .scr{border-radius:14px/10px}
+.tv .sony{left:28px;right:auto;top:318px;text-align:left;color:#3a3b40;font:900 15px/1 "Arial Black",Arial;letter-spacing:1px;text-shadow:none}
+.tv .trin{left:122px;top:322px;color:#d8322e;font:900 9px "Arial Black",Arial;letter-spacing:1px;font-style:normal}
+.tv .kv{left:auto;right:110px;top:322px;color:#5a5b60}
+.tv .ctrl{left:auto;right:20px;bottom:16px;width:80px;height:24px;background:none;box-shadow:none}
+.tv .ctrl .spk,.tv .ctrl .btns{display:none}
+.tv .knob{left:0;top:2px;width:44px;height:18px}
+.tv .pwr{left:50px;top:3px;width:16px;height:16px;border-radius:50%}.tv .pwr::after{display:none}
+.tv .led{left:70px;top:8px}
+.tv .osd{left:auto;right:48px;top:auto;bottom:68px}
+.tv .boot{color:#e8e8e8;font-size:15px;background:#000048}
+.doily,.antenna,.cord{display:none}
+.cabinet{left:430px;top:540px;width:780px;height:180px;background:repeating-linear-gradient(0deg,#5e3a1c 0 3px,#64401f 3px 6px)}
+.cabinet::before{left:280px;right:280px}
+.cabinet::after{left:382px}
+.machine{left:1010px;top:250px;width:170px;height:290px;z-index:4;transform:scale(1.2);transform-origin:0 100%}
+.machine .msvg svg{width:170px;height:290px}
+.machine .sub{left:-60px;right:-60px;top:296px;font-size:10px}
+.joy.pad{left:570px;top:552px;width:420px;height:94px;transform:none;z-index:5}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1222px;top:150px}
+.poster{left:1236px;top:400px;transform:rotate(-2deg)}
+/* CD-ROM 트레이: 디스크를 고르면 트레이가 잠깐 나왔다 들어간다 */
+.machine .tray{transform-box:fill-box;transform-origin:50% 0}
+.machine.busy .tray{animation:fmtTray 1.9s ease}
+@keyframes fmtTray{0%,100%{transform:none}20%,62%{transform:translateY(3px) scaleY(1.5)}}
+/* CD: 위에서 내려와 트레이에 얹혀 쏙 들어간다 */
+.media.disc .cd{bottom:auto;top:-22px;width:58px;height:58px;margin-left:-29px}
+.media.disc.in .cd{animation:fmtCd 1.9s cubic-bezier(.3,.9,.4,1) forwards}
+@keyframes fmtCd{0%{opacity:0;transform:translateY(-60px) scaleY(.3)}20%{opacity:1}55%{opacity:1;transform:translateY(0) scaleY(.3)}100%{opacity:0;transform:translateY(-1px) scaleX(.9) scaleY(.2)}}
+/* 플로피: CD 트레이가 아니라 아래 3.5인치 드라이브로(마티는 오른쪽 드라이브) */
+.media.disk{transform:translateY(116px)}
+body[data-kind="marty"] .media.disk{transform:translate(82px,-6px)}
+/* 소품 */
+.cds{left:120px;top:650px;width:130px;height:100px}
+.mag{left:290px;top:690px;width:90px;height:115px;transform:rotate(-8deg)}
+.mouse{left:1000px;top:600px;width:110px;height:72px}
+.pad{left:1060px;top:650px;width:120px;height:110px}
+.modem{left:420px;top:484px;width:150px;height:60px}
+.trans{left:1250px;top:820px;width:110px;height:76px}
+.manual{left:200px;top:790px;width:110px;height:80px;transform:rotate(5deg)}
+/* 꽂이: CD 케이스 · 3.5인치 디스크 · 동인 소프트 */
+.m-cd{background:linear-gradient(160deg,#dfe3ea,#9aa3b0);color:#1a1b20}
+.m-cd::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;border-radius:50%;background:conic-gradient(#d8d8de,#9fd4ff,#f4b6e8,#fff2a8,#d8d8de)}
+.m-fd,.m-dj{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-fd::before,.m-dj::before{content:"";position:absolute;left:8px;right:8px;top:6px;height:24px;background:#f3f0e6;border-radius:1px}
+.m-dj::before{background:#ffd34d}
+.m-dj .b{color:#ffd34d}.m-fd .b{color:#9fd4ff}.m-cd .b{color:#d8322e}
+.cal .top::after{content:" · 용산전자상가"}
+/* 인트로 상자 */
+.gift .box{background:linear-gradient(#e6e4de,#c9c6bd)}
+.gift .box .lg{font:900 40px/1 "Arial Black",Arial;color:#2a2b2f;top:26px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:3px;color:#5a5b60;margin-bottom:6px}
+.gift .box .lg i{font-style:normal}
+.gift .box .st{top:82px;width:220px;height:6px;background:linear-gradient(90deg,#d8322e,#f0a020,#3aa84a,#2a6fd8,#8a4ad0)}
+.gift .box .he{top:100px;color:#3a3b40}.gift .box .jp{top:118px;color:#1a1b20}
+.gift .box .nec{color:#3a3b40}
+.gift .box .band{background:linear-gradient(#2a6fd8,#1a4ab0);color:#fff}
+.gift .side{background:linear-gradient(90deg,#d6d3cb,#aeaaa1)}
+.gift .side span{color:#2a2b2f}
+.gift .lid{background:linear-gradient(#efede6,#d6d3cb)}.gift .lid span{color:#2a2b2f}
+.gift .pop{left:150px;bottom:150px;width:170px;height:290px}
+</style>
+</head>
+<body>
+<script src="fmt.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="fmt_covers.js"></script>
+<script src="cover_snap.js" data-years="FMT_YEARS" data-covers="FMT_COVERS"></script>
+<script>
+// 상자 그림 출처: FM TOWNS 는 libretro 가 아니라 TheGamesDB·인터넷 아카이브 스캔(공용 방 틀의 기본 표기를 바꿈)
+(() => {
+  const snap = window.ROOM_SNAP_CREDIT, C = window.FMT_COVERS || {};
+  window.ROOM_SNAP_CREDIT = en => (snap && snap(en)) || (/thegamesdb/.test(C[en] || "") ? " · 상자 그림: TheGamesDB" : " · 상자 그림: 인터넷 아카이브 스캔");
+})();
+</script>
+<script src="museum_photos.js"></script>
+<script src="fmt_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    m1: {kind: "m1", sub: "FM TOWNS (Model 2) · 1989 · 80386 16MHz · 메모리 2MB · CD-ROM · 3.5인치 플로피 두 대"},
+    towns2: {kind: "towns2", sub: "FM TOWNS II · 1991 · 이름에 「II」 가 붙은 새 줄기"},
+    hr: {kind: "hr", sub: "FM TOWNS II HR · 1992 · 486 을 단 고급형"},
+    marty: {kind: "marty", sub: "FM TOWNS 마티 · 1993 · 386SX 16MHz · CD-ROM + 플로피 하나 · 키보드 없는 게임기"},
+    fresh: {kind: "fresh", sub: "FM TOWNS II FRESH · 1994 · 집에서 쓰라고 만든 가정용"},
+  };
+  const MY_YEAR = 1993;
+  const exe = g => g.en.toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 8) || "GAME";
+  window.ROOM = {
+    key: "fmt", YEARS: window.FMT_YEARS, LIST: window.FMT_LIST, COVERS: window.FMT_COVERS, R: window.FMT_RENDER, MY_YEAR, MACHINES,
+    mine: Y => { const m = MACHINES[Y.machine] || MACHINES.m1; return {...m, sub: (Y.machine === "marty" ? "용산 수입상 유리장의 게임기 — " : "잡지 사진 속 CD-ROM 의 꿈 — ") + m.sub}; },
+    yTitle: Y => `${Y.year}년 · CD-ROM 의 꿈 FM TOWNS`,
+    MEDIA: {cd: "CD", fd: "3.5", dj: "동인"},
+    TAGS: {cd: "CD-ROM", fd: "3.5인치 2HD 디스크", dj: "동인 소프트"},
+    insert: (kind, g) => g.media === "cd" ? "disc" : "fd3",
+    boot: (g, Y) => g.media === "cd"
+      ? ["FUJITSU FM TOWNS", `TOWNS OS V${Y.year >= 1993 ? "2.1 L51" : Y.year >= 1991 ? "2.1 L20" : "1.1 L30"}`, "CD-ROM を読み込んでいます...", "", `A>RUN386 ${exe(g)}.EXP`]
+      : ["FUJITSU FM TOWNS", "3.5\" FDD  DRIVE A:", "", `A>${exe(g)}`],
+    tv: {brand: "FUJITSU", model: "FM TOWNS", sub: "COLOR DISPLAY", knob: "다음", osd: "RGB"},
+    padTitle: "FM TOWNS 키보드 — 마티 해에는 2버튼 패드",
+    rackTitle: "내 CD 꽂이", noteTitle: "CD 를 골라 보세요", noteHint: "왼쪽 꽂이의 CD 를 누르면 본체 맨 위 트레이가 나와 받아 들이고, 모니터에 나옵니다. 플로피 게임은 아래 드라이브로.",
+    runList: ["MAME 로 해 보기", "브라우저 실행판 없음 · MAME 목록", "FM TOWNS 는 켜는 데 후지쯔 롬(BIOS)이 꼭 있어야 하고 인터넷 아카이브에도 브라우저 실행판이 없어 MAME 소프트웨어 목록(fmtowns_cd)을 엽니다"],
+    ITEMS: {cds: [1989, 2100], mag: [1989, 1996], mouse: [1989, 2100], pad: [1989, 2100], modem: [1990, 2100], trans: [1989, 2100], manual: [1989, 2100]},
+    ITEM_TAG: {cds: "CD 케이스 더미", mag: "잡지 『Oh!FM TOWNS』", mouse: "2버튼 마우스", pad: "TOWNS 패드", modem: "모뎀 — PC 통신", trans: "강압기 — 220V 를 100V 로", manual: "TOWNS OS 시스템 CD·설명서"},
+    ITEM_TXT: {
+      cds: "CD-ROM — 한 장 540MB 남짓, 3.5인치 플로피(1.2MB) 수백 장 몫. 그 자리를 그림·목소리·CD 음악으로 채웠다. 같은 CD 를 오디오 CD 플레이어에 넣으면 게임 음악이 그대로 나오는 것도 많았다.",
+      mag: "『Oh!FM TOWNS』 — 소프트뱅크의 FM TOWNS 잡지. 신작 CD-ROM 소식과 프로그램 목록·자유 소프트웨어를 실었다.",
+      mouse: "FM TOWNS 는 처음부터 마우스를 쓰는 기계 — TOWNS OS 의 창을 마우스로 열고, 어드벤처 게임도 마우스로 「딸깍」.",
+      pad: "TOWNS 패드 — 방향 단추와 단추 둘, RUN·SELECT. 마티에 딸려 나온 패드와 같은 꼴이라 PC 에서도 게임기처럼 했다.",
+      modem: "모뎀 — 1990년 「후지쯔 해비타트」 는 PC 통신 속 그림 마을, 사람들이 아바타로 만나 이야기했다. 전화비가 무서웠던 시절.",
+      trans: "강압기 — 일본 기계는 100V. 한국 220V 에 그대로 꽂으면 탄다. 용산 수입상에서 기계와 함께 사 오던 필수품.",
+      manual: "TOWNS OS — MS-DOS 위에 창과 아이콘을 얹은 FM TOWNS 의 운영체제. 시스템이 CD 로 왔다 — CD 를 넣고 켜면 바로 뜬다.",
+    },
+    intro: {
+      h1: "내집 오락실 · FM TOWNS", h2: "FUJITSU FM TOWNS · CD-ROM 을 단 첫 PC · 1989 – 1997",
+      box: `<div class="side"><span>FM TOWNS</span></div>
+        <div class="box"><span class="lg"><small>FUJITSU · 32BIT MULTIMEDIA</small>FM <i>TOWNS</i></span><i class="st"></i><span class="he">80386 · CD-ROM · 32768 COLORS · FM+PCM</span><span class="jp">富士通 エフエムタウンズ</span>
+          <img class="ph" src="img/fmt/towns-2f.jpg" alt="FM TOWNS 2F 사진"><span class="nec">FUJITSU</span><div class="band"><b>CD-ROM</b>1989 · 표준 장착</div>
+          <div class="label2">잡지로만<br>보던<br>기계</div></div>
+        <div class="lid"><span>FM TOWNS</span></div>`,
+      note2: "잡지와 유리장으로만 보던 「CD-ROM 을 단 첫 PC」 — 해마다 FM TOWNS 게임이 모니터에 나옵니다 · 43편 · 켜려면 후지쯔 롬이 있어야 해 「▶」 는 MAME 목록으로 · 문에서 FM TOWNS 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    STORY: [
+      "1989년, 컴퓨터 잡지 사진 속 회색 탑 — 「CD-ROM 을 처음부터 단 PC」, 후지쯔 FM TOWNS.",
+      "용산 수입상 유리장 안에서 트레이가 스르륵 나오고 은빛 CD 가 들어가면, 오락실 애프터 버너 음악이 CD 소리 그대로 울렸다. 우리 집 MSX 테이프의 「삐— 지직」 과는 딴 세상.",
+      "반 친구 사촌 형네 있다는 소문만 돌던 기계 — 그래서 이 방에서라도 트레이에 CD 를 얹어 본다. 「위잉」, TOWNS OS.",
+    ],
+    popSvg: () => window.FMT_RENDER.console("m1").svg,
+    museum: {
+      title: "FM TOWNS 박물관", plate: "FM TOWNS<br>박물관", sub: "기계·칩·CD-ROM·연표",
+      sections: M => {
+        M.BOXCR = "상자 그림: TheGamesDB · 인터넷 아카이브 스캔 (저작권은 각 게임 권리자)";
+        const KINDS = [
+          {y: 1989, go: 1989, t: "FM TOWNS 2F", s: "첫 무렵 · 세워 두는 회색 본체", img: "towns-2f.jpg", p: "맨 위에 CD-ROM 트레이, 그 아래 3.5인치 플로피 두 대. 한 장에 플로피 수백 장 몫이 들어가는 CD 를 처음부터 단 것이 이 기계의 자랑이었다."},
+          {y: 1989, go: 1989, t: "FM TOWNS 본체", s: "1989~ · 앞면", img: "towns-1.jpg", p: "앞면의 「FM TOWNS」 이름과 CD-ROM 드라이브. 같은 해 샤프 X68000 이 「집에 온 아케이드」 라면, TOWNS 는 「CD 에 담긴 멀티미디어」 로 맞섰다."},
+          {y: 1991, go: 1991, t: "FM TOWNS II", s: "1991~ · 새 줄기", img: "towns2.jpg", p: "이름에 「II」 가 붙은 뒤로 모델이 여럿으로 갈라졌다. 옛 게임 CD 는 대부분 그대로 돌았다."},
+          {y: 1992, go: 1992, t: "FM TOWNS II HR · MX", s: "1992~ · 고급형", img: "towns2-hr-mx.jpg", p: "486 을 단 고급형. 같은 CD 를 더 빠르게 — 폴리곤 게임과 동영상 게임이 늘던 때."},
+          {y: 1993, go: 1993, t: "FM TOWNS 마티", s: "1993 · 게임기", img: "marty-set.jpg", p: "키보드를 떼어 낸 FM TOWNS — CD-ROM 과 플로피 하나, 패드 단자 둘. TOWNS 게임 CD 를 그대로 넣어 텔레비전에 이어 했다.",
+           li: ["CPU 386SX 16MHz", "CD-ROM 1배속 + 3.5인치 플로피", "텔레비전에 잇는 게임기", "옛 FM TOWNS 게임 대부분 그대로"]},
+          {y: 1993, t: "마티 옆·뒤", s: "단자", img: "marty-side.jpg", p: "옆에서 본 마티. 앞면 아래로 패드 단자 둘이 나란히 있다."},
+        ];
+        const CHIPS = [
+          {t: "FM TOWNS 키보드", s: "일본어 배열 · 숫자판", img: "keyboard.jpg", p: "「かな」 키가 있는 일본어 키보드. 한국에서 쓰려면 일본어를 알아야 했다 — 그래서 더 「남의 나라 기계」 였다."},
+          {t: "마티 패드", s: "2버튼 · RUN · SELECT", img: "marty-pad.jpg", p: "단추 둘에 RUN·SELECT — PC엔진 패드를 닮았다."},
+          {t: "마티 뒷면", s: "단자 모음", img: "marty-back.jpg", p: "텔레비전에 잇는 비디오·오디오 단자들."},
+          {t: "FM TOWNS 로고", s: "1989", img: "logo.png", p: "「FM」 은 후지쯔의 옛 PC 줄기 FM-7 에서 왔다."},
+        ];
+        const SOFT = [
+          {t: "TOWNS 에서 도는 잭 맥크래켄", s: "1991 · 256색 판", img: "zak.jpg", p: "루카스필름 어드벤처를 TOWNS 의 256색으로 다시 그렸다 — 같은 게임이라도 TOWNS 판이 가장 예뻤다는 말이 많았다.", go: 1991},
+          {t: "FM TOWNS 와 X68000", s: "일본 고급 PC 의 두 라이벌", img: "towns-x68k.jpg", p: "왼쪽 FM TOWNS, 오른쪽 X68000. 이 오락실의 X68000 방과는 이웃 방이다 — 둘 다 한국에서는 유리장 너머의 기계였다."},
+        ];
+        const TL = [["1981", "후지쯔 FM-8 · 1982 FM-7 — 「FM」 줄기의 시작"], ["1989.02", "FM TOWNS(Model 1·2) — CD-ROM 을 단 첫 PC · 애프터 버너"],
+          ["1989.12", "노부나가의 야망 전국군웅전"], ["1990", "후지쯔 해비타트(PC 통신 속 그림 마을) · 레이잔버 · 심시티"], ["1991", "FM TOWNS II · 갤럭시 포스 II · 잭 맥크래켄 256색"],
+          ["1992", "486 고급형 HR · 애프터 버너 III(TOWNS 에서 먼저)"], ["1993.02.20", "FM TOWNS 마티 — 키보드 없는 게임기 · 마이크로코즘"], ["1994", "가정용 FRESH · 슈퍼 스트리트 파이터 II · 뿌요뿌요"],
+          ["1995", "윈도우 95 — 후지쯔도 FMV PC 로 · 마법대작전"], ["1996", "동인 슈팅 올티넥스"], ["1997", "FM TOWNS 줄기가 끝나고 FMV 로"]];
+        return [
+          ["kr", "한국의 FM TOWNS", () => `<p>FM TOWNS 는 일본에서만 팔린 기계라 한국에는 정식으로 들어오지 않았습니다. 컴퓨터 잡지의 일본 소식 면, 용산 수입상 유리장, 그리고 「CD 한 장에 게임이 통째로 들어 있다」 는 소문으로만 알던 <b>CD-ROM 의 꿈</b>이었습니다.</p>
+            <p>그래서 이 방도 끝까지 「유리장 너머의 기계」 입니다 — 우리 집엔 MSX 뿐이었고, 테이프를 「삐— 지직」 읽히던 아이에게 트레이가 스르륵 나오는 TOWNS 는 딴 세상이었습니다. 들여온 집은 100V 강압기를 달고 일본어 화면 그대로 했습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(SOFT[1])}</div>`],
+          ["kind", "기종 계보", () => `<p>세워 두는 본체에서 게임기 마티까지 — 모두 <b>CD-ROM 을 기본으로</b> 달아, 첫 해의 게임 CD 가 뒤 기계에서도 대부분 돌았습니다.</p><div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["chip", "칩과 사양", () => `<p>인텔 80386 CPU, 32,768색 그래픽과 스프라이트 1,024개, 야마하 FM 음원 6음에 PCM 8음, 그리고 <b>CD 음악</b> — 게임 음악을 CD 에 녹음해 그대로 틀 수 있었습니다.</p>
+            <ul><li>CPU 인텔 80386DX 16MHz(첫 모델)</li><li>그래픽 640×480(256색) · 320×240(32,768색) · 스프라이트 1,024개</li><li>소리 야마하 FM 6음 + PCM 8음 + CD-DA</li><li>CD-ROM 1배속 · 3.5인치 플로피</li></ul>
+            <div class="cases">${CHIPS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["soft", "TOWNS OS · CD-ROM", () => `<p>TOWNS OS 는 MS-DOS 위에 창과 아이콘을 얹은 운영체제였고, 시스템부터 CD 로 왔습니다. 게임은 「RUN386」 으로 32비트 프로그램을 띄웠습니다.</p><div class="cases">${SOFT.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "게임·연도·회사는 영어 위키백과 「List of FM Towns games」 를 정리한 것입니다. 기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 TheGamesDB 와 인터넷 아카이브 스캔(저작권은 각 게임 권리자), 상자 그림이 없는 게임은 영상 캡처입니다. FM TOWNS 는 켜는 데 후지쯔 롬이 있어야 하고 브라우저 실행판도 없어 「▶」 는 MAME 목록으로 갑니다.",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

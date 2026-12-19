@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 게임보이 어드밴스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 게임보이 어드밴스 방 — 게임보이 방처럼 TV 대신 커다란 어드밴스(가로형)가 화면이다 ===== */
+body{--g1:#6a5bb0;--g2:#463a86;--bez:#2a2a34;--logo:#e8e6f6;--btn:#2c2550;--sh:#3a3070}
+body[data-kind=sp]{--g1:#d6dae0;--g2:#9ea4ad;--bez:#1c1d22;--logo:#3a3c44;--btn:#3a3c44;--sh:#8d939c}
+body[data-kind=micro]{--g1:#3a3b40;--g2:#16171a;--bez:#0b0b0d;--logo:#b9bcc4;--btn:#c9cbd0;--sh:#55575e}
+.tv{left:520px;top:230px;width:560px;height:320px;border-radius:70px 70px 150px 150px / 50px 50px 130px 130px;background:linear-gradient(135deg,var(--g1),var(--g2));
+  box-shadow:0 14px 0 #0004,0 26px 40px #000a,inset 0 2px 0 #fff5,inset -4px -6px 0 #0003;z-index:3}
+body[data-kind=sp] .tv{border-radius:26px}
+body[data-kind=micro] .tv{border-radius:22px;height:290px}
+.tv::before{left:40px;right:40px;top:6px;height:2px;background:#fff4}
+.tv .bezel{left:150px;top:30px;width:260px;height:206px;border-radius:12px;background:var(--bez);box-shadow:inset 0 2px 6px #0008}
+.tv .scr{left:20px;top:22px;right:20px;bottom:32px;border-radius:2px;background:#111}
+.tv .scr::after{background:#d8d0b0;mix-blend-mode:multiply;opacity:.22;box-shadow:inset 0 0 16px #0007}
+body[data-kind=sp] .tv .scr::after,body[data-kind=micro] .tv .scr::after{opacity:0}
+.tv .sony{left:150px;right:auto;width:260px;top:216px;text-align:center;font:italic 700 11px/1 Arial;letter-spacing:2px;color:var(--logo);text-shadow:none}
+.tv .trin{left:40px;top:264px;font:700 8px Arial;color:#0007;letter-spacing:2px;font-style:normal}
+.tv .kv{left:auto;right:56px;top:264px;color:#0007;font-size:7px}
+body[data-kind=micro] .tv .trin,body[data-kind=micro] .tv .kv{color:#fff6}
+.tv .osd{left:172px;top:56px;color:#e03;text-shadow:none;font-size:9px}
+/* 조작부: 어깨 L·R · 십자 버튼 · A(다음 게임)·B · START·SELECT */
+.tv .ctrl{left:0;right:0;top:0;bottom:0;height:auto;background:none;box-shadow:none;border-radius:inherit}
+.tv .ctrl::before{content:"";position:absolute;left:44px;top:96px;width:76px;height:76px;background:
+  linear-gradient(#1c1c1f,#1c1c1f) 50% 50%/26px 76px no-repeat,linear-gradient(#1c1c1f,#1c1c1f) 50% 50%/76px 26px no-repeat;filter:drop-shadow(0 3px 0 #0006)}
+.tv .knob{left:470px;top:88px;width:50px;height:50px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--btn) 70%,#fff),var(--btn));color:#fff;font:700 15px/50px "Press Start 2P";box-shadow:0 4px 0 #0007}
+body[data-kind=micro] .tv .knob{color:#222}
+.tv .knob::after{content:"A";position:absolute;left:0;right:0;bottom:-20px;font:700 10px Arial;color:var(--logo)}
+.tv .btns{left:418px;top:128px;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,color-mix(in srgb,var(--btn) 70%,#fff),var(--btn));box-shadow:0 4px 0 #0007}
+.tv .btns::after{content:"B";top:auto;bottom:-20px;font:700 10px/1 Arial;color:var(--logo)}
+.tv .pwr{left:66px;top:212px;width:12px;height:12px;border-radius:50%;background:var(--btn);box-shadow:0 22px 0 var(--btn)}
+.tv .pwr::after{content:"START   SELECT";white-space:pre;left:18px;top:2px;text-align:left;font:700 6px/1 Arial;color:var(--logo);width:60px}
+.tv .led{left:116px;top:52px;background:#262}
+.tv.on .led{background:#4f4;box-shadow:0 0 8px #4f4}
+.tv .spk{display:block;top:-10px;width:130px;height:20px;border-radius:14px 14px 0 0;background:var(--sh);box-shadow:inset 0 2px 0 #fff3}
+.tv .spk.l{left:34px}.tv .spk.r{left:auto;right:34px}
+.tv .boot{background:#fff;color:#2a2f8a;text-align:center;font:400 15px/1.7 "Press Start 2P";padding-top:44px}
+.tvglow,.antenna,.doily,.cabinet,.cord{display:none}
+.machine{left:600px;top:68px;z-index:2}
+.media.cart .lb{height:70px;background:#8d8e94;box-shadow:0 6px 10px #0006,inset 0 0 0 3px #77787e;border-radius:4px 4px 0 0}
+.media.cart .lb img{height:48px}
+.machine .sub{top:-26px;left:-200px;right:-200px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.joy.pad{left:1000px;top:640px;width:240px;height:110px;transform:none}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1110px;top:230px}
+/* 소품 */
+.batt{left:300px;top:650px;width:110px;height:60px}
+.charger{left:300px;top:650px;width:110px;height:60px}
+.cartbox{left:430px;top:620px;width:100px;height:110px;transform:rotate(-6deg)}
+.cart{left:150px;top:640px;width:110px;height:70px}
+.link{left:1250px;top:560px;width:120px;height:60px}
+.player{left:1260px;top:470px;width:130px;height:80px}
+.ereader{left:560px;top:600px;width:100px;height:80px}
+.wireless{left:690px;top:630px;width:70px;height:50px}
+.light{left:1240px;top:830px;width:110px;height:70px}
+.mag{left:130px;top:720px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 일본·북미판 팩(회색) · 한글판 팩(남색) */
+.m-gba{background:linear-gradient(160deg,#a5a6ac,#77787e);color:#222}
+.m-kr{background:linear-gradient(160deg,#3a3f7a,#1f2350)}
+.m-gba .t{color:#111;text-shadow:none}.m-gba .b{color:#3a2f80}
+.cal .top::after{content:" · 어린이날"}
+.gift .box{background:linear-gradient(#fff,#ecebf4)}
+.gift .box .lg{font:italic 700 26px/1 Arial;color:#3a2f80;top:22px;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 12px/1 Arial;letter-spacing:4px;color:#888;margin-bottom:6px}
+.gift .box .st{top:92px;width:220px;height:8px;background:linear-gradient(90deg,#6a5bb0,#3a2f80)}
+.gift .box .nec{color:#e4002b}
+.gift .box .band{background:linear-gradient(#3a2f80,#211a55)}
+.gift .pop{left:120px;width:220px;height:150px;bottom:150px}
+</style>
+</head>
+<body>
+<script src="gba.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="gba_covers.js"></script>
+<script src="cover_snap.js" data-years="GBA_YEARS" data-covers="GBA_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="gba_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    gba: {kind: "gba", sub: "게임보이 어드밴스 AGB-001 · 2001 · 32비트 ARM7 · 바이올렛 · AA 건전지 두 개"},
+    sp: {kind: "sp", sub: "게임보이 어드밴스 SP AGS-001 · 2003 · 반으로 접히는 몸 · 프런트 라이트 · 충전지"},
+    micro: {kind: "micro", sub: "게임보이 마이크로 OXY-001 · 2005 · 손바닥만 한 몸 · 백라이트"},
+  };
+  const MY_YEAR = 2002;
+  window.ROOM = {
+    key: "gba", YEARS: window.GBA_YEARS, LIST: window.GBA_LIST, COVERS: window.GBA_COVERS, R: window.GBA_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.gba), sub: "친구가 들고 온 " + (MACHINES[Y.machine] || MACHINES.gba).sub}),
+    yTitle: Y => `${Y.year}년 · 친구의 게임보이 어드밴스`,
+    MEDIA: {gba: "GBA", kr: "한글"},
+    TAGS: {gba: "어드밴스 팩(일본·북미판)", kr: "한글판으로 즐긴 팩"},
+    insert: () => "cart",
+    boot: () => ["", "GAME BOY", "", "Nintendo®"],
+    tv: {brand: "GAME BOY ADVANCE", model: "◀ OFF · ON ▶", sub: "32-BIT · 240×160", knob: "▶", osd: "POWER"},
+    padTitle: "친구 어드밴스와 통신 케이블",
+    rackTitle: "친구의 팩 상자", noteTitle: "팩을 골라 보세요", noteHint: "왼쪽 상자의 팩을 누르면 커다란 어드밴스 뒤쪽에 「딸깍」 꽂혀 화면에 나옵니다. 「A」 단추는 다음 팩.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "인터넷 아카이브에 제목이 같은 브라우저 실행판이 없어 게임보이 어드밴스 목록을 엽니다"],
+    ITEMS: {batt: [2001, 2002], charger: [2003, 2100], cartbox: [2001, 2100], cart: [2001, 2100], link: [2001, 2100], ereader: [2002, 2004], player: [2003, 2100], wireless: [2004, 2100], light: [2001, 2002], mag: [2001, 2100]},
+    ITEM_TAG: {batt: "AA 건전지 두 개", charger: "충전기", cartbox: "팩 상자", cart: "팩", link: "통신 케이블", ereader: "카드 e 리더", player: "게임보이 플레이어", wireless: "무선 어댑터", light: "웜 라이트", mag: "게임 잡지"},
+    ITEM_TXT: {
+      batt: "AA 건전지 두 개 — 처음 어드밴스는 건전지로 15시간쯤. 화면이 어두워 해를 등지고 했다.",
+      charger: "충전기 — SP(2003)부터 충전지가 들어가 건전지를 사지 않아도 됐다.",
+      cartbox: "팩 상자 — 게임보이 상자보다 조금 작아진 종이 상자.",
+      cart: "팩 — 게임보이 팩의 절반쯤 되는 가로 팩. 한글판으로 나온 팩도 있었다.",
+      link: "통신 케이블 — 가운데에 꽂개가 하나 더 있어 넷이 이어 붙여 대전.",
+      ereader: "카드 e 리더(2002) — 카드 가장자리의 점 무늬를 긁어 읽으면 게임·레벨이 나왔다.",
+      player: "게임보이 플레이어(2003) — 게임큐브 밑에 붙여 어드밴스 팩을 TV 로.",
+      wireless: "무선 어댑터(2004) — 파이어레드·리프그린 상자에 들어 있던, 선 없는 교환.",
+      light: "웜 라이트 — 처음 어드밴스는 화면에 불이 없어 밤에는 이게 필요했다(SP 에서 해결).",
+      mag: "게임 잡지 — 2000년대 초 휴대 게임기 특집 · 한글판 소식.",
+    },
+    intro: {
+      h1: "내집 오락실 · 게임보이 어드밴스", h2: "NINTENDO GAME BOY ADVANCE · SP · micro · 2001 – 2006",
+      box: `<div class="side"><span>GAME BOY ADVANCE</span></div>
+        <div class="box"><span class="lg"><small>Nintendo</small>GAME BOY<br>ADVANCE</span><i class="st"></i><span class="he">32-BIT · 240×160 · 32,768 COLORS</span><span class="jp">ゲームボーイアドバンス · 게임보이 어드밴스</span>
+          <img class="ph" src="img/gba/gba-purple.jpg" alt="게임보이 어드밴스 사진"><span class="nec">Nintendo</span><div class="band"><b>GAME BOY ADVANCE</b>2001 · 한국 2002</div>
+          <div class="label2">친구<br>것</div></div>
+        <div class="lid"><span>GAME BOY ADVANCE</span></div>`,
+      note2: "친구 손에서 빌려 하던 가로형 게임보이 — 해마다 나온 게임이 커다란 어드밴스 화면에 나옵니다 · 「▶ 실행하기」 는 인터넷 아카이브 · 문에서 어드밴스 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    popSvg: () => window.GBA_RENDER.hand("gba"),
+    STORY: [
+      "2001년, 게임 잡지 화보 — 가로로 누운 게임보이에서 슈퍼 패미컴 같은 그림이 돈다고 했다.",
+      "2002년 한국에도 정식으로 나왔지만 우리 집엔 여전히 MSX 뿐 — 친구 것을 빌려 「한 판만!」.",
+      "팩을 뒤에서 「딸깍」 꽂고 스위치를 밀면 — 「GAME BOY」 글자가 미끄러지며 「띠링!」.",
+    ],
+    museum: {
+      title: "게임보이 어드밴스 박물관", plate: "GAME BOY<br>ADVANCE", sub: "기계·팩·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2001, go: 2001, t: "게임보이 어드밴스", s: "AGB-001 · 2001.03.21 · 9,800엔", img: "gba-purple.jpg", p: "게임보이를 가로로 눕히고 32비트로. 슈퍼 패미컴에 가까운 그림을 손바닥에서 — 그러나 화면에 불이 없었다.",
+           li: ["CPU ARM7TDMI 16.78MHz (+ 게임보이용 Z80 비슷한 CPU)", "화면 240×160 · 32,768색", "어깨 단추 L·R 이 새로", "AA 건전지 두 개 · 게임보이·컬러 팩도 돈다"]},
+          {y: 2001, t: "어드밴스 밀키 블루", s: "여러 색 몸", img: "gba-milky.jpg", p: "바이올렛·화이트·밀키 블루·블랙…"},
+          {y: 2001, t: "어드밴스 블랙", s: "", img: "gba-black.jpg", p: "검은 몸."},
+          {y: 2003, go: 2003, t: "게임보이 어드밴스 SP", s: "AGS-001 · 2003.02 · 12,500엔", img: "sp.jpg", p: "조개처럼 접히는 몸, 화면 앞 라이트, 충전지. 어두운 화면 고민이 끝났다."},
+          {y: 2003, t: "SP 를 연 모습", s: "", img: "sp-open.jpg", p: "위 뚜껑에 화면, 아래 몸에 단추."},
+          {y: 2005, go: 2005, t: "게임보이 마이크로", s: "OXY-001 · 2005.09", img: "micro.jpg", p: "어드밴스 팩보다 조금 큰 몸에 백라이트. 이름에 「게임보이」 가 붙은 마지막 기계 — 옆에는 이미 DS 가 있었다."},
+        ];
+        const STUFF = [
+          {t: "어드밴스 팩", s: "2001~", img: "cart.jpg", p: "게임보이 팩의 절반쯤 되는 가로 팩."},
+          {t: "팩 속 기판", s: "롬 · 저장 칩", img: "cart-board.jpg", p: "롬 하나와 세이브 칩."},
+          {t: "닌텐도 휴대용 팩 크기", s: "게임보이~스위치", img: "carts-size.jpg", p: "게임보이·컬러·어드밴스·DS·3DS·스위치."},
+          {t: "본체 기판", s: "속", img: "board.jpg", p: "CPU 와 램이 한 덩어리 칩에."},
+          {t: "CPU", s: "AGB · ARM7TDMI", img: "cpu.jpg", p: "ARM 이 처음 들어간 닌텐도 게임기."},
+          {t: "통신 케이블", s: "넷까지 이어 붙임", img: "link-cable.jpg", p: "가운데 꽂개에 다음 케이블을 — 넷이서 대전."},
+          {t: "무선 어댑터", s: "2004 · 파이어레드·리프그린", img: "wireless.jpg", p: "선 없이 교환·대전."},
+          {t: "게임보이 플레이어", s: "2003 · 게임큐브용", img: "player.jpg", p: "게임큐브 밑에 붙여 어드밴스 팩을 TV 로."},
+          {t: "게임큐브 ↔ 어드밴스 케이블", s: "2002", img: "gc-link.jpg", p: "어드밴스를 게임큐브의 컨트롤러·두 번째 화면으로."},
+          {t: "카드 e 리더", s: "2002", img: "ereader.jpg", p: "카드의 점 무늬를 긁어 읽는 장치."},
+        ];
+        const TL = [["1989", "게임보이 — 게임보이 방에서"], ["1998", "<a href=\"gbc.html\">게임보이 컬러 — 앞 방에서</a>"], ["2001.03", "게임보이 어드밴스 · 「마리오 카트 어드밴스」 · 「황금의 태양」"], ["2001.10", "「역전재판」"],
+          ["2002.01", "한국 정식 발매(대원)"], ["2002", "「메트로이드 퓨전」 · 「황금의 태양 2」 · 카드 e 리더"], ["2003.02", "게임보이 어드밴스 SP — 접는 몸 · 프런트 라이트"], ["2003", "「악마성 드라큘라 효월의 원무곡」 · 게임보이 플레이어"],
+          ["2004", "「포켓몬스터 파이어레드·리프그린」(무선 어댑터) · 「이상한 모자」 · <a href=\"nds.html\">닌텐도 DS(12월) — 다음 방으로 →</a>"], ["2005.09", "게임보이 마이크로"], ["2006", "「마더 3」 · 「리듬 천국」 — 어드밴스의 마지막 대작들"],
+          ["2010", "어드밴스 시리즈 약 8,151만 대"]];
+        return [
+          ["kr", "한국의 어드밴스", () => `<p>게임보이 어드밴스는 일본보다 열 달 늦은 <b>2002년 1월</b> 한국에 정식으로 나왔습니다(대원). 게임보이 때의 「미니컴보이」 같은 다른 이름 없이 그대로 「게임보이 어드밴스」 였습니다.</p>
+            <p>이 방의 팩은 주로 <b>한글로 즐긴</b> 게임입니다 — 「드래곤볼 Z 무공투극」 같은 한글판이 나왔고, 「역전재판」·「슈퍼로봇대전」 처럼 일본어 글이 많은 게임도 한글로 다시 즐길 수 있게 됐습니다. 꽂이에서 남색 팩이 한글판입니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(KINDS[3])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "팩·주변기기", () => `<p>방에도 해마다 놓입니다(웜 라이트 ~2002, 카드 e 리더 2002~2004, 게임보이 플레이어 2003~, 무선 어댑터 2004~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. 「▶ 실행하기」 는 인터넷 아카이브의 브라우저 에뮬레이터(emulator: gba) 가운데 제목이 같은 항목에서 돌아갑니다. · <a href=\"gbc.html\">← 앞 방: 게임보이 컬러</a> · <a href=\"gb.html\">게임보이</a> · <a href=\"nds.html\">다음 방: 닌텐도 DS →</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

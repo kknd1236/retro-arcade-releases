@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 705 300" width="705" height="300">
+<rect x="0" y="0" width="705" height="300" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="350" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">숫자 '8' = 0x7BEF: 15비트를 3개씩 다섯 줄로</text>
+<rect x="60" y="50" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="79" y="74" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b14</text>
+<rect x="100" y="50" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="119" y="74" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b13</text>
+<rect x="140" y="50" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159" y="74" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b12</text>
+<text x="200" y="75" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">줄0: 111 = 7</text>
+<rect x="60" y="90" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="79" y="114" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b11</text>
+<rect x="100" y="90" width="38" height="38" fill="#eee" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="119" y="114" font-size="11" text-anchor="middle" fill="#999" font-family="Consolas, JetBrains Mono, monospace">b10</text>
+<rect x="140" y="90" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159" y="114" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b9</text>
+<text x="200" y="115" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">줄1: 101 = 5</text>
+<rect x="60" y="130" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="79" y="154" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b8</text>
+<rect x="100" y="130" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="119" y="154" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b7</text>
+<rect x="140" y="130" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159" y="154" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b6</text>
+<text x="200" y="155" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">줄2: 111 = 7</text>
+<rect x="60" y="170" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="79" y="194" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b5</text>
+<rect x="100" y="170" width="38" height="38" fill="#eee" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="119" y="194" font-size="11" text-anchor="middle" fill="#999" font-family="Consolas, JetBrains Mono, monospace">b4</text>
+<rect x="140" y="170" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159" y="194" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b3</text>
+<text x="200" y="195" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">줄3: 101 = 5</text>
+<rect x="60" y="210" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="79" y="234" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b2</text>
+<rect x="100" y="210" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="119" y="234" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b1</text>
+<rect x="140" y="210" width="38" height="38" fill="#333" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159" y="234" font-size="11" text-anchor="middle" fill="#fff" font-family="Consolas, JetBrains Mono, monospace">b0</text>
+<text x="200" y="235" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">줄4: 111 = 7</text>
+<text x="320" y="80" font-size="16" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace" font-weight="bold">ROWS(7, 5, 7, 5, 7)</text>
+<text x="320" y="110" font-size="14" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">= (7&lt;&lt;12)|(5&lt;&lt;9)|(7&lt;&lt;6)|(5&lt;&lt;3)|7</text>
+<text x="320" y="140" font-size="14" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">= 0111 1011 1110 1111 (2진)</text>
+<text x="320" y="170" font-size="14" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">= 0x7BEF</text>
+<text x="320" y="215" font-size="14" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">픽셀 (줄 r, 칸 c) 의 비트 번호 = 14 - (r*3 + c)</text>
+<text x="320" y="240" font-size="14" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace">켜졌나 = (g &gt;&gt; 번호) &amp; 1</text>
+</svg>

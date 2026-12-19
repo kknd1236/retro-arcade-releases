@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="320" viewBox="0 0 860 320" role="img" aria-label="2차원 배열 char map[3][4] 는 4바이트짜리 행 셋이 이어진 12바이트">
+<title>2차원 배열 char map[3][4] 는 4바이트짜리 행 셋이 이어진 12바이트</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="320" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">char map[3][4] = { &quot;###&quot;, &quot;#.#&quot;, &quot;###&quot; };  — 메모리에서는 한 줄로 이어져 있다</text>
+<rect x="40" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="70.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="70.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">748</text>
+<rect x="104" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="134.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="134.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">749</text>
+<rect x="168" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="198.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="198.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74A</text>
+<rect x="232" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="262.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">\0</text>
+<text x="262.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74B</text>
+<text x="166" y="64" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">map + 0  (map[0])</text>
+<polyline points="44,70 44,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="296" y="110" width="60" height="44" fill="#e0e7ff" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="326.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="326.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74C</text>
+<rect x="360" y="110" width="60" height="44" fill="#e0e7ff" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="390.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">.</text>
+<text x="390.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74D</text>
+<rect x="424" y="110" width="60" height="44" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="454.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="454.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74E</text>
+<rect x="488" y="110" width="60" height="44" fill="#e0e7ff" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="518.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">\0</text>
+<text x="518.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">74F</text>
+<text x="422" y="64" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">map + 1  (map[1])</text>
+<polyline points="300,70 300,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="552" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="582.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="582.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">750</text>
+<rect x="616" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="646.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="646.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">751</text>
+<rect x="680" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="710.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">#</text>
+<text x="710.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">752</text>
+<rect x="744" y="110" width="60" height="44" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="774.0" y="138" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">\0</text>
+<text x="774.0" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">753</text>
+<text x="678" y="64" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">map + 2  (map[2])</text>
+<polyline points="556,70 556,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="200" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">실제 주소: map = 000000E4CC6FF748, map + 1 = …F74C, map + 2 = …F750  → 행 포인터는 4바이트씩</text>
+<text x="40" y="224" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">&amp;map[1][2] = …F74E = 시작 + 1×4 + 2   (초록 칸)</text>
+<text x="40" y="252" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328">map 의 형은 식 안에서 char (*)[4] — &#x27;4개짜리 char 배열을 가리키는 포인터&#x27;. 그래서 map + 1 은 한 행 뒤</text>
+<text x="40" y="276" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#6a737d">함수 매개변수로 받을 때도 열 수는 형에 있어야 한다: int count_walls(const char (*map)[MAP_W], int rows)</text>
+</svg>

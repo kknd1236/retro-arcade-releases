@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 엑스박스</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 엑스박스(초대 Xbox) 방 — 공용 방(home_room_css.js)과 다른 부분 =====
+   (엑스박스 360 방은 x360.html — 이 방은 2001년의 첫 엑스박스) */
+.machine{left:596px;top:436px}
+.joy.pad{left:968px;top:600px;width:236px;height:108px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#6a6c70 transparent transparent transparent}
+.tv .boot{background:#000;color:#9be05a;text-align:center;font:700 16px/1.7 Arial;letter-spacing:1px;padding-top:84px;text-shadow:0 0 8px #3f9a1e}
+/* 게임 창(플레이 단추)은 없다 — 엑스박스는 브라우저 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{top:200px}
+/* 앞면 쟁반이 나왔다 들어간다 — 디스크가 쟁반에 얹혀 앞 틈으로 들어감 */
+.media.disc.in .cd{animation:xbTray 1.5s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes xbTray{0%{opacity:0;transform:translateY(40px) scaleY(.36)}30%{opacity:1;transform:translateY(34px) scaleY(.36)}100%{opacity:0;transform:translateY(-2px) scaleY(.3) scaleX(.96)}}
+/* 소품 */
+.dvdcase{left:1110px;top:480px;width:120px;height:100px}
+.headset{left:300px;top:640px;width:110px;height:90px}
+.memunit{left:470px;top:654px;width:80px;height:70px}
+.dvdkit{left:1250px;top:540px;width:60px;height:120px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.kiosk{left:1300px;top:90px;width:130px;height:80px}
+.steel{left:1100px;top:690px;width:160px;height:80px}
+.flyer{left:1180px;top:40px;width:100px;height:130px}
+/* 꽂이: 검은 DVD 케이스 위에 초록 「XBOX」 띠 */
+.m-dvd,.m-live{background:linear-gradient(160deg,#1c1c1c,#060606);color:#fff}
+.m-dvd::before,.m-live::before{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#2f8a1e;border-bottom:1px solid #9be05a}
+.m-live .b{color:#9be05a}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:#2f8a1e;border-bottom:1px solid #9be05a;z-index:1}
+.cal .top::after{content:" · 용산전자상가"}
+.gift .box{background:linear-gradient(#1a1a1a,#050505)}
+.gift .box .lg{font:900 34px/1 "Arial Black",Arial;color:#9be05a;top:28px;letter-spacing:3px;text-shadow:0 0 10px #3f9a1e}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:4px;color:#8a8a8a;margin-bottom:8px;text-shadow:none}
+.gift .box .st{top:80px;width:200px;height:5px;background:linear-gradient(90deg,#1d6a0e,#9be05a,#1d6a0e)}
+.gift .box .he,.gift .box .jp{color:#b9bcb4}
+.gift .box .nec{color:#e8e9ee;font:700 22px Arial}
+.gift .box .band{background:linear-gradient(#2f8a1e,#1d5a12)}
+.gift .side{background:linear-gradient(90deg,#1e1e1e,#0a0a0a)}.gift .side span{color:#7ec23f}
+.gift .lid{background:linear-gradient(#262626,#0e0e0e)}.gift .lid span{color:#9be05a}
+</style>
+</head>
+<body>
+<script src="xbox.js"></script>
+<script src="broken.js"></script>
+<script src="xbox_covers.js"></script>
+<script src="cover_snap.js" data-years="XBOX_YEARS" data-covers="XBOX_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="xbox_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    duke: {kind: "duke", sub: "엑스박스 · 2001 · 북미 첫 판과 커다란 「듀크」 패드"},
+    s: {kind: "s", sub: "엑스박스 · 2002 · 작아진 「컨트롤러 S」(일본·한국판 기본 패드)"},
+  };
+  const MY_YEAR = 2003;
+  // 엑스박스 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "xbox", YEARS: window.XBOX_YEARS, LIST: window.XBOX_LIST, COVERS: window.XBOX_COVERS, R: window.XBOX_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.s), sub: "용산 유리장 안의 " + (MACHINES[Y.machine] || MACHINES.s).sub}),
+    yTitle: Y => `${Y.year}년 · 유리장 너머의 엑스박스`,
+    MEDIA: {dvd: "DVD", live: "LIVE"},
+    TAGS: {dvd: "엑스박스 DVD", live: "엑스박스 라이브 대전"},
+    insert: () => "disc",
+    boot: () => ["", "", "X B O X", "", "MICROSOFT"],
+    tv: {brand: "LG", model: "FLATRON", sub: "완전평면 · 29V", osd: "VIDEO 2"},
+    padTitle: "엑스박스 패드 — 2001년 커다란 「듀크」, 2002년부터 작아진 「컨트롤러 S」 · A·B·X·Y 와 검정·하양 단추",
+    rackTitle: "DVD 꽂이", noteTitle: "DVD 를 골라 보세요", noteHint: "왼쪽 꽂이의 DVD 를 누르면 엑스박스 앞 쟁반에 얹혀 들어가 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "엑스박스는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {dvdcase: [2001, 2100], headset: [2002, 2100], memunit: [2001, 2100], dvdkit: [2001, 2100], mag: [2001, 2100], kiosk: [2001, 2100], steel: [2002, 2100], flyer: [2002, 2100]},
+    ITEM_TAG: {dvdcase: "엑스박스 게임 케이스", headset: "라이브 헤드셋", memunit: "메모리 유닛 8MB", dvdkit: "DVD 리모컨", mag: "게임 잡지", kiosk: "용산 시연대", steel: "철기 조종석", flyer: "정식 발매 전단"},
+    ITEM_TXT: {
+      dvdcase: "엑스박스 게임 케이스 — 검은 DVD 케이스 위쪽에 초록 「XBOX」 띠. 꽂이에 세우면 초록 줄이 한 줄로 이어졌다.",
+      headset: "엑스박스 라이브 헤드셋(2002 북미 · 2003 한국) — 한쪽 귀 헤드셋을 패드에 꽂고, 「헤일로 2」 대전에서 목소리로 떠들었다.",
+      memunit: "메모리 유닛 8MB — 패드 위 칸에 꽂는 저장 카드. 본체에 하드 디스크(8GB)가 있어 친구 집에 저장을 들고 갈 때나 썼다.",
+      dvdkit: "DVD 재생 키트 — 엑스박스로 영화 DVD 를 보려면 이 리모컨과 수신기를 따로 사야 했다.",
+      mag: "게임 잡지 — 엑스박스 특집과 부록 데모 디스크. 새 게임 화면은 잡지로 먼저 봤다.",
+      kiosk: "용산 전자상가 시연대 — 유리장 앞 TV 에서 돌던 「헤일로」. 패드를 잡아 보는 것까지가 내 몫이었다.",
+      steel: "「철기」(2002, 캡콤) 조종석 — 단추 수십 개·조종간 둘·발판 셋. 게임 값보다 이 상자가 더 화제였다.",
+      flyer: "정식 발매 전단 — 2002년 12월 23일, 엑스박스가 한국에 정식으로. 279,400원.",
+    },
+    intro: {
+      h1: "내집 오락실 · 엑스박스", h2: "MICROSOFT XBOX · DVD · HDD · Xbox Live · 2001 – 2006",
+      box: `<div class="side"><span>XBOX</span></div>
+        <div class="box"><span class="lg"><small>MICROSOFT</small>XBOX</span><i class="st"></i><span class="he">PENTIUM III 733MHz · NV2A · HDD 8GB · DVD</span><span class="jp">엑스박스</span>
+          <img class="ph" src="img/xbox/console-set.png" alt="엑스박스 사진"><span class="nec">Microsoft</span><div class="band"><b>NEW</b>2002.12.23 한국 정식 발매 · 279,400원</div>
+          <div class="label2">용산<br>유리장</div></div>
+        <div class="lid"><span>XBOX</span></div>`,
+      note2: "용산 유리장 너머로 보던 검은 상자 — 해마다 나온 엑스박스 게임이 TV 에 나옵니다 · 엑스박스는 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 엑스박스 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "2001년 겨울, 잡지 한 면을 차지한 커다란 검은 상자 — 윈도우의 마이크로소프트가 만든 게임기, 엑스박스.",
+      "2002년 12월 한국에도 정식으로 나왔지만 우리 집엔 여전히 MSX 뿐 — 엑스박스는 용산 유리장 너머와 게임방 TV 에서만 보던 기계.",
+      "시연대에 묶인 「듀크」 패드는 두 손에도 남을 만큼 컸다. 이 방에서는 앞 쟁반에 DVD 를 한 장씩 얹어 본다 — 헤일로부터.",
+    ],
+    museum: {
+      title: "엑스박스 박물관", plate: "XBOX<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2001, go: 2001, t: "엑스박스", s: "2001.11.15 북미 · 299달러", img: "console.jpg", p: "「다이렉트X 박스」 에서 이름을 딴, PC 부품으로 만든 검은 게임기. 하드 디스크를 처음부터 넣은 첫 가정용 게임기였다.",
+           li: ["CPU 인텔 펜티엄 III 계열 733MHz", "GPU 엔비디아 NV2A 233MHz", "램 64MB(CPU·그래픽 함께)", "하드 디스크 8GB · DVD 드라이브 · 이더넷 단자"]},
+          {y: 2001, t: "엑스박스와 「듀크」", s: "본체 · 패드 · 첫 판 한 벌", img: "console-set.png", p: "본체만큼 화제였던 커다란 첫 패드 「듀크」 — 손이 작은 사람에겐 버거웠다."},
+          {y: 2001, t: "개발용 디버그 킷", s: "게임 회사용 엑스박스", img: "debug.jpg", p: "게임을 만드는 회사에 보내던 개발용 기계. 겉모양은 같아도 속과 쓰임이 다르다."},
+          {y: 2001, t: "엑스박스 기판", s: "속 — PC 와 닮은 판", img: "board.jpg", p: "CPU·그래픽 칩·램이 한 판에. 「게임기 모양의 PC」 라는 말이 이 판에서 나왔다."},
+          {y: 2001, t: "펜티엄 III 733MHz", s: "속 — 인텔 CPU", img: "cpu.jpg", p: "PC 에 들어가던 인텔 펜티엄 III 를 그대로 넣었다. 칩 아래에 찍힌 「INTEL ©'01」 — 「게임기 모양의 PC」 라는 별명의 증거."},
+        ];
+        const STUFF = [
+          {t: "듀크", s: "2001 · 첫 패드", img: "duke.jpg", p: "가운데 커다란 초록 보석, 아날로그 스틱 둘, A·B·X·Y 와 검정·하양 단추. 「너무 크다」 는 말을 가장 많이 들은 패드."},
+          {t: "듀크의 단추", s: "A·B·X·Y 와 검정·하양", img: "duke-face.jpg", p: "초록 A·빨강 B·파랑 X·노랑 Y — 이 네 색이 이 뒤로 엑스박스 패드의 얼굴이 됐다. 옆의 검정·하양 단추는 컨트롤러 S 에선 아래로 옮겨진다."},
+          {t: "컨트롤러 S", s: "2002 일본 · 작아진 패드", img: "s.jpg", p: "일본 발매 때 기본 패드로 나와 곧 세계의 기본이 됐다. 한국판도 이 패드."},
+          {t: "컨트롤러 S 앞쪽", s: "메모리 유닛 칸 둘", img: "s-fr.jpg", p: "위쪽 칸에 메모리 유닛이나 라이브 헤드셋을 꽂는다."},
+          {t: "끊어지는 패드 줄", s: "줄 중간의 분리 단자", img: "features.jpg", p: "패드 줄 중간에 끼워 둔 단자 — 누가 줄에 발이 걸려도 여기서 빠져 본체가 바닥으로 떨어지지 않는다. 엑스박스 패드 줄만의 생김새."},
+          {t: "철기 조종석", s: "2002 · 캡콤 「철기」 전용", img: "steel.jpg", p: "단추 수십 개·조종간 둘·발판 셋 — 게임과 함께 팔던 거대한 전용 조종석."},
+          {t: "그 시절 패드들", s: "PS2 · 게임큐브 · 드림캐스트 · 엑스박스", img: "pads6.jpg", p: "같은 세대 패드를 나란히 — 엑스박스 패드가 가장 크다."},
+        ];
+        const TL = [["1999", "마이크로소프트 안에서 「다이렉트X 박스」 계획이 시작됨"], ["2000.3", "GDC 에서 빌 게이츠가 엑스박스 발표"], ["2001.1", "CES 에서 본체 공개 · 「듀크」 패드"],
+          ["2001.11.15", "북미 발매 · 299달러 · 「헤일로」"], ["2002.2.22", "일본 발매 · 34,800엔 · 「컨트롤러 S」"], ["2002.3", "유럽 발매"], ["2002.5", "북미 199달러로 인하"],
+          ["2002.11.15", "엑스박스 라이브 시작(북미)"], ["2002.12.23", "한국 정식 발매 · 279,400원"], ["2003.1.16", "일본 라이브"], ["2003 가을", "한국 라이브 · 헤드셋 스타터 킷"],
+          ["2004.11.9", "「헤일로 2」 — 라이브 대전의 정점"], ["2005.11.22", "엑스박스 360 발매(북미)"], ["2006", "생산을 마치고 마지막 게임들 · 모두 약 2,400만 대"], ["2010.4.15", "초대 엑스박스의 라이브 서비스 종료"]];
+        return [
+          ["kr", "한국의 엑스박스", () => `<p>엑스박스는 <b>2002년 12월 23일</b> 한국에 정식으로 나왔습니다. 값은 <b>279,400원</b> — 북미보다 1년, 일본보다 열 달 늦은 발매였습니다. 그 전까지 엑스박스는 잡지 사진과 전자상가 수입품으로 보던 기계였습니다.</p>
+            <p>2003년 가을에는 한국에서도 <b>엑스박스 라이브</b>가 시작됐습니다 — 일본 다음으로 아시아에서 두 번째. 헤드셋이 든 스타터 킷을 사서 「헤일로 2」·「카운터 스트라이크」 를 집에서 사람과 붙는, 그 시절로서는 새로운 놀이였습니다. 그래도 한국에서는 PS2 가 훨씬 많이 팔려, 엑스박스는 「아는 사람만 아는」 검은 상자로 남았습니다. 한국 판타그램의 「킹덤 언더 파이어: 더 크루세이더즈」(2004)처럼 한국 회사가 엑스박스로 만든 게임도 나왔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[2])}</div>`],
+          ["kind", "기계와 속", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(저작권은 각 게임 권리자)입니다. 엑스박스는 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

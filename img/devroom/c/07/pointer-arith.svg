@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="포인터 산술: int 배열 위를 4바이트씩">
+<title>포인터 산술: int 배열 위를 4바이트씩</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="330" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">int hp[5]; int *p = hp;  —  p + i 는 i 바이트가 아니라 &#x27;i 원소&#x27; 뒤 (int 는 4바이트)</text>
+<rect x="60" y="110" width="142" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="95.5" y1="144" x2="95.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="131.0" y1="144" x2="131.0" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="166.5" y1="144" x2="166.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="131.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hp[0] = 10</text>
+<text x="77.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">0A</text>
+<text x="113.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="148.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="184.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="60" y="182" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F718</text>
+<text x="131.0" y="66" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="700">p + 0</text>
+<polyline points="64,72 64,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="208" y="110" width="142" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="243.5" y1="144" x2="243.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="279.0" y1="144" x2="279.0" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="314.5" y1="144" x2="314.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="279.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hp[1] = 20</text>
+<text x="225.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">14</text>
+<text x="261.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="296.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="332.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="208" y="182" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F71C</text>
+<text x="279.0" y="66" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="700">p + 1</text>
+<polyline points="212,72 212,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="356" y="110" width="142" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="391.5" y1="144" x2="391.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="427.0" y1="144" x2="427.0" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="462.5" y1="144" x2="462.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="427.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hp[2] = 30</text>
+<text x="373.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">1E</text>
+<text x="409.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="444.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="480.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="356" y="182" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F720</text>
+<text x="427.0" y="66" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="700">p + 2</text>
+<polyline points="360,72 360,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="504" y="110" width="142" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="539.5" y1="144" x2="539.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="575.0" y1="144" x2="575.0" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="610.5" y1="144" x2="610.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="575.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hp[3] = 40</text>
+<text x="521.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">28</text>
+<text x="557.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="592.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="628.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="504" y="182" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F724</text>
+<text x="575.0" y="66" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="700">p + 3</text>
+<polyline points="508,72 508,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="652" y="110" width="142" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="687.5" y1="144" x2="687.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="723.0" y1="144" x2="723.0" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<line x1="758.5" y1="144" x2="758.5" y2="160" stroke="#8c959f" stroke-width="0.8" stroke-dasharray="4 3"/>
+<text x="723.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hp[4] = 50</text>
+<text x="669.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">32</text>
+<text x="705.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="740.75" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="776.25" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="10" text-anchor="middle" fill="#6a737d">00</text>
+<text x="652" y="182" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F728</text>
+<text x="723.0" y="66" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e" font-weight="700">p + 4</text>
+<polyline points="656,72 656,106" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="800" y="110" width="80" height="50" fill="#ffffff" stroke="#8c959f" stroke-width="1.2" rx="3" stroke-dasharray="5 3"/>
+<text x="840" y="140" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="middle" fill="#6a737d">hp + 5</text>
+<text x="840" y="182" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" text-anchor="middle" fill="#6a737d">끝 다음</text>
+<text x="60" y="210" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">실제 주소: &amp;hp[0] = 000000E4CC6FF718, &amp;hp[1] = 000000E4CC6FF71C … 4씩 커진다</text>
+<text x="60" y="236" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328">p[i] 와 *(p + i) 는 완전히 같은 식 — 컴파일러는 p[i] 를 *(p + i) 로 바꿔 읽는다</text>
+<text x="60" y="262" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#b3261e">hp + 5(끝 바로 다음)는 가리켜도 되지만 *(hp + 5) 로 읽으면 정의되지 않은 동작</text>
+<text x="60" y="288" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">char* 는 1, int16_t* 는 2, double* 는 8 바이트씩 걷는다 (arith.c 출력)</text>
+</svg>

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="배열 이름은 대부분의 식에서 첫 원소의 주소로 바뀐다">
+<title>배열 이름은 대부분의 식에서 첫 원소의 주소로 바뀐다</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="330" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">배열 이름 hp 는 &#x27;배열 전체&#x27;다. 하지만 식 안에 쓰면 거의 언제나 &amp;hp[0] 으로 바뀐다(decay)</text>
+<rect x="40" y="70" width="380" height="46" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<line x1="116" y1="70" x2="116" y2="116" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="192" y1="70" x2="192" y2="116" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="268" y1="70" x2="268" y2="116" stroke="#8c959f" stroke-width="1.2"/>
+<line x1="344" y1="70" x2="344" y2="116" stroke="#8c959f" stroke-width="1.2"/>
+<text x="78" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328">10</text>
+<text x="154" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328">20</text>
+<text x="230" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328">30</text>
+<text x="306" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328">40</text>
+<text x="382" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328">50</text>
+<text x="40" y="62" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">int hp[5]  — sizeof hp = 20 (배열 전체)</text>
+<rect x="560" y="70" width="240" height="46" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="680" y="99" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">&amp;hp[0]</text>
+<text x="560" y="62" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">int *p = hp;  — sizeof p = 8</text>
+<polyline points="560,93 430,93" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="150" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">바뀌는 자리 (포인터가 됨)</text>
+<text x="60" y="172" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">int *p = hp;          p 에 &amp;hp[0] 이 들어간다</text>
+<text x="60" y="194" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">hp + 2, *hp, hp[3]    산술·역참조·첨자 — 모두 포인터로 계산</text>
+<text x="60" y="216" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#1f2328">f(hp)                 함수 인자 — 함수는 int* 를 받는다(배열은 복사되지 않음)</text>
+<text x="40" y="238" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#b3261e" font-weight="700">안 바뀌는 자리 (배열 그대로)</text>
+<text x="60" y="260" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#b3261e">sizeof hp             20 — 배열 전체 크기 (함수 안의 sizeof v 는 8!)</text>
+<text x="60" y="282" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#b3261e">&amp;hp                   &#x27;int[5] 전체를 가리키는 포인터&#x27; — 값은 같지만 형이 다르다</text>
+<text x="60" y="304" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#b3261e">char s[] = &quot;abc&quot;;    문자열 리터럴로 배열을 초기화할 때</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 330" width="760" height="330" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="13">
+  <title>PIXEL JUMP 소리 구조 — 게임 스레드, 명령 큐, 오디오 스레드, waveOut 버퍼 4개</title>
+  <rect width="760" height="330" fill="#fbfaf7"/>
+  <defs>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/>
+    </marker>
+  </defs>
+  <rect x="20" y="40" width="170" height="120" rx="8" fill="#ffffff" stroke="#b3261e" stroke-width="1.5"/>
+  <text x="105" y="64" text-anchor="middle" font-weight="700">게임 스레드</text>
+  <text x="105" y="88" text-anchor="middle">handle_events</text>
+  <text x="105" y="110" text-anchor="middle">audio_sfx(SFX_JUMP)</text>
+  <text x="105" y="132" text-anchor="middle">audio_music(MUS_BOSS)</text>
+
+  <rect x="230" y="60" width="200" height="80" rx="8" fill="#fff3c4" stroke="#8a6d00" stroke-width="1.2"/>
+  <text x="330" y="84" text-anchor="middle" font-weight="700">명령 큐(링 버퍼 64칸)</text>
+  <text x="330" y="106" text-anchor="middle">머리 g_qhead: 게임만 씀</text>
+  <text x="330" y="126" text-anchor="middle">꼬리 g_qtail: 오디오만 씀</text>
+
+  <rect x="470" y="40" width="270" height="120" rx="8" fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5"/>
+  <text x="605" y="64" text-anchor="middle" font-weight="700">오디오 스레드(TIME_CRITICAL)</text>
+  <text x="605" y="88" text-anchor="middle">WaitForSingleObject(이벤트, 50ms)</text>
+  <text x="605" y="110" text-anchor="middle">큐 비우기 → Synth 에 반영</text>
+  <text x="605" y="132" text-anchor="middle">WHDR_DONE 버퍼 → synth_fill → waveOutWrite</text>
+
+  <g stroke="#5d6470" stroke-width="1.5" fill="none" marker-end="url(#b)">
+    <path d="M190 100 H228"/>
+    <path d="M430 100 H468"/>
+    <path d="M605 160 V206"/>
+    <path d="M400 256 C 300 300, 520 300, 470 260" stroke-dasharray="4 3"/>
+    <path d="M700 230 C 760 200, 760 120, 742 110" stroke-dasharray="4 3"/>
+  </g>
+  <text x="200" y="92" font-size="11" fill="#5d6470">q_push</text>
+  <text x="436" y="92" font-size="11" fill="#5d6470">q_pop</text>
+
+  <g font-size="12">
+    <rect x="300" y="210" width="100" height="44" rx="5" fill="#d9f2d9" stroke="#3a7a3a"/>
+    <rect x="410" y="210" width="100" height="44" rx="5" fill="#d9f2d9" stroke="#3a7a3a"/>
+    <rect x="520" y="210" width="100" height="44" rx="5" fill="#f3f1ec" stroke="#5d6470"/>
+    <rect x="630" y="210" width="100" height="44" rx="5" fill="#f3f1ec" stroke="#5d6470"/>
+    <text x="350" y="230" text-anchor="middle">버퍼 0</text><text x="350" y="246" text-anchor="middle">재생 중</text>
+    <text x="460" y="230" text-anchor="middle">버퍼 1</text><text x="460" y="246" text-anchor="middle">대기열</text>
+    <text x="570" y="230" text-anchor="middle">버퍼 2</text><text x="570" y="246" text-anchor="middle">다 틂(DONE)</text>
+    <text x="680" y="230" text-anchor="middle">버퍼 3</text><text x="680" y="246" text-anchor="middle">채우는 중</text>
+  </g>
+  <text x="20" y="232" font-weight="700">waveOut 장치</text>
+  <text x="20" y="252" font-size="12">22050Hz·16비트·모노</text>
+  <text x="20" y="272" font-size="12">512표본(23.2ms) × 4</text>
+  <text x="300" y="300" font-size="12" fill="#5d6470">다 틀면 장치가 이벤트를 켠다(CALLBACK_EVENT) → 오디오 스레드가 깬다</text>
+</svg>

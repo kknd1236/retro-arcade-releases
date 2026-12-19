@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 아랑전설</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 아랑전설 방 — 네오지오 MVS 기판을 방 안 TV 에 물려 놓고 해마다 그 기판에 한 판씩 꽂는다 ===== */
+.machine{left:600px;top:436px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#d8232a transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:italic 900 30px/1.3 "Arial Black",Arial;padding-top:70px;letter-spacing:1px}
+/* 소품 */
+.trans{left:300px;top:640px;width:110px;height:76px}
+.memcard{left:470px;top:650px;width:80px;height:60px;transform:rotate(-8deg)}
+.cartbox{left:1110px;top:470px;width:90px;height:115px}
+.coin{left:1216px;top:540px;width:90px;height:70px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.cdcase{left:200px;top:600px;width:100px;height:90px;transform:rotate(8deg)}
+.pocket{left:1260px;top:600px;width:100px;height:64px;transform:rotate(-8deg)}
+.wolf{left:60px;top:300px;width:110px;height:140px;transform:rotate(-3deg)}
+.cap{left:760px;top:650px;width:110px;height:76px;transform:rotate(6deg)}
+/* 꽂이: 구분(본편·개정판·외전·이식·합본)별 색 */
+.rom.case{border-top:6px solid #d8232a}
+.m-main{background:linear-gradient(160deg,#2a2b2f,#0d0d0f)}.m-rev{background:linear-gradient(160deg,#6b2a2a,#2a0d0d)}
+.m-side{background:linear-gradient(160deg,#4a3a8a,#1c1540)}.m-port{background:linear-gradient(160deg,#2c6a6a,#0f2f2f)}.m-col{background:linear-gradient(160deg,#c9962a,#5c3d08)}
+.rom.m-main.case{border-top-color:#d8232a}.rom.m-rev.case{border-top-color:#ff8a50}.rom.m-side.case{border-top-color:#9a8cff}.rom.m-port.case{border-top-color:#4fd1c5}.rom.m-col.case{border-top-color:#ffd24d}
+.cal .top::after{content:" · 동네 오락실"}
+.note{min-height:0}
+/* 박물관: 표·카드·뉴스 */
+#muBody table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+#muBody th,#muBody td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+#muBody th{background:#2a1a0e;color:#f2c14e;font-weight:700;white-space:nowrap}
+#muBody td b{color:#fff}
+#muBody .gw{overflow-x:auto}
+#muBody .gbtn{margin:2px 4px 2px 0;padding:6px 11px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer}
+#muBody .gbtn:hover{background:#f2c14e;color:#2b1d12}
+#muBody .gcard{padding:10px 14px;margin:8px 0;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .gcard b{color:#f2c14e}
+#muBody .nw{padding:10px 14px;margin:8px 0;border-left:4px solid #d8232a;background:#1a110a;border-radius:0 10px 10px 0}
+#muBody .nw.rumor{border-left-color:#9a8cff;background:#17142a}
+#muBody .nw.guess{border-left-color:#ffd24d}
+#muBody .nw .y{display:inline-block;min-width:76px;font-weight:700;color:#f2c14e}
+#muBody .nw .t{font-weight:700;color:#fff}
+#muBody .nw .e{display:block;margin-top:3px;color:#d9ccb2;font-size:13px;line-height:1.55}
+#muBody .nw .s{display:block;margin-top:3px;color:#9c8bb3;font-size:12px}
+#muBody .badge{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:999px;font-size:11px;font-weight:700;background:#3a2a6a;color:#e0d8ff;vertical-align:1px}
+#muBody .badge.g{background:#6a5a1a;color:#fff3c4}
+/* 사진 — 도감 카드·뉴스·표 썸네일 */
+#muBody .chargrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px;margin:10px 0}
+#muBody .cc{display:flex;gap:12px;padding:10px;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .cc .ph{flex:0 0 92px;width:92px;height:116px;border-radius:8px;overflow:hidden;position:relative;background:#14100c;border:2px solid #4a3018}
+#muBody .cc .ph img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+#muBody .cc .ph .tag{position:absolute;left:0;right:0;bottom:0;padding:2px 4px;font-size:10px;line-height:1.3;background:#000b;color:#ffd9a8;text-align:center}
+#muBody .cc .ph .tag.cos{background:#7a1a4a;color:#fff}
+#muBody .cc .ph.ini{display:flex;align-items:center;justify-content:center;font:900 34px "Arial Black",Arial;color:#ffd24d;background:linear-gradient(160deg,#6b1a1f,#1a0b0c)}
+#muBody .cc .tx{min-width:0;font-size:13px;line-height:1.55;color:#d9ccb2}
+#muBody .cc .tx b{color:#fff;font-size:15px}#muBody .cc .tx small{display:block;color:#9c8bb3}
+#muBody .cc .tx .cr{display:block;margin-top:3px;font-size:10.5px;color:#8d7c63}
+#muBody .nfs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 2px}
+#muBody .nf{width:150px}
+#muBody .nf img{width:150px;height:100px;object-fit:cover;border-radius:6px;border:2px solid #4a3018;background:#14100c;cursor:zoom-in;display:block}
+#muBody .nf small{display:block;margin-top:2px;font-size:10.5px;line-height:1.35;color:#9c8bb3}
+#muBody td img.th,#muBody .gcard img.th{width:64px;height:48px;object-fit:cover;border-radius:4px;border:1px solid #4a3018;vertical-align:middle;margin-right:6px;cursor:zoom-in}
+#muBody .gcard .sy{display:flex;gap:12px;align-items:flex-start}
+#muBody .gcard .sy img{flex:0 0 120px;width:120px;height:80px;object-fit:cover;border-radius:6px;border:2px solid #4a3018;cursor:zoom-in}
+#muBody img.cv{object-fit:contain!important;background:#14100c}
+/* 인트로 상자: 검정 · 빨강 · 흰색(아랑 로고) */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 34px/1 "Arial Black",Arial;color:#fff;top:26px;text-shadow:2px 2px 0 #d8232a}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#ff6a6a;margin-bottom:6px;font-style:normal;text-shadow:none}
+.gift .box .st{top:76px;width:220px;height:8px;background:linear-gradient(90deg,#d8232a,#ffd24d)}
+.gift .box .he{top:96px;color:#ccc}.gift .box .jp{top:114px;color:#fff}
+.gift .box .nec{color:#d8232a}
+.gift .box .band{background:linear-gradient(#d8232a,#8e1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#d8232a}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+</style>
+</head>
+<body>
+<script src="garou.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="garou_covers.js"></script>
+<script src="cover_snap.js" data-years="GAROU_YEARS" data-covers="GAROU_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="neogeo_render.js"></script>
+<script src="garou_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    mvs: {kind: "mvs", sub: "네오지오 MVS · 1990 · 롬팩을 갈아 끼우는 오락실 기판 · 아랑전설의 집"},
+    hng: {kind: "hng", sub: "하이퍼 네오지오 64 · 1997 · 3D 오락실 기판 · 와일드 앰비션"},
+    ngpc: {kind: "ngpc", sub: "네오지오 포켓 컬러 · 1999 · 손바닥 위의 아랑 · 클릭 스틱"},
+    home: {kind: "home", sub: "가정용 — 기판 없이 게임기에 디스크·카트리지를"},
+    pc: {kind: "pc", sub: "PS5 · Xbox Series · 윈도 · 스위치 2 · 2025 — 26년 만의 새 아랑"},
+  };
+  const KIND = {main: "본편", rev: "개정판", side: "외전", port: "이식", col: "합본"};
+  const MY_YEAR = 1993;
+  window.ROOM = {
+    key: "garou", YEARS: window.GAROU_YEARS, LIST: window.GAROU_LIST, COVERS: window.GAROU_COVERS, R: window.GAROU_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.mvs), sub: "오락실 기판을 집에 — " + (MACHINES[Y.machine] || MACHINES.mvs).sub}),
+    yTitle: Y => `${Y.year}년 · 아랑전설`,
+    MEDIA: KIND,
+    TAGS: {main: "아랑전설 본편(오락실 네오지오 MVS)", rev: "개정판(같은 게임을 다듬어 다시)", side: "외전(본편 줄기 밖)", port: "이식판(가정용·휴대용·PC)", col: "합본(여러 편을 한 장에)"},
+    insert: () => "cart",
+    boot: (g, Y) => ({main: ["SNK  NEO·GEO", "", "INSERT COIN", ""], rev: ["SNK  NEO·GEO", "SPECIAL", "", "INSERT COIN"], side: ["SNK", "SPIN-OFF", "", "PUSH START"], port: ["", "GAME START", "", ""], col: ["", "COLLECTION", "", "PUSH START"]})[g.kind] || ["INSERT COIN"],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "오락실 레버와 A·B·C·D — 네오지오 스틱",
+    rackTitle: "내 네오지오 롬팩 꽂이", noteTitle: "게임을 골라 보세요", noteHint: "왼쪽 꽂이의 롬팩을 누르면 MVS 기판에 「철컥」 꽂혀 TV 에 나옵니다. 칸 윗면의 「본편·개정판·외전·이식·합본」 표시로 구분합니다. 쪽지 아래 「자세히」 에 기판·이식판·바뀐 점·출처, 「기술집」 에 필살기 커맨드가 있습니다.",
+    runList: ["실행판 없음", "영상으로만", "이 판은 브라우저에서 돌릴 수 있는 판이 없어 영상으로 봅니다"],
+    ITEMS: {coin: [1991, 2004], trans: [1991, 2000], memcard: [1991, 2004], cartbox: [1991, 2004], mag: [1992, 2100], cdcase: [1994, 1998], pocket: [1999, 2001], wolf: [1991, 2100], cap: [1992, 2100]},
+    ITEM_TAG: {coin: "100원 동전 — 한 판 값", trans: "강압기 — 220V 를 100V 로", memcard: "메모리 카드 — 오락실 기록을 집으로", cartbox: "롬팩 상자", mag: "게임 잡지 — 아랑 기술표 부록", cdcase: "네오지오 CD 케이스", pocket: "네오지오 포켓 컬러", wolf: "餓狼伝説 포스터", cap: "테리의 빨간 모자"},
+    ITEM_TXT: {
+      coin: "100원 — 아랑전설 한 판 값. 이기면 앉은 채로 다음 사람과 한 판 더, 지면 뒤에 줄 선 사람 차례.",
+      trans: "강압기 — 일본판 네오지오는 100V. 220V 콘센트에 바로 꽂으면 탄다.",
+      memcard: "메모리 카드 — 오락실(MVS)에서 하던 기록을 집 AES 로 가져갈 수 있었다. 오락실과 집이 같은 기계라서 된 일.",
+      cartbox: "롬팩 상자 — 아랑전설 롬팩 하나가 3만 엔 안팎, 게임기보다 비싼 것도 있었다.",
+      mag: "게임 잡지 — 90년대 게임 잡지는 격투 게임 기술표를 부록으로 붙였다. 이 방의 「기술집」 이 그 표의 후손(1998년 5월호 게임챔프에 리얼 바웃 2 가 소개된 기록이 인터넷 아카이브에 있다 — 내용은 확인 못 함).",
+      cdcase: "네오지오 CD — 롬팩 대신 CD. 아랑전설 2·스페셜이 발매 첫날(1994.9.9) CD 로 나왔다. 값은 확 내렸지만 「NOW LOADING」 이 길었다.",
+      pocket: "네오지오 포켓 컬러(1999) — 손바닥 네오지오. 퍼스트 컨택트가 나왔다. 클릭 스틱이 좋기로 유명했다.",
+      wolf: "餓狼伝説 — 굶주린 늑대. 한국에서는 「아랑」이라 읽었다. 1991년 첫 편부터 2025년 시티 오브 더 울브즈까지 같은 이름.",
+      cap: "테리 보가드의 빨간 모자 — 가로우에서도 시티에서도 쓰고 나오는 이 시리즈의 상징.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 아랑전설", h2: "SNK FATAL FURY · NEO·GEO MVS / AES · 1991 – 2026",
+      box: `<div class="side"><span>FATAL FURY</span></div>
+        <div class="box"><span class="lg"><small>SNK · 1991 – 2026</small>FATAL FURY</span><i class="st"></i><span class="he">NEO·GEO MVS · REAL BOUT · GAROU · CITY OF THE WOLVES</span><span class="jp">餓狼伝説 · 아랑전설</span>
+          <img class="ph" src="img/neogeo/mvs-slot.jpg" alt="네오지오 MVS 기판 사진"><span class="nec">SNK</span><div class="band"><b>MVS</b>테리와 앤디와 조의 서른다섯 해</div>
+          <div class="label2">100원<br>한 판</div></div>
+        <div class="lid"><span>FATAL FURY</span></div>`,
+      note2: "해마다 네오지오 MVS 기판에 아랑전설이 꽂힙니다 · 칸마다 본편·개정판·외전·이식·합본 표시 · 「▶ 실행하기」 는 브라우저 안에서 바로(오락실 원판·가정용 이식판 — 300MB 이하만) · 문에서 기판 박물관(MVS·AES·CD·HNG64 사양표, 기술집, 캐릭터 도감, 그 시절 뉴스)",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1991년, 역전 전자 오락실 구석 — 「아랑전설」 기계 앞에 100원짜리가 줄을 섰다. 빨간 모자 테리가 「파워 웨이브!」 하고 외치면 구경하던 아이들이 따라 외쳤다.",
+      "집에는 MSX 뿐이라 네오지오는 늘 남의 집 이야기였다. 롬팩 하나가 게임기보다 비쌌으니까. 그래서 이 방에서라도 해마다 MVS 기판에 아랑전설을 꽂아 본다.",
+      "아랑전설 2 에서 한국 사람 김갑환이 태권도를 하며 나온다고 반가워하던 기억 — 리얼 바웃, 가로우를 지나 2025년 시티 오브 더 울브즈까지, 테리는 아직도 같은 모자를 쓰고 있다.",
+    ],
+    museum: {
+      title: "아랑전설 박물관", plate: "FATAL FURY<br>박물관", sub: "기판 · 사양표 · 기술집 · 도감 · 그 시절 뉴스",
+      sections: M => {
+        const BD = window.GAROU_BOARDS || {}, EX = window.GAROU_EXTRA || {};
+        const svgImg = k => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.GAROU_RENDER.console(k).svg);
+        const PH = (window.MUSEUM_PHOTOS || {}).garou || {}, has = f => !!PH[f];
+        const COV = window.GAROU_COVERS || {}, CAP = EX.phCap || {}, esc = t => String(t == null ? "" : t).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+        const GK = {}; for (const Y of window.GAROU_YEARS) for (const g of Y.games) GK[g.en] = g;
+        // 사진 한 장 → {src, cap, cr, cos}. 「cov:원제」 = 그 칸의 상자·화면, 「방/파일」 = 사진(출처는 museum_photos.js)
+        const pic = spec => {
+          if (spec.startsWith("cov:")){ const g = GK[spec.slice(4)]; return COV[g && g.en] ? {src: COV[g.en], cap: (g ? g.ko : "") + " — 상자·화면", cr: "", cv: 1} : null; }
+          const room = spec.split("/")[0], f = spec.split("/")[1], P = ((window.MUSEUM_PHOTOS || {})[room] || {})[f];
+          return P ? {src: "img/" + spec, cap: CAP[spec] || "", cr: M.cr(spec), cos: /\/cos-/.test(spec)} : null;
+        };
+        const nfig = spec => { const q = pic(spec); return q ? `<span class="nf"><img${q.cv ? ' class="cv"' : ""} src="${q.src}" alt="${esc(q.cap)}" loading="lazy" referrerpolicy="no-referrer" data-big="${q.src}"><small>${esc(q.cap)}${q.cr ? "<br>" + q.cr : ""}</small></span>` : ""; };
+        const thumb = en => { const g = GK[en]; return g && COV[g.en] ? `<img class="th cv" src="${COV[g.en]}" alt="${esc(g.ko)}" loading="lazy" referrerpolicy="no-referrer" data-big="${COV[g.en]}">` : ""; };
+        const platPh = g => ({"메가드라이브": "garou/md.jpg", "슈퍼 패미컴": "garou/sfc.jpg", "PC엔진 CD-ROM²": "garou/pce-cd.jpg", "게임보이": "gb/dmg.jpg", "게임 기어": "vf/game-gear.jpg", "메가 CD": "garou/segacd.jpg", "세가 새턴": "saturn/jp-mk1.jpg", "PS1": "ps1/scph1000.jpg", "드림캐스트": "dc/set.jpg", "PS2": "ps2/fat-set.jpg", "Xbox 360": "x360/pro.jpg"})[g.plat] || (g.bd === "hng" ? "samsho/hng64.jpg" : g.bd === "ngpc" ? "samsho/ngpc.jpg" : g.bd === "mvs" ? "neogeo/mvs-slot.jpg" : "");
+        const phTh = spec => { const q = spec && pic(spec); return q ? `<img class="th" src="${q.src}" alt="${esc(q.cap)}" title="${esc(q.cap)}" loading="lazy" referrerpolicy="no-referrer" data-big="${q.src}">` : ""; };
+        const NGP = (window.MUSEUM_PHOTOS || {}).neogeo || {}, CDP = (window.MUSEUM_PHOTOS || {}).ngcd || {};
+        const borrow = {mvs: NGP["mvs-slot.jpg"] && "neogeo/mvs-slot.jpg", aes: NGP["aes-set.jpg"] && "neogeo/aes-set.jpg", cd: CDP["front.jpg"] && "ngcd/front.jpg", ngpc: NGP["pocket-color.jpg"] && "neogeo/pocket-color.jpg", hng: "samsho/hng64.jpg", home: "garou/md.jpg", col: "ps2/fat-set.jpg"};
+        const order = ["mvs", "aes", "cd", "hng", "ngpc", "home", "pc", "col"];
+        const firstYear = k => { for (const Y of window.GAROU_YEARS) for (const g of Y.games) if (g.bd === k) return Y.year; return 0; };
+        const boardCases = () => order.map(k => {
+          const b = BD[k]; if (!b) return "";
+          const ph = borrow[k];
+          return M.caseHtml({y: b.years.slice(0, 4), go: firstYear(k) || 0, t: b.name, s: b.games, ...(ph ? {img: ph} : k === "pc" && COV["Fatal Fury: City of the Wolves"] ? {src: COV["Fatal Fury: City of the Wolves"], cr: "상자 그림: 영어 위키백과 대표 그림(저작권은 SNK)"} : {src: svgImg(k)}), p: b.note, li: b.spec.map(([a, v]) => `<b>${a}</b> ${v}`)});
+        }).join("");
+        const extraCases = [
+          {t: "MVS 4슬롯 미니 캐비닛", s: "오락실 기계", img: NGP["mvs-cabinet.jpg"] && "neogeo/mvs-cabinet.jpg", p: "네오지오 전용 오락실 기계 — 롬팩을 네 개까지 꽂아 두고 손님이 고른다."},
+          {t: "AES 롬팩과 MVS 롬팩", s: "서로 안 꽂힌다", img: NGP["cart-stack.jpg"] && "neogeo/cart-stack.jpg", p: "집에서 쓰는 AES 롬팩(검은 상자)과 오락실 MVS 롬팩은 모양이 다르다 — 내용은 같다."},
+          {t: "메모리 카드", s: "오락실 ↔ 집", img: NGP["memory-card.jpg"] && "neogeo/memory-card.jpg", p: "MVS 와 AES 양쪽에 꽂혀 기록을 옮겼다."},
+          {t: "네오지오 AES 스틱", s: "레버 + A·B·C·D", img: NGP["aes-pad.jpg"] && "neogeo/aes-pad.jpg", p: "패드가 아니라 오락실 그대로의 스틱이 기본."},
+          {t: "네오지오 CD 속", s: "아랑 2·스페셜 첫날판", img: CDP["top-open.jpg"] && "ngcd/top-open.jpg", p: "1994.9.9, 네오지오 CD 와 함께 아랑전설 2·스페셜이 나왔다."},
+          {y: "1993", t: "메가드라이브", s: "아랑전설 1·2 이식", img: "garou/md.jpg", p: "일본 1993.4.23 아랑전설(타카라·세가), 1994 아랑전설 2."},
+          {y: "1993", t: "슈퍼 패미컴", s: "아랑전설 1·2·스페셜 이식", img: "garou/sfc.jpg", p: "타카라가 만든 이식 — 아랑 2 는 1993.12 파미통 12월 판매 1위(위키백과)."},
+          {y: "1994", t: "PC엔진 CD-ROM²", s: "아랑 2·스페셜(일본 한정)", img: "garou/pce-cd.jpg", p: "허드슨 판 — 아케이드 카드(추가 메모리)를 쓴다."},
+          {y: "1994", t: "세가 게임 기어", s: "아랑전설 스페셜(1994.11.25)", img: "vf/game-gear.jpg", p: "GamePro 가 「가장 좋은 휴대용 격투 게임」이라 평했다(위키백과 인용)."},
+          {y: "1995", t: "메가 CD", s: "아랑전설 스페셜(1995.3.31)", img: "garou/segacd.jpg", p: "메가드라이브 아래에 붙이는 CD 드라이브 — 평이 갈렸다."},
+          {y: "1994", t: "게임보이", s: "열투 아랑전설 2(1994.7.29)", img: "gb/dmg.jpg", p: "머리 큰 SD 캐릭터와 말풍선."},
+          {y: "1996", t: "세가 새턴", s: "리얼 바웃(1996.9.20)", img: "saturn/jp-mk1.jpg", p: "일본 한정 이식."},
+          {y: "1997", t: "플레이스테이션", s: "리얼 바웃(1997.1.10)·도미네이티드 마인드(1998)", img: "ps1/scph1000.jpg", p: "도미네이티드 마인드는 오락실 판 없이 PS1 전용 외전."},
+          {y: "2001", t: "드림캐스트", s: "가로우(2001)", img: "dc/set.jpg", p: "일본 9.27 · 북미 11.23(아게텍)."},
+          {y: "2005", t: "플레이스테이션 2", s: "가로우(2005)·배틀 아카이브 1·2", img: "ps2/fat-set.jpg", p: "오락실 판 일곱 편이 PS2 두 장에."},
+          {y: "2009", t: "엑스박스 360", s: "가로우 XBLA(2009.6.24)", img: "x360/pro.jpg", p: "내려받는 오락실 이식."},
+          {y: "1993", t: "샤프 X68000", s: "아랑전설 1·2·스페셜 이식", img: "x68k/x68000-xvi.jpg", p: "마법 주식회사 판(1993~94). 이 방은 디스크가 4~9장이라 실행 칸에서 뺐다."},
+          {y: "1996", t: "후지쯔 FM 타운스", s: "아랑전설 스페셜(1996.9.13)", img: "fmt/towns-1.jpg", p: "일본 컴퓨터 FM TOWNS 이식."},
+        ].filter(c => c.img && pic(c.img)).map(c => M.caseHtml(c)).join("");
+        const rows = [
+          ["네오지오 MVS", "1990", "68000 12MHz + Z80A 4MHz", "YM2610", "320×224 · 3,840색", "롬팩(슬롯 1·2·4·6)"],
+          ["네오지오 AES", "1990", "(MVS 와 같다)", "YM2610", "320×224 · 3,840색", "롬팩(가정용)"],
+          ["네오지오 CD", "1994", "68000 12MHz", "YM2610 + CD 음악", "320×224", "CD-ROM 1배속"],
+          ["하이퍼 네오지오 64", "1997", "NEC VR4300 100MHz(64비트) + V53 16MHz", "—", "3D 폴리곤 · 램 프로그램 4MB / 3D 64MB / 2D 128MB", "롬팩(오락실 전용)"],
+          ["네오지오 포켓 컬러", "1999", "—", "—", "휴대용 컬러 LCD", "롬 카트리지"],
+          ["PS5·Xbox Series·윈도", "2025", "언리얼 엔진 4", "—", "2.5D", "내려받기·디스크"],
+        ];
+        const games = (YEARS => YEARS.flatMap(Y => Y.games.map(g => ({g, y: Y.year}))))(window.GAROU_YEARS || []);
+        const mvList = games.filter(x => x.g.mv).filter((x, i, a) => a.findIndex(z => z.g.mv === x.g.mv) === i);
+        const cnt = k => games.filter(x => x.g.kind === k).length;
+        return [
+          ["boards", "기판 박물관", () => `<p>아랑전설은 <b>네오지오 MVS</b> 한 기판에서 자란 시리즈입니다(1991~1999). 1997년 3D 기판 HNG64 로 한 번 갈라지고, 2025년에는 오락실 기판이 아닌 PC·콘솔로 돌아왔습니다. 아래는 이 시리즈가 거쳐 간 기종 — 누르면 크게 봅니다. 사진은 위키미디어 공용(작가·라이선스 표기), 사진이 없는 기종은 이 방이 직접 그린 그림입니다.</p>
+            <div class="cases">${boardCases()}</div><h3>사진으로 더</h3><div class="cases">${extraCases}</div>`],
+          ["spec", "기판 사양표", () => { const th = ["neogeo/mvs-slot.jpg", "neogeo/aes-set.jpg", "ngcd/front.jpg", "samsho/hng64.jpg", "samsho/ngpc.jpg", ""]; return `<p>네오지오 한 장에서 3D 기판까지 — 기판의 힘을 한눈에.</p><div class="gw"><table><tr><th>기판</th><th>해</th><th>CPU</th><th>소리</th><th>화면·메모리</th><th>매체</th></tr>${rows.map((r, i) => `<tr><td>${i === 5 ? thumb("Fatal Fury: City of the Wolves") : phTh(th[i])}<b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>
+            <p style="font-size:13px;color:#c8b48f">출처: 영어 위키백과 Neo Geo(system)·Neo Geo CD·Hyper Neo Geo 64 문서. 확인 못 한 칸은 「—」. 사진은 위키미디어 공용(작가·라이선스는 「기판 박물관」 칸에 표기).</p>`; }],
+          ["tl", "연표", () => `<h3>기판·기종 연표</h3>${M.timeline((EX.boardTl || []).map(([d, t]) => { const y = +String(d).slice(0, 4); const sp = y >= 2025 ? "cov:Fatal Fury: City of the Wolves" : y >= 1999 ? (/포켓/.test(t) ? "samsho/ngpc.jpg" : /드림캐스트/.test(t) ? "dc/set.jpg" : "neogeo/mvs-slot.jpg") : /CD/.test(t) ? "ngcd/front.jpg" : /64/.test(t) ? "samsho/hng64.jpg" : "neogeo/mvs-slot.jpg"; const q = pic(sp); return [d, (q ? `<img src="${q.src}" alt="${esc(q.cap)}" loading="lazy" referrerpolicy="no-referrer" data-big="${q.src}">` : "") + t]; }))}<h3>아랑전설 연표 (${games.length}칸 — 본편 ${cnt("main")} · 개정판 ${cnt("rev")} · 외전 ${cnt("side")} · 이식 ${cnt("port")} · 합본 ${cnt("col")})</h3>${M.timeline(games.map(x => [x.g.day ? x.g.day.split(" ")[0].split("·")[0] : x.y, (COV[x.g.en] ? `<img src="${COV[x.g.en]}" alt="${esc(x.g.ko)}" loading="lazy" referrerpolicy="no-referrer" data-big="${COV[x.g.en]}">` : "") + `${x.g.ko} <small>(${KIND[x.g.kind]}${x.g.plat ? " · " + x.g.plat : ""})</small>`]))}`],
+          ["moves", "기술집", () => `<p>필살기 커맨드표 — 본관 홀이 쓰는 것과 같은 데이터(StrategyWiki 와 SNK 위키, CC BY-SA 3.0)에 이 방이 새로 더한 4편(시티 오브 더 울브즈·와일드 앰비션·퍼스트 컨택트·도미네이티드 마인드)을 합쳤습니다. 편을 고르면 캐릭터별 필살기·초필살기·커맨드가 나옵니다. 방에서 칸을 고른 뒤 쪽지 아래 「기술집」 으로도 열립니다.</p>
+            <div class="gcard">${mvList.map(x => `<button class="gbtn" data-mv="${x.g.en.replace(/"/g, "&quot;")}">${x.g.ko.replace(/ \(.*\)$/, "")} <small style="opacity:.7">${x.y}</small></button>`).join("")}</div>`],
+          ["chars", "캐릭터 도감", () => `<p>시리즈를 대표하는 얼굴 ${(EX.chars || []).length}명 — 처음 나온 편과 국적(공식 소개가 모호하면 비움). 그림은 <b>공식 일러스트를 받지 않고</b> ① 공용 코스프레 사진(「코스프레」 표시·출처) ② 처음 나온 편의 상자·화면 ③ 없으면 이니셜 카드로 채웠습니다. 출처: 영어 위키백과 Characters of the Fatal Fury series 등.</p><div class="chargrid">${(EX.chars || []).map(c => {
+            const cos = c[6] && pic(c[6].includes("/") ? c[6] : "garou/" + c[6]), g = GK[c[5]], cv = g && COV[g.en];
+            const ph = cos ? `<div class="ph"><img src="${cos.src}" alt="${esc(c[0])} 코스프레" loading="lazy" referrerpolicy="no-referrer" data-big="${cos.src}"><span class="tag cos">코스프레</span></div>`
+              : cv ? `<div class="ph"><img class="cv" src="${cv}" alt="${esc(g.ko)}" loading="lazy" referrerpolicy="no-referrer" data-big="${cv}"><span class="tag">처음 나온 편 · ${esc(g.ko.replace(/ \(.*\)$/, ""))}</span></div>`
+              : `<div class="ph ini">${esc(c[1].charAt(0))}</div>`;
+            return `<div class="cc">${ph}<div class="tx"><b>${c[0]}</b><small>${c[1]} · ${c[2]}${c[3] ? " · " + c[3] : ""}</small>${c[4]}${cos ? `<span class="cr">${cos.cap} — ${cos.cr}</span>` : ""}</div></div>`; }).join("")}</div>`],
+          ["sys", "시스템 변천", () => (EX.systems || []).map((s, i) => { const g = GK[(EX.sysImg || [])[i]], cv = g && COV[g.en]; return `<div class="gcard"><div class="sy">${cv ? `<img class="cv" src="${cv}" alt="${esc(g.ko)}" loading="lazy" referrerpolicy="no-referrer" data-big="${cv}">` : ""}<div><b>${s[0]} · ${s[1]}</b><br>${s[2]}${g ? `<br><small style="color:#9c8bb3">그림: ${esc(g.ko)} — 상자·화면</small>` : ""}</div></div></div>`; }).join("")],
+          ["ports", "판·이식판 한눈에", () => `<p>칸마다 「구분」(본편·개정판·외전·이식·합본)과 기종을 한 표로 — 왼쪽은 그 칸의 상자·화면, 오른쪽은 기종 사진입니다. 이식판 칸으로 세우지 않은 이식(네오지오 CD·ACA 등)은 본편 칸의 「자세히」 에 있습니다.</p><div class="gw"><table><tr><th>해</th><th>게임</th><th>구분</th><th>기판·기종</th><th>실행</th></tr>${games.map(x => `<tr><td>${x.y}</td><td>${thumb(x.g.en)}<b>${x.g.ko}</b></td><td>${KIND[x.g.kind]}</td><td>${phTh(platPh(x.g))}${(BD[x.g.bd] || {}).short || ""}${x.g.plat ? " · " + x.g.plat : ""}</td><td>${(x.g.ia || (x.g.more && x.g.more.length)) ? "바로 실행" : "영상"}</td></tr>`).join("")}</table></div>`],
+          ["news", "그 시절 뉴스·화제", () => `<p>해마다 있었던 일 — 연도 · 사건 · 짧은 해설 · 출처, 사진은 그 일과 관련된 칸의 상자·화면이나 기종·인물 사진입니다(코스프레·참고 사진은 그렇게 표시). <span class="badge">소문</span> 은 출처가 약하거나 확인 못 한 이야기, <span class="badge g">추정</span> 은 팬 문서의 추측입니다. 판매·순위 숫자는 위키백과가 인용한 Game Machine·RePlay·Famitsu 를 그대로 옮긴 것이고 원 잡지는 직접 확인하지 못했습니다.</p>
+            ${(EX.news || []).map((n, i) => `<div class="nw${n[4] === "소문" ? " rumor" : n[4] === "추정" ? " guess" : ""}"><span class="y">${n[0]}</span><span class="t">${n[1]}</span>${n[4] === "소문" ? '<span class="badge">소문</span>' : n[4] === "추정" ? '<span class="badge g">추정</span>' : ""}<span class="nfs">${((EX.newsImg || [])[i] || []).map(nfig).join("")}</span><span class="e">${n[2]}</span><span class="s">출처: ${n[3]}</span></div>`).join("")}`],
+          ["story", "한국 오락실 이야기", () => `<p>한국에서 만난 아랑전설 — 사용자의 추억과 일반적으로 전해지는 이야기입니다. 설치 대수·인기 순위처럼 숫자로 못 박을 것은 조사로 확인하지 못했습니다. 한국 오락실의 사진은 자유 라이선스로 구하지 못해, 아래는 <b>일본</b> 게임센터 사진(참고)입니다.</p><div class="nfs">${["garou/gamecenter.jpg", "garou/gamecenter2.jpg", "neogeo/mvs-cabinet.jpg", "neogeo/mvs-slot.jpg"].map(nfig).join("")}</div>${(EX.story || []).map(s => `<div class="gcard"><b>${s[0]}</b><br>${s[1]}</div>`).join("")}${(EX.tourney || []).map(t => `<div class="gcard"><b>${t[0]}</b><br>${t[1]}<div class="nfs">${nfig("garou/evo2017.jpg")}</div></div>`).join("")}`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판·기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과(저작권은 각 게임 권리자). 발매일·판매·순위는 영어 위키백과 각 편 문서와 SNK 보도자료, 기술집은 StrategyWiki·SNK 위키(CC BY-SA 3.0). 「▶ 실행하기」 는 오락실 원판 롬(인터넷 아카이브 Internet Arcade·vizzed)과 가정용 이식판(브라우저 에뮬레이터) — 저장소에 롬 파일은 없습니다 · <a href=\"neogeo.html\">네오지오</a> · <a href=\"ngcd.html\">네오지오 CD</a> · <a href=\"index.html\">역전 전자 오락실</a>",
+    },
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mv]"); if (b && window.GarouDetail) GarouDetail.open(b.dataset.mv, "moves"); });
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="garou_detail.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

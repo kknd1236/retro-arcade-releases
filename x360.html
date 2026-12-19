@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — Xbox 360</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== Xbox 360 방 — 공용 방(home_room_css.js)과 다른 부분 (초대 Xbox 방은 xbox.html — 이 방은 x360.html) ===== */
+/* TV: 브라운관 대신 얇은 평판 TV(16:9, HDMI) */
+.tv{left:540px;top:120px;width:520px;height:330px;border-radius:6px;background:linear-gradient(#1b1c20,#08080a);box-shadow:0 18px 40px #000a,inset 0 1px 0 #fff3}
+.tv .bezel{left:14px;top:14px;width:492px;height:277px;border-radius:2px;background:#000;box-shadow:inset 0 0 0 1px #2a2b30}
+.tv .scr{left:4px;top:4px;right:4px;bottom:4px;border-radius:1px}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(160deg,#fff1,#0000 40%);box-shadow:none}
+.tv .sony{top:auto;bottom:22px;left:0;right:0;font:700 10px/1 Arial;letter-spacing:4px;color:#c9ccd3}
+.tv .trin{left:22px;top:300px;font:italic 700 9px/1 Arial;letter-spacing:2px;color:#8e9198}
+.tv .kv{right:22px;top:300px;color:#6a6c72}
+.tv .ctrl{left:auto;right:22px;width:150px;bottom:6px;height:12px;background:none;box-shadow:none}
+.tv .ctrl .spk{display:none}
+.tv .knob{left:0;top:0;height:12px;width:48px;font-size:8px;line-height:12px}
+.tv .btns{left:54px;top:0;height:12px;width:48px}.tv .btns::after{font-size:6px;line-height:12px}
+.tv .pwr{left:108px;top:0;width:20px;height:12px}.tv .pwr::after{content:"⏻";font-size:7px;line-height:12px;top:0}
+.tv .led{left:134px;top:3px}
+.tv .osd{left:30px;top:30px;color:#fff;text-shadow:0 0 4px #000;font-size:10px}
+.tv .boot{background:radial-gradient(circle at 50% 42%,#4fbf26 0,#1e5f0c 30%,#020802 62%);color:#eaffea;text-align:center;font:700 15px/1.8 Arial;letter-spacing:1px;padding-top:96px}
+.tvglow,.antenna,.cord{display:none}
+.cabinet{top:470px}
+.machine{left:600px;top:452px}
+.joy.pad{left:980px;top:606px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+/* 게임 창(플레이 단추)은 없다 — Xbox 360 은 브라우저 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{top:200px}
+/* 앞면 쟁반이 나왔다가 디스크를 싣고 「위잉」 들어간다 */
+.media.disc.in .cd{animation:x360Tray 1.6s cubic-bezier(.3,.8,.4,1) forwards}
+@keyframes x360Tray{0%{opacity:0;transform:translateY(-40px) scaleY(.36)}35%{opacity:1;transform:translateY(24px) scaleY(.36)}70%{opacity:1;transform:translateY(28px) scaleY(.3)}100%{opacity:0;transform:translateY(30px) scaleY(.2) scaleX(.9)}}
+/* 링 오브 라이트가 살짝 숨쉰다 */
+#mSvg .led{animation:x360Ring 2.4s ease-in-out infinite}
+@keyframes x360Ring{50%{opacity:.55}}
+/* 소품 */
+.dvdcase{left:1110px;top:480px;width:120px;height:100px}
+.headset{left:300px;top:648px;width:110px;height:80px}
+.kinect{left:720px;top:96px;width:160px;height:40px;z-index:3}
+.points{left:1240px;top:520px;width:70px;height:88px;transform:rotate(12deg)}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.news{left:1300px;top:90px;width:130px;height:90px}
+.achieve{left:450px;top:660px;width:120px;height:60px}
+/* 꽂이: 초록 Xbox 360 케이스(위에 밝은 초록 「XBOX 360」 띠) · 한국 회사 · 아케이드 내려받기 · 키넥트 */
+.m-dvd,.m-kr{background:linear-gradient(160deg,#4fb02a,#1e5f0c);color:#fff}
+.m-kr .b{color:#ffe36a}
+.m-xbla{background:linear-gradient(160deg,#2a2b30,#0b0b0d)}.m-xbla .b{color:#8fe05a}
+.m-kin{background:linear-gradient(160deg,#6b2a8a,#2a0c3a)}.m-kin .b{color:#f0a8ff}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:9px;background:linear-gradient(#6fd03a,#3c9a1e);z-index:1}
+.rom.case.m-kin::after{background:linear-gradient(#b05ad6,#6b2a8a)}
+.rom.case.m-xbla::after{background:linear-gradient(#3a3b40,#16171a)}
+.gift .box{background:linear-gradient(#f4f5f6,#c9ccd1)}
+.gift .box .lg{font:700 22px/1 Arial;color:#1d1e22;top:30px;letter-spacing:2px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:4px;color:#3c9a1e;margin-bottom:8px}
+.gift .box .st{top:76px;width:200px;height:4px;background:linear-gradient(90deg,#6fd03a,#1e5f0c)}
+.gift .box .he,.gift .box .jp{color:#4a4c52}
+.gift .box .nec{color:#3c9a1e;font:700 22px Arial}
+.gift .box .band{background:linear-gradient(#4fb02a,#1e5f0c)}
+.gift .side{background:linear-gradient(90deg,#3c9a1e,#1e5f0c)}.gift .side span{color:#eaffea}
+.gift .lid{background:linear-gradient(#5dc22a,#2a7a12)}.gift .lid span{color:#fff}
+</style>
+</head>
+<body>
+<script src="x360.js"></script>
+<script src="broken.js"></script>
+<script src="x360_covers.js"></script>
+<script src="cover_snap.js" data-years="X360_YEARS" data-covers="X360_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="x360_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    pro: {kind: "pro", sub: "Xbox 360 초기형 · 2005 · 흰색, 위에 떼는 하드 디스크"},
+    elite: {kind: "elite", sub: "Xbox 360 엘리트 · 2007 · 검정 120GB · HDMI"},
+    slim: {kind: "slim", sub: "Xbox 360 S · 2010 · 반짝이는 검정 · 키넥트 단자"},
+    e: {kind: "e", sub: "Xbox 360 E · 2013 · Xbox One 을 닮은 두 빛 검정"},
+  };
+  const MY_YEAR = 2006;
+  // Xbox 360 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "x360", YEARS: window.X360_YEARS, LIST: window.X360_LIST, COVERS: window.X360_COVERS, R: window.X360_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.pro), sub: "그해의 " + (MACHINES[Y.machine] || MACHINES.pro).sub}),
+    yTitle: Y => `${Y.year}년 · Xbox 360`,
+    MEDIA: {dvd: "DVD", kr: "KOREA", xbla: "XBLA", kin: "KINECT"},
+    TAGS: {dvd: "Xbox 360 디스크", kr: "한국 회사가 만든 디스크", xbla: "Xbox Live 아케이드 내려받기", kin: "키넥트 디스크"},
+    insert: () => "disc",
+    boot: () => ["", "XBOX 360", "", "Microsoft", "", "대시보드 ▸ 게임 ▸ 디스크 재생"],
+    tv: {brand: "LCD TV", model: "FULL HD", sub: "LCD · 32V · 1080p", osd: "HDMI 1", knob: "CH ▲"},
+    padTitle: "Xbox 360 패드 — 초기형은 흰색 무선 패드, 엘리트부터는 검정. 가운데 가이드 단추 둘레에 몇 번 패드인지 초록 불",
+    rackTitle: "디스크 꽂이", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 꽂이의 초록 케이스를 누르면 Xbox 360 앞 쟁반이 「위잉」 나왔다 들어가며 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "Xbox 360 은 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {dvdcase: [2005, 2100], headset: [2005, 2100], kinect: [2010, 2100], points: [2005, 2013], mag: [2005, 2100], news: [2007, 2009], achieve: [2005, 2100]},
+    ITEM_TAG: {dvdcase: "초록 케이스", headset: "Live 헤드셋", kinect: "키넥트", points: "MS 포인트 카드", mag: "게임 잡지", news: "레드 링 기사", achieve: "도전 과제"},
+    ITEM_TXT: {
+      dvdcase: "Xbox 360 케이스 — 초록 플라스틱에 위쪽 띠 「XBOX 360」. 꽂이에 꽂으면 초록 줄이 늘어선다.",
+      headset: "Xbox Live 헤드셋 — 패드 아래 구멍에 꽂는 한쪽 귀 마이크. 온라인 대전 중에 말이 오갔다.",
+      kinect: "키넥트(2010) — TV 위에 얹은 검은 막대. 카메라와 적외선으로 몸 전체를 보고, 목소리로 「Xbox, 일시 정지」.",
+      points: "마이크로소프트 포인트 카드 — 긁어서 나온 코드로 포인트를 넣고, Xbox Live 마켓플레이스에서 아케이드 게임을 샀다.",
+      mag: "게임 잡지 — Xbox 360 특집과 부록 DVD. 새 게임 화면은 잡지와 인터넷 뉴스로 먼저 나왔다.",
+      news: "신문 기사(2007.7) — 둥근 불이 빨갛게 셋 켜지면 고장 「레드 링」. 마이크로소프트가 보증을 3년으로 늘렸다.",
+      achieve: "도전 과제 — 「띠링」 하고 화면 아래에서 올라오던 알림. 모은 점수(게이머 점수)가 Xbox Live 프로필에 쌓인다.",
+    },
+    intro: {
+      h1: "내집 오락실 · Xbox 360", h2: "MICROSOFT XBOX 360 · Xbox Live · Kinect · 2005 – 2016",
+      box: `<div class="side"><span>XBOX 360</span></div>
+        <div class="box"><span class="lg"><small>MICROSOFT</small>XBOX 360</span><i class="st"></i><span class="he">XENON · XENOS · DVD · XBOX LIVE</span><span class="jp">엑스박스 360</span>
+          <img class="ph" src="img/x360/pro.jpg" alt="Xbox 360 사진"><span class="nec">Microsoft</span><div class="band"><b>NEW</b>2006.2.24 한국 정식 발매</div>
+          <div class="label2">지금도<br>내 기계</div></div>
+        <div class="lid"><span>XBOX 360</span></div>`,
+      note2: "다른 방의 기계들과 달리 지금도 옥탑방에 있는 기계 — 해마다 나온 게임이 TV 에 나옵니다 · Xbox 360 은 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 Xbox 360 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "2005년, 흰 몸에 둥근 초록 불 — 「링 오브 라이트」 가 빛나는 마이크로소프트의 두 번째 게임기 Xbox 360.",
+      "다른 방의 기계들은 유리창 너머로 부러워만 했지만, Xbox 360 은 다르다 — 지금도 옥탑방에 있고, 가끔 켜는 내 기계.",
+      "가운데 초록 단추를 누르면 「위잉」 하고 쟁반이 나온다 — 이 방에서는 해마다 나온 디스크를 한 장씩 올려 본다.",
+    ],
+    museum: {
+      title: "Xbox 360 박물관", plate: "Xbox 360<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2005, go: 2005, t: "Xbox 360 초기형", s: "2005.11.22 북미 · 흰색 · 20GB 하드 디스크", img: "pro.jpg", p: "앞뒤가 안으로 오목한 흰 몸. 하드 디스크를 위(세우면 옆)에 끼웠다 뗀다. 북미 값 399달러(하드 없는 「코어」 는 299달러).",
+           li: ["CPU 「제논」 IBM PowerPC 3코어 3.2GHz", "GPU 「제노스」 ATI · eDRAM 10MB", "램 GDDR3 512MB(CPU·GPU 같이 씀)", "DVD 드라이브 · 무선 패드 넷 · Xbox Live"]},
+          {y: 2005, t: "초기형 앞면", s: "쟁반 · 링 오브 라이트 · 덮개 속 USB", img: "pro-fl.jpg", p: "둥근 전원 단추 둘레의 넷으로 나뉜 불이 몇 번 패드가 붙었는지 알려 준다."},
+          {y: 2005, t: "초기형 뒷면", s: "AV 단자 · 랜 · 바깥 전원", img: "pro-back.jpg", p: "커다란 바깥 전원 「벽돌」 을 따로 꽂는다. 초기형에는 HDMI 가 없다."},
+          {y: 2007, go: 2007, t: "Xbox 360 아케이드", s: "2007 · 하드 없는 싼 판", img: "arcade.jpg", p: "「코어」 를 이은 하드 디스크 없는 판 — 메모리 카드와 아케이드 게임 몇 편을 담았다."},
+          {y: 2007, t: "Xbox 360 엘리트", s: "2007 · 검정 · 120GB · HDMI", img: "elite.jpg", p: "몸도 패드도 검정. 하드 디스크가 커지고 HDMI 단자가 생겼다."},
+          {y: 2010, go: 2010, t: "Xbox 360 S", s: "2010.6 · 반짝이는 검정 · 무선 랜", img: "slim.jpg", p: "작아지고 조용해진 새 모양. 무선 랜이 들어가고, 키넥트를 바로 꽂는 단자가 생겼다. 손만 대면 켜지는 단추."},
+          {y: 2013, go: 2013, t: "Xbox 360 E", s: "2013.6 · 마지막 모양", img: "e.jpg", p: "곧 나올 Xbox One 을 닮은 두 빛 검정 — 무광 몸에 가운데만 반짝이는 띠."},
+        ];
+        const STUFF = [
+          {t: "무선 패드(흰색)", s: "2005 · AA 건전지 둘", img: "pad-white.jpg", p: "왼쪽 스틱이 위, 방향키가 아래 — 엇갈린 배치. 가운데 가이드 단추 둘레의 불이 몇 번 패드인지."},
+          {t: "무선 패드(검정)", s: "2007 엘리트부터", img: "pad-black.jpg", p: "엘리트·S·E 와 함께 나온 검은 패드."},
+          {t: "키넥트", s: "2010.11 · 몸으로 하는 게임", img: "kinect.png", p: "카메라·적외선 깊이 센서·마이크 넷. 패드 없이 몸 전체를 읽는다 — 처음 60일 동안 800만 대가 팔려 「가장 빨리 팔린 전자 기기」 로 기네스에 올랐다."},
+          {t: "하드 디스크", s: "20GB · 60GB · 120GB · 250GB", img: "hdd.jpg", p: "초기형·엘리트는 본체 위에 끼웠다 떼는 회색 상자."},
+          {t: "메모리 카드", s: "64MB · 256MB · 512MB", img: "memcard.jpg", p: "하드 없는 판에서는 저장을 이 카드에."},
+          {t: "무선 랜 어댑터", s: "초기형 뒤에 꽂는 바깥 장치", img: "wifi.jpg", p: "S 부터는 본체 안에 들어갔다."},
+          {t: "DVD 드라이브", s: "듀얼 레이어 DVD", img: "dvd-drive.jpg", p: "게임은 블루레이가 아니라 DVD 한 장(크면 두세 장) — 「로스트 오디세이」 는 넉 장, 「GTA V」 는 두 장."},
+        ];
+        const TL = [["2005.5", "MTV 방송에서 Xbox 360 발표"], ["2005.11.22", "북미 발매 · 「프로젝트 고담 레이싱 3」·「콜 오브 듀티 2」"], ["2005.12.10", "일본 발매"],
+          ["2006.2.24", "한국 정식 발매"], ["2006.11", "HD DVD 드라이브(바깥 장치) · 「기어스 오브 워」"], ["2007.4", "엘리트(검정 · 120GB · HDMI)"],
+          ["2007.7", "「레드 링」 보증 3년 연장"], ["2007.9", "「헤일로 3」"], ["2008.11", "새 화면 「뉴 Xbox 익스피리언스」 · 아바타"],
+          ["2010.6", "Xbox 360 S"], ["2010.11", "키넥트"], ["2013.6", "Xbox 360 E"], ["2013.11", "Xbox One 발매(북미)"],
+          ["2015.11", "Xbox One 에서 360 게임이 도는 하위 호환"], ["2016.4", "생산 끝 · 모두 약 8,400만 대"]];
+        return [
+          ["kr", "한국의 Xbox 360", () => `<p>Xbox 360 은 <b>2006년 2월 24일</b> 한국마이크로소프트가 정식으로 내놓았습니다. 첫 Xbox 처럼 「정식판」 으로 들어와, 동네 가게에서도 초록 케이스를 볼 수 있었습니다.</p>
+            <p>한국에서는 <b>한글판</b>이 여럿 나와 반가웠습니다 — 「블루 드래곤」·「로스트 오디세이」·「헤일로 3」 같은 큰 게임이 한글로 나왔고, 한국 회사도 Xbox 360 으로 게임을 만들었습니다: 판타그램이 함께한 「나인티 나인 나이츠」, 블루사이드의 「킹덤 언더 파이어: 서클 오브 둠」, 소프트맥스의 「마그나카르타 2」(한국어 음성).</p>
+            <p>그리고 <b>Xbox Live</b> — 헤드셋을 끼고 친구와 온라인으로 붙고, 마이크로소프트 포인트로 「Xbox Live 아케이드」 의 작은 게임을 내려받았습니다. 2010년에는 패드 없이 몸으로 하는 <b>키넥트</b>가 거실을 경기장으로 바꿨습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[2])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과 문서 그림·TheGamesDB(저작권은 각 게임 권리자), 그림이 없는 게임은 유튜브 영상 화면입니다. Xbox 360 은 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

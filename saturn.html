@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 세가 새턴</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 세가 새턴 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:592px;top:440px}
+.joy.pad{left:975px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#5d5f66 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:700 17px/1.6 Arial;padding-top:84px}
+/* 게임 창(플레이 단추)은 없다 — 새턴 디스크는 가정용 판 크기 한도(300MB)를 넘고 브라우저 실행판도 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+/* 소품 */
+.trans{left:300px;top:640px;width:110px;height:76px}
+.ram{left:470px;top:652px;width:80px;height:62px}
+.sscase{left:1110px;top:480px;width:120px;height:100px}
+.multitap{left:1250px;top:560px;width:120px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.backup{left:196px;top:612px;width:72px;height:64px}
+.pad3d{left:1240px;top:660px;width:100px;height:80px;transform:rotate(8deg)}
+.demo{left:1130px;top:680px;width:90px;height:90px}
+/* 꽂이: CD 케이스(일본판 왼쪽 흰 띠 · 한국판 검은 케이스) */
+.m-cd,.m-cd2,.m-kr{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-cd::before,.m-cd2::before,.m-kr::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#e9e9ee;border-right:1px solid #444}
+.m-cd2 .b{color:#ffd34d}
+.m-kr .b{color:#7fb2ff}
+.rom.case::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#e9e9ee;z-index:1}
+.cal .top::after{content:" · 용산전자상가"}
+.gift .box{background:linear-gradient(#f2f2f4,#d9dadf)}
+.gift .box .lg{font:900 25px/1 "Arial Black",Arial;color:#1b3f9c;top:30px;letter-spacing:0}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#666;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#1b3f9c,#4a7fe0 60%,#c9d6f5)}
+.gift .box .nec{color:#1b3f9c;font:900 24px "Arial Black",Arial}
+.gift .box .band{background:linear-gradient(#1b3f9c,#0d2260)}
+</style>
+</head>
+<body>
+<script src="saturn.js"></script>
+<script src="saturn_covers.js"></script>
+<script src="cover_snap.js" data-years="SATURN_YEARS" data-covers="SATURN_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="saturn_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    hst3200: {kind: "hst3200", sub: "세가 새턴 HST-3200 · 1994 · 회색 첫 모델"},
+    samsung: {kind: "samsung", sub: "삼성새턴 · 1995 · 북미판 바탕의 검은 한국판"},
+    hst3220: {kind: "hst3220", sub: "세가 새턴 HST-3220 · 1996 · 흰 새턴"},
+  };
+  const MY_YEAR = 1995;
+  const pick = Y => MACHINES[Y.machine] || MACHINES.hst3200;
+  // 새턴 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "saturn", YEARS: window.SATURN_YEARS, LIST: window.SATURN_LIST, COVERS: window.SATURN_COVERS, R: window.SATURN_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...pick(Y), sub: (Y.machine === "samsung" ? "용산 전자상가 유리장 속 " : "용산 게임 가게 시연대의 ") + pick(Y).sub}),
+    yTitle: Y => `${Y.year}년 · ${Y.machine === "samsung" ? "유리장 속 삼성새턴" : "시연대의 세가 새턴"}`,
+    MEDIA: {cd: "CD", cd2: "CD×2+", kr: "한국판"},
+    TAGS: {cd: "CD-ROM", cd2: "CD 여러 장", kr: "삼성새턴 한국판"},
+    insert: () => "disc",
+    boot: () => ["", "SEGA", "", "SEGA SATURN", "", "Produced by or under license from SEGA ENTERPRISES, LTD."],
+    tv: {brand: "SAMSUNG", model: "PLANET", sub: "COLOR TV · CT-21", osd: "VIDEO 1"},
+    padTitle: "새턴 패드 — A B C · X Y Z 여섯 단추와 L·R, 1996년부터 「나이츠」 의 3D 패드",
+    rackTitle: "새턴 CD 꽂이", noteTitle: "CD 를 골라 보세요", noteHint: "왼쪽 꽂이의 CD 를 누르면 새턴 둥근 뚜껑 위로 들어가 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "새턴 디스크는 한 장에 수백 MB 라 브라우저로 돌리지 않고 영상으로 봅니다"],
+    ITEMS: {trans: [1994, 1995], ram: [1997, 2100], sscase: [1994, 2100], multitap: [1995, 2100], mag: [1994, 2100], backup: [1995, 2100], pad3d: [1996, 2100], demo: [1995, 2100]},
+    ITEM_TAG: {trans: "강압기 — 220V 를 100V 로", ram: "확장 램 카트리지 4MB", sscase: "CD 케이스", multitap: "멀티탭 — 여섯이 함께", mag: "게임 잡지", backup: "파워 메모리", pad3d: "3D 컨트롤 패드", demo: "체험판 CD"},
+    ITEM_TXT: {
+      trans: "강압기 — 일본판 새턴은 100V. 삼성새턴(1995)이 나오기 전엔 용산의 일본판뿐이었다.",
+      ram: "확장 램 카트리지 — 뒤쪽 틈에 꽂는 4MB 램. 「뱀파이어 세이버」·「스트리트 파이터 제로 3」 가 오락실 그대로 돌았다.",
+      sscase: "CD 케이스 — 일본판은 왼쪽에 흰 띠와 고리 행성 로고, 뒤판에 「SEGA SATURN」.",
+      multitap: "멀티탭 — 패드 여섯 개. 「봄버맨」 을 열 명까지 하던 새턴만의 자랑.",
+      mag: "게임 잡지 — 『게임챔프』·『게임라인』 의 새턴 특집. 버추어 파이터 2 화면을 오려 책상에 붙였다.",
+      backup: "파워 메모리 — 본체 저장 칸이 금방 차서 끼우던 백업 카트리지.",
+      pad3d: "3D 컨트롤 패드(1996) — 「나이츠」 와 함께 나온 동그란 아날로그 패드.",
+      demo: "체험판 CD — 잡지 부록과 가게 시연대에서 돌던 「새턴 데모 디스크」.",
+    },
+    intro: {
+      h1: "내집 오락실 · 세가 새턴", h2: "SEGA SATURN · 삼성새턴 · CD-ROM · 1994 – 2000",
+      box: `<div class="side"><span>SEGA SATURN</span></div>
+        <div class="box"><span class="lg"><small>SEGA ENTERPRISES · SAMSUNG</small>SEGA SATURN</span><i class="st"></i><span class="he">32BIT × 2 · CD-ROM · 3D POLYGON</span><span class="jp">セガサターン · 삼성새턴</span>
+          <img class="ph" src="img/saturn/jp-mk1.jpg" alt="세가 새턴 사진"><span class="nec">SEGA</span><div class="band"><b>NEW</b>1994.11.22 · 44,800円 · 한국 1995 삼성새턴</div>
+          <div class="label2">유리장<br>너머로</div></div>
+        <div class="lid"><span>SEGA SATURN</span></div>`,
+      note2: "용산 전자상가 유리장 속 검은 삼성새턴, 게임 가게 시연대의 회색·흰 새턴 — 해마다 새턴 게임이 TV 에 나옵니다 · 새턴 디스크는 수백 MB 라 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 새턴 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1995년, 게임 잡지 화보 속 「버추어 파이터 2」 — 오락실 그 격투가 집 TV 에서 그대로 돈다고 했다.",
+      "그해 겨울 용산 전자상가 유리장에 검은 「삼성새턴」 이 놓였다. 값표는 55만 원 — 평화반점 옥탑방의 우리 집엔 MSX 뿐.",
+      "패미컴은 동명이네, 메가드라이브는 보완이네 — 새턴은 시연대 앞에 서서 구경만. 이 방에서는 둥근 뚜껑을 열고 CD 를 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "새턴 박물관", plate: "새턴<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1994, go: 1994, t: "세가 새턴 HST-3200", s: "1994.11.22 · 44,800엔 · 회색", img: "jp-mk1.jpg", p: "메가드라이브의 뒤를 이은 세가의 32비트 CD 게임기. 같은 해 12월에 나온 플레이스테이션과 맞붙었다.",
+           li: ["CPU 히타치 SH-2 28.6MHz × 2 (둘이 나눠서 계산)", "그림 VDP1(스프라이트·다각형) + VDP2(배경 다섯 겹)", "램 2MB · 비디오 램 1.5MB · 소리 램 512KB", "소리 SCSP 32채널 + 68EC000 · CD-ROM 2배속"]},
+          {y: 1994, t: "HST-3200 윗면", s: "둥근 뚜껑 · 오른쪽 단추", img: "jp-mk1-top.jpg", p: "왼쪽 둥근 뚜껑을 열고 CD 를 얹는다. 뒤쪽 틈에는 백업 메모리·확장 램을 꽂는다."},
+          {y: 1994, t: "새턴 속", s: "뜯어 본 첫 모델", img: "jp-mk1-open.jpg", p: "기판 위에 SH-2 두 개와 VDP 두 개 — 칩이 많아 게임 만들기가 어렵기로 유명했다."},
+          {y: 1995, go: 1995, t: "북미판 첫 모델(삼성새턴의 바탕)", s: "1995.5 · 399달러 · 검정", img: "na-mk1.jpg", p: "북미판은 검은 몸통에 타원 단추. 한국의 삼성새턴도 이 북미판을 바탕으로 만들었다."},
+          {y: 1995, t: "빅터 V 새턴", s: "1995 · 빅터(JVC)가 낸 같은 새턴", img: "vsaturn.jpg", p: "히타치 「Hi새턴」 처럼 다른 회사도 이름을 바꿔 새턴을 냈다."},
+          {y: 1996, go: 1996, t: "흰 새턴 HST-3220", s: "1996 · 20,000엔 · 흰색", img: "jp-mk2.jpg", p: "값을 낮춘 두 번째 일본판. 단추가 동그랗고, 패드 단추도 알록달록해졌다."},
+          {y: 1996, t: "북미판 두 번째 모델", s: "1996 · 동그란 단추", img: "na-mk2.jpg", p: "값을 내린 북미 새턴."},
+        ];
+        const STUFF = [
+          {t: "새턴 패드", s: "일본 첫 패드 · A B C X Y Z", img: "pad-jp.jpg", p: "단추 여섯 개에 L·R — 격투 게임하기 좋은 패드로 지금도 손꼽힌다."},
+          {t: "3D 컨트롤 패드", s: "1996 · 「나이츠」 와 함께", img: "pad-3d.jpg", p: "동그란 몸통 가운데 아날로그 스틱."},
+          {t: "멀티탭", s: "패드 여섯", img: "multitap.jpg", p: "둘을 이어 열 명까지 「새턴 봄버맨」."},
+          {t: "백업 메모리 카트리지", s: "저장 칸 늘리기", img: "backup.jpg", p: "본체 안 저장 칸(32KB)이 금방 차서 끼우던 카트리지."},
+          {t: "새턴과 메가드라이브", s: "16비트에서 32비트로", img: "ss-md.jpg", p: "보완이네 메가드라이브의 다음 세대."},
+        ];
+        const TL = [["1994.11.22", "일본 세가 새턴 발매(44,800엔) · 「버추어 파이터」 · <a href=\"md.html\">← 앞 방: 메가드라이브</a>"], ["1994.12.3", "<a href=\"ps1.html\">플레이스테이션</a> 발매 — 32비트 전쟁"], ["1995.5", "북미 새턴 깜짝 발매(399달러)"],
+          ["1995", "한국 「삼성새턴」 발매 — 두 모델 55만 원·59만 5천 원, 일본판 소프트용 「S 키」 카트리지"], ["1995.12", "「버추어 파이터 2」·「세가 랠리」"],
+          ["1996", "흰 새턴(HST-3220) · 「나이츠」 와 3D 패드 · 「사쿠라 대전」"], ["1996.5", "삼성새턴 값 내림(41만 8천 원)"], ["1997.2", "삼성, 게임기 사업을 접음"],
+          ["1997.9", "카마 엔터테인먼트가 「세가 새턴」 이름으로 다시 들여옴"], ["1998.1", "「아제르 — 판처 드라군 RPG」"], ["1998.11.27", "드림캐스트 발매"], ["2000.12", "일본 마지막 새턴 게임"]];
+        return [
+          ["kr", "한국의 새턴", () => `<p>새턴은 한국에서 <b>삼성전자</b>가 <b>「삼성새턴」</b> 이라는 이름으로 1995년에 정식으로 내놓았습니다(마스터 시스템 「<a href="sms.html">겜보이</a>」, 메가드라이브 「슈퍼 겜보이」 를 냈던 그 삼성). 북미판을 바탕으로 한 검은 기계였고, 220V 를 그대로 쓸 수 있었으며, 값은 두 모델이 <b>55만 원·59만 5천 원</b>이었습니다. 지역 코드가 달라 일본판 소프트를 돌리려면 <b>「S 키」</b> 카트리지를 꽂아야 했습니다.</p>
+            <p>한국판 소프트는 「버추어 파이터 2」·「세가 랠리」·「나이츠」·「버추어 파이터 리믹스」·「파이팅 바이퍼즈」 처럼 일본·북미판을 그대로 옮긴 것이 대부분이었습니다. 32비트 시장에는 LG 전자의 3DO 가 먼저 와 있었고, 용산에서는 일본판(100V) 플레이스테이션·새턴이 보따리상으로 들어왔습니다. 결국 삼성은 <b>1997년 2월</b> 게임기 사업을 접었고, 같은 해 9월 <b>카마 엔터테인먼트</b>가 「세가 새턴」 이름으로 다시 들여왔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[3])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다. 한국판 상자는 삼성새턴판입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다(저작권은 각 게임 권리자). 새턴 디스크는 한 장에 수백 MB 라 게임 창(바로 실행) 없이 유튜브 영상으로 봅니다.",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>   <!-- 게임 찾기(Ctrl+K)·영상 창 — 실행 단추는 위 CSS 로 숨긴 그대로 -->
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

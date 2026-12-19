@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 닌텐도 게임큐브</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 닌텐도 게임큐브 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:458px}
+.joy.pad{left:970px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#3b3080 transparent transparent transparent}
+.tv .boot{background:#000;color:#cfc8ff;text-align:center;font:700 16px/1.7 Arial;letter-spacing:1px;padding-top:84px}
+/* 게임 창(플레이 단추)은 없다 — 게임큐브는 브라우저에서 돌릴 에뮬레이터가 없어 영상·상자 그림·사진으로만 */
+#runBtn{display:none !important}
+.playSide{top:200px}
+/* 8cm 작은 디스크 — 공용 CD(84px)보다 작게, 둥근 뚜껑 가운데에 얹는다 */
+.media.disc .cd{width:58px;height:58px;margin-left:-29px;bottom:-26px}
+.media.disc .cd i{width:12px;height:12px;margin:-6px;box-shadow:0 0 0 2px #aaa}
+/* 소품 */
+.gccase{left:1110px;top:480px;width:120px;height:100px}
+.memcard{left:300px;top:648px;width:110px;height:70px}
+.gbalink{left:1080px;top:60px;width:90px;height:80px}
+.wavebird{left:1230px;top:540px;width:90px;height:80px;transform:rotate(10deg)}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.pricetag{left:1300px;top:90px;width:130px;height:80px}
+.konga{left:460px;top:650px;width:80px;height:80px}
+/* 꽂이: 검은 게임큐브 케이스(위에 회색 띠) */
+.m-gc,.m-gc2{background:linear-gradient(160deg,#2a2840,#0d0c16);color:#fff}
+.m-gc2 .b{color:#ffd34d}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#c9ccd3;z-index:1}
+.cal .top::after{content:" · 용산전자상가"}
+.gift .box{background:linear-gradient(#6a5cb4,#3b3080)}
+.gift .box .lg{font:700 24px/1 Arial;color:#fff;top:30px;letter-spacing:1px}
+.gift .box .lg small{display:block;font:700 10px/1 Arial;letter-spacing:4px;color:#d9d3f6;margin-bottom:8px}
+.gift .box .st{top:78px;width:200px;height:5px;background:linear-gradient(90deg,#2fb36a 0 25%,#e0342c 25% 50%,#f4c21b 50% 75%,#c9ccd3 75%)}
+.gift .box .he,.gift .box .jp{color:#e6e2ff}
+.gift .box .nec{color:#fff;font:700 24px Arial}
+.gift .box .band{background:linear-gradient(#2a2460,#16123a)}
+.gift .side{background:linear-gradient(90deg,#4b3f92,#2c2460)}.gift .side span{color:#d9d3f6}
+.gift .lid{background:linear-gradient(#5b4fa0,#3b3080)}.gift .lid span{color:#e6e2ff}
+</style>
+</head>
+<body>
+<script src="gc.js"></script>
+<script src="broken.js"></script>
+<script src="gc_covers.js"></script>
+<script src="cover_snap.js" data-years="GC_YEARS" data-covers="GC_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="gc_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    indigo: {kind: "indigo", sub: "닌텐도 게임큐브 · 2001 · 보라(인디고)"},
+    black: {kind: "black", sub: "닌텐도 게임큐브 · 2002 · 검정 — 한국 정식 발매(대원씨아이)"},
+    gbp: {kind: "gbp", sub: "게임큐브 + 게임보이 플레이어 · 2003 · 밑에 붙여 게임보이 팩을 TV 로"},
+    platinum: {kind: "platinum", sub: "게임큐브 플래티넘 · 2004 · 디지털 AV 단자를 뺀 판(DOL-101)"},
+    spice: {kind: "spice", sub: "게임큐브 오렌지 · 2005 · 끝무렵의 밝은 색"},
+  };
+  const MY_YEAR = 2002;
+  // 게임큐브 방에는 게임 창이 없다 — 공용 방의 「G」 키(게임 실행하기)를 막는다
+  document.addEventListener("keydown", e => { if ((e.key === "g" || e.key === "G") && !e.target.closest("input,textarea")) e.stopImmediatePropagation(); }, true);
+  window.ROOM = {
+    key: "gc", YEARS: window.GC_YEARS, LIST: window.GC_LIST, COVERS: window.GC_COVERS, R: window.GC_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.indigo), sub: "그해의 " + (MACHINES[Y.machine] || MACHINES.indigo).sub}),
+    yTitle: Y => `${Y.year}년 · 닌텐도 게임큐브`,
+    MEDIA: {gc: "GC", gc2: "2DISC"},
+    TAGS: {gc: "8cm 디스크", gc2: "8cm 디스크 두 장"},
+    insert: () => "disc",
+    boot: () => ["", "", "▣", "", "N I N T E N D O", "G A M E C U B E"],
+    tv: {brand: "SAMSUNG", model: "PLANO", sub: "COLOR TV · 29V · 완전평면", osd: "AV 1", knob: "CH ▲"},
+    padTitle: "게임큐브 컨트롤러 — 큰 초록 A, 콩팥 모양 X·Y, 노란 C 막대",
+    rackTitle: "디스크 꽂이", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 꽂이의 디스크를 누르면 둥근 뚜껑이 열리고 작은 8cm 디스크가 얹혀 TV 에 나옵니다.",
+    runList: ["실행판 없음", "영상으로만", "게임큐브는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {gccase: [2001, 2100], memcard: [2001, 2100], mag: [2001, 2100], pricetag: [2001, 2100], wavebird: [2002, 2100], gbalink: [2002, 2100], konga: [2003, 2100]},
+    ITEM_TAG: {gccase: "디스크 케이스", memcard: "메모리 카드 59", mag: "게임 잡지", pricetag: "용산 유리장 가격표", wavebird: "웨이브버드", gbalink: "GBA 연결 줄", konga: "타루콩가"},
+    ITEM_TXT: {
+      gccase: "게임큐브 케이스 — 디스크가 작아 케이스도 DVD 보다 얇고 작다. 위쪽 회색 띠에 「NINTENDO GAMECUBE」.",
+      memcard: "메모리 카드 59 — 칸이 59개. 동물의 숲 마을 하나가 통째로 이 작은 카드에 들어 있었다.",
+      mag: "게임 잡지 — 손잡이 달린 보라색 상자를 처음 본 곳. 「대난투」 기술표와 「젤다」 지도 부록.",
+      pricetag: "용산 유리장 가격표 — 일본판 옆에 대원판이 놓였다. 유리 너머로 보기만 하던 상자.",
+      wavebird: "웨이브버드(2002) — 줄 없는 게임큐브 패드. 수신기를 꽂고 주파수 다이얼을 맞춘다. 건전지 두 개.",
+      gbalink: "게임보이 어드밴스 연결 줄 — GBA 를 패드 대신 꽂아 화면 둘로 하던 게임(크리스탈 크로니클·4개의 검+).",
+      konga: "타루콩가(2003) — 「동키 콩가」 의 북 두 개. 두드리고 손뼉을 치면 마이크가 알아듣는다.",
+    },
+    intro: {
+      h1: "내집 오락실 · 닌텐도 게임큐브", h2: "NINTENDO GAMECUBE · 8cm Disc · Gekko / Flipper · 2001 – 2007",
+      box: `<div class="side"><span>NINTENDO GAMECUBE</span></div>
+        <div class="box"><span class="lg"><small>NINTENDO</small>GAMECUBE</span><i class="st"></i><span class="he">GEKKO · FLIPPER · 8cm OPTICAL DISC</span><span class="jp">닌텐도 게임큐브</span>
+          <img class="ph" src="img/gc/console.jpg" alt="닌텐도 게임큐브 사진"><span class="nec">Nintendo</span><div class="band"><b>NEW</b>2002.12 한국 정식 발매 · 대원씨아이</div>
+          <div class="label2">용산<br>유리장</div></div>
+        <div class="lid"><span>NINTENDO GAMECUBE</span></div>`,
+      note2: "손잡이 달린 보라색 상자 — 용산 유리장과 친구 집에서 보던 기계를 해마다 열어 봅니다 · 게임큐브는 브라우저 에뮬레이터가 없어 「▶ 실행하기」 없이 영상·상자 그림으로만 · 문에서 게임큐브 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "2001년, 잡지 사진 속 손잡이 달린 보라색 상자 — 도시락 통 같다고 다들 웃었다.",
+      "평화반점 옥탑방엔 여전히 MSX 뿐. 게임큐브는 용산 유리장 너머와, 패드 넷을 꽂아 「대난투」 를 하던 친구 집에서 봤다.",
+      "둥근 뚜껑이 「툭」 열리면 손바닥만 한 8cm 디스크 — 이 방에서는 그 디스크를 해마다 한 장씩 얹어 본다.",
+    ],
+    museum: {
+      title: "게임큐브 박물관", plate: "GAMECUBE<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2001, go: 2001, t: "닌텐도 게임큐브", s: "2001.9.14 일본 · 25,000엔", img: "console.jpg", p: "사방 15cm 남짓한 상자에 손잡이. 뚜껑을 위로 여는 8cm 디스크 — 닌텐도가 처음 쓴 광디스크.",
+           li: ["CPU IBM 「게코」 PowerPC 485MHz", "GPU ATI(아트엑스) 「플리퍼」 162MHz", "메인 램 1T-SRAM 24MB · 보조 램 16MB", "8cm 광디스크 1.5GB · 패드 자리 넷 · 메모리 카드 칸 둘"]},
+          {y: 2001, t: "게임큐브 한 벌", s: "본체·패드·메모리 카드", img: "set.jpg", p: "보라 본체와 보라 패드 — 처음 나온 색."},
+          {y: 2001, t: "뒷면", s: "아날로그 AV · 디지털 AV · 전원", img: "back.jpg", p: "첫 판(DOL-001)은 컴포넌트 출력용 디지털 AV 단자가 있었다. 2004년 판(DOL-101)에서 빠진다."},
+          {y: 2003, go: 2003, t: "밑면 — 확장 자리", s: "게임보이 플레이어가 붙는 곳", img: "bottom.jpg", p: "밑면의 고속 포트에 게임보이 플레이어를 나사로 붙이면 게임보이·어드밴스 팩이 TV 에 나온다."},
+          {y: 2003, go: 2003, t: "게임보이 플레이어", s: "2003.3 일본", img: "gba/player.jpg", p: "본체 밑에 붙이는 납작한 판. 시동 디스크를 넣고 팩을 꽂는다."},
+          {y: 2001, t: "파나소닉 Q", s: "2001.12 일본 · DVD 도 도는 게임큐브", img: "panasonic-q.jpg", p: "파나소닉이 만든 은색 게임큐브 — 게임 디스크와 DVD 영화를 함께 돌렸다. 일본에서만."},
+        ];
+        const STUFF = [
+          {t: "웨이브버드", s: "2002 · 줄 없는 패드", img: "wavebird.jpg", p: "무선 주파수(RF)로 신호를 보내 진동은 빠졌지만 줄이 없다. 수신기의 다이얼로 채널을 맞춘다."},
+          {t: "8cm 디스크", s: "1.5GB · 미니 DVD 크기", img: "disc.jpg", p: "보통 CD·DVD(12cm)보다 작은 8cm 광디스크. 닌텐도만의 방식이라 DVD 영화는 돌지 않았고, 한 장에 다 안 들어가는 게임은 두 장으로 나왔다."},
+          {t: "케이스와 메모리 카드 59", s: "디스크 한 장 · 저장은 카드에", img: "memcard.jpg", p: "본체에 저장 공간이 없어 앞면 칸에 메모리 카드를 꽂았다. 사진은 연 케이스 속 디스크와 회색 메모리 카드 59."},
+          {t: "검정 패드", s: "검정 게임큐브와 짝", img: "black-pad.jpg", p: "큰 초록 A 둘레에 B·X·Y 가 모인 모양 — A 단추가 주인공이다."},
+          {t: "은색 패드", s: "플래티넘 게임큐브와 짝", img: "silver-pad.jpg", p: "본체 색마다 패드 색도 맞춰 나왔다."},
+          {t: "모뎀·랜 어댑터", s: "밑면 시리얼 포트", img: "network.jpg", p: "「판타지 스타 온라인」 을 하려면 따로 사서 꽂아야 했다."},
+          {t: "게임큐브 마이크", s: "2003 · 마리오 파티 6", img: "mic.jpg", p: "메모리 카드 칸에 꽂는 마이크."},
+          {t: "GBA 연결 줄", s: "패드 자리에 게임보이 어드밴스를", img: "gba/gc-link.jpg", p: "GBA 화면을 둘째 화면으로 — 「크리스탈 크로니클」·「4개의 검+」."},
+          {t: "게코(Gekko)", s: "IBM · CPU", img: "gekko.jpg", p: "PowerPC 750 을 바탕으로 만든 485MHz 칩. Wii 의 「브로드웨이」 가 이 뒤를 잇는다."},
+          {t: "플리퍼(Flipper)", s: "ATI(아트엑스) · 그래픽", img: "flipper.jpg", p: "N64 그래픽을 만든 사람들이 세운 아트엑스의 칩. 램 3MB 를 칩 안에 품었다."},
+          {t: "Wii 의 게임큐브 자리", s: "2006 · 패드 자리 넷과 메모리 카드 칸", img: "wii-compat.jpg", p: "Wii 초기형은 게임큐브 패드·카드 자리를 그대로 남겨 게임큐브 디스크가 돌았다."},
+        ];
+        const TL = [["1999.5", "「돌핀」 이라는 이름으로 새 기계 발표"], ["2000.8", "스페이스 월드에서 「닌텐도 게임큐브」 공개"], ["2001.9.14", "일본 발매 · 25,000엔 · 「루이지 맨션」"],
+          ["2001.11.18", "북미 발매 · 「대난투 스매시브라더스 DX」(일본 11.21)"], ["2001.12", "파나소닉 Q · 「동물의 숲+」"], ["2002.5", "유럽 발매"], ["2002", "웨이브버드"],
+          ["2002.12", "한국 정식 발매(대원씨아이) · 「바람의 택트」(일본)"], ["2003.3", "게임보이 플레이어"], ["2004", "디지털 AV 단자를 뺀 새 판(DOL-101)"],
+          ["2005.1", "「바이오하자드 4」"], ["2006.11", "Wii 발매 — 게임큐브 디스크도 돈다 · 「황혼의 공주」 두 판"], ["2007", "북미 마지막 디스크 · 모두 약 2,174만 대"]];
+        return [
+          ["kr", "한국의 게임큐브", () => `<p>게임큐브는 <b>2002년 12월</b> 대원씨아이가 들여와 한국에 정식으로 나왔습니다. 현대전자의 「컴보이 64」 뒤를 이어 이번엔 대원씨아이가 닌텐도 거치기를 맡은 것인데, 게임 대부분은 일본판·북미판 그대로였고, 용산 게임 가게 유리장에는 일본판 상자와 대원판 상자가 나란히 놓였습니다.</p>
+            <p><a href="ps1.html">플레이스테이션</a>·PS2 가 휩쓸던 때라 게임큐브를 가진 집은 많지 않았습니다. 그래서 많은 사람에게 게임큐브는 잡지 사진과 용산 시연대, 그리고 패드 넷을 꽂고 「대난투」·「마리오 카트 더블 대시!!」 를 하던 <b>친구 집</b>의 기계였습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종·색", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기·칩", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(저작권은 각 게임 권리자)입니다. 게임큐브는 브라우저 에뮬레이터가 없어 게임 실행 단추가 없습니다.",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

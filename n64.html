@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 닌텐도 64 · 컴보이 64</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 닌텐도 64(현대 컴보이 64) 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:960px;top:600px;width:250px;height:115px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#2a2b2f transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:700 18px/1.7 Arial;padding-top:84px}
+body[data-kind=comboy] .tv .boot{background:#0b2a6a}
+/* 소품 */
+.cartbox{left:1110px;top:470px;width:120px;height:100px;transform:rotate(3deg)}
+.cpak{left:470px;top:650px;width:70px;height:60px}
+.rumble{left:300px;top:650px;width:80px;height:60px}
+.expak{left:1250px;top:560px;width:90px;height:70px}
+.tpak{left:1250px;top:460px;width:80px;height:70px}
+.dd{left:180px;top:610px;width:120px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 회색 팩 · 금색 팩(북미 한정판 젤다) · 진동팩·확장팩과 한 상자(빨간 띠) */
+.m-n64{background:linear-gradient(160deg,#8d8f95,#55575d);color:#fff}
+.m-gold{background:linear-gradient(160deg,#f2d27a,#a7801f);color:#2a1d00}
+.m-pak{background:linear-gradient(160deg,#8d8f95,#55575d);color:#fff;border-top:6px solid #d61f26}
+.m-gold .b{color:#5a3d00}.m-pak .b{color:#ffb3b3}
+.cal .top::after{content:" · 용산전자상가"}
+/* 인트로 상자: 검은 상자, 네 빛깔 띠 */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:900 22px/1 "Arial Black",Arial;color:#fff;top:22px;letter-spacing:0;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#f2c200;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#d61f26 0 25%,#1a9a3a 25% 50%,#1f5fd6 50% 75%,#f2c200 75%)}
+.gift .box .he{top:100px;color:#ccc}.gift .box .jp{top:118px;color:#fff}
+.gift .box .nec{color:#d61f26}
+.gift .box .band{background:linear-gradient(#1f5fd6,#0b2a6a)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#f2c200}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+</style>
+</head>
+<body>
+<script src="n64.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="n64_covers.js"></script>
+<script src="cover_snap.js" data-years="N64_YEARS" data-covers="N64_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="n64_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    n64: {kind: "n64", sub: "닌텐도 64 · 1996 · NEC VR4300 93.75MHz · 25,000엔"},
+    comboy: {kind: "comboy", sub: "현대 컴보이 64 · 1997 · 현대전자가 한국에 들여온 닌텐도 64"},
+    clear: {kind: "clear", sub: "닌텐도 64 클리어 블루 · 투명한 색 몸"},
+    pikachu: {kind: "pikachu", sub: "피카츄 닌텐도 64 · 파란 몸에 노란 피카츄, 몬스터 볼 전원 단추"},
+  };
+  const MY_YEAR = 1997;
+  const pick = Y => MACHINES[Y.machine] || MACHINES.n64;
+  const where = y => y === 1996 ? "게임 잡지 사진 속 " : y <= 1998 ? "백화점 완구 매장 시연대의 " : "용산 게임 가게 유리장 속 ";
+  window.ROOM = {
+    key: "n64", YEARS: window.N64_YEARS, LIST: window.N64_LIST, COVERS: window.N64_COVERS, R: window.N64_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...pick(Y), sub: where(Y.year) + pick(Y).sub}),
+    yTitle: Y => `${Y.year}년 · ${Y.year === 1996 ? "잡지 속 닌텐도 64" : Y.year <= 1998 ? "시연대의 컴보이 64" : "유리장 속 닌텐도 64"}`,
+    MEDIA: {n64: "N64", gold: "금색", pak: "+팩"},
+    TAGS: {n64: "회색 롬팩", gold: "금색 팩(북미 한정판)", pak: "진동팩·확장팩과 한 상자"},
+    insert: () => "cart",
+    boot: (g, Y) => Y.machine === "comboy" ? ["", "HYUNDAI", "COMBOY 64", "", g.ko] : ["", "NINTENDO 64", "", g.ko],
+    tv: {brand: "SAMSUNG", model: "COLOR TV", sub: "29\" · 평면", osd: "AV 1"},
+    padTitle: "닌텐도 64 패드 — 손잡이 셋, 가운데 3D 스틱, 뒤에 Z 단추",
+    rackTitle: "유리장 옆 팩 꽂이", noteTitle: "팩을 골라 보세요", noteHint: "왼쪽 꽂이의 팩을 누르면 본체 가운데 틈에 「딸깍」 꽂혀 TV 에 나옵니다. 금색은 북미 한정판 젤다, 빨간 띠는 진동팩·확장팩이 함께 든 상자.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "브라우저로 돌릴 판이 없는 게임 — 닌텐도 64 게임 목록을 엽니다"],
+    ITEMS: {cartbox: [1996, 2100], cpak: [1996, 2100], rumble: [1997, 2100], expak: [1998, 2100], tpak: [1998, 2100], dd: [1999, 2100], mag: [1996, 2100]},
+    ITEM_TAG: {cartbox: "팩 상자", cpak: "컨트롤러 팩", rumble: "진동팩", expak: "확장팩", tpak: "64GB 팩", dd: "64DD", mag: "게임 잡지"},
+    ITEM_TXT: {
+      cartbox: "팩 상자 — 가로로 긴 종이 상자. 팩은 회색 플라스틱에 뒤쪽 손잡이 홈.",
+      cpak: "컨트롤러 팩 — 패드 아래 틈에 꽂는 저장 팩. 팩 속에 저장되는 게임도 많았다.",
+      rumble: "진동팩(1997) — 「스타폭스 64」 와 한 상자. 건전지 두 개로 패드를 떨게 했다.",
+      expak: "확장팩 — 본체 앞 덮개를 열고 꽂는 램 4MB. 「동키콩 64」 상자에 들어 있었고, 「무쥬라의 가면」 은 이것 없이 못 했다.",
+      tpak: "64GB 팩 — 게임보이 팩을 꽂아 포켓몬을 「포켓몬 스타디움」 으로 옮겼다.",
+      dd: "64DD(1999, 일본) — 본체 아래에 붙이는 자기 디스크 장치. 적게 팔리고 일본에서만 나왔다.",
+      mag: "게임 잡지 — 『게임챔프』·『게임라인』 의 닌텐도 64 특집과 「젤다」 공략.",
+    },
+    intro: {
+      h1: "내집 오락실 · 닌텐도 64", h2: "NINTENDO 64 · 현대 컴보이 64 · 롬팩 · 1996 – 2002",
+      box: `<div class="side"><span>NINTENDO64</span></div>
+        <div class="box"><span class="lg"><small>NINTENDO · HYUNDAI</small>NINTENDO<span style="color:#d61f26">64</span></span><i class="st"></i><span class="he">64-BIT · 3D STICK · ROM CARTRIDGE</span><span class="jp">ニンテンドウ64 · 컴보이 64</span>
+          <img class="ph" src="img/n64/n64.jpg" alt="닌텐도 64 사진"><span class="nec">Nintendo</span><div class="band"><b>NEW</b>1996.6.23 · 25,000円</div>
+          <div class="label2">시연대<br>에서만</div></div>
+        <div class="lid"><span>NINTENDO64</span></div>`,
+      note2: "백화점 시연대와 용산 유리장 너머로 구경하던 숯빛 기계 — 해마다 나온 팩이 TV 에 나옵니다 · 「▶ 실행하기」 는 vizzed 롬을 브라우저 에뮬레이터로 · 문에서 닌텐도 64 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    popSvg: () => window.N64_RENDER.console("n64").svg,
+    STORY: [
+      "1996년 여름, 게임 잡지 사진 속 「슈퍼 마리오 64」 — 마리오가 그림 속 세계를 3D 로 뛰어다녔다.",
+      "이듬해 현대전자가 「컴보이 64」 로 들여왔지만 우리 집엔 MSX 뿐 — 평화반점 배달 심부름 길에 백화점 시연대와 용산 유리장 너머로 구경만.",
+      "패드 넷을 꽂고 화면을 넷으로 나눠 쓰던 시연대 앞 줄. 이 방에서는 회색 팩을 직접 꽂아 본다.",
+    ],
+    museum: {
+      title: "닌텐도 64 박물관", plate: "NINTENDO<br>64", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1996, go: 1996, t: "닌텐도 64", s: "1996.6.23 · 25,000엔", img: "n64.jpg", p: "닌텐도와 실리콘 그래픽스가 함께 만든 64비트 기계. CD 대신 롬팩을 지켜 로딩이 거의 없었다.",
+           li: ["CPU NEC VR4300 93.75MHz", "RCP(그림·소리) 62.5MHz", "램 4MB RDRAM · 확장팩으로 8MB", "패드 단자 넷 · 3D 스틱"]},
+          {y: 1996, t: "본체와 패드", s: "한 벌", img: "set.jpg", p: "손잡이 셋 달린 패드와 숯빛 몸."},
+          {y: 1997, go: 1997, t: "현대 컴보이 64", s: "1997 · 한국 현대전자", img: "comboy.jpg", p: "한국에 들여온 닌텐도 64 — 패미컴 「컴보이」, 슈퍼 패미컴 「슈퍼 컴보이」 의 뒤를 이은 이름."},
+          {y: 1997, t: "컴보이 64 한국판", s: "다른 사진", img: "comboy-kr.jpg", p: "몸은 닌텐도 64 그대로, 이름만 「COMBOY 64」."},
+          {y: 1999, go: 1999, t: "클리어 블루", s: "투명한 색 몸", img: "clear-blue.jpg", p: "속이 비치는 색 본체들 — 1990년대 끝의 유행."},
+          {y: 1999, t: "정글 그린", s: "투명한 초록", img: "jungle.jpg", p: "같은 몸, 투명한 초록."},
+          {y: 2000, go: 2000, t: "피카츄 닌텐도 64", s: "파란 몸 · 노란 피카츄", img: "pikachu.jpg", p: "몬스터 볼 모양 전원 단추 — 「포켓몬 스타디움」 시절."},
+        ];
+        const STUFF = [
+          {t: "닌텐도 64 패드", s: "1996 · 3D 스틱", img: "pad.jpg", p: "손잡이 셋 — 3D 게임은 가운데를 쥐고 스틱, 뒤 Z 단추."},
+          {t: "컨트롤러 팩", s: "1996 · 저장", img: "cpak.jpg", p: "패드 아래 틈에 꽂는 저장 팩."},
+          {t: "진동팩", s: "1997 · 「스타폭스 64」 와 한 상자", img: "rumble.jpg", p: "건전지로 패드를 떨게 한 첫 진동 장치."},
+          {t: "확장팩", s: "램 4MB 더", img: "expak.jpg", p: "「동키콩 64」 상자에 들어 있었고 「무쥬라의 가면」 은 반드시 필요했다."},
+          {t: "점퍼 팩", s: "확장팩 자리 덮개", img: "jumper.jpg", p: "본체 앞 덮개 속에 처음부터 꽂혀 있던 것 — 빼고 확장팩을 꽂는다."},
+          {t: "64GB 팩", s: "게임보이 팩 꽂기", img: "tpak.jpg", p: "게임보이 포켓몬을 「포켓몬 스타디움」 으로."},
+          {t: "64DD", s: "1999 · 일본", img: "dd.jpg", p: "본체 아래에 붙이는 자기 디스크 장치 — 「마리오 아티스트」 같은 그림·만들기 소프트."},
+          {t: "64 마우스", s: "64DD 와 함께", img: "mouse.jpg", p: "「마리오 아티스트 페인트 스튜디오」 의 붓."},
+          {t: "게임 팩", s: "롬팩", img: "cart.jpg", p: "회색 팩 — 4MB 에서 「콘커」 의 64MB 까지."},
+          {t: "기판", s: "속", img: "board.jpg", p: "VR4300 CPU 와 RCP, 램."},
+        ];
+        const TL = [["1993", "닌텐도·실리콘 그래픽스 「프로젝트 리얼리티」"], ["1995.11", "일본 전시회에서 「닌텐도 64」 공개(처음 이름은 「울트라 64」)"],
+          ["1996.6.23", "일본 발매(25,000엔) · 「슈퍼 마리오 64」·「파일럿윙스 64」"], ["1996.9.29", "북미 발매(199달러) · 「마리오 카트 64」(12월)"],
+          ["1997.3", "유럽 발매 · 「튜록」"], ["1997.4", "진동팩 · 「스타폭스 64」"], ["1997", "한국 현대전자 「현대 컴보이 64」"], ["1997.8", "「골든아이 007」"],
+          ["1998.11.21", "「젤다의 전설 시간의 오카리나」"], ["1999.1", "「대난투 스매시브라더스」 · 투명한 색 본체들"], ["1999.12", "64DD(일본)"],
+          ["2000.4", "「무쥬라의 가면」 — 확장팩 필수"], ["2001.9", "일본 게임큐브 — 다음 세대"], ["2002", "생산 끝 · 모두 약 3,293만 대"]];
+        return [
+          ["kr", "한국의 닌텐도 64", () => `<p>닌텐도 64 는 <b>1997년 현대전자</b>가 <b>「현대 컴보이 64」</b> 라는 이름으로 한국에 들여왔습니다. 패미컴을 「컴보이」, 슈퍼 패미컴을 「슈퍼 컴보이」 로 팔던 현대의 세 번째 닌텐도 기계입니다.</p>
+            <p>같은 때 용산 게임 가게 유리장에는 일본판·북미판 닌텐도 64 와 팩이 놓였습니다. CD 를 쓰는 플레이스테이션과 달리 <b>롬팩</b>이라 로딩이 거의 없었고, 처음부터 <b>패드 단자가 넷</b>이라 「마리오 카트 64」·「골든아이 007」·「대난투」 를 넷이서 한 화면으로 했습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[2])}${M.caseHtml(KINDS[3])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<p>방에도 해마다 놓입니다(진동팩 1997~, 확장팩·64GB 팩 1998~, 64DD 1999~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. 「▶ 실행하기」 는 vizzed.com 의 롬을 브라우저 에뮬레이터(EmulatorJS · n64 코어)로 돌립니다 — 인터넷 아카이브에는 되는 N64 실행판이 없습니다. · <a href=\"ps1.html\">같은 시대: 플레이스테이션 →</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

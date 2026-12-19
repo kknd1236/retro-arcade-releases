@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#0b0712">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역전 전자 오락실 — 버전업 코너</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<!-- 버전업 코너(2026-11-29): 판마다 무엇이 바뀌었는지. 데이터는 versions.js(window.VERSIONS).
+     판 칸을 누르면 묶음별 세부 내역이 펼쳐진다. 주소 끝 #v0.39.0 이면 그 판을 펼친 채로 연다. -->
+<style>
+:root{--bg:#0b0712;--ink:#f3ead7;--dim:#a99bb8;--line:#ffffff1a;--gold:#ffd34d;--green:#6dffa8;--card:#160f22}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{min-height:100vh;min-height:100dvh;background:radial-gradient(1000px 420px at 50% -120px,#14503aaa,transparent 70%),linear-gradient(#0d1410,#0b0712 40%,#07040c);word-break:keep-all}
+a{color:inherit}
+:focus-visible{outline:3px solid #ffe14d;outline-offset:3px}
+.top{position:sticky;top:0;z-index:5;display:flex;gap:10px;align-items:center;padding:10px 16px;background:#0b0712e6;backdrop-filter:blur(6px);border-bottom:1px solid var(--line)}
+.top a.back{background:#1f6b3a;border:1px solid #6dffa8;color:#eafff1;text-decoration:none;padding:7px 12px;border-radius:8px;font-weight:700;white-space:nowrap}
+.top .sp{flex:1}
+.top input{background:#0006;border:1px solid var(--line);color:var(--ink);padding:7px 10px;border-radius:8px;min-width:0;width:200px;font:inherit}
+.top button{background:#ffffff10;border:1px solid var(--line);color:var(--ink);padding:7px 10px;border-radius:8px;font:inherit;cursor:pointer;white-space:nowrap}
+main{max-width:900px;margin:0 auto;padding:20px 16px 80px}
+h1{font-family:"Black Han Sans",sans-serif;font-weight:400;font-size:clamp(28px,6vw,44px);margin:12px 0 4px;color:var(--green);text-shadow:0 0 18px #6dffa855}
+h1 small{font-family:"Press Start 2P",monospace;font-size:12px;color:var(--gold);margin-left:10px;text-shadow:none}
+.lead{color:var(--dim);margin:0 0 18px;line-height:1.6}
+.filters{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:14px}
+.filters button{background:#ffffff0c;border:1px solid var(--line);color:var(--dim);border-radius:999px;padding:5px 12px;font:inherit;font-size:14px;cursor:pointer}
+.filters button[aria-pressed=true]{background:#6dffa822;border-color:var(--green);color:var(--ink)}
+.era{font-family:"Press Start 2P",monospace;font-size:11px;color:var(--gold);margin:26px 0 8px;letter-spacing:1px}
+.ver{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:8px 0;overflow:hidden;transition:border-color .2s}
+.ver.open{border-color:#6dffa866}
+.ver>button{all:unset;box-sizing:border-box;display:grid;grid-template-columns:auto 1fr auto;gap:4px 14px;align-items:center;width:100%;padding:14px 16px;cursor:pointer}
+.ver>button:focus-visible{outline:3px solid #ffe14d;outline-offset:-3px}
+.ver .num{font-family:"Press Start 2P",monospace;font-size:13px;color:var(--green);min-width:84px}
+.ver .ttl{font-weight:700;line-height:1.4}
+.ver .meta{grid-column:2;color:var(--dim);font-size:13px}
+.ver .meta span{display:inline-block;border:1px solid var(--line);border-radius:6px;padding:0 6px;margin-left:6px;font-size:12px}
+.ver .arw{grid-row:1/3;grid-column:3;color:var(--dim);transition:transform .2s}
+.ver.open .arw{transform:rotate(90deg)}
+.ver .new{font-family:"Press Start 2P",monospace;font-size:9px;background:var(--gold);color:#201400;border-radius:4px;padding:3px 5px;margin-left:8px;vertical-align:2px}
+.body{display:none;padding:0 16px 16px 16px;border-top:1px dashed var(--line)}
+.ver.open .body{display:block}
+.grp h3{font-size:14px;color:var(--gold);margin:14px 0 6px;font-weight:700}
+.grp ul{margin:0;padding-left:20px;line-height:1.65}
+.grp li{margin:2px 0}
+.grp li::marker{color:var(--green)}
+mark{background:#ffd34d55;color:inherit;border-radius:3px}
+.empty{color:var(--dim);text-align:center;padding:40px 0}
+@media (max-width:560px){.top input{width:110px}.ver>button{grid-template-columns:1fr auto}.ver .num{grid-column:1}.ver .ttl{grid-column:1}.ver .meta{grid-column:1}.ver .arw{grid-column:2;grid-row:1/4}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="top">
+  <a class="back" href="index.html" title="오락실 입구로 (Esc)">← 오락실</a>
+  <span class="sp"></span>
+  <input id="q" type="search" placeholder="내역 찾기 (예: 길보드)" aria-label="버전 내역에서 찾기">
+  <button type="button" id="allBtn" aria-pressed="false">모두 펼치기</button>
+</div>
+<main>
+  <h1>🆙 버전업 코너<small id="cur"></small></h1>
+  <p class="lead">역전 전자 오락실이 판마다 무엇을 새로 들이고 고쳤는지 적어 둔 게시판. 판을 누르면 세부 내역이 펼쳐집니다.<br>v1.x 는 일렉트론 시절 번호 — 아직 1.0 전이라 v1.5.0 다음을 v0.6.0 으로 다시 매겼어요.</p>
+  <div class="filters" id="filters" role="group" aria-label="판 종류"></div>
+  <div id="list"></div>
+</main>
+<script src="versions.js"></script>
+<script>
+(function(){
+  const V = window.VERSIONS || [], list = document.getElementById("list"), q = document.getElementById("q");
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+  const hl = (s, w) => { s = esc(s); if (!w) return s; const i = s.toLowerCase().indexOf(w.toLowerCase()); return i < 0 ? s : s.slice(0,i) + "<mark>" + s.slice(i, i + w.length) + "</mark>" + s.slice(i + w.length); };
+  const era = v => v.v.startsWith("1.") ? "ELECTRON 1.x" : (v.k === "일렉트론" ? "ELECTRON 0.x" : (+v.v.split(".")[1] >= 20 ? "TAURI + ANDROID" : "TAURI"));
+  const count = v => Object.values(v.g).reduce((n, a) => n + a.length, 0);
+  document.getElementById("cur").textContent = V.length ? "v" + V[0].v : "";
+  const kinds = ["전체", "타우리", "안드로이드", "일렉트론"]; let kind = "전체";
+  const fb = document.getElementById("filters");
+  kinds.forEach(k => { const b = document.createElement("button"); b.type = "button"; b.textContent = k; b.setAttribute("aria-pressed", k === kind); b.onclick = () => { kind = k; [...fb.children].forEach(x => x.setAttribute("aria-pressed", x === b)); draw(); }; fb.appendChild(b); });
+  const opened = new Set(); const want = decodeURIComponent(location.hash.slice(1)).replace(/^v/, ""); if (want) opened.add(want); else if (V[0]) opened.add(V[0].v);
+  function draw(){
+    const w = q.value.trim(); let html = "", lastEra = "", n = 0;
+    V.forEach((v, i) => {
+      if (kind !== "전체" && !v.k.includes(kind)) return;
+      const hay = (v.v + " " + v.t + " " + Object.entries(v.g).map(([g, a]) => g + " " + a.join(" ")).join(" ")).toLowerCase();
+      if (w && !hay.includes(w.toLowerCase())) return;
+      const e = era(v); if (e !== lastEra){ html += `<p class="era">${e}</p>`; lastEra = e; }
+      const open = opened.has(v.v) || !!w; n++;
+      html += `<section class="ver${open ? " open" : ""}" id="v${esc(v.v)}"><button type="button" aria-expanded="${open}" data-v="${esc(v.v)}">
+        <span class="num">v${esc(v.v)}</span><span class="ttl">${hl(v.t, w)}${i === 0 ? '<span class="new">NEW</span>' : ""}</span>
+        <span class="meta">${esc(v.d)}<span>${esc(v.k)}</span><span>${count(v)}가지</span></span><span class="arw" aria-hidden="true">▶</span></button>
+        <div class="body">${Object.entries(v.g).map(([g, a]) => `<div class="grp"><h3>${esc(g)}</h3><ul>${a.map(x => `<li>${hl(x, w)}</li>`).join("")}</ul></div>`).join("")}</div></section>`;
+    });
+    list.innerHTML = n ? html : `<p class="empty">「${esc(w)}」 이(가) 들어간 내역이 없어요.</p>`;
+  }
+  list.addEventListener("click", e => {
+    const b = e.target.closest(".ver>button"); if (!b) return;
+    const v = b.dataset.v, sec = b.parentElement, open = !sec.classList.contains("open");
+    sec.classList.toggle("open", open); b.setAttribute("aria-expanded", open);
+    open ? opened.add(v) : opened.delete(v);
+    if (open) history.replaceState(null, "", "#v" + v);
+  });
+  const all = document.getElementById("allBtn");
+  all.onclick = () => { const on = all.getAttribute("aria-pressed") !== "true"; all.setAttribute("aria-pressed", on); all.textContent = on ? "모두 접기" : "모두 펼치기"; opened.clear(); if (on) V.forEach(v => opened.add(v.v)); draw(); };
+  q.addEventListener("input", draw);
+  addEventListener("keydown", e => { if (e.key === "Escape" && e.target !== q) location.href = "index.html"; else if (e.key === "/" && e.target !== q){ e.preventDefault(); q.focus(); } });
+  draw();
+  if (want){ const el = document.getElementById("v" + want); if (el) el.scrollIntoView({block: "start"}); }
+})();
+</script>
+</body>
+</html>

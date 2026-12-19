@@ -1,0 +1,451 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 철권</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 철권 방 — 기종 방이 아니라 시리즈 방: 해마다 그해 나온 철권이 TV 에 나오고, 그 시절 오락실 기판이 TV 장 위에 놓인다 ===== */
+body{--red:#c1272d}
+.machine{left:600px;top:440px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{display:none}
+/* 오락실 모니터: 검은 몸체 + 윗줄 붉은 NAMCO */
+.tv{background:linear-gradient(#34353b,#18191d 18%,#101114 70%,#0a0a0c)}
+.tv .sony{font:900 18px/1 "Arial Black",Arial;letter-spacing:8px;color:#e6333b;text-shadow:0 0 8px #e6333b88,0 1px 0 #000}
+.tv .boot{background:#000;color:#ffd24d;text-align:left;font:400 13px/1.9 "Press Start 2P";padding:34px 0 0 26px;letter-spacing:.5px}
+.tv .osd{color:#ffd24d;text-shadow:0 0 6px #ffd24d}
+.tv .ctrl{background:linear-gradient(#26272c,#111214 60%)}
+.tv .trin{color:#e6333b}
+/* 소품 */
+.coin{left:1120px;top:372px;width:90px;height:70px}
+.bana{left:300px;top:630px;width:110px;height:76px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.cdcase{left:200px;top:590px;width:100px;height:90px;transform:rotate(8deg)}
+.memcard{left:470px;top:660px;width:80px;height:60px;transform:rotate(-8deg)}
+.ds{left:1262px;top:604px;width:100px;height:64px;transform:rotate(-6deg)}
+.flyer{left:1110px;top:470px;width:90px;height:115px;transform:rotate(3deg)}
+/* 꽂이: 오락실 기판 카드(빨강) · PS1·PS2·PS3 디스크 · 휴대 카트 */
+.m-arc{background:linear-gradient(160deg,#1c7a45,#0b3a21);color:#fff}
+.m-arc .b{color:#ffe14d}
+.m-ps1{background:linear-gradient(160deg,#8f9099,#4a4b52);color:#fff}
+.m-ps2{background:linear-gradient(160deg,#1f3f8a,#0d1f4d);color:#fff}
+.m-ps3{background:linear-gradient(160deg,#2a2b30,#0b0b0d);color:#fff}
+.m-psp{background:linear-gradient(160deg,#3a3d44,#15161a);color:#fff}
+.m-hand{background:linear-gradient(160deg,#6a5bb0,#3a3070);color:#fff}
+.m-mob{background:linear-gradient(160deg,#3fa66a,#16573a);color:#fff}
+.m-film{background:linear-gradient(160deg,#a02a2a,#4d0e0e);color:#fff}
+.m-next{background:linear-gradient(160deg,#e9e9ee,#9fa3b0);color:#111}
+.m-next .t{color:#111;text-shadow:none}
+.rom.case{border-top:6px solid #c1272d}
+.cal .top::after{content:" · 철권"}
+.media.cart .lb span{background:#1c7a45}
+/* 인트로 상자: 검은 상자, 붉은 띠 */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 46px/1 "Arial Black",Arial;color:#e6333b;top:26px;letter-spacing:6px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#fff;margin-bottom:6px;font-style:normal}
+.gift .box .st{top:84px;width:220px;height:8px;background:#e6333b}
+.gift .box .he{top:104px;color:#ccc}.gift .box .jp{top:122px;color:#fff}
+.gift .box .nec{color:#e6333b}
+.gift .box .band{background:linear-gradient(#c1272d,#7a1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#e6333b}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+/* 실행 못 하는 칸의 단추는 눌러도 아무 일 없게(새 탭으로 새지 않게) */
+#runBtn.off{cursor:default}
+/* 쪽지 아래 보태는 글 — 기판·이식판·바뀐 점 */
+/* 보탬 글이 길어 쪽지가 무대 밖으로 나가지 않게 — 위로 올리고 안에서 스크롤 */
+.note{top:430px;width:350px;max-height:450px;overflow:auto}
+#tkx{margin-top:8px;font:11.5px/1.5 "Noto Sans KR";color:#4a3320;border-top:1px dashed #b49a6c;padding-top:6px}
+#tkx b{color:#7a1218}
+#tkx .mvB{margin-top:6px;border:0;border-radius:8px;background:#c1272d;color:#fff;font:700 12px "Noto Sans KR";padding:5px 10px;cursor:pointer}
+#tkx a{color:#1f4fa3}
+/* 박물관 안: 표·기술집·도감 */
+#muBody table.tkt{border-collapse:collapse;width:100%;font-size:13px;margin:10px 0}
+#muBody table.tkt th,#muBody table.tkt td{border:1px solid #6a553a;padding:5px 8px;text-align:left;vertical-align:top}
+#muBody table.tkt th{background:#3a2b1a;color:#f2d79a;white-space:nowrap}
+#muBody table.tkt td small{color:#b5a07a;display:block}
+#muBody .tkbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin:8px 0}
+#muBody .tkbar select,#muBody .tkbar input{background:#1b140c;color:#f6eedb;border:1px solid #7a5a30;border-radius:6px;padding:6px 8px;font:14px "Noto Sans KR"}
+#muBody .mvbox{max-height:62vh;overflow:auto;border:1px solid #5c4526;border-radius:8px;padding:6px 10px;background:#17110a}
+#muBody .mvbox .g{margin:10px 0 4px;color:#f2c14e;font-weight:700;font-size:13px}
+#muBody .mvbox .mv{display:grid;grid-template-columns:minmax(120px,1fr) minmax(120px,1.3fr) 1.4fr;gap:6px 12px;padding:3px 0;border-bottom:1px dotted #3c2d19;font-size:13px}
+#muBody .mvbox .mv code{color:#7cf7ff;font:13px "Consolas","Malgun Gothic",monospace}
+#muBody .mvbox .mv small{color:#a99774}
+#muBody .mvlg{font-size:12px;color:#c9b88e;margin:4px 0}
+#muBody .tkcr{font-size:12px;color:#a99774;margin-top:6px}
+#muBody .cgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+#muBody .cc{border:1px solid #5c4526;border-radius:8px;padding:8px 10px;background:#1c150d;font-size:12.5px;line-height:1.5}
+#muBody .cc b{font-size:14px;color:#ffe9b0}#muBody .cc em{color:#ff9a8a;font-style:normal}
+#muBody .cc small{color:#a99774;display:block}
+/* 사진 보강(2026-11-26) — 도감 그림·연표 그림·철권열전 칸 */
+#muBody .cc{display:flex;gap:10px}
+#muBody .cc .ci{flex:0 0 74px;position:relative;height:98px;border-radius:6px;overflow:hidden;background:#222;cursor:zoom-in}
+#muBody .cc .ci img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+#muBody .cc .ci i{position:absolute;left:0;bottom:0;right:0;font:700 10px/1.3 "Noto Sans KR";font-style:normal;color:#fff;background:#000a;padding:1px 3px;text-align:center}
+#muBody .cc .ci .ini{position:absolute;left:3px;top:3px;width:22px;height:22px;border-radius:50%;background:var(--sc,#7a1218);color:#fff;font:900 13px/22px "Noto Sans KR";text-align:center;border:1px solid #fff8}
+#muBody .cc .ci.sil{display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,var(--sc,#7a1218),#111)}
+#muBody .cc .ci.sil span{font:900 38px/1 "Noto Sans KR";color:#fff9}
+#muBody .cc .cx{flex:1;min-width:0}
+#muBody .cc .ccr{display:block;font-size:10px;color:#8d7b58;margin-top:2px}
+#muBody .cc .ccr a{color:#8d7b58}
+#muBody ul.timeline li .nph{float:left;width:92px;margin:2px 10px 4px 0;font-size:10px;line-height:1.3;color:#a99774}
+#muBody ul.timeline li .nph img{display:block;width:92px;height:68px;object-fit:cover;object-position:top;border-radius:5px;cursor:zoom-in;background:#222}
+#muBody ul.timeline li .nph.tile{height:68px;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#c1272d,#111);color:#fff;font:900 24px "Black Han Sans",sans-serif;border-radius:5px}
+#muBody ul.timeline li:after{content:"";display:block;clear:both}
+#muBody td img.tkth{width:44px;height:58px;object-fit:cover;object-position:top;border-radius:4px;display:block;cursor:zoom-in}
+#muBody ul.timeline li img.syth{float:right;width:54px;height:72px;object-fit:cover;object-position:top;border-radius:5px;margin:0 0 4px 8px;cursor:zoom-in}
+#muBody .tvbox{border:1px solid #5c4526;border-radius:8px;padding:8px 12px;background:#1c150d;margin:10px 0;font-size:13px;line-height:1.6}
+#muBody .tvbox b{color:#ffe9b0}
+#muBody .tvsv{width:100%;max-width:420px;display:block;margin:8px 0;background:#17110a;border:1px solid #5c4526;border-radius:8px}
+#tkx .tkph{display:block;width:100%;max-height:120px;object-fit:cover;border-radius:6px;margin-top:6px;cursor:zoom-in}
+#tkx .tkph+small{display:block;color:#7a6a4a;font-size:10px}
+@media (max-width:700px){#muBody .mvbox .mv{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<script src="tekken.js"></script>
+<script src="broken.js"></script>
+<script src="tekken_covers.js"></script>
+<script src="cover_snap.js" data-years="TEKKEN_YEARS" data-covers="TEKKEN_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="tekken_render.js"></script>
+<script src="tekken_chars.js"></script>
+<script src="tekken_news.js"></script>
+<script src="tekken_tv.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    s11: {kind: "s11", sub: "남코 System 11 · 1994 · PS1 기반 오락실 기판 · 철권 1·2"},
+    s12: {kind: "s12", sub: "남코 System 12 · 1996 · System 11 의 CPU 1.5배 · 철권 3·태그"},
+    s246: {kind: "s246", sub: "남코 System 246/256 · 2001 · PS2 기반 · 철권 4·5·5 DR"},
+    s357: {kind: "s357", sub: "남코 System 357 · 2007 · PS3 기반 · 철권 6·6 BR"},
+    s369: {kind: "s369", sub: "남코 System 369 · 2011 · PS3 슬림급 · 태그 토너먼트 2"},
+    es3: {kind: "es3", sub: "남코 System ES3 · 2015 · PC 기반 · 철권 7·7 FR"},
+    ps5: {kind: "ps5", sub: "오락실 기판 없는 해 — 가정용 PS5·PC 의 철권 8"},
+  };
+  const MY_YEAR = 1997;
+  const ARC_MB = {arcade_tekken: 19, arcade_tekken2: 32, arcade_tektagt: 133, "tekken-advance": 12};   // archive.org 항목 크기(MB, 2026-11-25) — 300MB 이하만 실행
+  const TAGL = {arc: "오락실 기판", ps1: "PS1 디스크", ps2: "PS2 디스크", ps3: "PS3 블루레이", psp: "PSP UMD", hand: "휴대용 카트", mob: "휴대폰·스마트폰", film: "영화(블루레이)", next: "현세대 디스크·내려받기"};
+  window.ROOM = {
+    key: "tekken", YEARS: window.TEKKEN_YEARS, LIST: window.TEKKEN_LIST, COVERS: window.TEKKEN_COVERS, R: window.TEKKEN_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.s11), sub: "그해의 오락실 — " + (MACHINES[Y.machine] || MACHINES.s11).sub}),
+    yTitle: Y => `${Y.year}년 · 철권`,
+    MEDIA: {arc: "기판", ps1: "CD", ps2: "DVD", ps3: "BD", psp: "UMD", hand: "CART", mob: "APP", film: "BD", next: "DISC"},
+    TAGS: TAGL,
+    insert: (kind, g) => g && g.media === "mob" ? "none" : g && (g.media === "arc" || g.media === "hand") ? "cart" : "disc",
+    boot: (g, Y) => [{arc: "NAMCO", ps1: "PLAYSTATION", ps2: "PLAYSTATION 2", ps3: "PLAYSTATION 3", psp: "PSP", hand: "HANDHELD", mob: "MOBILE", film: "BLU-RAY", next: "NEXT GEN"}[g.media] || "NAMCO", "", (g.en || "").toUpperCase().slice(0, 22), "", g.media === "arc" ? "INSERT COIN" : "PRESS START"],
+    tv: {brand: "NAMCO", model: "TEKKEN", sub: "CREDIT  00", knob: "NEXT", osd: "1P START"},
+    padTitle: "오락실 스틱 — 레버 하나와 철권의 네 버튼(왼손·오른손·왼발·오른발)",
+    rackTitle: "철권 카드·디스크 꽂이", noteTitle: "철권 한 칸을 골라 보세요", noteHint: "왼쪽 꽂이의 철권을 누르면 TV 앞 기판에 「철컥」 꽂혀 화면에 나옵니다. 「NEXT」 단추는 다음 칸.",
+    runList: ["영상으로만", "실행판 없음", "이 철권은 브라우저에서 돌릴 판이 없어 영상으로만 봅니다"],
+    ITEMS: {coin: [1994, 2100], bana: [2011, 2100], mag: [1995, 2012], cdcase: [1995, 2100], memcard: [1995, 2012], ds: [1997, 2100], flyer: [1994, 2100]},
+    ITEM_TAG: {coin: "100원 동전 — 한 판 값", bana: "바나패스포트 IC 카드", mag: "게임 잡지 — 철권 기술표", cdcase: "PS1 CD 케이스", memcard: "PS1 메모리 카드", ds: "듀얼쇼크", flyer: "오락실 전단지"},
+    ITEM_TXT: {
+      coin: "100원짜리 동전 — 철권 한 판 값. 승부는 동전이 쌓인 줄에서 시작됐다(오락실마다 한 판 값은 달랐다).",
+      bana: "바나패스포트 — 남코(반다이남코)의 IC 카드. 철권 5 는 시리즈에서 처음으로 이런 카드 시스템을 썼다고 알려져 있다.",
+      mag: "게임 잡지 — 격투 게임은 책마다 기술표를 실었다. 철권도 캐릭터마다 1·2·3·4 로 적은 커맨드표가 있었다.",
+      cdcase: "PS1 철권 케이스 — 오락실 기판 System 11·12 가 PS1 기반이라 가정용 이식이 거의 그대로였다.",
+      memcard: "PS1 메모리 카드 — 철권 가정판의 세이브용. 캐릭터 잠금 해제를 담았다.",
+      ds: "듀얼쇼크 — 집에서는 레버 대신 십자 키와 네 버튼(□ △ ✕ ○)으로 철권의 왼손·오른손·왼발·오른발을 눌렀다.",
+      flyer: "오락실 전단지 — 새 철권이 들어오는 날 기계 옆 벽에 붙던 그림.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 철권", h2: "NAMCO TEKKEN · 1994 – 2026 · KING OF IRON FIST",
+      box: `<div class="side"><span>TEKKEN</span></div>
+        <div class="box"><span class="lg"><small>NAMCO · BANDAI NAMCO ENTERTAINMENT</small>TEKKEN</span><i class="st"></i><span class="he">KING OF IRON FIST TOURNAMENT</span><span class="jp">鉄拳 · 철권</span>
+          <img class="ph" src="img/ps2/board.jpg" alt="PS2 기판"><span class="nec">NAMCO</span><div class="band"><b>ARC</b>1994 System 11 → 2024 철권 8</div>
+          <div class="label2">동전<br>한 판</div></div>
+        <div class="lid"><span>TEKKEN</span></div>`,
+      note2: "철권 한 시리즈만 모은 방 — 해마다 그해 나온 철권(오락실·가정판·갈래)이 TV 에 나오고, 그 시절 남코 오락실 기판이 앞에 놓입니다 · 바로 실행 되는 판은 「▶ 실행하기」 · 문에서 철권 박물관(기판·기술집·도감)",
+      open: "상자 열기", go: "기계 켜기 ▶",
+    },
+    popSvg: () => window.TEKKEN_RENDER.board("s357"),
+    STORY: [
+      "목포 역전 전자 오락실 — 큰 화면 한가운데서 사람이 발로 차고 주먹으로 쳤다. 손발이 따로 놀던 첫 폴리곤 격투, 철권.",
+      "철권은 내가 가장 좋아하는 시리즈다. 오락실 기판 System 11 에서 시작해 PS1·PS2·PS3 기판으로 한 해 한 해 그림이 자랐다 — 그 뒤 집에서 하던 PS2·PS3 는 지금도 가지고 있다.",
+      "꽂이에서 한 칸을 고르면 그 시절 기판에 「철컥」 — 1994 년 철권 하나부터 2026 년 철권 8 시즌 3 까지, 모든 철권을 한 방에서.",
+    ],
+    museum: {
+      title: "철권 박물관", plate: "철권<br>박물관", sub: "기판·기술집·도감·시스템 변천·연표",
+      sections: M => {
+        const BOARDS = [
+          {y: 1994, go: 1994, t: "Namco System 11", s: "1994 · PS1 기반 오락실 기판 · 철권 1·2·2 Ver.B", img: "system11-pcb.gif",
+           p: "철권은 처음에 System 22 로 만들려다 값이 비싸 PS1 구조의 System 11 로 옮겼다. 덕분에 가정용 이식이 거의 그대로 됐다.",
+           li: ["CPU MIPS R3000A (PS1 과 같은 칩)", "GPU PS1 GPU 계열", "소리 Namco C352 · 소리 CPU C76(미쓰비시 M37702 계열)", "램 2MB · 비디오램 2MB · 소리램 512KB", "롬은 기판에 직접 납땜(표면 실장) — 게임 하나에 기판 한 장"]},
+          {y: 1997, go: 1997, t: "Namco System 12", s: "1996~ · 철권 3·철권 태그 토너먼트", img: "ps1/motherboard.jpg",
+           p: "System 11 과 같은 설계에서 CPU 클록을 1.5배로 올리고 메모리를 늘린 기판. 철권 3 에 처음 쓰였고 태그 토너먼트까지 PS1 시대의 철권을 맡았다. (사진은 같은 계열의 PS1 본체 기판)",
+           li: ["CPU R3000A — System 11 의 약 1.5배 클록", "GPU PS1 계열", "소리 Namco C352 + 소리 CPU(히타치 H8/3002)", "롬은 기판에 납땜 — 게임 하나에 기판 한 장"]},
+          {y: 2001, go: 2001, t: "Namco System 246", s: "2001 · PS2 기반 · 철권 4·5", img: "ps2/board.jpg",
+           p: "플레이스테이션 2 와 같은 구조의 오락실 기판 — 처음으로 CD-ROM·DVD-ROM·하드디스크에서 게임을 읽고, 복사를 막는 64Mbit 낸드 플래시 동글이 붙었다. (사진은 같은 구조의 PS2 본체 기판)",
+           li: ["CPU·GPU PS2 의 이모션 엔진 + 그래픽 신시사이저", "저장 CD-ROM · DVD-ROM · 하드디스크", "보안 64Mbit NAND 플래시 동글", "철권 4(2001)·철권 5(2004) — 위키백과 목록은 5.1·5 DR 도 이 기판으로 적는다"]},
+          {y: 2004, go: 2004, t: "Namco System 256", s: "System 246 의 개량판 · 철권 5·5 DR (자료마다 표기가 갈린다)", img: "ps2/ee.jpg",
+           p: "System 246 을 올린 기판 — 메인 CPU 가 299MHz 까지 도는 것으로 알려져 있다. 철권 위키는 철권 5·5 DR 를 256 으로, 위키백과 목록은 246 으로 적는다. 이 방은 둘을 「246/256」 으로 묶는다. (사진은 PS2 의 이모션 엔진)",
+           li: ["System 246 과 같은 PS2 구조", "메인 CPU 299MHz (System16 자료)", "「246+」 호환 모드가 있어 옛 246 게임도 돌린다는 설명이 있다(자료마다 다름)"]},
+          {y: 2007, go: 2007, t: "Namco System 357", s: "2007 · PS3 기반 · 철권 6·6 BR", img: "ps3/cell.jpg",
+           p: "플레이스테이션 3 의 셀(Cell)과 RSX 를 단 오락실 기판 — 철권 6 의 매끈한 그림은 이 기판에서 나왔다. (사진은 PS3 의 Cell 칩)",
+           li: ["CPU Cell 3.2GHz 급 (PS3 와 같은 계열)", "GPU RSX 계열 (PS3 와 같은 계열)", "철권 6(2007.11) · 철권 6 BR(2008.12)"]},
+          {y: 2011, go: 2011, t: "Namco System 369", s: "2011 · 슬림 PS3 급 · 철권 태그 토너먼트 2", img: "ps3/slim-open.jpg",
+           p: "System 357 의 개량판(System 359 라고도 한다) — 사양은 슬림 PS3 와 같다고 알려져 있다. 태그 토너먼트 2 와 언리미티드가 이 기판. (사진은 슬림 PS3 속)",
+           li: ["PS3 슬림 수준의 칩 구성", "철권 태그 토너먼트 2(2011.9) · 언리미티드(2012.3)"]},
+          {y: 2015, go: 2015, t: "Namco System ES3", s: "2015 · PC 기반 · 철권 7·7 FR", img: "ttt2-cabinet.jpg",
+           p: "더는 콘솔 칩이 아니라 평범한 PC 의 부품을 쓴 오락실 기판 — 윈도 임베디드 7 위에서 언리얼 엔진 4 로 돈다. 철권 7(2015)·7 FR(2016)·FR Round 2(2019) 가 이 기판. (사진은 철권 태그 2 오락실 기계)",
+           li: ["메인보드 슈퍼마이크로 C7B75 (LGA1155)", "CPU 인텔 코어 i5-3550S 3.0GHz", "램 DDR3 8GB(Rev.B) 또는 16GB(Rev.X)", "운영체제 Windows Embedded 7 · HASP HL Max USB 동글 + BitLocker"]},
+        ];
+        const TLB = [["1994.12", "철권 — System 11"], ["1995.8", "철권 2 Ver.A · 10 월 Ver.B (System 11)"], ["1997.3", "철권 3 — System 12 첫 철권"], ["1999.7", "철권 태그 토너먼트 (System 12)"],
+          ["2001.8", "철권 4 — System 246 (PS2 기반)"], ["2004.11", "철권 5 — IC 카드 시스템 도입 (System 246/256)"], ["2005.11", "철권 5 DR (System 246/256)"], ["2007.11", "철권 6 — System 357 (PS3 기반)"],
+          ["2008.12", "철권 6 BR (System 357)"], ["2011.9", "철권 태그 토너먼트 2 — System 369"], ["2012.3", "태그 2 언리미티드"], ["2015.3", "철권 7 — System ES3 (PC 기반)"], ["2016.7", "철권 7 FR"],
+          ["2019.2", "철권 7 FR Round 2 (오락실 마지막 개정)"], ["2024.1", "철권 8 — 오락실 기판 없이 PS5·Xbox 시리즈·PC"]];
+        const SPEC = [
+          ["System 11", "1994", "철권 · 철권 2", "R3000A (PS1)", "PS1 GPU", "C352 + C76", "램 2MB · VRAM 2MB", "롬 납땜"],
+          ["System 12", "1996", "철권 3 · 태그", "R3000A ×1.5 클록", "PS1 GPU", "C352 + H8/3002", "메모리 늘림", "롬 납땜"],
+          ["System 246", "2001", "철권 4 · 5", "PS2 EE", "PS2 GS", "PS2 SPU2", "—", "CD·DVD·HDD + 낸드 동글"],
+          ["System 256", "2004", "철권 5 · 5 DR (표기 갈림)", "299MHz", "PS2 GS 급", "PS2 SPU2", "—", "CD·DVD·HDD + 낸드 동글"],
+          ["System 357", "2007", "철권 6 · 6 BR", "Cell", "RSX", "PS3 급", "PS3 급", "하드디스크"],
+          ["System 369", "2011", "태그 2 · 언리미티드", "PS3 슬림 급", "PS3 슬림 급", "PS3 슬림 급", "PS3 슬림 급", "하드디스크"],
+          ["System ES3", "2015", "철권 7 · 7 FR", "Core i5-3550S", "(별도 그래픽 — 자료 못 찾음)", "(윈도 사운드)", "DDR3 8~16GB", "윈도 임베디드 7 + 동글"],
+        ];
+        const CULT = [
+          {t: "바나패스포트(Bana Passport)", s: "남코(반다이남코)의 IC 카드", img: "bana-passport.jpg", p: "오락실 기계의 카드 읽는 곳에 대면 내 캐릭터·전적이 따라온다. 철권 5(2004)가 시리즈에서 처음으로 카드 시스템을 썼다고 알려져 있고, 2018 년에는 반다이남코·코나미·세가가 오락실 IC 카드 규격을 하나로 모으기로 발표했다."},
+          {t: "철권 태그 2 오락실 기계", s: "2011 · System 369", img: "ttt2-cabinet.jpg", p: "화면 아래 1~4 버튼 네 개와 레버. 철권의 모든 조작은 왼손·오른손·왼발·오른발 네 버튼으로 끝난다 — 오락실에서 두 기계가 등을 맞대거나 마주 보던 이유."},
+          {t: "남코 철권 멀티케이드", s: "한 기판으로 철권 하나", img: "multicade.jpg", p: "기판을 갈아 끼워 여러 게임을 돌리던 기계에 철권 기판이 들어 있던 모습. (위키미디어 공용 사진)"},
+        ];
+        const TV = () => {
+          const T = window.TEKKEN_TV || {};
+          const tb = (head, rows) => `<div style="overflow:auto"><table class="tkt"><tr>${head.map(h => `<th>${h}</th>`).join("")}</tr>${rows.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>`;
+          return `<p><b>「내일은 어디냐」</b>는 2006년 MBC게임이 방송한 철권 예능 <b>「철권열전」</b>의 부제입니다. ${T.format || ""}</p>
+            <div class="tvbox">${T.phrase || ""}</div>
+            <h3>다시 보기 (시청자가 올린 영상 · 방송사 공식 아님)</h3>
+            <div class="vids">${(T.videos || []).map(([id, t, d]) => M.vid([id, t, d])).join("")}</div>
+            <p class="tkcr">영상은 유튜브에 시청자가 올린 것이고 이 방에는 저장하지 않았습니다. 지워졌거나 막혔으면 재생되지 않습니다. 저작권은 MBC게임·권리자에게 있습니다.</p>
+            <h3>방송 목록</h3>${tb(["이름", "회차", "방송 기간", "내용", "근거"], (T.seasons || []).map(r => r.map(esc)))}
+            <h3>원정 지도 (도식 — 실제 지도 아님)</h3>${tvMap()}
+            <h3>찾아간 곳과 상대</h3><p class="tkcr">위키(나무위키) 서술 기준입니다. 어느 회차에 누가 나오는지는 확인하지 못했습니다.</p>${tb(["지역", "오락실", "맞붙은 사람", "시즌"], (T.places || []).map(r => r.map(esc)))}
+            <h3>사람들</h3>${tb(["이름", "맡은 일", "본명 · 캐릭터", "근거"], (T.people || []).map(r => r.map(esc)))}
+            <h3>대사 한마디</h3><ul>${(T.quotes || []).map(q => `<li>「${esc(q[0])}」 — ${esc(q[1])} <small style="color:#a99774">(출처 ${esc(q[2])})</small></li>`).join("")}</ul>
+            <p class="tkcr">출처: 경향게임스 「철권열전-내일은 어디냐 : 투극 2007 특집, 8월 29일부터 3주간 특별방송」(2007.8.29) · 게임메카 「MBC게임, 투극 07 한국 대표팀 경기 방영」(2007.8.30) · 나무위키 「철권열전」(방송일·상대·대사는 위키 기준) · 영상 제목·채널은 유튜브 정보.</p>`;
+        };
+        // 원정 지도 — 서울(노량진·홍대)·대구·부산을 선으로 이은 도식
+        const tvMap = () => `<svg class="tvsv" viewBox="0 0 300 260" role="img" aria-label="철권열전 원정지 도식">
+            <rect x="2" y="2" width="296" height="256" rx="10" fill="#17110a" stroke="#5c4526"/>
+            ${[["노량진(정인 오락실)", 150, 40, "시즌 1"], ["홍대", 110, 70, "시즌 2"], ["대구", 170, 120, "시즌 2"], ["부산", 215, 210, "시즌 1·2"]].map(([n, x, y, s]) => `<circle cx="${x}" cy="${y}" r="7" fill="#ffd24d" stroke="#000"/><text x="${x + (x < 140 ? -12 : 12)}" y="${y + 4}" font-size="12" fill="#f6eedb" text-anchor="${x < 140 ? "end" : "start"}">${n}</text><text x="${x + (x < 140 ? -12 : 12)}" y="${y + 18}" font-size="10" fill="#a99774" text-anchor="${x < 140 ? "end" : "start"}">${s}</text>`).join("")}
+            <text x="150" y="250" font-size="10" fill="#8d7b58" text-anchor="middle">위치는 대략적인 도식</text></svg>`;
+        const FEST = () => {
+          const L = [["e3-2012.jpg", "E3 2012 — 철권 태그 토너먼트 2 홍보"], ["ttt2-sdcc.jpg", "샌디에이고 코믹콘 2012 — 철권"], ["ttt2-gamescom.jpg", "게임스컴 — 철권 태그 토너먼트 2"], ["gamescom-2016.jpg", "게임스컴 2016"], ["igromir-2016.jpg", "이그로미르 2016"],
+            ["koif-2017.jpg", "철권 7 발매 무렵 행사(2017.6) — 킹 오브 아이언 피스트 토너먼트 링 무대"], ["twt-2018.jpg", "철권 월드 투어 파이널(2018) 현장"], ["cos-evo2016.jpg", "EVO 2016 — 철권 코스프레"], ["nairobi.jpg", "게임 행사의 철권 — 나이로비"],
+            ["mecanique.jpg", "철권 3 오락실 기계 — 샌프란시스코 뮤제 메카니크 박물관"], ["tgs-2023.jpg", "도쿄 게임 쇼 2023 — 철권 8"], ["t8-msi.jpg", "철권 8 시연 — MSI 부스(2025)"]].filter(([f]) => hasPh(f));
+          return `<p>철권이 나온 행사·대회 사진 ${L.length}장 — 모두 위키미디어 공용의 자유 라이선스 사진입니다(사진마다 작가·라이선스 표기). 누르면 크게 봅니다.</p><div class="photos">${L.map(([f, t]) => M.fig({src: "img/tekken/" + f, t, p: "", cr: M.cr(f)})).join("")}</div>`;
+        };
+        const kr = () => `<p>철권은 <b>1994년 12월</b> 일본 오락실에서 첫 판이 나온 대전 격투입니다. 이 방 칸마다 적은 날짜는 일본·북미 기준이고, 한국 정식 발매일은 편마다 달라 따로 적지 않았습니다.</p>
+          <p>철권 속 한국 얼굴은 둘입니다 — 철권 2 에서 나온 태권도 사범 <b>백두산</b>과 철권 3 에서 나온 그의 제자 <b>화랑</b>(캐릭터 도감 참고).</p>
+          <p>세계 대회에서도 한국 선수가 오랫동안 우승권이었습니다 — 보도에 따르면 EVO 2017 철권 7 부문은 1~3위를 한국 선수가 모두 차지했고, 2013년 EVO 에서는 한국의 Knee 가 우승, 2025년 EVO Japan 철권 8 부문도 Knee 가 우승했습니다. (한국 오락실 문화·세부 선수 이야기는 이 방에 짧게만 적었습니다.)</p>
+          <div class="cases">${M.caseHtml(CULT[0])}${M.caseHtml(CULT[1])}</div>
+          <p>한국 철권 이야기의 중심에는 MBC게임의 철권 예능 <b>「철권열전 — 내일은 어디냐」</b>가 있습니다 — 옆 칸 「철권열전 · 내일은 어디냐」에서 자세히.</p>
+          <div class="photos">${["twt-2018.jpg|철권 월드 투어 파이널(2018)", "koif-2017.jpg|킹 오브 아이언 피스트 토너먼트(2017)"].filter(x => hasPh(x.split("|")[0])).map(x => M.fig({src: "img/tekken/" + x.split("|")[0], t: x.split("|")[1], p: "", cr: M.cr(x.split("|")[0])})).join("")}</div>`;
+        const ALL = () => {
+          const rows = [];
+          for (const Y of YEARS()) for (const g of Y.games) rows.push(`<tr><td>${Y.year}</td><td>${coverUrl(g.en) ? imgTag(coverUrl(g.en), g.ko, "tkth") : ""}</td><td><b>${g.ko}</b><small>${g.en}${g.jp ? " · " + g.jp : ""}</small></td><td>${g.tag || ""}</td><td>${g.date || ""}</td><td>${g.board || ""}</td><td>${(g.ports || []).map(p => "· " + p).join("<br>")}</td><td>${g.ia ? "▶ 바로 실행" : "영상"}</td></tr>`);
+          return `<p>이 방의 모든 칸(${rows.length}) — 기판·이식판·실행 여부. <button class="go" data-go="1994">그해로 ▶</button> 로 방에 돌아가 칸을 고를 수 있습니다.</p><div style="overflow:auto"><table class="tkt"><tr><th>해</th><th>그림</th><th>이름</th><th>종류</th><th>날짜</th><th>오락실 기판</th><th>가정용 이식판</th><th>실행</th></tr>${rows.join("")}</table></div>`;
+        };
+        const YEARS = () => window.TEKKEN_YEARS || [];
+        const BD = () => `<p>철권의 오락실 기판은 해마다 한 단계씩 컸습니다 — <b>PS1 → PS2 → PS3 → PC</b>. 가정용 게임기와 같은 칩이라 집으로의 이식이 쉬웠습니다.</p>
+          <div class="cases">${BOARDS.map(b => M.caseHtml(b)).join("")}</div>
+          <h3>기판 사양 표</h3><p style="font-size:12px;color:#a99774">출처: 위키백과 「List of Namco arcade system boards」·System16·Arcade Museum 등. 자료를 못 찾은 칸은 비워 두었거나 괄호로 적었습니다.</p>
+          <div style="overflow:auto"><table class="tkt"><tr><th>기판</th><th>연도</th><th>철권</th><th>CPU</th><th>GPU</th><th>소리</th><th>메모리</th><th>저장</th></tr>${SPEC.map(r => `<tr>${r.map(c => `<td>${c}</td>`).join("")}</tr>`).join("")}</table></div>
+          <h3>기판 연표</h3>${M.timeline(TLB)}
+          <h3>오락실 문화</h3><div class="cases">${CULT.map(c => M.caseHtml(c)).join("")}</div>`;
+        const MVKEYS = [["Tekken", "철권"], ["Tekken 2", "철권 2"], ["Tekken 3", "철권 3"], ["Tekken Tag Tournament", "철권 태그 토너먼트"], ["Tekken Advance", "철권 어드밴스"], ["Tekken 4", "철권 4"], ["Tekken 5", "철권 5"],
+          ["Tekken 5: Dark Resurrection", "철권 5 다크 리저렉션"], ["Tekken 6", "철권 6"], ["Tekken 6: Bloodline Rebellion", "철권 6 BR"], ["Tekken Tag Tournament 2", "철권 태그 토너먼트 2"], ["Tekken 7", "철권 7"], ["Tekken 8", "철권 8"]];
+        const MV = () => `<p>기술집은 오락실 본관의 철권 기계 옆 기술집과 <b>같은 자료</b>(철권 위키, CC BY-SA 3.0)를 씁니다. 철권 7·8·어드밴스는 이 방에서 새로 받았습니다. 버튼은 1=왼손 2=오른손 3=왼발 4=오른발.</p>
+          <div class="tkbar"><select id="mvGame">${MVKEYS.map(([k, n]) => `<option value="${k}">${n}</option>`).join("")}</select><select id="mvChar"></select><input id="mvQ" placeholder="기술 이름·커맨드 찾기" style="min-width:200px"></div>
+          <div class="mvlg" id="mvLg"></div><div class="mvbox" id="mvBody">골라 주세요…</div><div class="tkcr" id="mvFoot"></div>`;
+        const CH = () => `<p>철권에 나온 얼굴 ${(window.TEKKEN_CHARS || []).length}명 — 국적·스타일·처음 나온 편(위키 기준). 이름·국적으로 찾을 수 있습니다.</p>
+          <div class="tkbar"><input id="chQ" placeholder="이름·국적·스타일" style="min-width:220px"> <span id="chN" style="color:#a99774;font-size:12px"></span></div><div class="cgrid" id="chGrid"></div>
+          <p class="tkcr">출처: Tekken Wiki(tekken.fandom.com) 캐릭터 문서 머리표 · CC BY-SA 3.0. 「나온 편」 은 대략이며 카메오는 뺐습니다.</p>`;
+        const SYS = [["1994", "철권", "4 버튼 = 왼손·오른손·왼발·오른발. 손발이 따로 나가는 폴리곤 격투의 시작."], ["1995", "철권 2", "캐릭터 대폭 증가, 두 번째 판(Ver.B)으로 다듬기."], ["1997", "철권 3", "사이드스텝 — 옆으로 피하는 3D 이동이 처음으로 중심이 됨."],
+          ["1999", "철권 태그", "2대 2 태그 — 교대·태그 크래시·태그 던지기."], ["2001", "철권 4", "벽과 비탈 있는 입체 스테이지."], ["2004", "철권 5", "IC 카드 시스템 도입, 철권 3 풍으로 되돌린 움직임."], ["2005", "5 DR", "새 캐릭터와 꾸미기, 가정판엔 온라인 대전."],
+          ["2007", "철권 6", "레이지(체력이 적을 때 힘이 세짐) · 바운드(공중에서 바닥에 튕김) · 벽 부수기."], ["2011", "태그 2", "태그 어썰트·태그 크래시, 파이트 랩."],
+          ["2015", "철권 7", "레이지 아츠(체력이 적을 때 한 번 쓰는 연출 필살기) · 파워 크래시 · 스크류."], ["2016", "7 FR", "레이지 드라이브·게스트 캐릭터."],
+          ["2024", "철권 8", "히트 시스템(발동하면 기술이 강해지고 칩 데미지) · 레이지 아츠 통일(d/f+1+2) · 스페셜 스타일(원버튼 조작) · 벽·바닥 깨기."]];
+        const SYSEN = {"1994": "Tekken", "1995": "Tekken 2 Ver.A", "1997": "Tekken 3", "1999": "Tekken Tag Tournament", "2001": "Tekken 4", "2004": "Tekken 5", "2005": "Tekken 5: Dark Resurrection", "2007": "Tekken 6", "2011": "Tekken Tag Tournament 2", "2015": "Tekken 7", "2016": "Tekken 7: Fated Retribution", "2024": "Tekken 8"};
+        const SY = () => `<p>철권의 규칙은 40년 가까이 한 줄로 이어집니다 — <b>네 버튼으로 손발을 따로 쓴다</b>. 그 위에 해마다 새 시스템이 올라갔습니다.</p>${M.timeline(SYS.map(([y, t, d]) => [y, `${coverUrl(SYSEN[y]) ? imgTag(coverUrl(SYSEN[y]), t, "syth") : ""}<b>${t}</b> — ${d}`]))}
+          <p>잠깐: 시스템 이름·설명은 철권 위키의 게임 설명을 줄인 것이고, 세부 효과는 패치마다 달라졌습니다.</p>`;
+        return [
+          ["kr", "한국의 철권", kr],
+          ["tv", "철권열전 · 내일은 어디냐", TV],
+          ["all", "전편표", ALL],
+          ["board", "기판 박물관", BD],
+          ["moves", "기술집", MV],
+          ["chars", "캐릭터 도감", CH],
+          ["news", "그 시절 뉴스·화제", () => `<p>해마다 철권 둘레에서 있었던 일 — 출시 반응·판매·영화·대회. <b>갈래</b>가 「소문」·「보도」 인 것은 확실치 않거나 기사 기준입니다. 한국 오락실 열풍·잡지 이야기는 자료를 못 찾아 소문으로만 적었습니다.</p>${M.timeline((window.TEKKEN_NEWS || []).map(([y, t, d, s, k, pic]) => [y, `${newsThumb(pic)}<b>${t}</b> <small style="color:#c9b88e">[${k}]</small><br>${d}<br><small style="color:#a99774">출처: ${s}</small>`]))}`],
+          ["fest", "대회·행사 사진", FEST],
+          ["sys", "시스템 변천", SY],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 소니 기계 사진은 PS1·PS2·PS3 방 것이고, 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과 문서 그림(저작권은 각 게임 권리자)입니다. 기술집·캐릭터 자료는 Tekken Wiki(CC BY-SA 3.0). 「▶ 실행하기」 는 인터넷 아카이브 Internet Arcade 의 브라우저 MAME·GBA 에뮬레이터(300MB 이하 판만). · <a href=\"ps1.html\">플레이스테이션</a> · <a href=\"neogeo.html\">네오지오</a> · <a href=\"index.html\">역전 전자 오락실</a>",
+    },
+  };
+
+  /* ====== 방 안 보탬: 쪽지 아래 설명(기판·이식판·바뀐 점·실행) + 기술집 단추 + 박물관 기술집·도감 ====== */
+  const $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const byEn = {};
+  for (const Y of window.TEKKEN_YEARS || []) for (const g of Y.games) byEn[g.en] = {g, y: Y.year};
+  /* ---- 사진 도우미: 상자 그림(없으면 그 칸의 영상 썸네일) · 공용 사진 · 코스프레 ---- */
+  const MPH = () => (window.MUSEUM_PHOTOS || {}).tekken || {};
+  const hasPh = f => !!MPH()[f];
+  const coverUrl = en => (window.TEKKEN_COVERS || {})[en] || ((byEn[en] && byEn[en].g.video) ? `https://i.ytimg.com/vi/${byEn[en].g.video.id}/hqdefault.jpg` : "");
+  const phCr = f => (window.ROOM_M ? window.ROOM_M.cr(f) : "");
+  const imgTag = (src, alt, cls) => `<img ${cls ? `class="${cls}" ` : ""}src="${esc(src)}" alt="${esc(alt)}" loading="lazy" referrerpolicy="no-referrer" data-big="${esc(src)}">`;
+  // spec: "cov:원제" | "img:파일" | "yt:영상id" | "tile:글자"  → [그림 주소, 출처 글]
+  function specSrc(spec){
+    const i = spec.indexOf(":"), k = spec.slice(0, i), v = spec.slice(i + 1);
+    if (k === "cov") return [coverUrl(v), "상자 그림 · 저작권은 각 게임 권리자"];
+    if (k === "img") return hasPh(v) ? ["img/tekken/" + v, phCr(v)] : ["", ""];
+    if (k === "yt") return [`https://i.ytimg.com/vi/${v}/hqdefault.jpg`, "유튜브 썸네일 · 저작권은 방송사·올린 사람"];
+    return ["", ""];
+  }
+  function newsThumb(pic){
+    if (!pic) return "";
+    const [src, cr] = specSrc(pic[0]);
+    if (!src) return `<div class="nph tile">${esc(pic[0].startsWith("tile:") ? pic[0].slice(5) : "TV")}</div>`;
+    return `<div class="nph">${imgTag(src, pic[1] || "사진")}${pic[1] ? esc(pic[1]) + "<br>" : ""}${cr}</div>`;
+  }
+  // 캐릭터 → 코스프레 사진(공용, CC) · 처음 나온 편의 상자 그림 · 시리즈 색 실루엣
+  const COS = {"Nina Williams": "cos-nina.jpg", "Anna Williams": "cos-anna.jpg", "Asuka Kazama": "cos-asuka.jpg", "Ling Xiaoyu": "cos-ling.jpg", "Alisa Bosconovitch": "cos-alisa.jpg",
+    "Devil Jin": "cos-devil-jin.jpg", "Eliza": "cos-eliza.jpg", "Lili": "cos-lili.jpg", "King": "cos-king.jpg", "Christie Monteiro": "cos-christie.jpg", "Mokujin": "cos-mokujin.jpg", "Heihachi Mishima": "cos-evo2016.jpg", "Kazumi Mishima": "cos-evo2016.jpg", "Josie Rizal": "cos-evo2016.jpg"};
+  const COSN = {"cos-evo2016.jpg": "EVO 2016 행사의 철권 코스프레(헤이하치·카즈미·조시 등 함께 찍힘)"};
+  const DEBUT = {"철권": "Tekken", "철권 2": "Tekken 2 Ver.A", "철권 2 카메오": "Tekken 2 Ver.A", "철권 3": "Tekken 3", "철권 4": "Tekken 4", "철권 5": "Tekken 5", "철권 5 DR": "Tekken 5: Dark Resurrection",
+    "철권 6": "Tekken 6", "철권 6 BR": "Tekken 6: Bloodline Rebellion", "철권 7": "Tekken 7", "철권 7 DLC": "Tekken 7: Fated Retribution", "철권 7 FR": "Tekken 7: Fated Retribution", "철권 8": "Tekken 8", "철권 8 DLC": "Tekken 8"};
+  const SERC = {"철권": "#8a1c1c", "철권 2": "#7a4a12", "철권 3": "#1c5a8a", "철권 4": "#5a3a8a", "철권 5": "#8a3a5a", "철권 5 DR": "#1c6a6a", "철권 6": "#4a4a55", "철권 6 BR": "#4a4a55", "철권 7": "#a02a2a", "철권 7 DLC": "#a02a2a", "철권 8": "#1c3a8a", "철권 8 DLC": "#1c3a8a"};
+  function charThumb(c){
+    const en = c[1], deb = c[4], col = SERC[deb] || SERC[deb.replace(/ 카메오$/, "")] || "#6a3a1a";
+    const ini = esc((c[0].replace(/^(닥터|건) ?/, "")[0]) || "?");
+    const cf = COS[en];
+    if (cf && hasPh(cf)){
+      const src = "img/tekken/" + cf;
+      return {html: `<div class="ci" style="--sc:${col}">${imgTag(src, c[0] + " 코스프레")}<span class="ini">${ini}</span><i>코스프레</i></div>`, cr: `${esc(COSN[cf] || "")}${COSN[cf] ? "<br>" : ""}${phCr(cf)}`};
+    }
+    const src = coverUrl(DEBUT[deb] || "");
+    if (src) return {html: `<div class="ci" style="--sc:${col}">${imgTag(src, c[0] + " — 처음 나온 " + deb + " 상자")}<span class="ini">${ini}</span><i>처음 나온 ${esc(deb.replace(/ 카메오$/, ""))}</i></div>`, cr: "상자 그림 — 캐릭터 본인 그림이 아니라 처음 나온 편의 상자"};
+    return {html: `<div class="ci sil" style="--sc:${col}"><span>${ini}</span><i>${esc(deb)}</i></div>`, cr: ""};
+  }
+  const PS1Y = {"Tekken": 1995, "Tekken 2": 1996, "Tekken 3": 1998};
+  function runNote(g){
+    if (g.ia) return `<b>▶ 바로 실행</b> — archive.org ${g.ia.startsWith("arcade_") ? "Internet Arcade(MAME)" : "GBA 에뮬레이터"} · 항목 크기 약 ${ARC_MB[g.ia] || "?"}MB(300MB 이하만 실행)`;
+    if (g.media === "ps1"){ const py = PS1Y[g.en.replace(/ \(PlayStation\)/, "")]; return `실행판 없음 — PS1 판은 900MB 안팎(300MB 초과)이라 이 방에서는 영상으로만.${py ? ` <a href="ps1.html#${py}">플레이스테이션 방</a>에서는 열 수 있습니다.` : ""}`; }
+    if (g.media === "arc") return "실행판 없음 — 이 오락실 기판은 브라우저 에뮬레이터가 없어(또는 아카이브에 없어) 영상으로만.";
+    if (["ps2", "ps3", "psp", "next", "film"].includes(g.media)) return "실행판 없음 — PS2 이후·PSP·3DS·현세대는 브라우저 에뮬레이터가 없어 영상으로만.";
+    return "실행판 없음 — 영상으로만.";
+  }
+  // 이 칸과 관련된 공용 사진(있는 칸만) — 쪽지 아래에 작게
+  const KPH = {"Tekken": ["system11-pcb.gif", "철권(1994)이 쓴 System 11 기판"], "Tekken Tag Tournament 2": ["ttt2-cabinet.jpg", "철권 태그 2 오락실 기계"], "Tekken 5": ["bana-passport.jpg", "바나패스포트 — 철권 5 에서 처음 쓴 IC 카드 시스템"],
+    "Tekken 7": ["koif-2017.jpg", "킹 오브 아이언 피스트 토너먼트 행사(2017)"], "Tekken 8": ["t8-msi.jpg", "철권 8 시연 — MSI 부스(2025)"], "Tekken Tag Tournament 2 Unlimited": ["e3-2012.jpg", "E3 2012 — 철권 태그 2 홍보"]};
+  function kphoto(g){
+    const k = KPH[g.en]; if (!k || !hasPh(k[0])) return "";
+    return `${imgTag("img/tekken/" + k[0], k[1], "tkph")}<small>${esc(k[1])} · ${phCr(k[0])}</small>`;
+  }
+  function paint(){
+    const en = ($("#nEn") || {}).textContent || ""; const k = en.split(" · ")[0];
+    const r = byEn[k]; if (!r) return;
+    const g = r.g;
+    let x = $("#tkx"); if (!x){ x = document.createElement("div"); x.id = "tkx"; $("#note").appendChild(x); }
+    x.dataset.en = g.en;
+    x.innerHTML = `<div><b>${esc(g.tag || "")}</b> · ${esc(g.date || "")}</div><div><b>기판</b> ${esc(g.board || "")}</div>
+      ${g.ports && g.ports.length ? `<div><b>이식·그 뒤</b> ${esc(g.ports.join(" / "))}</div>` : ""}
+      <div><b>바뀐 점</b> ${esc(g.chg || "")}</div><div>${runNote(g)}</div>${kphoto(g)}${g.mv ? `<button class="mvB" type="button" data-mv="${esc(g.mv)}">기술집 보기 ▶</button>` : ""}`;
+    const run = $("#runBtn");
+    if (run) run.title = g.ia ? run.title : "브라우저 실행판 없음 — 영상으로만";
+  }
+  let tPaint = 0;
+  const mo = new MutationObserver(() => { clearTimeout(tPaint); tPaint = setTimeout(paint, 30); });
+  window.addEventListener("load", () => { const n = $("#nEn"); if (n) mo.observe(n, {childList: true, characterData: true, subtree: true}); paint(); });
+  // 실행 못 하는 칸의 「영상으로만」 단추는 눌러도 새 탭이 열리지 않게
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("#runBtn.off"); if (b){ e.preventDefault(); e.stopImmediatePropagation(); } }, true);
+
+  /* ---- 기술집 (본관 홀과 같은 moves/ 조각을 읽는다) ---- */
+  const MVD = {};
+  window.ARCADE_MOVES_ADD = (en, g) => { MVD[en] = g; };
+  const waits = {};
+  function loadJs(src, done){
+    if (waits[src]){ waits[src].push(done); return; }
+    waits[src] = [done];
+    const s = document.createElement("script"); s.src = src;
+    s.onload = s.onerror = () => { const w = waits[src]; waits[src] = null; w.forEach(f => f()); };
+    document.head.appendChild(s);
+  }
+  function movesFile(en, cb){
+    const pick = () => cb((window.TEKKEN_MOVES_INDEX || {})[en] || (window.ARCADE_MOVES_INDEX || {})[en]);
+    loadJs("moves/index.js", () => loadJs("moves/tekken_index.js", pick));
+  }
+  const MVLEGEND = "1=왼손 2=오른손 3=왼발 4=오른발 · f 앞 b 뒤 d 아래 u 위 · d/f 아래앞 · WS 앉았다 일어서며 · , 이어서 · ~ 빠르게 이어서 · + 동시에 · N 중립 · 대문자 F·B·D·U 는 누르고 있기. (철권 어드밴스는 P=펀치 K=킥)";
+  const MVGROUP = {Throws: "투척기", Attacks: "공격기", Moves: "공격기", "During Heat": "히트 중", "10 hit combo": "10단 콤보"};
+  function mvShow(){
+    const sel = $("#mvGame"); if (!sel) return;
+    const en = sel.value, body = $("#mvBody");
+    const D = MVD[en];
+    if (!D){
+      body.textContent = "받는 중…";
+      movesFile(en, f => { if (!f){ body.textContent = "이 편의 기술집이 없습니다."; return; } loadJs(f, mvShow); });
+      return;
+    }
+    const cs = $("#mvChar");
+    if (cs.dataset.game !== en){ cs.innerHTML = D.chars.map((c, i) => `<option value="${i}">${esc(c.n)}</option>`).join(""); cs.dataset.game = en; $("#mvQ").value = ""; }
+    const ci = +cs.value || 0, q = ($("#mvQ").value || "").trim().toLowerCase();
+    let html = "", last = "";
+    for (const m of D.chars[ci].m){
+      if (q && !(m[1] + " " + m[2] + " " + m[3]).toLowerCase().includes(q)) continue;
+      const grp = MVGROUP[m[0]] || m[0];
+      if (grp !== last){ html += `<div class="g">${esc(grp)}</div>`; last = grp; }
+      html += `<div class="mv"><b>${esc(m[1])}</b><code>${esc(m[2])}</code>${m[3] ? `<small>${esc(m[3])}</small>` : "<small></small>"}</div>`;
+    }
+    body.innerHTML = html || "찾는 기술이 없어요.";
+    body.scrollTop = 0;
+    $("#mvLg").textContent = MVLEGEND;
+    $("#mvFoot").innerHTML = `출처 <a href="${esc(D.url)}" target="_blank" rel="noopener">${esc(D.src)}</a> (CC BY-SA 3.0) · 캐릭터 ${D.chars.length}명 · 기술 ${D.chars.reduce((a, c) => a + c.m.length, 0)}개`;
+  }
+  function chShow(){
+    const q = ($("#chQ") || {}).value || "", ql = q.trim().toLowerCase();
+    const rows = (window.TEKKEN_CHARS || []).filter(c => !ql || c.join(" ").toLowerCase().includes(ql));
+    $("#chN").textContent = `${rows.length}명`;
+    $("#chGrid").innerHTML = rows.map(c => { const t = charThumb(c); return `<div class="cc">${t.html}<div class="cx"><b>${esc(c[0])}</b> <small>${esc(c[1])}</small>국적 ${esc(c[2])} · 스타일 ${esc(c[3])}<br>처음 <em>${esc(c[4])}</em> · 나온 편 ${esc(c[5])}<br>${esc(c[6] || "")}<span class="ccr">${t.cr}</span></div></div>`; }).join("");
+  }
+  document.addEventListener("input", e => { if (e.target.id === "mvQ") mvShow(); else if (e.target.id === "chQ") chShow(); });
+  document.addEventListener("change", e => { if (e.target.id === "mvGame"){ $("#mvChar").dataset.game = ""; mvShow(); } else if (e.target.id === "mvChar") mvShow(); });
+  // 박물관을 다시 그리면 기술집·도감 조각 안을 채운다
+  new MutationObserver(() => {
+    if ($("#mvGame") && !$("#mvGame").dataset.on){ $("#mvGame").dataset.on = "1"; const cur = (window.TEKKEN_CUR_MV); if (cur) $("#mvGame").value = cur; mvShow(); }
+    if ($("#chGrid") && !$("#chGrid").dataset.on){ $("#chGrid").dataset.on = "1"; chShow(); }
+  }).observe(document.body, {childList: true, subtree: true});
+  // 쪽지의 「기술집 보기」 → 박물관 기술집
+  document.addEventListener("click", e => {
+    const b = e.target.closest && e.target.closest("[data-mv]"); if (!b) return;
+    window.TEKKEN_CUR_MV = b.dataset.mv;
+    $("#museumBtn").click();
+    setTimeout(() => { const n = document.querySelector('#muNav button[data-k="moves"]'); if (n) n.click(); const s = $("#mvGame"); if (s){ s.value = window.TEKKEN_CUR_MV; $("#mvChar").dataset.game = ""; mvShow(); } }, 60);
+  });
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 드림캐스트</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 드림캐스트 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:970px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#9a9a93 transparent transparent transparent}
+.tv .boot{background:#fff;color:#f05a22;text-align:center;font:italic 700 18px/1.6 Arial;padding-top:84px}
+/* 소품 */
+.keyboard{left:300px;top:650px;width:110px;height:60px}
+.vmu{left:470px;top:650px;width:70px;height:60px}
+.gdcase{left:1110px;top:480px;width:120px;height:100px}
+.maracas{left:1250px;top:560px;width:120px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.mic{left:196px;top:596px;width:80px;height:80px}
+.gun{left:1240px;top:650px;width:130px;height:110px}
+/* 꽂이: 투명 CD 케이스 — 일본판은 위 띠, 북미판은 왼쪽 띠에 주황 소용돌이 색 */
+.m-jp,.m-us{background:linear-gradient(160deg,#f6f6f2,#d8d8d2);color:#333}
+.m-jp::before{content:"";position:absolute;left:0;right:0;top:0;height:7px;background:#f05a22}
+.m-us::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#f05a22}
+.m-jp .b,.m-us .b{color:#c8401a}
+.rom.case.m-jp::after{content:"";position:absolute;left:0;right:0;top:0;height:6px;background:#f05a22;z-index:1}
+.rom.case.m-us::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#f05a22;z-index:1}
+.cal .top::after{content:" · 드림캐스트"}
+.gift .box{background:linear-gradient(#fbfbf8,#e2e2dc)}
+.gift .box .lg{font:italic 700 34px/1 Arial;color:#f05a22;top:28px;letter-spacing:-1px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;font-style:normal;letter-spacing:4px;color:#666;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#f05a22,#ff9a5a 60%,#f05a22)}
+.gift .box .nec{color:#2b4fa8;font:900 24px "Arial Black",Arial;letter-spacing:2px}
+.gift .box .band{background:linear-gradient(#f05a22,#b8380e)}
+</style>
+</head>
+<body>
+<script src="dc.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="dc_covers.js"></script>
+<script src="cover_snap.js" data-years="DC_YEARS" data-covers="DC_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="dc_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    jp: {kind: "jp", sub: "드림캐스트 HKT-3000 · 1998 · 일본판 · 모뎀을 달고 나온 하얀 기계"},
+    us: {kind: "us", sub: "드림캐스트 HKT-3020 · 1999 · 북미판 — 2001년 한국에 수입된 것도 이것"},
+  };
+  const MY_YEAR = 1999;   // 이 방의 드림캐스트는 부러워하던 기계 — 게임 가게 유리장·시연대·잡지 화보로만 봄
+  const mc = Y => MACHINES[Y.machine] || MACHINES.jp;
+  window.ROOM = {
+    key: "dc", YEARS: window.DC_YEARS, LIST: window.DC_LIST, COVERS: window.DC_COVERS, R: window.DC_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...mc(Y), sub: (mc(Y).kind === "us" ? "수입 매장 진열대의 " : "게임 가게 유리장 속의 ") + mc(Y).sub}),
+    yTitle: Y => `${Y.year}년 · ${mc(Y).kind === "us" ? "진열대" : "유리장"} 속의 드림캐스트`,
+    MEDIA: {jp: "일본판", us: "북미판"},
+    TAGS: {jp: "GD-ROM(일본에서 먼저 나온 게임)", us: "GD-ROM(북미에서 먼저 나온 게임)"},
+    insert: () => "disc",
+    boot: () => ["", "SEGA", "", "Dreamcast", "Produced by or under license from SEGA ENTERPRISES, LTD."],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-29", osd: "VIDEO 1"},
+    padTitle: "드림캐스트 패드 — 가운데 비주얼 메모리 창, A 빨강 · B 파랑 · X 노랑 · Y 초록",
+    rackTitle: "GD-ROM 진열장", noteTitle: "디스크를 골라 보세요", noteHint: "왼쪽 진열장의 케이스를 누르면 드림캐스트의 둥근 뚜껑이 열리고 디스크가 얹혀 TV 에 나옵니다.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "드림캐스트는 브라우저 에뮬레이터가 없고 GD-ROM(1GB 안팎)도 커서 바로 실행이 없습니다 — 위키백과 드림캐스트 게임 목록을 엽니다"],
+    ITEMS: {keyboard: [2000, 2100], vmu: [1998, 2100], gdcase: [1998, 2100], maracas: [2000, 2100], mag: [1998, 2100], mic: [1999, 2100], gun: [1999, 2100]},
+    ITEM_TAG: {keyboard: "드림캐스트 키보드", vmu: "비주얼 메모리", gdcase: "게임 케이스", maracas: "마라카스 컨트롤러", mag: "게임 잡지", mic: "마이크", gun: "드림캐스트 건"},
+    ITEM_TXT: {
+      keyboard: "키보드 — 인터넷 글쓰기용. 「타이핑 오브 더 데드」 에선 총 대신 이걸로 좀비를 물리쳤다.",
+      vmu: "비주얼 메모리 — 패드에 꽂으면 작은 화면이 패드 창으로 보이는 저장 장치. 빼서 들고 다니며 작은 게임도 키웠다.",
+      gdcase: "게임 케이스 — 투명 CD 케이스에 GD-ROM. 겉보기엔 CD 같지만 1GB 안팎이 들어가는 세가 전용 디스크.",
+      maracas: "마라카스 컨트롤러 — 「삼바 데 아미고」 를 흔들며. 시연대 앞 사람들이 제일 많이 모이던 소품.",
+      mag: "게임 잡지 — 드림캐스트 특집 화보. 「소울 칼리버」 그림이 오락실보다 곱다던 그 페이지.",
+      mic: "마이크 — 패드 메모리 칸에 꽂아 「시맨」 에게 말을 걸었다.",
+      gun: "드림캐스트 건 — 「더 하우스 오브 더 데드 2」 를 집 TV 로.",
+    },
+    intro: {
+      h1: "내집 오락실 · 드림캐스트", h2: "SEGA Dreamcast · GD-ROM · 1998 – 2002",
+      box: `<div class="side"><span>Dreamcast</span></div>
+        <div class="box"><span class="lg"><small>SEGA ENTERPRISES</small>Dreamcast</span><i class="st"></i><span class="he">128BIT · SH-4 · POWERVR2 · MODEM</span><span class="jp">ドリームキャスト · 드림캐스트</span>
+          <img class="ph" src="img/dc/jp.jpg" alt="드림캐스트 사진"><span class="nec">SEGA</span><div class="band"><b>NEW</b>1998.11.27 · 29,800円</div>
+          <div class="label2">유리장<br>너머로</div></div>
+        <div class="lid"><span>Dreamcast</span></div>`,
+      note2: "게임 가게 유리장 너머로 부러워하던 하얀 기계 — 해마다 드림캐스트 게임이 TV 에 나옵니다 · 드림캐스트는 브라우저로 돌릴 수 없어 영상으로만 봅니다 · 문에서 드림캐스트 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1998년 겨울, 게임 잡지 화보 — 뚜껑에 주황 소용돌이가 그려진 하얀 상자, 「소닉이 3D 로 달린다」 고 했다.",
+      "평화반점 배달 심부름 길, 게임 가게 유리장 속 일본판 드림캐스트. 시연대에선 「소울 칼리버」 가 돌았다 — 우리 집엔 MSX 뿐.",
+      "한국에 북미판이 들어온 2001년 여름엔 세가가 이미 기계를 그만 만든다고 한 뒤였다. 이 방에서는 둥근 뚜껑을 열고 디스크를 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "드림캐스트 박물관", plate: "DC<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1998, go: 1998, t: "드림캐스트 (일본판)", s: "1998.11.27 · 29,800엔", img: "jp.jpg", p: "세가의 마지막 집 게임기. 처음부터 모뎀을 달고 나와 집 게임기로 인터넷 대전·온라인 RPG 를 열었다.",
+           li: ["CPU 히타치 SH-4 200MHz", "그래픽 PowerVR2(NEC·비디오로직) 100MHz · 비디오 램 8MB", "램 16MB · 소리 야마하 AICA(소리 램 2MB)", "GD-ROM 12배속 — 1GB 안팎이 들어가는 세가 전용 디스크", "모뎀 기본(일본판 33.6kbps · 북미판 56kbps)"]},
+          {y: 1999, go: 1999, t: "북미판", s: "1999.9.9 · 199달러 — 「9.9.99」", img: "console-fl.jpg", p: "날짜를 그대로 광고 문구로 쓴 북미 발매. 첫날부터 크게 팔렸다."},
+          {t: "뒷면", s: "갈아 끼우는 모뎀 · 전원 · 영상 단자", img: "console-back.jpg", p: "옆 뒤쪽 모뎀 덩어리를 빼고 광대역 어댑터로 바꿔 끼울 수 있었다."},
+          {t: "패드와 함께", s: "북미판 한 벌", img: "set.jpg", p: "하얀 본체, 비주얼 메모리를 꽂은 패드."},
+          {y: 1999, t: "유럽판", s: "1999.10.14 · 파란 소용돌이", img: "pal-set.jpg", p: "유럽판은 소용돌이가 파란색 — 주황이 다른 회사 상표와 겹쳐서였다고 한다."},
+          {t: "세가 스포츠 검은 드림캐스트", s: "북미 한정판", img: "sports-black.jpg", p: "검은 몸에 「SEGA SPORTS」 글자를 넣은 한정판."},
+          {t: "헬로 키티 드림캐스트", s: "일본 한정판", img: "hello-kitty.jpg", p: "헬로 키티 무늬를 넣은 일본 한정판."},
+          {t: "R7(Regulation 7)", s: "일본 · 검은 드림캐스트", img: "r7.jpg", p: "파친코 가게용으로 만든 검은 드림캐스트 — 사진은 파친코 기계에서 떼어 낸 것."},
+        ];
+        const STUFF = [
+          {t: "드림캐스트 패드", s: "비주얼 메모리 창 · 아날로그 스틱", img: "controller.jpg", p: "위쪽 칸에 비주얼 메모리를 꽂으면 그 화면이 패드 창으로 보였다. 뒤쪽 칸에는 진동 팩·마이크."},
+          {t: "비주얼 메모리", s: "저장 장치 겸 작은 게임기", img: "vmu.jpg", p: "흑백 작은 화면과 단추 — 빼서 들고 다니며 「소닉 어드벤처」 의 「차오」 를 키웠다."},
+          {t: "키보드", s: "인터넷 · 타이핑 오브 더 데드", img: "keyboard.jpg", p: "게임기로 인터넷을 하던 시절의 키보드."},
+          {t: "모뎀", s: "기본으로 들어 있던", img: "modem.jpg", p: "「판타시 스타 온라인」 의 넷이 모이던 길."},
+          {t: "마이크", s: "「시맨」", img: "mic.jpg", p: "패드 뒤 칸에 꽂아 말로 하는 게임."},
+          {t: "아케이드 스틱", s: "오락실 그대로", img: "arcade-stick.jpg", p: "격투 게임용 레버와 단추."},
+          {t: "드림캐스트 건", s: "「하우스 오브 더 데드 2」", img: "gun.jpg", p: "브라운관 TV 에 쏘던 광선총."},
+          {t: "낚시 컨트롤러", s: "「겟 배스」", img: "fishing.jpg", p: "릴을 감으며 하던 낚시 게임 컨트롤러."},
+          {t: "속", s: "기판", img: "internals.jpg", p: "SH-4 CPU 와 PowerVR2 그래픽, 램."},
+          {t: "SH-4", s: "CPU", img: "sh4.png", p: "히타치 SH-4 200MHz — 4개 수를 한 번에 곱해 더하는 명령이 있어 3D 좌표 계산이 빨랐다."},
+          {t: "PowerVR2", s: "그래픽 칩", img: "powervr.jpg", p: "보이는 면만 골라 그리는 방식으로 적은 메모리로 고운 3D 를 그렸다."},
+          {t: "GD-ROM", s: "세가 전용 디스크", img: "gdrom.jpg", p: "CD 와 같은 크기에 1GB 안팎 — 안쪽은 보통 CD 로 읽히는 「경고 노래」 칸, 바깥쪽이 게임."},
+        ];
+        const TL = [["1998.5", "드림캐스트 발표"], ["1998.11.27", "일본 발매(29,800엔) · 「버추어 파이터 3tb」·「펜펜 트라이아이슬론」"], ["1998.12", "「소닉 어드벤처」"],
+          ["1999.6", "일본 값 내림(19,900엔)"], ["1999.8", "「소울 칼리버」"], ["1999.9.9", "북미 발매(199달러) — 「9.9.99」"], ["1999.10.14", "유럽 발매 — 파란 소용돌이"], ["1999.12", "「스페이스 채널 5」·「쉔무」"],
+          ["2000", "「크레이지 택시」·「코드: 베로니카」·「제트 세트 라디오」 · 3월 PS2 일본 발매"], ["2000.12", "「판타시 스타 온라인」 — 집 게임기 온라인 RPG"],
+          ["2001.1.31", "세가, 드림캐스트 생산을 그만두고 집 게임기에서 물러난다고 발표"], ["2001.3", "본체 생산 끝 — 세가는 다른 회사 게임기에 게임을 내는 회사로"],
+          ["2001.8.11", "한국에 북미판 수입(JAKO 수입 · GRI 용산 유통)"], ["2002", "「이카루가」·「사쿠라 대전 4」"], ["2007", "일본에서 마지막 드림캐스트 게임들(「카로스」 등)"],
+          ["모두", "전 세계 900만~1,000만 대 안팎(셈하는 법마다 다름)"]];
+        return [
+          ["kr", "한국의 드림캐스트", () => `<p>드림캐스트는 한국에 <b>정식으로 나오지 않았습니다</b>. 현대전자가 세가와 손잡고 들여오려 했지만 뜻이 맞지 않고 일본산 게임기 수입 규제도 겹쳐 무산됐다고 합니다. 그래서 1999~2000년 한국의 드림캐스트는 <b>용산 같은 게임 가게의 일본판</b>이었습니다 — 꽂이의 위쪽 주황 띠 케이스가 일본에서 먼저 나온 게임입니다.</p>
+            <p><b>2001년 8월 11일</b>에야 북미판이 수입되어 용산에서 유통됐는데, 세가가 생산 중단을 발표한(2001.1.31) 뒤였습니다. 그 무렵 동네에는 PC방이 늘었고, 이듬해엔 PS2 가 정식으로 나왔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<p>방에도 해마다 놓입니다(마이크·건 1999~, 키보드·마라카스 2000~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다. 일본에서 먼저 나온 게임은 일본판 상자입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. 드림캐스트는 인터넷 아카이브에 브라우저 에뮬레이터가 없고 GD-ROM 도 게임 창 한도(300MB)를 넘어 「▶ 실행하기」 가 없습니다 — 유튜브 영상으로 봅니다. · <a href=\"md.html\">← 세가의 앞 기계: 메가드라이브</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

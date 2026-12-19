@@ -1,0 +1,222 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 사무라이 쇼다운</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 사무라이 쇼다운 방 — 해마다 그해의 오락실 기판(네오지오 MVS·하이퍼 네오지오 64·아토미스웨이브·Type X)에 한 판씩 꽂는다 ===== */
+.machine{left:600px;top:436px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#8e1218 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:italic 900 30px/1.3 "Arial Black",Arial;padding-top:70px;letter-spacing:1px}
+/* 소품 */
+.coin{left:1216px;top:540px;width:90px;height:70px}
+.jamma{left:300px;top:640px;width:110px;height:76px}
+.stick{left:1120px;top:480px;width:120px;height:80px}
+.sfcart{left:470px;top:652px;width:80px;height:70px;transform:rotate(-6deg)}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 기판별 윗띠 색 */
+.rom.case{border-top:6px solid #d8232a}
+.m-mvs{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}.m-cd{background:conic-gradient(#d8d8de,#9fd4ff,#f4b6e8,#fff2a8,#d8d8de)}
+.m-hng64{background:linear-gradient(160deg,#4a5062,#1b1e28)}.m-aw{background:linear-gradient(160deg,#6a3a8c,#2c1640)}
+.m-tx2{background:linear-gradient(160deg,#2a2b30,#09090b)}.m-tx3{background:linear-gradient(160deg,#1c3f8a,#0a1a44)}
+.m-ngp{background:linear-gradient(160deg,#c9c9d0,#7a7a84);color:#222}.m-home{background:linear-gradient(160deg,#c43a30,#5c1410)}
+.rom.m-mvs.case{border-top-color:#d8232a}.rom.m-hng64.case{border-top-color:#8f9cc4}.rom.m-aw.case{border-top-color:#b07ad8}.rom.m-tx2.case,.rom.m-tx3.case{border-top-color:#3fa9ff}.rom.m-home.case{border-top-color:#ff8a50}
+.cal .top::after{content:" · 동네 오락실"}
+/* 기술집·자세히 단추가 쪽지에 붙는다(ss_detail.js) */
+.note{min-height:0}
+/* 박물관: 표 · 카드 */
+#muBody table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+#muBody th,#muBody td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+#muBody th{background:#2a1a0e;color:#f2c14e;font-weight:700;white-space:nowrap}
+#muBody td b{color:#fff}
+#muBody .sfw{overflow-x:auto}
+#muBody .sfbtn{margin:2px 4px 2px 0;padding:6px 11px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer}
+#muBody .sfbtn:hover{background:#f2c14e;color:#2b1d12}
+#muBody .sfcard{padding:10px 14px;margin:8px 0;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .sfcard b{color:#f2c14e}
+#muBody .nw{display:grid;grid-template-columns:96px 1fr;gap:4px 14px;padding:10px 12px;margin:8px 0;border-left:4px solid #d8232a;background:#1a110a;border-radius:0 10px 10px 0}
+#muBody .nw>b{color:#f2c14e;font:700 14px "Noto Sans KR";white-space:nowrap}
+#muBody .nw h4{margin:0 0 3px;font-size:15px;color:#fff}
+#muBody .nw p{margin:0;font-size:13px;line-height:1.65;color:#e8dcc6}
+#muBody .nw small{display:block;margin-top:4px;color:#a8946e;font-size:11px}
+#muBody .nw.rumor{border-left-color:#8e8e96}.nw.rumor>b{color:#c9c9d0}
+/* 사진 보강(2026-11-26): 뉴스·연표·도감·시스템·이식판 칸마다 그림 한 장 */
+#muBody figure.pt{margin:0;position:relative;flex:none}
+#muBody figure.pt img{display:block;width:132px;height:88px;object-fit:cover;border-radius:6px;border:1px solid #4a3018;cursor:zoom-in;background:#120b07}
+#muBody figure.pt figcaption{font-size:10px;line-height:1.35;color:#8d7c63;max-width:132px;margin-top:2px}
+#muBody figure.pt figcaption a{color:#b9a47c}
+#muBody figure.pt .in{position:absolute;left:5px;top:5px;min-width:26px;height:26px;padding:0 4px;border-radius:13px;background:#d8232a;color:#fff;font:900 15px/26px "Black Han Sans","Noto Sans KR";text-align:center;box-shadow:0 1px 4px #000a}
+#muBody figure.pt .tag{position:absolute;right:5px;top:5px;padding:1px 6px;border-radius:9px;background:#7a2b8c;color:#fff;font:700 10px/16px "Noto Sans KR"}
+#muBody .ct{display:flex;flex-direction:column;gap:6px;min-width:140px}
+#muBody .nw{grid-template-columns:96px 1fr 140px}
+#muBody .nw figure.pt{grid-column:3;grid-row:1/3}
+#muBody .prl{margin:8px 0 16px}
+#muBody .prl>div{display:grid;grid-template-columns:84px 132px 1fr;gap:4px 12px;align-items:start;padding:8px 0;border-bottom:1px solid #3a2410}
+#muBody .prl>div>b{color:#f2c14e;font:700 13px "Noto Sans KR"}
+#muBody .prl>div.np{grid-template-columns:84px 1fr}
+#muBody .sfcard.sy{display:flex;gap:12px;align-items:flex-start}
+@media (max-width:600px){#muBody .nw{grid-template-columns:1fr}#muBody .nw figure.pt{grid-column:1;grid-row:auto}#muBody .prl>div{grid-template-columns:70px 1fr}#muBody .prl>div>figure.pt{grid-row:1/3}#muBody .sfcard.sy{flex-direction:column}}
+/* 인트로 상자: 검은 상자에 빨간 띠(사무라이 쇼다운 로고 색) */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 34px/1 "Arial Black",Arial;color:#fff;top:26px;text-shadow:2px 2px 0 #d8232a}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#d8232a;margin-bottom:6px;font-style:normal;text-shadow:none}
+.gift .box .st{top:76px;width:220px;height:8px;background:linear-gradient(90deg,#d8232a,#ffd24d)}
+.gift .box .he{top:96px;color:#ccc}.gift .box .jp{top:114px;color:#fff}
+.gift .box .nec{color:#d8232a}
+.gift .box .band{background:linear-gradient(#d8232a,#8e1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#d8232a}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+</style>
+</head>
+<body>
+<script src="samsho.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="samsho_covers.js"></script>
+<script src="cover_snap.js" data-years="SAMSHO_YEARS" data-covers="SAMSHO_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="samsho_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    mvs: {kind: "mvs", sub: "네오지오 MVS · 1990 · 롬 카트리지를 갈아 끼우는 오락실 기판 · 「100메가 쇼크」"},
+    cd: {kind: "cd", sub: "네오지오 CD · 1994 · 롬팩 대신 CD"},
+    hng64: {kind: "hng64", sub: "하이퍼 네오지오 64 · 1997 · SNK 의 3D 기판 · 7편만 나옴"},
+    aw: {kind: "aw", sub: "아토미스웨이브 · 샘미 · 드림캐스트 구조의 카트리지 기판"},
+    tx2: {kind: "tx2", sub: "타이토 Type X2 · PC 부품 오락실 기판 · 2006~"},
+    tx3: {kind: "tx3", sub: "타이토 Type X3 · NESiCAxLive 2 · 인터넷으로 게임을 받는 오락실"},
+    home: {kind: "home", sub: "가정용 — 기판 없이 게임기에 디스크·카트리지를"},
+  };
+  const MY_YEAR = 1993;
+  window.ROOM = {
+    key: "samsho", YEARS: window.SAMSHO_YEARS, LIST: window.SAMSHO_LIST, COVERS: window.SAMSHO_COVERS, R: window.SAMSHO_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.mvs), sub: (Y.machine === "home" ? "" : "오락실 기판을 집에 — ") + (MACHINES[Y.machine] || MACHINES.mvs).sub}),
+    yTitle: Y => `${Y.year}년 · 사무라이 쇼다운`,
+    MEDIA: {mvs: "MVS", cd: "CD", hng64: "HNG64", aw: "AW", tx2: "TYPE X2", tx3: "TYPE X3", ngp: "포켓", home: "가정용"},
+    TAGS: {mvs: "네오지오 MVS 기판", cd: "네오지오 CD", hng64: "하이퍼 네오지오 64 기판", aw: "아토미스웨이브 기판", tx2: "타이토 Type X2 기판", tx3: "타이토 Type X3 기판", ngp: "네오지오 포켓", home: "가정용·모바일"},
+    insert: () => "cart",
+    boot: (g, Y) => ({mvs: ["MAX 330 MEGA", "PRO-GEAR SPEC", "", "NEO·GEO"], cd: ["NEO·GEO CD", "", "NOW LOADING", "..."], hng64: ["HYPER NEO·GEO 64", "", "INSERT COIN", ""], aw: ["ATOMISWAVE", "SAMMY", "", "INSERT COIN"],
+      tx2: ["TAITO Type X2", "", "LOADING", "..."], tx3: ["TAITO Type X3", "NESiCAxLive 2", "", "LOADING"], ngp: ["NEO·GEO POCKET", "", "SNK", ""], home: ["", "GAME START", "", ""]})[g.media] || ["INSERT COIN"],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "오락실 레버와 A·B·C·D 네 버튼 — 약·중·강 베기와 킥",
+    rackTitle: "내 기판 꽂이", noteTitle: "게임을 골라 보세요", noteHint: "왼쪽 꽂이의 롬을 누르면 기판에 「철컥」 꽂혀 TV 에 나옵니다. 쪽지 아래 「자세히」 에 기판·이식판·바뀐 점, 「기술집」 에 필살기·오의 커맨드가 있습니다.",
+    runList: ["실행판 없음", "영상으로만", "이 판은 브라우저에서 돌릴 수 있는 판이 없어 영상으로 봅니다"],
+    ITEMS: {coin: [1993, 2100], jamma: [1993, 2010], stick: [1993, 2100], sfcart: [1994, 1998], mag: [1993, 2100]},
+    ITEM_TAG: {coin: "100원 동전 — 한 판 값", jamma: "네오지오 롬 카트리지 — 크고 검은", stick: "아케이드 스틱 — 오락실 그대로의 레버와 A·B·C·D", sfcart: "슈퍼 패미컴 사무라이 스피리츠 팩", mag: "게임 잡지 — 기술표 부록"},
+    ITEM_TXT: {
+      coin: "100원 — 동네 오락실 네오지오 기판에서 사무라이 스피리츠 한 판 값. 이기면 앉은 채로 다음 사람과 한 판 더.",
+      jamma: "롬 카트리지 — MVS 한 대에 1~6개를 꽂아 손님이 고르게 했다. 사무라이 스피리츠 1~4 와 零·零 SPECIAL 이 이 모양의 롬이다.",
+      stick: "아케이드 스틱 — 가정용에서도 오락실처럼 레버와 네 버튼으로 하고 싶어서. 사무라이 쇼다운은 A·B·C·D(약·중·강 베기와 킥)이다.",
+      sfcart: "슈퍼 패미컴 팩 — 1994년 타카라가 이식한 사무라이 쇼다운(피는 주황색 땀). 이 방에서는 「슈퍼 패미컴판」 으로 해 볼 수 있다.",
+      mag: "게임 잡지 — 90년대 게임 잡지가 사무라이 스피리츠 기술표를 부록으로 붙였다고 한다(이 방 주인의 기억, 어느 호인지는 확인 못 함). 이 방의 「기술집」이 그 표의 후손.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 사무라이 쇼다운", h2: "SNK SAMURAI SHODOWN · 사무라이 스피리츠 · MVS / HNG64 / ATOMISWAVE / TYPE X · 1993 – 2020+",
+      box: `<div class="side"><span>SAMURAI SHODOWN</span></div>
+        <div class="box"><span class="lg"><small>SNK · 1993 –</small>SAMURAI<br>SHODOWN</span><i class="st"></i><span class="he">NEO·GEO MVS · HYPER NEO·GEO 64 · TYPE X</span><span class="jp">サムライスピリッツ · 사무라이 스피리츠</span>
+          <img class="ph" src="img/neogeo/mvs-slot.jpg" alt="네오지오 MVS 기판 사진"><span class="nec">SNK</span><div class="band"><b>ARCADE</b>칼 소리 · 슬로 모션 · 분노 게이지</div>
+          <div class="label2">100원<br>한 판</div></div>
+        <div class="lid"><span>SAMURAI SHODOWN</span></div>`,
+      note2: "해마다 오락실 기판에 사무라이 쇼다운이 꽂힙니다 · 「▶ 실행하기」 는 브라우저 안에서 바로(원판 롬·이식판 — 300MB 이하만) · 문에서 기판 박물관(MVS·HNG64·아토미스웨이브·Type X 사양표, 그 시절 뉴스·화제, 기술집, 캐릭터 도감)",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1993년, 역전 전자 오락실 구석 — 네오지오 기판에서 「칼 부딪치는 소리」가 났다. 사무라이 스피리츠: 에도 시대 검객들이 칼을 들고 맞붙고, 맞은 사람은 슬로 모션으로 뒤로 밀렸다.",
+      "집에는 MSX 뿐이라 네오지오 롬 카트리지를 가져올 수는 없었다. 그래서 이 방에서라도 해마다 그해의 기판에 사무라이 쇼다운 한 판을 꽂아 본다 — MVS, 하이퍼 네오지오 64, 아토미스웨이브, Type X.",
+      "하오마루의 「오의 폭열 참!」은 처음부터 지금까지 똑같다. 지금 가진 PS2·PS3·Xbox 360 에서도 안솔로지와 Edge of Destiny 가 돌아간다 — 이 방은 2019 까지, 그리고 아직 이름 없는 신작까지 이어진다.",
+    ],
+    museum: {
+      title: "기판 박물관", plate: "사무라이<br>박물관", sub: "MVS·HNG64·AW·Type X · 사양표 · 그 시절 뉴스 · 기술집 · 도감",
+      sections: M => {
+        const BD = window.SAMSHO_BOARDS || {}, EX = window.SAMSHO_EXTRA || {};
+        const svgImg = k => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.SAMSHO_RENDER.console(k).svg);
+        const MP = window.MUSEUM_PHOTOS || {}, PH = MP.samsho || {}, has = f => !!(f.includes("/") ? (MP[f.split("/")[0]] || {})[f.split("/")[1]] : PH[f]);
+        const photoKinds = {   // 박물관에 실물 사진이 있는 기판 — 네오지오 방(img/neogeo/) 사진을 같이 쓴다. 없는 기판은 이 방이 그린 그림
+          mvs: ["neogeo/mvs-slot.jpg", "neogeo/mvs-cabinet.jpg", "neogeo/aes-set.jpg", "neogeo/mvs-cart.png"].filter(has), cd: ["neogeo/cd.jpg", "neogeo/cdz.jpg"].filter(has),
+          hng64: ["hng64.jpg", "garou/hng64.jpg"].filter(has), aw: ["atomiswave.jpg", "atomiswave-board.jpg"].filter(has), tx2: ["typex2.jpg"].filter(has), tx3: [],
+          ngp: ["neogeo/pocket-color.jpg", "ngp.jpg", "ngpc.jpg"].filter(has)};
+        const order = ["mvs", "cd", "hng64", "aw", "tx2", "tx3", "ngp", "home"];
+        const games = (YEARS => YEARS.flatMap(Y => Y.games.map(g => ({g, y: Y.year}))))(window.SAMSHO_YEARS || []);
+        // 사진 한 장: "cover:원제"(상자 그림·화면 캡처) · "photo:파일"(img/samsho/ 또는 다른 방 "방/파일" — 출처는 museum_photos.js)
+        const th = (spec, extra) => {
+          if (!spec) return "";
+          const i = spec.indexOf(":"), k = spec.slice(0, i), v = spec.slice(i + 1);
+          if (k === "cover"){ const u = M.box(v); return u ? `<figure class="pt"><img src="${u}" data-big="${u}" alt="${v}" loading="lazy" referrerpolicy="no-referrer">${extra || ""}</figure>` : ""; }
+          const u = M.src(v), cr = M.cr(v);
+          return `<figure class="pt"><img src="${u}" data-big="${u}" alt="" loading="lazy">${extra || ""}${cr ? `<figcaption>${cr}</figcaption>` : ""}</figure>`;
+        };
+        const FIRST = {"1993": "Samurai Shodown", "1994": "Samurai Shodown II", "1995": "Samurai Shodown III", "1996": "Samurai Shodown IV: Amakusa's Revenge", "2003": "Samurai Shodown V", "2005": "Samurai Shodown VI"};
+        const charPics = c => {   // 코스프레 사진(공용 CC) → 없으면 처음 나온 작품의 표지·화면 + 이름 첫 글자 배지
+          const cos = (EX.charCos || {})[c[1]] || [];
+          if (cos.length) return cos.map(f => th("photo:" + f, `<span class="tag">코스프레</span>`)).join("");
+          return th("cover:" + (FIRST[(c[2] || "").slice(0, 4)] || "Samurai Shodown"), `<span class="in">${c[0].slice(0, 1)}</span>`);
+        };
+        const boardCases = () => order.map(k => {
+          const b = BD[k]; if (!b) return "";
+          const ph = (photoKinds[k] || [])[0];
+          const first = (YEARS => { for (const Y of YEARS) for (const g of Y.games) if (g.media === k) return Y.year; return 0; })(window.SAMSHO_YEARS || []);
+          return M.caseHtml({y: b.years.slice(0, 4), go: first || 0, t: b.name, s: b.games, ...(ph ? {img: ph} : {src: svgImg(k === "home" ? "home" : k)}), p: b.note, li: b.spec.map(([a, v]) => `<b>${a}</b> ${v}`)});
+        }).join("");
+        const extraPhotos = k => (photoKinds[k] || []).slice(1).map(f => M.caseHtml({t: BD[k].short + " — 사진", s: "", img: f, p: ""})).join("");
+        const rows = [
+          ["네오지오 MVS", "1990", "68000 12MHz + Z80 4MHz", "YM2610 (FM·ADPCM)", "320×224 · 스프라이트 380개 · 한 화면 3,840색", "롬 카트리지 330→716Mbit"],
+          ["네오지오 CD", "1994", "68000 + Z80 (같음)", "YM2610", "304×224 · 4,096색(팔레트 65,536)", "1배속 CD-ROM"],
+          ["하이퍼 네오지오 64", "1997", "NEC VR4300 100MHz (+V53 16MHz, Z80호환 12.5MHz)", "L7A1045 DSP 32채널 PCM", "3D + 2D 스프라이트 1,536개 · 한 화면 4,096색", "롬 카트리지(프로그램 4MB · 3D 64MB · 2D 128MB)"],
+          ["아토미스웨이브", "2002~", "히타치 SH-4 200MHz", "ARM7 야마하 AICA 64채널", "PowerVR2 100MHz · 폴리곤 300~500만/초", "롬 카트리지(램 16MB·그림 8MB·소리 2MB)"],
+          ["타이토 Type X2", "2006~", "인텔 LGA775(셀러론 D~코어 2 듀오)", "리얼텍 7.1채널", "PCIe 그래픽 — 640×480~1080p", "하드디스크(윈도 XP 임베디드)"],
+          ["Type X3 / NESiCAxLive 2", "2017~", "(위키백과에 사양 없음 — 확인 못 함)", "—", "—", "네트워크로 내려받기"],
+        ];
+        return [
+          ["boards", "오락실 기판", () => `<p>사무라이 쇼다운은 <b>기판</b>이 바뀔 때마다 모양을 바꿨습니다. 누르면 크게 봅니다. 사진이 없는 기판은 이 방이 직접 그린 그림입니다(하이퍼 네오지오 64·아토미스웨이브·Type X 의 실물 사진은 위키미디어 공용에서 받는 대로 더합니다).</p>
+            <div class="cases">${boardCases()}</div><h3>사진으로 더</h3><div class="cases">${Object.keys(photoKinds).map(extraPhotos).join("")}</div>`],
+          ["spec", "기판 사양표", () => `<p>네오지오의 「100메가 쇼크」에서 PC 부품까지 — 기판의 힘을 한눈에.</p><div class="sfw"><table><tr><th>기판</th><th>해</th><th>CPU</th><th>소리</th><th>화면·색</th><th>매체</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>
+            <p style="font-size:13px;color:#c8b48f">출처: 영어 위키백과 Neo Geo(system)·Neo Geo CD·Hyper Neo Geo 64·Atomiswave·Taito Type X·NESiCAxLive 문서. 칩 이름은 부품 표시 그대로.</p>
+            <p style="font-size:13px;color:#c8b48f"><b>처음 이야기</b> — 네오지오는 원래 「100메가 쇼크」(100 Mega Shock)로 불렸다: 롬 용량이 100메가비트를 넘는 게임이 시작할 때 이 문구를 띄웠다(위키백과). 사무라이 스피리츠의 확대·축소 카메라와 슬로 모션은 이 롬 용량과 스프라이트 확대 표 덕에 된다.</p>`],
+          ["news", "그 시절 뉴스·화제", () => `<p>해마다 있었던 일 — 출시 때 반응, 가정판 검열(흰 피·사라진 즉사 연출), 잡지 대상, 미디어 믹스, SNK 도산과 부활, 대회, 소문. 출처는 줄마다 적었고, 확실치 않은 것은 「소문」·「확인 못 함」으로 표시했습니다. 그림은 기판·행사·게임기 실물 사진(공용 CC, 출처 표기)과 그 게임의 상자 그림·화면입니다.</p>
+            ${(EX.news || []).map(n => `<div class="nw${n[0] === "소문" ? " rumor" : ""}"><b>${n[0]}</b><div><h4>${n[1]}</h4><p>${n[2]}</p><small>출처: ${n[3]}</small></div>${th(n[4])}</div>`).join("")}`],
+          ["tl", "연표", () => `<h3>기판 연표</h3><div class="prl">${(EX.boardTl || []).map(r => `<div${r[2] && th(r[2]) ? "" : ' class="np"'}><b>${r[0]}</b>${th(r[2])}<span>${r[1]}</span></div>`).join("")}</div><h3>사무라이 쇼다운 연표</h3><div class="prl">${games.map(x => `<div${th("cover:" + x.g.en) ? "" : ' class="np"'}><b>${x.g.day || x.y}</b>${th("cover:" + x.g.en)}<span><b style="color:#fff">${x.g.ko}</b>${x.g.jp ? " — " + x.g.jp : ""} <small style="color:#a8946e">(${(BD[x.g.media] || {}).short || ""})</small></span></div>`).join("")}</div>`],
+          ["moves", "기술집", () => `<p>필살기 커맨드표 — <b>본관 홀이 쓰는 것과 같은 데이터</b>입니다(StrategyWiki, CC BY-SA 3.0). 편을 고르면 캐릭터별 필살기·무기 날리기 오의·절명 오의가 나옵니다. 방에서 칸을 고른 뒤 쪽지 아래 「기술집」 으로도 열립니다.</p>
+            <div class="sfcard" id="ssMvList">불러오는 중…</div>`],
+          ["chars", "캐릭터 도감", () => `<p>시리즈를 대표하는 얼굴들 — 처음 나온 편과 유파·무기(공식 소개가 모호하면 짧게). 시리즈 전체로는 80명이 넘는 플레이어블 전사가 나왔습니다(위키백과). 그림은 공용 CC 코스프레 사진이 있는 캐릭터는 그 사진, 없으면 처음 나온 작품의 상자 그림·화면에 이름 첫 글자를 붙인 카드입니다(공식 일러스트는 담지 않았습니다).</p><div class="sfw"><table><tr><th>그림</th><th>이름</th><th>처음 나온 편</th><th>유파·무기</th><th>한 줄</th></tr>${(EX.chars || []).map(c => `<tr><td><div class="ct">${charPics(c)}</div></td><td><b>${c[0]}</b><br><small>${c[1]}</small></td><td>${c[2]}</td><td>${c[3] || ""}</td><td>${c[4]}</td></tr>`).join("")}</table></div>`],
+          ["sys", "시스템 변천", () => (EX.systems || []).map(s => `<div class="sfcard sy">${th(s[3])}<div><b>${s[0]} · ${s[1]}</b><br>${s[2]}</div></div>`).join("")],
+          ["ports", "이식판 한눈에", () => `<p>오락실에서 집으로 — 칸마다 「자세히」 에 있는 가정용 이식판을 한 표로.</p><div class="sfw"><table><tr><th>그림</th><th>해</th><th>게임</th><th>기판</th><th>가정용 이식판·다시 나온 곳</th></tr>${games.map(x => `<tr><td>${th("cover:" + x.g.en)}</td><td>${x.y}</td><td><b>${x.g.ko}</b></td><td>${(BD[x.g.media] || {}).short || ""}</td><td>${(x.g.ports || []).join(" · ")}</td></tr>`).join("")}</table></div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판·기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과(저작권은 각 게임 권리자). 기판 사양·뉴스는 영어 위키백과, 기술집은 StrategyWiki(CC BY-SA 3.0). 「▶ 실행하기」 는 인터넷 아카이브 Internet Arcade 와 vizzed 의 브라우저 에뮬레이터로 돌아갑니다(원판 롬·가정용 이식판).",
+    },
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mv]"); if (b && window.SSDetail) SSDetail.open(b.dataset.mv, "moves"); });
+  // 기술집 단추는 색인이 읽힌 뒤에(박물관 절이 열릴 때마다)
+  new MutationObserver(() => { const el = document.getElementById("ssMvList"); if (el && !el.dataset.ok && window.SSDetail){ el.dataset.ok = "1"; SSDetail.keys(ks => {
+    const by = Object.fromEntries((window.SAMSHO_YEARS || []).flatMap(Y => Y.games.map(g => [(g.mv || g.en), {g, y: Y.year}])));
+    el.innerHTML = ks.map(k => { const x = by[k]; return `<button class="sfbtn" data-mv="${k.replace(/"/g, "&quot;")}">${x ? x.g.ko : k} <small style="opacity:.7">${x ? x.y : ""}</small></button>`; }).join("") || "기술집이 없어요."; }); } }).observe(document.body, {childList: true, subtree: true});
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="ss_detail.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 플레이스테이션</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 플레이스테이션 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:970px;top:604px;width:230px;height:106px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#8a8b92 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:700 17px/1.6 Arial;padding-top:84px}
+/* 소품 */
+.trans{left:300px;top:640px;width:110px;height:76px}
+.memcard{left:470px;top:650px;width:70px;height:60px}
+.pscase{left:1110px;top:480px;width:120px;height:100px}
+.multitap{left:1250px;top:560px;width:120px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.pocket{left:200px;top:610px;width:70px;height:70px;transform:rotate(10deg)}
+.demo{left:1130px;top:680px;width:90px;height:90px}
+/* 꽂이: CD 케이스(일본판 검은 띠) */
+.m-cd,.m-cd2{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-cd::before,.m-cd2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:8px;background:#111;border-right:1px solid #444}
+.m-cd2 .b{color:#ffd34d}
+.rom.case::after{content:"";position:absolute;left:0;top:0;bottom:0;width:7px;background:#000;z-index:1}
+.cal .top::after{content:" · 용산전자상가"}
+.gift .box{background:linear-gradient(#f2f2f4,#d9dadf)}
+.gift .box .lg{font:700 36px/1 Arial;color:#222;top:30px;letter-spacing:-1px}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#666;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#e4002b 0 25%,#f7b500 25% 50%,#00a651 50% 75%,#0072ce 75%)}
+.gift .box .nec{color:#222;font:700 24px Arial}
+.gift .box .band{background:linear-gradient(#111,#000)}
+</style>
+</head>
+<body>
+<script src="ps1.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="ps1_covers.js"></script>
+<script src="cover_snap.js" data-years="PS1_YEARS" data-covers="PS1_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="ps1_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    scph1000: {kind: "scph1000", sub: "플레이스테이션 SCPH-1000 · 1994 · 첫 모델(S 단자)"},
+    scph5500: {kind: "scph5500", sub: "플레이스테이션 SCPH-5500 · 1996"},
+    scph7000: {kind: "scph7000", sub: "플레이스테이션 SCPH-7000 · 1997 · 듀얼 쇼크"},
+    psone: {kind: "psone", sub: "PS one · 2000 · 작고 둥근 플레이스테이션"},
+  };
+  const MY_YEAR = 1996;
+  window.ROOM = {
+    dev: {key: "ps1", big: {left: 14, top: 572, scale: .78}, desk: {left: 560, top: 760, scale: .9, books: ["MIPS R3000A 어셈블리", "PSn00bSDK · C", "GTE · GPU · SPU"], title: "플스 게임", sub: "만들기 노트 · PlayStation"}},
+    key: "ps1", YEARS: window.PS1_YEARS, LIST: window.PS1_LIST, COVERS: window.PS1_COVERS, R: window.PS1_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.scph1000), sub: "용산 게임 가게 시연대의 " + (MACHINES[Y.machine] || MACHINES.scph1000).sub}),
+    yTitle: Y => `${Y.year}년 · 시연대의 플레이스테이션`,
+    MEDIA: {cd: "CD", cd2: "CD×2+"},
+    TAGS: {cd: "CD-ROM", cd2: "CD 여러 장"},
+    insert: () => "disc",
+    boot: () => ["◆", "Sony Computer Entertainment", "", "PlayStation", "Licensed by Sony Computer Entertainment Inc."],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-25", osd: "VIDEO 1"},
+    padTitle: "플레이스테이션 패드 — ○ × △ □, 1997년부터 듀얼 쇼크",
+    rackTitle: "내 CD 꽂이", noteTitle: "CD 를 골라 보세요", noteHint: "왼쪽 꽂이의 CD 를 누르면 플레이스테이션 뚜껑 위로 들어가 TV 에 나옵니다.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "인터넷 아카이브에 브라우저 실행판이 없어 플레이스테이션 목록을 엽니다"],
+    ITEMS: {trans: [1995, 2100], memcard: [1995, 2100], pscase: [1995, 2100], multitap: [1996, 2100], mag: [1995, 2100], pocket: [1999, 2100], demo: [1996, 2100]},
+    ITEM_TAG: {trans: "강압기 — 220V 를 100V 로", memcard: "메모리 카드 15블록", pscase: "CD 케이스", multitap: "멀티탭 — 넷이 함께", mag: "게임 잡지", pocket: "포켓스테이션", demo: "체험판 CD"},
+    ITEM_TXT: {
+      trans: "강압기 — 일본판 플스는 100V. 용산에서 기계와 함께 사 오던 필수품.",
+      memcard: "메모리 카드 — 15블록. 파판 VII 세이브가 블록을 잡아먹어 카드를 여러 장 샀다.",
+      pscase: "CD 케이스 — 일본판은 왼쪽에 검은 띠. 뒤로 돌리면 「PlayStation」 글자.",
+      multitap: "멀티탭 — 크래시 팀 레이싱·봄버맨을 넷이서.",
+      mag: "게임 잡지 — 『게임챔프』·『게임라인』 같은 잡지가 공략과 체험판 CD 를 붙였다.",
+      pocket: "포켓스테이션(1999) — 메모리 카드 겸 작은 게임기. 일본에만 나왔다.",
+      demo: "체험판 CD — 잡지 부록과 게임 상자 속에 들어 있던 「데모 디스크」.",
+    },
+    intro: {
+      h1: "내집 오락실 · 플레이스테이션", h2: "SONY PlayStation · CD-ROM · 1994 – 2001",
+      box: `<div class="side"><span>PlayStation</span></div>
+        <div class="box"><span class="lg"><small>SONY COMPUTER ENTERTAINMENT</small>PlayStation</span><i class="st"></i><span class="he">32BIT · CD-ROM · 3D POLYGON</span><span class="jp">プレイステーション</span>
+          <img class="ph" src="img/ps1/scph1000.jpg" alt="플레이스테이션 사진"><span class="nec">SONY</span><div class="band"><b>NEW</b>1994.12.3 · 39,800円</div>
+          <div class="label2">시연대<br>에서만</div></div>
+        <div class="lid"><span>PlayStation</span></div>`,
+      note2: "용산 시연대 앞에 서서 구경하던 회색 기계 — 해마다 플스 게임이 TV 에 나옵니다 · 「▶ 실행하기」 는 인터넷 아카이브의 브라우저 에뮬레이터 · 문에서 플레이스테이션 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1995년, 잡지 사진 속 「릿지 레이서」 — 오락실 그 게임이 집에서 돈다고 했다.",
+      "한국엔 정식으로 나오지 않아 용산 게임 가게 시연대가 유일한 플스였다 — 우리 집엔 MSX 뿐.",
+      "패드를 쥔 형 뒤에 서서 구경하던 3D 세계. 이 방에서는 뚜껑을 열고 CD 를 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "플레이스테이션 박물관", plate: "PS<br>박물관", sub: "기계·패드·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1994, go: 1995, t: "플레이스테이션 SCPH-1000", s: "1994.12.3 · 39,800엔", img: "scph1000.jpg", p: "닌텐도와의 CD 계획이 깨진 뒤 소니가 혼자 만든 게임기. 다각형 3D 와 CD-ROM.",
+           li: ["CPU MIPS R3000A 33.9MHz", "GTE(좌표 계산) · 초당 다각형 수십만 개", "램 2MB · 비디오 램 1MB", "CD-ROM 2배속 · 소리 24채널 ADPCM"]},
+          {y: 1994, t: "SCPH-1000 뒷면", s: "S 단자·병렬 포트", img: "scph1000-outputs.jpg", p: "첫 모델에만 있던 S 단자."},
+          {y: 1995, t: "북미판", s: "1995 · 패드와 함께", img: "psx-set.jpg", p: "북미·유럽 발매 — 세계로."},
+          {y: 2000, go: 2000, t: "PS one", s: "2000 · 작아진 플스", img: "psone.jpg", p: "PS2 와 같은 해에 나온 작고 둥근 플스."},
+          {y: 2000, t: "플스와 PS one", s: "크기 비교", img: "psx-and-psone.png", p: "같은 게임, 작아진 몸."},
+          {y: 2018, t: "플레이스테이션 클래식", s: "2018 · 복각 미니", img: "classic.jpg", p: "게임 20편을 담은 손바닥 플스."},
+        ];
+        const STUFF = [
+          {t: "듀얼 쇼크", s: "1997 · 아날로그 스틱 두 개 + 진동", img: "dualshock.jpg", p: "이후 모든 게임 패드의 기본 모양."},
+          {t: "멀티탭", s: "넷이 함께", img: "multitap.jpg", p: "패드 넷, 메모리 카드 넷."},
+          {t: "포켓스테이션", s: "1999 · 일본", img: "pocketstation.jpg", p: "메모리 카드 겸 작은 게임기."},
+          {t: "건콘", s: "남코 · 광선총", img: "guncon.jpg", p: "「타임 크라이시스」 의 총."},
+          {t: "마우스", s: "어드벤처·시뮬레이션", img: "mouse.jpg", p: "플스용 마우스."},
+          {t: "SCPH-1000 기판", s: "속", img: "motherboard.jpg", p: "R3000A CPU 와 GPU, SPU."},
+          {t: "넷 야로제", s: "1997 · 집에서 플스 게임 만들기", img: "net-yaroze.jpg", p: "검은 플스와 개발 도구 — 아마추어 개발자용. 이 교육자료가 바라는 「직접 만들어 보기」 의 선배."},
+        ];
+        const TL = [["1991", "닌텐도-소니 CD 계획이 깨짐"], ["1994.12.3", "플레이스테이션 발매 · 「릿지 레이서」"], ["1995", "「철권」·「투신전」 · 북미·유럽 발매"], ["1996", "「바이오하자드」·「크래시 밴디쿳」·「파라파 더 래퍼」"],
+          ["1997", "「파이널 판타지 VII」 · 듀얼 쇼크"], ["1998", "「철권 3」·「메탈기어 솔리드」"], ["1999", "「파판 VIII」·「사일런트 힐」 · 포켓스테이션"], ["2000", "<a href=\"ps2.html\">PS2 — 다음 방에서</a> · PS one"], ["2002", "한국 SCEK 설립 · PS2 정식 발매"],
+          ["2006", "플스 생산 종료 · 모두 약 1억 240만 대"], ["2018", "플레이스테이션 클래식"]];
+        return [
+          ["kr", "한국의 플레이스테이션", () => `<p>플레이스테이션은 한국에 <b>정식으로 나오지 않았습니다</b>. 소니가 한국 법인(SCEK)을 만들어 정식 판매를 시작한 것은 2002년 PS2 부터입니다. 그래서 1990년대 한국의 플스는 대부분 <b>용산·국전의 일본판(100V)</b>이었고, 게임도 일본어 그대로였습니다. 「칩」 이라 부르던 개조로 복사 CD 를 돌리는 일도 흔했는데, 이것은 한국 게임 시장의 불법 복제 문제였습니다.</p>
+            <p>오락실에서는 같은 기판(남코 SYSTEM 11 = 플스 바탕)으로 「철권」·「철권 2」·「철권 3」 이 돌았습니다 — 한국 캐릭터 화랑이 나온 「철권 3」 은 한국 오락실의 대표작이었습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "패드·주변기기", () => `<div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. 「▶ 실행하기」 는 인터넷 아카이브의 브라우저 에뮬레이터(emulator: psx)로 돌아갑니다. · <a href=\"ps2.html\">다음 방: 플레이스테이션 2 →</a>",
+    },
+  };
+})();
+</script>
+<script src="devroom.js"></script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

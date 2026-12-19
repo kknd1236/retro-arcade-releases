@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — PSP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== PSP 방 — 게임보이 어드밴스 방처럼 TV 대신 커다란 PSP(가로로 넓은 알약 모양)가 화면이다 ===== */
+body{--g1:#34353b;--g2:#0b0b0d;--logo:#a3a5ad;--btn:#1a1a1d;--ink:#9a9ca4;--sh:#26272c}
+body[data-kind=p2000]{--g1:#f6f6f3;--g2:#c6c7ca;--logo:#6d6f76;--btn:#e9eaee;--ink:#7a7c82;--sh:#d9dadd}
+body[data-kind=p3000]{--g1:#d2d5da;--g2:#7f848d;--logo:#3e4149;--btn:#e4e6ea;--ink:#4a4d55;--sh:#a9adb4}
+.tv{left:480px;top:216px;width:640px;height:290px;border-radius:145px;background:linear-gradient(160deg,var(--g1),var(--g2));
+  box-shadow:0 14px 0 #0004,0 26px 40px #000a,inset 0 2px 0 #fff4,inset -4px -6px 0 #0004;z-index:3}
+.tv::before{left:90px;right:90px;top:5px;height:2px;background:#fff3}
+.tv .bezel{left:144px;top:40px;width:352px;height:204px;border-radius:6px;background:#050506;box-shadow:inset 0 2px 6px #000,0 0 0 1px #0008}
+.tv .scr{left:6px;top:6px;right:6px;bottom:6px;border-radius:1px;background:#0a0c12}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(115deg,#fff1 0 22%,#fff0 36%);box-shadow:none}
+.tv .sony{left:148px;right:auto;top:22px;width:auto;text-align:left;font:700 10px/1 Arial;letter-spacing:2px;color:var(--logo);text-shadow:none}
+.tv .trin{left:auto;right:58px;top:214px;font:italic 900 22px/1 "Arial Black",Arial;letter-spacing:0;color:var(--logo)}
+.tv .kv{left:150px;right:auto;top:254px;width:340px;text-align:center;font:700 7px/1 Arial;letter-spacing:1px;color:var(--ink);word-spacing:12px}
+.tv .osd{left:160px;top:54px;color:#fff;text-shadow:0 0 6px #5fb4ff;font-size:9px}
+/* 조작부: 어깨 L·R · 십자 단추 · 아날로그 패드 · △○×□ (○ = 다음 게임) · 아래 줄 HOME·VOL·SELECT·START */
+.tv .ctrl{left:0;right:0;top:0;bottom:0;height:auto;background:none;box-shadow:none;border-radius:inherit}
+.tv .ctrl::before{content:"";position:absolute;left:44px;top:62px;width:72px;height:72px;border-radius:50%;background:
+  linear-gradient(var(--btn),var(--btn)) 50% 6px/20px 22px no-repeat,linear-gradient(var(--btn),var(--btn)) 50% calc(100% - 6px)/20px 22px no-repeat,
+  linear-gradient(var(--btn),var(--btn)) 6px 50%/22px 20px no-repeat,linear-gradient(var(--btn),var(--btn)) calc(100% - 6px) 50%/22px 20px no-repeat,#0002;filter:drop-shadow(0 2px 0 #0007)}
+.tv .ctrl::after{content:"";position:absolute;left:64px;top:168px;width:32px;height:32px;border-radius:50%;background:radial-gradient(circle at 40% 35%,color-mix(in srgb,var(--btn) 60%,#fff),var(--btn) 70%);box-shadow:0 0 0 5px #0003,0 3px 0 #0006}
+.tv .btns{left:512px;top:54px;width:96px;height:96px;border-radius:50%;background:#0002 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Cg stroke-width='2' fill='none'%3E%3Cpath d='M48 9l7 12h-14z' stroke='%233bb39a'/%3E%3Crect x='10' y='41' width='13' height='13' stroke='%23d873c0'/%3E%3Cpath d='M42 69l12 12M54 69l-12 12' stroke='%236c8fe0'/%3E%3C/g%3E%3C/svg%3E") 0 0/100% 100%;box-shadow:none}
+.tv .btns::after{display:none}
+.tv .btns::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 16%,var(--btn) 0 13px,#0000 14px),radial-gradient(circle at 17% 50%,var(--btn) 0 13px,#0000 14px),radial-gradient(circle at 50% 84%,var(--btn) 0 13px,#0000 14px);z-index:-1;filter:drop-shadow(0 2px 0 #0007)}
+.tv .knob{left:578px;top:86px;width:30px;height:30px;border-radius:50%;background:var(--btn);color:#e8455a;font:700 18px/28px Arial;box-shadow:0 2px 0 #0007;padding:0}
+.tv .knob::after{content:"다음";position:absolute;left:-6px;right:-6px;top:34px;font:700 8px "Noto Sans KR";color:var(--ink)}
+.tv .pwr{left:auto;right:30px;top:120px;width:8px;height:30px;border-radius:4px;background:var(--sh);box-shadow:none}
+.tv .pwr::after{display:none}
+.tv .led{left:30px;top:116px;width:5px;height:5px;background:#232}
+.tv.on .led{background:#4f6;box-shadow:0 0 6px #4f6,0 12px 0 #fa3}
+.tv .spk{display:block;top:-9px;width:120px;height:16px;border-radius:16px 16px 0 0;background:var(--sh);box-shadow:inset 0 2px 0 #fff3;z-index:-1}
+.tv .spk.l{left:60px}.tv .spk.r{left:auto;right:60px}
+.tv .boot{background:#000;color:#e8e8f0;text-align:center;font:700 12px/1.9 Arial;letter-spacing:2px;padding-top:40px}
+.tvglow,.antenna,.doily,.cabinet,.cord{display:none}
+/* UMD 뚜껑(큰 PSP 윗변 뒤쪽) — 꽂이에서 고르면 UMD 가 내려와 앉는다 */
+.machine{left:600px;top:52px;z-index:2}
+.machine .sub{top:-24px;left:-200px;right:-200px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+.media.disc .cd{left:50%;top:0;bottom:auto;width:64px;height:70px;margin-left:-32px;border-radius:32px 32px 6px 6px;overflow:hidden;
+  background:radial-gradient(circle at 50% 32px,#e8ebf0 0 6px,#9aa3b0 7px,#bcc4d0 8px 25px,#d9dce2 26px);box-shadow:0 6px 10px #0008,inset 0 0 0 1px #8a8e96;transform:translateY(-80px)}
+.media.disc.in .cd{opacity:1;transform:translateY(0);animation:none}
+.media.disc .cd img{inset:auto;left:7px;top:7px;width:50px;height:50px;border-radius:50%;opacity:.85;-webkit-mask:radial-gradient(circle,#0000 0 6px,#000 7px);mask:radial-gradient(circle,#0000 0 6px,#000 7px)}
+.media.disc .cd i{left:23px;right:23px;top:auto;bottom:4px;width:auto;height:6px;margin:0;border-radius:2px;background:#2a2b30;box-shadow:none}
+.joy.pad{left:1000px;top:640px;width:240px;height:110px;transform:none}
+.joy.pad svg{width:100%;height:100%}
+.playSide{left:1150px;top:226px}
+/* 소품 */
+.umdcase{left:430px;top:612px;width:100px;height:120px;transform:rotate(-6deg)}
+.umd{left:300px;top:650px;width:90px;height:90px}
+.memstick{left:560px;top:640px;width:80px;height:50px}
+.charger{left:150px;top:640px;width:110px;height:60px}
+.earphone{left:680px;top:630px;width:110px;height:70px}
+.pouch{left:1250px;top:560px;width:110px;height:70px}
+.umdvideo{left:812px;top:600px;width:100px;height:120px;transform:rotate(5deg)}
+.mag{left:130px;top:720px;width:110px;height:140px;transform:rotate(-10deg)}
+.jjajang{left:1240px;top:820px;width:130px;height:70px}
+/* 꽂이: UMD 케이스(일본·북미판 · 한국 정식판) */
+.m-umd{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-kr{background:linear-gradient(160deg,#1d3f8a,#0d1f4a);color:#fff}
+.m-umd::before,.m-kr::before{content:"PSP";position:absolute;left:0;right:0;top:0;height:12px;background:#000;font:italic 900 8px/12px Arial;color:#fff;text-align:center}
+.m-kr .b{color:#ffd34d}
+.cal .top::after{content:" · 평화반점"}
+.gift .box{background:linear-gradient(#26272c,#0d0d10)}
+.gift .box .lg{font:italic 900 58px/1 "Arial Black",Arial;color:#f2f2f4;top:18px;letter-spacing:-2px}
+.gift .box .lg small{display:block;font:700 9px/1 Arial;letter-spacing:1px;color:#9a9ca4;margin-bottom:6px;font-style:normal}
+.gift .box .st{top:94px;width:220px;height:6px;background:linear-gradient(90deg,#3bb39a 0 25%,#e8455a 25% 50%,#6c8fe0 50% 75%,#d873c0 75%)}
+.gift .box .he{top:108px;color:#9a9ca4;letter-spacing:2px}
+.gift .box .jp{top:126px;color:#e8e8ee}
+.gift .box .nec{color:#e8e8ee;font:700 24px Arial;letter-spacing:4px}
+.gift .box .band{background:linear-gradient(#0a0a0c,#000)}
+.gift .side{background:linear-gradient(90deg,#3a3b40,#16171a)}.gift .side span{color:#bbb}
+.gift .lid{background:linear-gradient(#3a3b40,#1d1e22)}.gift .lid span{color:#ddd}
+.gift .pop{left:110px;width:240px;height:120px;bottom:160px}
+</style>
+</head>
+<body>
+<script src="psp.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="psp_covers.js"></script>
+<script src="cover_snap.js" data-years="PSP_YEARS" data-covers="PSP_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="psp_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    p1000: {kind: "p1000", sub: "PSP-1000 · 2004 · 피아노 블랙 · 4.3인치 와이드 화면 · UMD · 무선랜"},
+    p2000: {kind: "p2000", sub: "PSP-2000 · 2007 · 얇고 가벼워진 몸 · 세라믹 화이트 · TV 출력"},
+    p3000: {kind: "p3000", sub: "PSP-3000 · 2008 · 미스틱 실버 · 더 선명해진 화면 · 마이크"},
+  };
+  const MY_YEAR = 2005;   // 한국 정식 발매. 이 방의 PSP 는 남의 손에서 보던 기계(우리 집엔 MSX 뿐)
+  const mc = Y => MACHINES[Y.machine] || MACHINES.p1000;
+  window.ROOM = {
+    key: "psp", YEARS: window.PSP_YEARS, LIST: window.PSP_LIST, COVERS: window.PSP_COVERS, R: window.PSP_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...mc(Y), sub: "남의 손에서 보던 " + mc(Y).sub}),
+    yTitle: Y => `${Y.year}년 · 남의 손에서 보던 PSP`,
+    MEDIA: {umd: "UMD", kr: "정식판"},
+    TAGS: {umd: "UMD(일본·북미판)", kr: "한국 정식판이 나온 게임"},
+    insert: () => "disc",
+    boot: g => ["", "SONY COMPUTER ENTERTAINMENT", "", "게임 ▸ UMD™", "", g.en],
+    tv: {brand: "SONY", model: "PSP", sub: "HOME  VOL−  VOL+  ◫  ♪  SELECT  START", knob: "○", osd: "UMD"},
+    padTitle: "옆자리 PSP — 무선랜(애드혹)으로 함께 사냥",
+    rackTitle: "UMD 케이스 꽂이", noteTitle: "UMD 를 골라 보세요", noteHint: "왼쪽 꽂이의 UMD 케이스를 누르면 커다란 PSP 뒤 뚜껑에 UMD 가 「착」 앉아 화면에 나옵니다. 「○」 단추는 다음 게임.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "PSP 는 인터넷 아카이브에 브라우저 에뮬레이터가 없고 UMD 이미지도 게임 창 한도(300MB)를 넘어 바로 실행이 없습니다 — 위키백과 PSP 게임 목록을 엽니다"],
+    ITEMS: {umdcase: [2004, 2100], umd: [2004, 2100], memstick: [2004, 2100], charger: [2004, 2100], earphone: [2005, 2100], pouch: [2005, 2100], umdvideo: [2005, 2010], mag: [2005, 2100], jjajang: [2004, 2100]},
+    ITEM_TAG: {umdcase: "UMD 케이스", umd: "UMD", memstick: "메모리 스틱 PRO Duo", charger: "AC 어댑터", earphone: "리모컨 이어폰", pouch: "파우치·손목끈", umdvideo: "UMD 비디오", mag: "게임 잡지", jjajang: "짜장면 한 그릇"},
+    ITEM_TXT: {
+      umdcase: "UMD 케이스 — CD 케이스보다 작고 길쭉한 투명 케이스. 위에 검은 「PSP」 띠.",
+      umd: "UMD — 지름 6cm 디스크를 플라스틱 껍데기에 넣은 PSP 전용 매체. 한 면에 1.8GB.",
+      memstick: "메모리 스틱 PRO Duo — 세이브와 MP3·사진을 담는 소니 카드. 처음엔 32MB, 나중엔 몇 GB 짜리를 꽂았다.",
+      charger: "AC 어댑터 — 배터리로 네댓 시간. 몬스터 헌터 하던 사람들은 어댑터를 꽂은 채 했다.",
+      earphone: "리모컨 이어폰 — 한국 밸류 팩에 들어 있던, 줄에 단추가 달린 이어폰.",
+      pouch: "파우치·손목끈 — 화면이 넓어 흠집이 걱정돼 다들 주머니에 넣어 다녔다.",
+      umdvideo: "UMD 비디오(2005~) — 영화도 UMD 로 팔았다. 전자상가 진열대에 몇 해 동안 있다 사라졌다.",
+      mag: "게임 잡지 — 몬스터 헌터 공략 특집, 무기 계보도와 몬스터 약점 표.",
+      jjajang: "짜장면 한 그릇 — 평화반점 손님 테이블. 음식이 나올 때까지 PSP 를 손에서 놓지 않던 학생들.",
+    },
+    intro: {
+      h1: "내집 오락실 · PSP", h2: "SONY PlayStation Portable · UMD · 2004 – 2014",
+      box: `<div class="side"><span>PSP</span></div>
+        <div class="box"><span class="lg"><small>SONY COMPUTER ENTERTAINMENT</small>PSP</span><i class="st"></i><span class="he">4.3" WIDE · 480×272 · UMD · WLAN</span><span class="jp">플레이스테이션 포터블</span>
+          <img class="ph" src="img/psp/psp1000.jpg" alt="PSP-1000 사진"><span class="nec">SONY</span><div class="band"><b>NEW</b>2004.12.12 · 19,800円 · 한국 2005.5.3</div>
+          <div class="label2">구경만<br>했다</div></div>
+        <div class="lid"><span>PlayStation Portable</span></div>`,
+      note2: "지하철·평화반점 손님 테이블에서 넘겨다보던 넓은 화면 — 해마다 나온 UMD 게임이 커다란 PSP 화면에 나옵니다 · PSP 는 브라우저로 돌릴 수 없어 영상으로만 봅니다 · 문에서 PSP 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    popSvg: () => window.PSP_RENDER.hand("p1000"),
+    STORY: [
+      "2005년 5월, 한국에도 PSP 가 정식으로 나왔다 — 지하철 맞은편 자리에서 처음 본 넓고 까만 화면.",
+      "평화반점 2층 구석 자리, 짜장면을 기다리던 학생 넷이 머리를 맞대고 「몬스터 헌터」 — 「꼬리 잘랐다!」",
+      "우리 집엔 여전히 MSX 뿐. 이 방에서는 넘겨다보기만 하던 PSP 뒤 뚜껑에 UMD 를 직접 얹어 본다.",
+    ],
+    museum: {
+      title: "PSP 박물관", plate: "PSP<br>박물관", sub: "기계·UMD·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2004, go: 2004, t: "PSP-1000", s: "2004.12.12 · 19,800엔", img: "psp1000.jpg", p: "PS1·PS2 를 만든 소니의 첫 휴대 게임기. 넓은 16:9 화면에 PS2 에 가까운 3D 를 그렸고, 음악·사진·동영상까지 틀었다.",
+           li: ["CPU MIPS R4000 계열 「올레그로」 1~333MHz", "램 32MB · 화면 4.3인치 480×272 · 1,677만 색", "UMD 드라이브(1.8GB) · 메모리 스틱 PRO Duo", "무선랜(애드혹·인터넷) · 배터리 1,800mAh"]},
+          {y: 2004, t: "PSP-1000 뒷면", s: "UMD 뚜껑", img: "psp1000-back.jpg", p: "뒤 뚜껑을 「딸깍」 열고 UMD 를 끼웠다. 이 방의 커다란 PSP 윗변 뒤쪽이 그 자리다."},
+          {y: 2007, go: 2007, t: "PSP-2000", s: "2007.9 · 얇은 PSP", img: "psp2000.jpg", p: "두께 19% · 무게 33% 를 줄였다. 램이 64MB 로 늘고, TV 로 화면을 내보낼 수 있게 됐다."},
+          {y: 2008, go: 2008, t: "PSP-3000", s: "2008.10", img: "psp3000.jpg", p: "화면이 더 선명해지고(색 범위가 넓은 액정) 마이크가 들어왔다. 한국에서도 가장 오래 팔린 모델."},
+          {y: 2009, go: 2009, t: "PSP go", s: "N1000 · 2009.10~11", img: "pspgo.jpg", p: "위 화면을 밀어 올리면 단추가 나오는 작은 PSP. UMD 드라이브를 빼고 내려받기로만 — 너무 일렀다."},
+          {y: 2011, t: "PSP 스트리트 E1000", s: "2011 · 유럽만", img: "e1000.jpg", p: "무선랜·스피커를 하나로 줄인 값싼 PSP — 한국에는 나오지 않았다. PSP 는 모두 약 8,000만 대, 닌텐도 DS 와 휴대용을 둘로 나눴다."},
+        ];
+        const STUFF = [
+          {t: "UMD", s: "Universal Media Disc", img: "umd.jpg", p: "지름 6cm 광디스크를 껍데기에 넣었다. 게임 1.8GB(한 면 두 층) · 영화(UMD 비디오)도."},
+          {t: "UMD·MD·카세트", s: "크기 견주기", img: "umd-size.jpg", p: "UMD 는 미니디스크보다도 조금 작다."},
+          {t: "UMD 뚜껑 연 모습", s: "PSP-1000 뒤", img: "umd-open.jpg", p: "뚜껑을 젖히면 레이저와 디스크 받침이 보인다. UMD 는 껍데기째 이 자리에 눕혀 넣는다."},
+          {t: "아날로그 패드", s: "미끄러지는 동그라미", img: "nub.jpg", p: "막대 대신 좌우로 미끄러지는 납작한 패드. 몬스터 헌터에선 이걸 엄지로 밀며 검지로 L 을 눌러 시점을 돌렸다."},
+          {t: "PSP-1000·2000 속", s: "도쿄 게임쇼 2009", img: "parts.jpg", p: "두 모델의 기판과 부품을 나란히."},
+          {t: "메모리 스틱 PRO Duo", s: "세이브·음악·사진", img: "memstick.jpg", p: "PSP 의 저장 카드. 나중엔 이 카드에 게임을 내려받아 담았다."},
+          {t: "메모리 스틱 칸", s: "PSP-2000 · 크라이시스 코어 한정판", img: "slot.jpg", p: "얇은 PSP 는 왼쪽 옆 덮개를 당겨 카드를 거꾸로 꽂는다."},
+          {t: "PSP-1000 기판", s: "속", img: "board.jpg", p: "CPU 와 그래픽 칩을 한 덩어리로 묶은 소니의 칩 「올레그로」."},
+        ];
+        const TL = [["1994", "<a href=\"ps1.html\">플레이스테이션 — PS1 방에서</a>"], ["2003.5", "E3 에서 PSP 발표 — 「21세기의 워크맨」"], ["2004.12.12", "일본 발매(19,800엔) · 「리지 레이서즈」·「모두의 골프 포터블」 · 같은 달 닌텐도 DS"],
+          ["2005.3", "북미 발매 · 9월 유럽"], ["2005.5.3", "한국 정식 발매(SCEK) · UMD 비디오 영화도 판매"], ["2005.12", "「몬스터 헌터 포터블」"],
+          ["2006", "「DJMAX 포터블」(한국 펜타비전) · 「로코로코」"], ["2007.2", "「몬스터 헌터 포터블 2nd」 — 일본에서 「몬헌 붐」"], ["2007.9", "PSP-2000 · 「크라이시스 코어 FF VII」"],
+          ["2008.3", "「몬스터 헌터 포터블 2nd G」 — PSP 에서 가장 많이 팔린 게임"], ["2008.10", "PSP-3000"], ["2009.10~11", "PSP go — UMD 없이 내려받기만"],
+          ["2010.12", "「몬스터 헌터 포터블 3rd」 — 일본·한국 같은 디스크"], ["2011.12", "PS Vita 발매 — 다음 기계"], ["2014.6", "일본 출하 끝 · 모두 약 8,000만 대"]];
+        return [
+          ["kr", "한국의 PSP", () => `<p>PSP 는 <b>2005년 5월 3일</b> 소니 컴퓨터 엔터테인먼트 코리아(SCEK)가 한국에 <b>정식으로</b> 내놓았습니다. 일본보다 다섯 달 늦었지만 PS2 때처럼 한국판 상자의 게임이 함께 나왔습니다 — 꽂이에서 파란 케이스가 <b>한국 정식판이 나온 게임</b>입니다.</p>
+            <p>한국 회사 펜타비전의 <b>「DJMAX 포터블」</b>(2006)은 PSP 를 사는 이유가 될 만큼 인기였고, 「몬스터 헌터 포터블」·「3rd」 는 일본과 같은 디스크로 나와 학교·PC방 앞·지하철에서 무선으로 넷이 모여 사냥했습니다. 전자상가에는 UMD 비디오 영화도 한동안 진열됐습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(STUFF[0])}</div>`],
+          ["umd", "UMD 와 몬스터 헌터", () => `<p><b>UMD</b>(Universal Media Disc)는 PSP 만을 위한 작은 광디스크입니다. 게임만이 아니라 영화(UMD 비디오)·음악도 팔았지만, 메모리 카드가 커지면서 몇 해 만에 사라졌고 PSP go 는 아예 UMD 드라이브를 뺐습니다.</p>
+            <p>PSP 의 얼굴은 <b>몬스터 헌터</b>였습니다. 무선랜 「애드혹」 으로 넷이 한자리에 모여 큰 몬스터를 함께 잡는 게임이 휴대기와 딱 맞아, 「2nd G」 는 일본에서만 300만 장, 「3rd」 는 400만 장 넘게 팔렸습니다. 아날로그 패드와 L 단추를 함께 누르려고 집게처럼 쥐는 「몬헌 잡기」 도 생겼습니다.</p>
+            <div class="cases">${M.caseHtml(STUFF[2])}${M.caseHtml(STUFF[1])}${M.caseHtml(STUFF[3])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "UMD·주변기기", () => `<p>방에도 해마다 놓입니다(리모컨 이어폰·파우치 2005~, UMD 비디오 2005~2010).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 UMD 케이스 — 누르면 크게 봅니다. 한국 정식판이 나온 게임은 한국판(또는 한국어가 든 아시아판) 상자입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. PSP 는 인터넷 아카이브에 브라우저 에뮬레이터가 없고 UMD 이미지도 게임 창 한도(300MB)를 넘어 「▶ 실행하기」 가 없습니다 — 유튜브 영상으로 봅니다. · <a href=\"ps1.html\">플레이스테이션 방</a> · <a href=\"gba.html\">같은 때의 휴대기: 게임보이 어드밴스</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

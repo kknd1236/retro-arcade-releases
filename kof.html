@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>대전 격투 코너 — 킹 오브 파이터즈</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 킹 오브 파이터즈 방 — 네오지오 MVS 에서 시작해 해마다 그 시절 기판·게임기에 한 판씩 꽂는다 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:960px;top:600px;width:240px;height:110px;transform:rotate(-6deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#111 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:italic 900 30px/1.2 "Arial Black",Arial;padding-top:70px;letter-spacing:1px}
+body[data-kind=ps4] .tv .boot,body[data-kind=ps5] .tv .boot,body[data-kind=tx] .tv .boot{font:700 20px/1.5 "Press Start 2P";padding-top:90px}
+/* 소품 */
+.coin{left:1216px;top:540px;width:90px;height:70px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+.cartbox{left:1110px;top:470px;width:90px;height:115px}
+.memcard{left:470px;top:650px;width:80px;height:60px;transform:rotate(-8deg)}
+/* 꽂이 */
+.m-mvs{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-mvs::before{content:"";position:absolute;left:6px;right:6px;top:4px;height:8px;border-radius:2px;background:#d8232a}
+.m-aw{background:linear-gradient(160deg,#1d5a3a,#0b2a1a)}.m-tx{background:linear-gradient(160deg,#2a2b30,#09090b)}
+.m-home{background:linear-gradient(160deg,#c43a30,#5c1410)}.m-hand{background:linear-gradient(160deg,#5a47a3,#272046)}.m-spin{background:linear-gradient(160deg,#c9962a,#5c3d08)}
+.rom.case{border-top:6px solid #d8232a}
+.rom.m-aw.case{border-top-color:#ff9a2c}.rom.m-tx.case{border-top-color:#ff5a3c}.rom.m-home.case{border-top-color:#ff8a50}.rom.m-hand.case{border-top-color:#8b7bff}.rom.m-spin.case{border-top-color:#ffd24d}
+.cal .top::after{content:" · 동네 오락실"}
+.note{min-height:0}
+/* 박물관 표·카드 */
+#muBody table{width:100%;border-collapse:collapse;font-size:13px;margin:8px 0 16px}
+#muBody th,#muBody td{border:1px solid #4a3018;padding:6px 8px;text-align:left;vertical-align:top;line-height:1.5}
+#muBody th{background:#2a1a0e;color:#f2c14e;font-weight:700;white-space:nowrap}
+#muBody td b{color:#fff}
+#muBody .sfw{overflow-x:auto}
+#muBody .sfbtn{margin:2px 4px 2px 0;padding:6px 11px;border-radius:8px;border:2px solid #7a4a26;background:#2a1a0e;color:#f7efe0;font:700 13px "Noto Sans KR";cursor:pointer}
+#muBody .sfbtn:hover{background:#f2c14e;color:#2b1d12}
+#muBody .sfcard{padding:10px 14px;margin:8px 0;border:1px solid #4a3018;border-radius:10px;background:#1a110a}
+#muBody .sfcard b{color:#f2c14e}
+#muBody .nw{display:grid;grid-template-columns:78px 1fr;gap:4px 12px;padding:10px 0;border-bottom:1px solid #3a2616}
+#muBody .nw>b{color:#f2c14e;font:700 14px "Noto Sans KR"}
+#muBody .nw h4{margin:0 0 4px;font:700 15px "Noto Sans KR";color:#fff}
+#muBody .nw p{margin:0;font-size:13px;line-height:1.6;color:#d9cbb4}
+#muBody .nw small{color:#9c8b73}
+#muBody .rumor{display:inline-block;margin-left:6px;padding:0 6px;border-radius:6px;background:#5a1d14;color:#ffd2c4;font-size:11px}
+.kcd{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:start}
+.kph{display:block}.kph small{display:block;font-size:10px;color:#8d7c63;margin-top:3px;line-height:1.35}.kph small a{color:#c8b48f}
+.kth{display:block;width:100%;height:96px;object-fit:cover;border-radius:6px;background:#0d0906;cursor:zoom-in}.kth.sm{width:40px;height:40px}
+.kini{display:flex;align-items:center;justify-content:center;width:100%;height:96px;border-radius:6px;background:linear-gradient(145deg,#d8232a,#3a0a0e);color:#ffd24d;font:900 34px "Arial Black",Arial}.kini.big{height:170px;font-size:60px}
+#muBody .nw{grid-template-columns:78px 1fr 150px}
+@media (max-width:640px){#muBody .nw{grid-template-columns:70px 1fr}.kcd{grid-template-columns:1fr}}
+#muBody td.kc{width:84px;padding:4px}
+#muBody .kmv{display:inline-flex;align-items:center;gap:6px}#muBody .kmv img{width:28px;height:28px;object-fit:cover;border-radius:4px}
+#muBody h4.ky{margin:14px 0 6px;color:#f2c14e;font:700 16px "Noto Sans KR"}#muBody h4.ky small{color:#9c8b73;font-weight:400;font-size:12px}
+/* 인트로 상자: 검은 상자, 빨강·노랑 */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:italic 900 32px/1 "Arial Black",Arial;color:#ffd24d;top:26px;text-shadow:2px 2px 0 #d8232a}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:3px;color:#fff;margin-bottom:6px;font-style:normal;text-shadow:none}
+.gift .box .st{top:80px;width:220px;height:8px;background:linear-gradient(90deg,#d8232a,#ffd24d)}
+.gift .box .he{top:100px;color:#ccc}.gift .box .jp{top:118px;color:#fff}
+.gift .box .nec{color:#d8232a}
+.gift .box .band{background:linear-gradient(#d8232a,#8e1218)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#ffd24d}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#ffd24d}
+</style>
+</head>
+<body>
+<script src="kof.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="neogeo_covers.js"></script>
+<script src="kof_covers.js"></script>
+<script src="cover_snap.js" data-years="KOF_YEARS" data-covers="KOF_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="neogeo_render.js"></script>
+<script src="kof_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    aes: {kind: "aes", sub: "네오지오 MVS(오락실)·AES(가정용) · 1994~2004 · 롬 196~746메가비트"},
+    aw: {kind: "aw", sub: "세미 아토미스웨이브 · 2004~2005 · SH-4 · 드림캐스트와 같은 계열의 카트리지 기판"},
+    tx: {kind: "tx", sub: "타이토 Type X² · 2007~ · PC 부품 기판 · NESiCAxLive 로 게임을 받아 깐다"},
+    ps4: {kind: "ps4", sub: "플레이스테이션 4 · 2016 · 처음으로 3D 그래픽의 KOF"},
+    ps5: {kind: "ps5", sub: "플레이스테이션 5 · 2022 · 롤백 넷코드의 KOF XV"},
+  };
+  const MY_YEAR = 1997;
+  window.ROOM = {
+    key: "kof", YEARS: window.KOF_YEARS, LIST: window.KOF_LIST, COVERS: window.KOF_COVERS, R: window.KOF_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...(MACHINES[Y.machine] || MACHINES.aes), sub: "그 시절 기판을 방 안 TV 에 — " + (MACHINES[Y.machine] || MACHINES.aes).sub}),
+    yTitle: Y => `${Y.year}년 · 더 킹 오브 파이터즈`,
+    MEDIA: {mvs: "MVS", aw: "AW", tx: "TYPE X", home: "가정용", hand: "휴대", spin: "갈래"},
+    TAGS: {mvs: "네오지오 MVS 기판(오락실)", aw: "아토미스웨이브 기판", tx: "타이토 Type X 기판", home: "가정용", hand: "휴대용", spin: "갈래·모바일"},
+    insert: kind => kind === "aes" || kind === "aw" ? "cart" : "disc",
+    boot: (g, Y) => ({aes: ["MAX 330 MEGA", "PRO-GEAR SPEC", "", "NEO·GEO"], aw: ["SAMMY", "ATOMISWAVE", "", "INSERT COIN"], tx: ["TAITO Type X2", "NESiCAxLive", "", "LOADING"], ps4: ["PlayStation 4", "", "NOW LOADING", "..."], ps5: ["PlayStation 5", "", "NOW LOADING", "..."]})[Y.machine] || ["KOF", "", "INSERT COIN"],
+    tv: {brand: "SONY", model: "TRINITRON", sub: "COLOR TV · KV-20", osd: "VIDEO 1"},
+    padTitle: "오락실 레버와 A·B·C·D 네 버튼 — KOF 는 이 넷으로 싸운다",
+    rackTitle: "내 롬팩·기판 꽂이", noteTitle: "게임을 골라 보세요", noteHint: "왼쪽 꽂이의 롬팩을 누르면 기판에 「철컥」 꽂혀 TV 에 나옵니다. 쪽지 아래 「자세히」 에 기판·이식판·바뀐 점, 「기술집」 에 필살기 커맨드가 있습니다.",
+    runList: ["실행판 없음", "영상으로만", "이 판은 브라우저에서 돌릴 수 있는 판이 없어 영상으로 봅니다"],
+    ITEMS: {coin: [1994, 2100], mag: [1994, 2100], cartbox: [1994, 2004], memcard: [1994, 2004]},
+    ITEM_TAG: {coin: "100원 동전", mag: "게임 잡지 — KOF 기술표", cartbox: "롬팩 상자", memcard: "메모리 카드"},
+    ITEM_TXT: {
+      coin: "100원 — KOF 한 판 값. 이기면 앉은 채로 다음 사람과 한 판 더, 지면 뒤에 줄 선 사람 차례.",
+      mag: "게임 잡지 — 90년대 게임 잡지가 KOF 캐릭터별 필살기 커맨드를 부록으로 붙였다. 이 방의 「기술집」 이 그 표의 후손.",
+      cartbox: "롬팩 상자 — KOF 롬팩 하나가 3만 엔 안팎, 게임기보다 비싼 것도 있었다.",
+      memcard: "메모리 카드 — 오락실 기판(MVS)에 꽂으면 오락실에서 하던 기록을 집 AES 로 가져갈 수 있었다.",
+    },
+    intro: {
+      h1: "대전 격투 코너 · 킹 오브 파이터즈", h2: "SNK THE KING OF FIGHTERS · NEO·GEO · ATOMISWAVE · TYPE X · 1994 – 2024",
+      box: `<div class="side"><span>THE KING OF FIGHTERS</span></div>
+        <div class="box"><span class="lg"><small>SNK · 1994 – 2024</small>KING OF<br>FIGHTERS</span><i class="st"></i><span class="he">NEO·GEO MVS · ATOMISWAVE · TAITO TYPE X</span><span class="jp">ザ・キング・オブ・ファイターズ</span>
+          <img class="ph" src="img/neogeo/aes-set.jpg" alt="네오지오 AES 사진"><span class="nec">SNK</span><div class="band"><b>KOF</b>쿄와 이오리의 서른 해 · 오락실 기판과 함께</div>
+          <div class="label2">동전<br>한 판</div></div>
+        <div class="lid"><span>KING OF FIGHTERS</span></div>`,
+      note2: "해마다 그 시절 기판에 KOF 가 꽂힙니다 · 「▶ 실행하기」 는 브라우저 안에서 바로(오락실 원판 롬·휴대용 — 300MB 이하만) · 문에서 기판 박물관(기판 사양표·기술집·캐릭터 도감·그 시절 뉴스)",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    STORY: [
+      "1997년, 역전 전자 오락실 구석 — 「더 킹 오브 파이터즈 '97」 앞에 100원짜리가 줄을 섰다. 이긴 사람은 앉은 채로, 진 사람은 다시 줄 맨 뒤로.",
+      "집에는 MSX 뿐이라 오락실 기판을 가져올 수는 없었다. 그래서 이 방에서라도 해마다 기판에 KOF 를 꽂아 본다 — 네오지오 MVS 에서 아토미스웨이브, Type X, 그리고 PS5 까지.",
+      "쿄의 불꽃과 이오리의 보라 불꽃은 처음부터 지금까지 똑같다. 기판만 바뀌었다 — 이 방은 XV 까지 이어진다.",
+    ],
+    museum: {
+      title: "기판 박물관", plate: "KOF 기판<br>박물관", sub: "MVS·아토미스웨이브·Type X · 사양표 · 기술집 · 도감 · 그 시절 뉴스",
+      sections: M => {
+        const BD = window.KOF_BOARDS || {}, EX = window.KOF_EXTRA || {}, COV = window.KOF_COVERS || {};
+        const svgImg = k => "data:image/svg+xml;charset=utf-8," + encodeURIComponent(window.KOF_RENDER.console(k).svg);
+        const PHs = (window.MUSEUM_PHOTOS || {}).kof || {}, has = f => !f.includes("/") ? !!PHs[f] : true;
+        const order = ["mvs", "aw", "tx", "home", "hand", "spin"], kindSvg = {mvs: "aes", aw: "aw", tx: "tx", home: "ps5"};
+        const games = (YEARS => YEARS.flatMap(Y => Y.games.map(g => ({g, y: Y.year}))))(window.KOF_YEARS || []);
+        const snapCr = en => window.ROOM_SNAP_CREDIT && ROOM_SNAP_CREDIT(en) ? "화면 캡처(유튜브 영상)" : "상자 그림: libretro-thumbnails";
+        const initCard = (t, cls) => `<span class="kini ${cls || ""}">${(t || "?").replace(/[^A-Za-z0-9가-힣]/g, "").slice(0, 1)}</span>`;
+        // 사진 한 장: game:원제 = 이 방에 이미 있는 상자 그림·영상 화면, 파일 = 위키미디어 공용 사진(img/kof 또는 다른 방), 없으면 이니셜 카드
+        function pic(ref, alt){
+          if (!ref) return initCard(alt);
+          if (ref.startsWith("game:")){
+            const en = ref.slice(5), src = COV[en];
+            if (!src) return initCard(alt);
+            return `<span class="kph"><img class="kth" src="${src}" alt="${alt}" loading="lazy" referrerpolicy="no-referrer" data-big="${src}"><small>${snapCr(en)}</small></span>`;
+          }
+          const src = M.src(ref);
+          return `<span class="kph"><img class="kth" src="${src}" alt="${alt}" loading="lazy" data-big="${src}"><small>${M.cr(ref)}</small></span>`;
+        }
+        const firstOf = k => games.find(x => x.g.media === k) || {g: {}, y: 0};
+        const boardCases = () => order.map(k => {
+          const b = BD[k]; if (!b) return "";
+          const ph = ((EX.boardPhotos || {})[k] || []).filter(has)[0];
+          const cov = COV[firstOf(k).g.en];
+          return M.caseHtml({y: b.years.slice(0, 4), go: firstOf(k).y, t: b.name, s: b.games, ...(ph ? {img: ph} : kindSvg[k] ? {src: svgImg(kindSvg[k])} : cov ? {src: cov, cr: "그 시절 게임 상자(libretro-thumbnails)"} : {}), p: b.note, li: b.spec.map(([a, v]) => `<b>${a}</b> ${v}`)});
+        }).join("");
+        const nameOf = f => /atomi/.test(f) ? "아토미스웨이브" : /typex|nesica/.test(f) ? "Type X · NESiCAxLive" : /cab98/.test(f) ? "KOF '98 오락실 기계" : /mvs6/.test(f) ? "네오지오 6슬롯 오락실 기계" : "네오지오 MVS";
+        const extraPhotos = Object.values(EX.boardPhotos || {}).flat().filter(has).slice(1).map(f => M.caseHtml({t: nameOf(f), s: "", img: f, p: ""})).join("");
+        const rows = [
+          ["네오지오 MVS", "1990~2004", "68000 12MHz + Z80", "YM2610 (FM + ADPCM)", "320×224 · 4,096색", "롬 카트리지 196~746Mbit"],
+          ["아토미스웨이브", "2003~2009", "SH-4 200MHz", "AICA", "640×480 · 3D 칩", "롬 카트리지 약 168MB"],
+          ["Type X²", "2007~", "PC (x86)", "7.1채널", "640×480 ~ 1080p", "HDD · NESiCAxLive"],
+          ["PS4", "2016", "x86 8코어", "HDMI", "1080p · 3D", "블루레이·다운로드"],
+          ["PS5", "2022", "Zen 2", "3D 오디오", "4K · 3D", "UHD 블루레이·다운로드"],
+        ];
+        const news = EX.news || [];
+        const vidOf = y => { const h = games.find(x => String(x.y) === String(y).slice(0, 4) && x.g.video); return h ? h.g.video.id : ""; };
+        const mvList = games.filter(x => x.g.mv || ["mvs", "aw", "tx"].includes(x.g.media));
+        const card = (t, body, ref) => `<div class="sfcard kcd">${pic(ref, t)}<div><b>${t}</b><br>${body}</div></div>`;
+        const thumbSm = x => COV[x.g.en] ? `<img class="kth sm" src="${COV[x.g.en]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : initCard(x.g.ko);
+        return [
+          ["boards", "기판 박물관", () => `<p>KOF 는 <b>기판</b>이 바뀔 때마다 한 걸음씩 나아갔습니다. 아래는 이 시리즈가 돌던 기판·게임기 — 누르면 크게 봅니다. 사진은 위키미디어 공용(작가·라이선스 표기)이고, 사진이 없는 기계는 이 방이 그린 그림이나 그 시절 게임 상자입니다.</p>
+            <div class="cases">${boardCases()}</div><h3>기계 사진 더 보기</h3><div class="cases">${extraPhotos}</div>`],
+          ["spec", "기판 사양표", () => `<p>한 기판에 롬만 갈던 시절에서 PC 부품으로, 그리고 가정용으로.</p><div class="sfw"><table><tr><th>기판</th><th>해</th><th>CPU</th><th>소리</th><th>화면·색</th><th>매체</th></tr>${rows.map(r => `<tr><td><b>${r[0]}</b></td>${r.slice(1).map(x => `<td>${x}</td>`).join("")}</tr>`).join("")}</table></div>
+            <p style="font-size:13px;color:#c8b48f">출처: 영어 위키백과 Neo Geo·Atomiswave·Taito Type X 문서, MAME 소스의 기판 설명. 롬 용량(KOF '94 196메가비트 → 2002 708메가비트)은 SNK 광고 표기·MAME 기준으로 2000·2003 의 값은 확인하지 못했습니다.</p>
+            <h3>롬 용량 변천</h3><div class="sfw"><table><tr><th>편</th><th>'94</th><th>'95</th><th>'96</th><th>'97</th><th>'98</th><th>'99</th><th>2001</th><th>2002</th></tr><tr><td>메가비트</td><td>196</td><td>190</td><td>260</td><td>460</td><td>460</td><td>738</td><td>746</td><td>708</td></tr></table></div>`],
+          ["tl", "연표", () => `<h3>기판 연표</h3>${M.timeline(EX.boardTl || [])}<h3>KOF 연표 — 작품마다</h3>${(window.KOF_YEARS || []).map(Y => `<h4 class="ky">${Y.year} <small>${Y.theme}</small></h4><div class="photos">${Y.games.map(g => COV[g.en] ? M.fig({src: COV[g.en], t: g.ko, p: g.day || "", cr: snapCr(g.en)}) : `<figure class="photo">${initCard(g.ko, "big")}<figcaption><b>${g.ko}</b> ${g.day || ""}</figcaption></figure>`).join("")}</div>`).join("")}`],
+          ["news", "그 시절 뉴스", () => `<p>그 시절 화제가 된 일들 — 출처를 달았고, 확인하지 못한 것은 「소문」·「확인 못 함」 으로 밝혔습니다. 사진은 위키미디어 공용 사진이거나 그 편의 상자 그림·화면입니다.</p>${news.map(n => { const v = vidOf(n[0]); return `<div class="nw"><b>${n[0]}</b><div><h4>${n[1]}${/소문/.test(n[2]) ? `<span class="rumor">소문 포함</span>` : ""}</h4><p>${n[2]}</p>${v ? `<small><a href="#" data-v="${v}" style="color:#f2c14e">그해 KOF 영상 ▶</a></small>` : ""}</div>${pic(n[3], n[1])}</div>`; }).join("")}`],
+          ["moves", "기술집", () => `<p>필살기 커맨드표 — <b>본관 홀이 쓰는 것과 같은 데이터</b>입니다(StrategyWiki, CC BY-SA 3.0). 편을 고르면 캐릭터별 필살기·초필살기·MAX 초필살기·커맨드가 나옵니다. 방에서 칸을 고른 뒤 쪽지 아래 「기술집」 으로도 열립니다.</p>
+            <div class="sfcard">${mvList.map(x => `<button class="sfbtn kmv" data-mv="${(x.g.en).replace(/"/g, "&quot;")}">${COV[x.g.en] ? `<img src="${COV[x.g.en]}" alt="" loading="lazy" referrerpolicy="no-referrer">` : ""}<span>${x.g.ko} <small style="opacity:.7">${x.y}</small></span></button>`).join("")}</div>`],
+          ["chars", "캐릭터·팀 도감", () => `<p>시리즈를 대표하는 얼굴들. 공식 일러스트는 쓰지 않고, 공용 코스프레 사진이 있는 캐릭터는 그 사진을, 없으면 처음 나온 편의 상자 그림·화면을 보여 줍니다.</p><div class="sfw"><table><tr><th></th><th>이름</th><th>처음 나온 편</th><th>한 줄</th></tr>${(EX.chars || []).map(c => `<tr><td class="kc">${pic(c[3], c[0])}</td><td><b>${c[0]}</b></td><td>${c[1]}</td><td>${c[2] || ""}</td></tr>`).join("")}</table></div>
+            <h3>팀 편성 변천 · 사가</h3><p>오로치 사가('95~'97) → NESTS 사가('99~2001) → 애쉬 사가(2003~XIII) → 새 시대(XIV~).</p>${(EX.teams || []).map(t => card(t[0], t[1], t[2])).join("")}`],
+          ["sys", "시스템 변천", () => (EX.systems || []).map(s => card(`${s[0]} · ${s[1]}`, s[2], s[3])).join("")],
+          ["ports", "이식판 한눈에", () => `<p>오락실에서 집으로 — 칸마다 「자세히」 에 있는 이식판을 한 표로.</p><div class="sfw"><table><tr><th></th><th>해</th><th>게임</th><th>기판</th><th>이식판·다시 나온 곳</th></tr>${games.map(x => `<tr><td class="kc">${thumbSm(x)}</td><td>${x.y}</td><td><b>${x.g.ko}</b></td><td>${(BD[x.g.media] || {}).short || ""}</td><td>${(x.g.ports || []).join(" · ")}</td></tr>`).join("")}</table></div>`],
+          ["korea", "한국 오락실과 대회", () => `${(EX.korea || []).map(t => card(t[0], t[1], t[2])).join("")}<h3>대회</h3>${(EX.tourney || []).map(t => card(t[0], t[1], t[2])).join("")}`],
+["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+        ];
+      },
+      foot: "기판·기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔과 영어 위키백과(저작권은 각 게임 권리자). 연도·이식판은 영어 위키백과·List of Neo Geo games, 기판 사양은 영어 위키백과·MAME 문서, 기술집은 StrategyWiki(CC BY-SA 3.0). 「▶ 실행하기」 는 인터넷 아카이브의 브라우저 에뮬레이터로 돌아갑니다(오락실 MVS 판·네오지오 포켓 판, 300MB 이하만).",
+    },
+  };
+  document.addEventListener("click", e => { const b = e.target.closest && e.target.closest("[data-mv]"); if (b && window.KOFDetail) KOFDetail.open(b.dataset.mv, "moves"); });
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="kof_detail.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

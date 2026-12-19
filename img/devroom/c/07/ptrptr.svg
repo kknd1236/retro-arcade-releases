@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="240" viewBox="0 0 860 240" role="img" aria-label="포인터의 포인터 int **pp">
+<title>포인터의 포인터 int **pp</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="240" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">int lives = 3;  int *p = &amp;lives;  int **pp = &amp;p;  —  **pp 는 두 번 따라간다</text>
+<text x="30" y="74" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">pp  (int**)</text>
+<rect x="30" y="84" width="220" height="50" fill="#fed7aa" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="140" y="115" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">000000E4CC6FF818</text>
+<text x="30" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 000000E4CC6FF838</text>
+<text x="320" y="74" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">p  (int*)</text>
+<rect x="320" y="84" width="220" height="50" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="430" y="115" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">000000E4CC6FF7F4</text>
+<text x="320" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 000000E4CC6FF818</text>
+<text x="610" y="74" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">lives  (int)</text>
+<rect x="610" y="84" width="220" height="50" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="720" y="115" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">3</text>
+<text x="610" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 000000E4CC6FF7F4</text>
+<polyline points="250,109 316,109" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="540,109 606,109" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="30" y="196" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">*pp → p 의 칸 (값 000000E4CC6FF7F4)      **pp → lives 의 칸 (값 3)</text>
+<text x="30" y="222" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">쓰는 자리: 함수가 호출한 쪽의 &#x27;포인터 변수 자체&#x27;를 바꿔야 할 때 (find_name(…, &amp;found), next_word(&amp;cur, …))</text>
+</svg>

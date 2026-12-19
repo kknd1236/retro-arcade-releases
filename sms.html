@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 마스터 시스템 · 겜보이</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 세가 마스터 시스템(마크 III · 삼성 겜보이 · 알라딘보이) 방 — 공용 방(home_room_css.js)과 다른 부분 ===== */
+.machine{left:600px;top:440px}
+.joy.pad{left:970px;top:604px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+.cord{border-color:#111 transparent transparent transparent}
+.tv .boot{background:#000;color:#fff;text-align:center;font:400 15px/1.8 "Press Start 2P";padding-top:80px}
+body[data-kind=mk3] .tv .boot{background:#1a3cc0}
+/* 소품 */
+.cartbox{left:1110px;top:470px;width:100px;height:120px;transform:rotate(4deg)}
+.card{left:470px;top:650px;width:90px;height:60px}
+.phaser{left:1240px;top:560px;width:120px;height:70px;transform:rotate(-8deg)}
+.glasses{left:300px;top:660px;width:110px;height:50px}
+.stick{left:1250px;top:460px;width:90px;height:80px}
+.adapter{left:300px;top:650px;width:110px;height:60px}
+.mag{left:130px;top:690px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 일본·서양판 팩(검정) · 한국판(삼성, 빨간 띠) · 한글판(파란 띠) */
+.m-sms{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff}
+.m-kr{background:linear-gradient(160deg,#2a2b2f,#0d0d0f);color:#fff;border-top:6px solid #c4161c}
+.m-han{background:linear-gradient(160deg,#1f3f9a,#0f1f55);color:#fff;border-top:6px solid #f2c94c}
+.m-kr .b{color:#ff8a8a}.m-han .b{color:#ffe08a}
+.cal .top::after{content:" · 삼성 대리점"}
+/* 인트로 상자: 검은 상자, 빨간 줄 */
+.gift .box{background:linear-gradient(#1b1c20,#0b0b0d)}
+.gift .box .lg{font:900 26px/1 "Arial Black",Arial;color:#fff;top:22px;letter-spacing:1px;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 11px/1 Arial;letter-spacing:4px;color:#c4161c;margin-bottom:6px}
+.gift .box .st{top:80px;width:220px;height:8px;background:repeating-linear-gradient(90deg,#c4161c 0 18px,transparent 18px 24px)}
+.gift .box .he{top:100px;color:#ccc}.gift .box .jp{top:118px;color:#fff}
+.gift .box .nec{color:#c4161c}
+.gift .box .band{background:linear-gradient(#c4161c,#7a0d10)}
+.gift .side{background:linear-gradient(90deg,#26272b,#111)}.gift .side span{color:#c4161c}
+.gift .lid{background:linear-gradient(#2a2b2f,#141518)}.gift .lid span{color:#fff}
+</style>
+</head>
+<body>
+<script src="sms.js"></script>
+<script src="play_more.js"></script>
+<script src="play_vz.js"></script>
+<script src="broken.js"></script>
+<script src="sms_covers.js"></script>
+<script src="cover_snap.js" data-years="SMS_YEARS" data-covers="SMS_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="sms_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    mk3: {kind: "mk3", sub: "세가 마크 III · 1985 · Z80 3.58MHz · 팩과 세가 카드를 함께"},
+    sms: {kind: "sms", sub: "세가 마스터 시스템 · 1986 북미 / 1987 일본 · FM 음원(일본판)"},
+    gamboy: {kind: "gamboy", sub: "삼성 겜보이 · 1989 · 마스터 시스템 1형 몸 · 119,000원"},
+    gamboy2: {kind: "gamboy2", sub: "삼성 겜보이 2 · 1990 무렵 · 마스터 시스템 II 몸 · 알렉스 키드 한글판 내장"},
+    aladdin: {kind: "aladdin", sub: "삼성 알라딘보이 · 1992 무렵 · 겜보이 2 와 같은 기계에 「알라딘」 이름"},
+  };
+  const R = window.SMS_RENDER;
+  const MY_YEAR = 1989;
+  const pick = Y => MACHINES[Y.machine] || MACHINES.sms;
+  window.ROOM = {
+    key: "sms", YEARS: window.SMS_YEARS, LIST: window.SMS_LIST, COVERS: window.SMS_COVERS, R, MY_YEAR, MACHINES,
+    mine: Y => ({...pick(Y), sub: (Y.year >= 1989 ? "동네 삼성 전자 대리점 진열대의 " : "게임 잡지 사진 속 ") + pick(Y).sub}),
+    yTitle: Y => `${Y.year}년 · ${Y.year >= 1992 ? "진열대의 알라딘보이" : Y.year >= 1989 ? "진열대의 겜보이" : "잡지 속 세가 기계"}`,
+    MEDIA: {sms: "SEGA", kr: "한국판", han: "한글"},
+    TAGS: {sms: "세가 팩(일본·서양판)", kr: "삼성이 낸 한국판 팩", han: "한글판 · 한국에서 만든 팩"},
+    insert: () => "cart",
+    boot: (g, Y) => Y.year < 1987 ? ["", "SEGA", "", "MARK III"] : Y.year >= 1989 ? ["", "SAMSUNG", "", Y.year >= 1992 ? "ALADDIN BOY" : "GAM*BOY"] : ["", "SEGA", "", "MASTER SYSTEM"],
+    tv: {brand: "SAMSUNG", model: "COLOR TV", sub: "CT-1490 · 14\"", osd: "AV"},
+    padTitle: "마스터 시스템 패드 — 십자 단추와 1·2",
+    rackTitle: "진열대 옆 팩 꽂이", noteTitle: "팩을 골라 보세요", noteHint: "왼쪽 꽂이의 팩을 누르면 본체 위 틈에 「딸깍」 꽂혀 TV 에 나옵니다. 빨간 띠는 한국판, 파란 팩은 한글판.",
+    runList: ["목록에서 찾기", "바로 실행판 없음", "인터넷 아카이브에 브라우저 실행판이 없어 마스터 시스템 목록을 엽니다"],
+    ITEMS: {cartbox: [1985, 2100], card: [1985, 1988], glasses: [1987, 1990], phaser: [1986, 2100], stick: [1986, 1991], adapter: [1989, 2100], mag: [1988, 2100]},
+    ITEM_TAG: {cartbox: "팩 상자", card: "세가 카드", glasses: "3D 안경", phaser: "라이트 페이저", stick: "컨트롤 스틱", adapter: "220V 어댑터", mag: "게임 잡지"},
+    ITEM_TXT: {
+      cartbox: "팩 상자 — 서양판은 흰 바탕에 격자 무늬, 한국판은 삼성 상표가 붙었다.",
+      card: "세가 카드 — 신용카드만 한 게임. 마크 III·마스터 시스템 1형 앞면 틈에 꽂았다(2형엔 틈이 없다).",
+      glasses: "3D 안경 — 카드 틈에 꽂는 셔터 안경. 「스페이스 해리어 3D」 를 입체로.",
+      phaser: "라이트 페이저 — TV 화면을 쏘는 광선총. 「행온」 과 한 팩에 든 「사파리 헌트」.",
+      stick: "컨트롤 스틱 — 오락실처럼 쥐는 막대. 「애프터 버너」 를 할 때.",
+      adapter: "220V 어댑터 — 겜보이는 처음부터 한국 전압. 1형은 어댑터가 몸 안에 들어 있었다고 한다.",
+      mag: "게임 잡지 — 『게임월드』 같은 잡지에 실린 겜보이 신작과 한국 회사 게임 소식.",
+    },
+    intro: {
+      h1: "내집 오락실 · 마스터 시스템", h2: "SEGA MARK III · MASTER SYSTEM · 삼성 겜보이 · 알라딘보이 · 1985 – 1994",
+      box: `<div class="side"><span>MASTER SYSTEM</span></div>
+        <div class="box"><span class="lg"><small>SEGA · SAMSUNG</small>MASTER<br>SYSTEM</span><i class="st"></i><span class="he">8-BIT · Z80 · 256×192</span><span class="jp">セガ・マスターシステム · 겜보이</span>
+          <img class="ph" src="img/sms/sms.jpg" alt="마스터 시스템 사진"><span class="nec">SEGA</span><div class="band"><b>GAM*BOY</b>1989 · 삼성전자</div>
+          <div class="label2">진열대<br>에서만</div></div>
+        <div class="lid"><span>MASTER SYSTEM</span></div>`,
+      note2: "짜장면 배달 심부름 길에 들여다보던 삼성 대리점 진열대의 검은 기계 — 해마다 나온 팩이 TV 에 나옵니다 · 「▶ 실행하기」 는 인터넷 아카이브 · 문에서 마스터 시스템 박물관",
+      open: "상자 열기", go: "TV 켜기 ▶",
+    },
+    popSvg: () => window.SMS_RENDER.console("sms").svg,
+    STORY: [
+      "1989년, 평화반점 배달 심부름 가는 길 — 삼성 대리점 진열대에 「겜보이」 가 놓였다.",
+      "패미컴은 동명이네, 메가드라이브는 보완이네 — 겜보이는 대리점 유리창 너머로 구경만. 우리 집엔 MSX 뿐.",
+      "「알렉스 키드」 가 한글로 나오던 시연 화면. 이 방에서는 팩을 직접 꽂아 본다.",
+    ],
+    museum: {
+      title: "마스터 시스템 박물관", plate: "SEGA<br>MASTER SYSTEM", sub: "기계·팩·주변기기·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 1985, go: 1985, t: "세가 마크 III", s: "1985.10.20 · 15,000엔", img: "mk3.jpg", p: "SG-1000 의 뒤를 이은 세가의 세 번째 가정용 기계. 팩과 「세가 카드」 를 함께 꽂았다.",
+           li: ["CPU Z80A 3.58MHz", "화면 256×192 · 64색 중 32색", "소리 SN76489(PSG) — FM 유닛은 따로", "SG-1000 팩·카드도 돈다"]},
+          {y: 1986, go: 1987, t: "마스터 시스템", s: "1986 북미 · 1987 일본(FM 음원 내장)", img: "sms.jpg", p: "마크 III 를 서양에 맞게 다시 꾸민 검은 몸. 유럽·브라질에서 패미컴보다 많이 팔렸다."},
+          {y: 1990, go: 1990, t: "마스터 시스템 II", s: "1990 · 작아진 몸", img: "sms2.jpg", p: "카드 틈·리셋 단추를 빼고 작게. 한국에서는 「겜보이 2」·「알라딘보이」 로."},
+          {y: 1989, t: "마스터 시스템과 패미컴", s: "나란히", img: "sms-nes.jpg", p: "8비트의 두 맞수 — 한국에선 현대 「컴보이」 와 삼성 「겜보이」."},
+        ];
+        const STUFF = [
+          {t: "마스터 시스템 팩", s: "서양판", img: "cart.jpg", p: "패미컴 팩보다 얇고 넓은 팩."},
+          {t: "팩 여러 개", s: "", img: "carts.jpg", p: "서양판 팩들."},
+          {t: "세가 카드", s: "1985~", img: "card.jpg", p: "앞면 틈에 꽂는 카드 게임 — 값이 쌌다."},
+          {t: "패드", s: "십자 + 1·2", img: "pads.jpg", p: "네모난 패드. 한국 겜보이 패드는 둥근 십자였다고 한다."},
+          {t: "컨트롤 스틱", s: "", img: "stick.jpg", p: "오락실처럼 쥐는 막대."},
+          {t: "라이트 페이저", s: "1986", img: "phaser.jpg", p: "TV 를 쏘는 광선총."},
+          {t: "3D 안경", s: "1987", img: "glasses.jpg", p: "카드 틈에 꽂는 셔터 안경."},
+          {t: "삼성 슈퍼 알라딘보이 II", s: "1993 · 다음 방(메가드라이브)", img: "super-aladdin.jpg", p: "16비트 메가드라이브의 한국 이름 — 겜보이·알라딘보이의 뒤를 이었다."},
+        ];
+        const TL = [["1983", "SG-1000 — 세가 첫 가정용 기계"], ["1985.10", "세가 마크 III · 「행온」"], ["1986.09", "북미 「마스터 시스템」 · 「알렉스 키드」"], ["1987.10", "일본 「마스터 시스템」(FM 음원) · 「판타지 스타」"],
+          ["1988", "「이스」·「R-TYPE」·「더블 드래곤」 · 메가드라이브(10월)"], ["1989", "한국 삼성 「겜보이」(119,000원)"], ["1990", "마스터 시스템 II · 「겜보이 2」(알렉스 키드 한글판 내장)"],
+          ["1991", "클로버 「홍길동」 — 한국 회사 팩"], ["1992", "「알라딘보이」 · 다우 인포시스 「장군의 아들」"], ["1993", "「아기공룡 둘리」·「개구쟁이 까치」·「토토 월드 3」·「장풍 II」"], ["1994", "「장풍 III」 — 한국 8비트 팩의 끝"]];
+        return [
+          ["kr", "한국의 겜보이", () => `<p>세가의 한국 대리점은 <b>삼성전자</b>였습니다. 1989년 마스터 시스템을 <b>「겜보이(GAM*BOY)」</b>(119,000원)로 내놓았고, 작아진 마스터 시스템 II 는 <b>「겜보이 2」</b>, 그다음엔 삼성 컴퓨터 「알라딘」 이름을 따서 <b>「알라딘보이」</b> 로 팔았습니다 — 안은 같은 기계입니다. 겜보이 2·알라딘보이에는 <b>「알렉스 키드」 한글판</b>이 들어 있었습니다.</p>
+            <p>현대의 패미컴 「컴보이」 와 맞선 한국 8비트 시장에서, 다우 인포시스·하이콤·오픈 코퍼레이션·클로버 같은 <b>한국 회사가 직접 만든 팩</b>(「아기공룡 둘리」·「개구쟁이 까치」·「장풍」·「홍길동」)이 나왔습니다. 꽂이에서 빨간 띠는 삼성이 낸 한국판, 파란 팩이 한글판입니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[1])}${M.caseHtml(KINDS[2])}</div>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "팩·주변기기", () => `<p>방에도 해마다 놓입니다(세가 카드 ~1988, 3D 안경 1987~1990, 220V 어댑터 1989~).</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔(홍길동은 TheGamesDB), 제작사·연도는 SMS Power! 를 참고했습니다. 「▶ 실행하기」 는 인터넷 아카이브의 브라우저 에뮬레이터(emulator: sms)로 돌아갑니다. · <a href=\"md.html\">다음 방: 메가드라이브 · 보완이네 →</a>",
+    },
+  };
+})();
+</script>
+<script src="play_window.js"></script>
+<script src="home_room.js"></script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

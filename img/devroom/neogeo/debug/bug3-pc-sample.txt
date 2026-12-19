@@ -1,0 +1,19 @@
+$ ng_debug.py debug-lab/bug3_hang --sample 30 --seconds 6 -o img/debug/bug3-pc-sample.txt
+  프레임   30  pc 000736  main         debug-lab/bug3_hang/bug3.c:32
+  프레임   60  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임   90  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  120  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  150  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  180  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  210  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  240  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  270  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  300  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+  프레임  330  pc 00079a  main         debug-lab/bug3_hang/bug3.c:33 (pc-2)
+가장 많이 본 pc 00079a (10/11번) 주변 기계어:
+       792:	701e           	moveq #30,%d0
+       794:	b082           	cmpl %d2,%d0
+       796:	6692           	bnes 72a <main+0xea>
+       798:	60fe           	bras 798 <main+0x158>
+       79a:	ffff           	.short 0xffff
+       79c:	48e7 3f38      	moveml %d2-%d7/%a2-%a4,%sp@-

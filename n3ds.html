@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#120b1f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>내집 오락실 — 닌텐도 3DS</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet">
+<script src="home_room_css.js"></script>
+<style>
+/* ===== 닌텐도 3DS 방 — 게임보이 어드밴스 방처럼 TV 대신 커다랗게 펼친 3DS 가 화면이다 =====
+   위 뚜껑(.tv::before)의 입체 화면(.scr, 5:3)에 영상, 경첩(.tv::after) 아래 몸(.ctrl)의 터치 화면(#scr2, 4:3)에 HOME 메뉴.
+   카드는 몸 뒤쪽 틈에 꽂혀 보이지 않으므로 꽂는 그림(.media)은 숨기고, 꽂은 카드는 HOME 메뉴 아이콘으로 보여 준다. */
+body{--g1:#2f7ad6;--g2:#123f86;--in:#1a2030;--logo:#cfe0f6;--btn:#2b2d33;--led:#4af;--hm:#eef3f8}
+body[data-kind=ll]{--g1:#d3242e;--g2:#7a0d14;--in:#141416;--logo:#f4d0d2}
+body[data-kind=new]{--g1:#4d62c4;--g2:#26307a;--in:#15172a;--logo:#d8dcf4}
+body[data-kind=new2dsll]{--g1:#2b2d33;--g2:#111214;--in:#18191c;--logo:#36c6bd;--led:#36c6bd;--hm:#e6f7f5}
+.tv{left:580px;top:106px;width:440px;height:548px;border-radius:0;background:none;box-shadow:none;z-index:3;--d:0;--px:0;--py:0;--g:0}
+/* 위 뚜껑 · 경첩 · 아래 몸 */
+.tv::before{left:0;right:0;top:0;height:252px;border-radius:28px 28px 12px 12px;background:linear-gradient(150deg,var(--g1),var(--g2));box-shadow:0 10px 24px #0007,inset 0 2px 0 #fff5,inset 0 -3px 0 #0003}
+.tv::after{content:"";position:absolute;left:26px;right:26px;top:244px;height:30px;border-radius:10px;z-index:1;background:linear-gradient(color-mix(in srgb,var(--g2) 80%,#000),var(--g2) 45%,color-mix(in srgb,var(--g2) 60%,#000));box-shadow:0 2px 0 #0005}
+.tv .ctrl{left:0;right:0;top:268px;bottom:0;height:auto;border-radius:12px 12px 40px 40px / 12px 12px 30px 30px;background:linear-gradient(160deg,var(--g1),var(--g2));
+  box-shadow:0 16px 0 #0004,0 26px 40px #000a,inset 0 2px 0 #fff4,inset -4px -6px 0 #0003}
+.tv .bezel{left:34px;top:20px;width:372px;height:214px;border-radius:14px;background:var(--in);box-shadow:inset 0 2px 6px #0008,0 0 0 1px #0004}
+.tv .scr{left:46px;top:18px;right:46px;bottom:28px;border-radius:2px;background:#05060a;
+  transform:translate(calc(var(--px) * var(--d) * -6px),calc(var(--py) * var(--d) * -4px));transition:transform .25s ease-out;
+  box-shadow:calc(var(--d) * (-2px - var(--g) * 9px)) 0 0 #ff304066,calc(var(--d) * (2px + var(--g) * 9px)) 0 0 #20f0ff66}
+.tv .scr iframe,.tv .scr #yt{inset:0;width:100%;height:100%}
+.tv .scr::after{background:linear-gradient(160deg,#fff2,#0000 38%);box-shadow:inset 0 0 calc(10px + var(--d) * 18px) #000c;border-radius:2px}
+.tv .scr:fullscreen{transform:none !important;box-shadow:none !important}
+/* 시차 장벽(맨눈 입체): 세로 가는 줄 — 3D 슬라이더를 올릴수록, 옆에서 볼수록 진해진다 */
+.tv .scr .bar3d{position:absolute;inset:0;z-index:4;pointer-events:none;opacity:calc(var(--d) * (.12 + var(--g) * .3));mix-blend-mode:multiply;
+  background:repeating-linear-gradient(90deg,#0000 0 2px,#000 2px 3px)}
+.tv .sony{left:0;right:0;top:216px;text-align:center;font:italic 700 9px/1 Arial;letter-spacing:2px;color:var(--logo);text-shadow:none;opacity:.85}
+.tv .cam{position:absolute;left:216px;top:7px;width:8px;height:8px;border-radius:50%;background:radial-gradient(#4a5a7a,#05060a 60%);box-shadow:0 0 0 2px #0006}
+/* 3D 슬라이더 · 3D 표시등 (New 2DS XL 에는 없다) */
+.tv .d3s{position:absolute;left:413px;top:56px;width:14px;height:98px;border-radius:7px;background:linear-gradient(90deg,#0007,#0003);box-shadow:inset 0 1px 3px #000a;cursor:ns-resize;z-index:4;touch-action:none}
+.tv .d3s i{position:absolute;left:-2px;width:18px;height:16px;border-radius:4px;top:calc((1 - var(--v,.6)) * 82px);background:linear-gradient(#f4f4f4,#b8bcc4);box-shadow:0 2px 0 #0007}
+.tv .d3s b{position:absolute;left:-1px;top:-14px;font:700 8px Arial;color:var(--logo)}
+.tv .d3s:focus-visible{outline:2px solid #ffe36a}
+.tv .d3led{position:absolute;left:416px;top:166px;width:8px;height:8px;border-radius:50%;background:#253;box-shadow:inset 0 1px 1px #0008;z-index:4}
+.tv .d3led::after{content:"3D";position:absolute;left:-2px;top:10px;font:700 6px Arial;color:var(--logo)}
+.tv.d3on .d3led{background:#7f7;box-shadow:0 0 8px #7f7}
+body[data-kind=new2dsll] .tv .d3s,body[data-kind=new2dsll] .tv .d3led{display:none}
+/* 아래 몸: 슬라이드 패드(::before) · 십자(::after) · A(다음 게임)·B·X·Y · SELECT·HOME·START · 전원 불 */
+.tv .ctrl::before{content:"";position:absolute;left:30px;top:34px;width:56px;height:56px;border-radius:50%;background:radial-gradient(circle at 45% 40%,#6a6c72 0 36%,#3a3c42 38% 60%,#1c1d20 62%);box-shadow:0 3px 0 #0006}
+.tv .ctrl::after{content:"";position:absolute;left:35px;top:116px;width:46px;height:46px;background:
+  linear-gradient(#1c1c1f,#1c1c1f) 50% 50%/16px 46px no-repeat,linear-gradient(#1c1c1f,#1c1c1f) 50% 50%/46px 16px no-repeat;filter:drop-shadow(0 2px 0 #0006)}
+.tv .knob{left:392px;top:74px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a5c62,var(--btn));color:#ddd;font:700 10px/24px Arial;box-shadow:0 3px 0 #0007}
+.tv .btns{left:368px;top:98px;width:24px;height:24px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#5a5c62,var(--btn));box-shadow:0 3px 0 #0007,0 -48px 0 var(--btn),-24px -24px 0 var(--btn)}
+.tv .btns::after{content:"B";top:0;font:700 10px/24px Arial;color:#ddd}
+body[data-kind=new] .tv .knob{background:radial-gradient(circle at 35% 35%,#ff7a7a,#d0282e)}
+body[data-kind=new] .tv .btns{background:radial-gradient(circle at 35% 35%,#ffe27a,#e8b310);box-shadow:0 3px 0 #0007,0 -48px 0 #3a7bd5,-24px -24px 0 #2bb34a}
+.tv .pwr{left:202px;top:206px;width:36px;height:14px;border-radius:7px;background:linear-gradient(#e8e9ec,#a9acb2);box-shadow:0 2px 0 #0006,-58px 2px 0 -2px #555,58px 2px 0 -2px #555}
+.tv .pwr::after{content:"SELECT          HOME          START";white-space:pre;left:-80px;top:18px;width:196px;text-align:center;font:700 6px/1 Arial;color:var(--logo)}
+.tv .led{left:404px;top:226px;background:#123}
+.tv.on .led{background:var(--led);box-shadow:0 0 8px var(--led)}
+.tv .spk{display:block;top:-196px;width:14px;height:70px;border-radius:7px;background:radial-gradient(circle,#0009 1.3px,#0000 1.6px) 0 0/7px 7px}
+.tv .spk.l{left:47px}.tv .spk.r{left:auto;right:47px}
+.tv .trin{left:30px;top:516px;font:700 8px Arial;color:#0007;letter-spacing:2px;font-style:normal}
+.tv .kv{left:auto;right:30px;top:516px;color:#0007;font-size:7px}
+body[data-kind=new2dsll] .tv .trin,body[data-kind=new2dsll] .tv .kv{color:#fff6}
+.tv .osd{left:58px;top:40px;color:#7f7;text-shadow:0 0 4px #000;font-size:9px}
+.tv .boot{background:#fff;color:#c4001e;text-align:center;font:700 16px/1.7 Arial;letter-spacing:1px;padding-top:34px}
+/* 아래 터치 화면: HOME 메뉴 — 꽂은 카드(고른 게임)가 앞에, 그해 다른 카드도 아이콘으로(누르면 그 게임) */
+.scr2{position:absolute;left:108px;top:22px;width:224px;height:168px;background:var(--hm);overflow:hidden;box-shadow:0 0 0 7px #16181d,0 0 0 8px #0006;font-family:"Noto Sans KR",sans-serif;color:#222}
+.scr2::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(160deg,#fff4,#0000 40%)}
+.scr2 .top{display:flex;justify-content:space-between;align-items:center;height:14px;padding:0 6px;background:#0000000d;font:700 8px/14px Arial;color:#555}
+.scr2 .top i{display:inline-block;width:14px;height:7px;border:1px solid #666;border-radius:1px;background:linear-gradient(90deg,#4c4 70%,#0000 70%);vertical-align:middle;margin-left:4px}
+.scr2 .ban{display:flex;gap:6px;align-items:center;height:36px;padding:3px 6px;background:#fff;border-bottom:1px solid #0001}
+.scr2 .ban img{width:30px;height:30px;object-fit:cover;border-radius:4px;box-shadow:0 1px 2px #0005}
+.scr2 .ban b{display:block;font:700 10px/1.2 "Noto Sans KR";max-height:24px;overflow:hidden}
+.scr2 .ban small{display:block;font:7px/1.2 Arial;color:#777;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:170px}
+.scr2 .grid{display:grid;grid-template-columns:repeat(5,34px);gap:6px 8px;justify-content:center;padding:7px 4px}
+.scr2 .ic{width:34px;height:34px;padding:0;border:0;border-radius:6px;background:#fff;box-shadow:0 1px 2px #0004;overflow:hidden;cursor:pointer;font:700 9px "Noto Sans KR";color:#555}
+.scr2 .ic img{width:100%;height:100%;object-fit:cover;display:block}
+.scr2 .ic.cur{box-shadow:0 0 0 2px #fff,0 0 0 4px #31a8ff;animation:hmPick 1.4s ease-in-out infinite}
+@keyframes hmPick{50%{box-shadow:0 0 0 2px #fff,0 0 0 4px #7fd0ff}}
+.scr2 .ic:hover{transform:translateY(-1px)}
+/* New 2DS XL: 가운데 경첩 위로 펴는 모양은 같지만 입체 화면 없음 */
+.tvglow,.antenna,.doily,.cabinet,.cord{display:none}
+.machine{left:600px;top:494px;z-index:2;pointer-events:none}
+.machine .media{display:none}
+.machine .sub{top:166px;left:-200px;right:-200px;color:#3a2410;text-shadow:0 1px 0 #fff8}
+#runBtn{display:none !important}
+.playSide{left:1060px;top:200px}
+.joy.pad{left:1066px;top:470px;width:240px;height:110px;transform:rotate(-4deg)}
+.joy.pad svg{width:100%;height:100%}
+/* 소품 */
+.stylus{left:1090px;top:604px;width:110px;height:60px}
+.cradle{left:300px;top:650px;width:110px;height:60px}
+.cardcase{left:430px;top:640px;width:100px;height:110px;transform:rotate(-6deg)}
+.card{left:150px;top:650px;width:110px;height:70px}
+.ar{left:1110px;top:680px;width:100px;height:80px;transform:rotate(8deg)}
+.cpp{left:1262px;top:530px;width:130px;height:80px}
+.amiibo{left:1300px;top:430px;width:70px;height:90px}
+.mag{left:130px;top:720px;width:110px;height:140px;transform:rotate(-10deg)}
+/* 꽂이: 흰 카드 케이스(위에 빨간 띠) · 한국 정발(빨강) · e숍(주황) */
+.m-n3ds{background:linear-gradient(160deg,#f4f4f6,#c9cbd0);color:#222}
+.m-kr{background:linear-gradient(160deg,#e83a44,#9a0e18)}
+.m-eshop{background:linear-gradient(160deg,#ff9a2e,#c85a00)}
+.m-n3ds .t{color:#111;text-shadow:none}.m-n3ds .b{color:#d4002a}
+.rom.case::after{content:"";position:absolute;left:0;right:0;top:0;height:8px;background:#fff;border-bottom:2px solid #d4002a;z-index:1}
+.cal .top::after{content:" · 설날"}
+.gift .box{background:linear-gradient(#fff,#ecedf0)}
+.gift .box .lg{font:italic 700 26px/1 Arial;color:#d4002a;top:22px;white-space:nowrap}
+.gift .box .lg small{display:block;font:700 12px/1 Arial;letter-spacing:4px;color:#888;margin-bottom:6px}
+.gift .box .st{top:84px;width:220px;height:8px;background:linear-gradient(90deg,#d4002a,#7a0010)}
+.gift .box .he{top:100px}.gift .box .jp{top:118px}
+.gift .box .nec{color:#d4002a}
+.gift .box .band{background:linear-gradient(#d4002a,#8a0012)}
+.gift .pop{left:120px;width:220px;height:150px;bottom:150px}
+@media (prefers-reduced-motion:reduce){.tv .scr{transition:none}.scr2 .ic.cur{animation:none}}
+</style>
+</head>
+<body>
+<script src="n3ds.js"></script>
+<script src="broken.js"></script>
+<script src="n3ds_covers.js"></script>
+<script src="cover_snap.js" data-years="N3DS_YEARS" data-covers="N3DS_COVERS"></script>
+<script src="museum_photos.js"></script>
+<script src="n3ds_render.js"></script>
+<script>
+(() => {
+  const MACHINES = {
+    "3ds": {kind: "3ds", sub: "닌텐도 3DS CTR-001 · 2011 · 맨눈 입체 화면 800×240 + 터치 화면 320×240 · 코발트 블루"},
+    ll: {kind: "ll", sub: "닌텐도 3DS XL(일본 LL) SPR-001 · 2012 · 화면이 90% 커졌다 · 레드×블랙"},
+    new: {kind: "new", sub: "New 닌텐도 3DS XL RED-001 · 2014 · 얼굴을 따라가는 입체 · C 스틱 · ZL·ZR · 아미보"},
+    new2dsll: {kind: "new2dsll", sub: "New 닌텐도 2DS XL JAN-001 · 2017 · 입체 없이 가볍게 · 블랙×터쿼이즈"},
+  };
+  const MY_YEAR = 2012;
+  const M_ = Y => MACHINES[Y.machine] || MACHINES["3ds"];
+  window.ROOM = {
+    key: "n3ds", YEARS: window.N3DS_YEARS, LIST: window.N3DS_LIST, COVERS: window.N3DS_COVERS, R: window.N3DS_RENDER, MY_YEAR, MACHINES,
+    mine: Y => ({...M_(Y), sub: "조카가 들고 온 " + M_(Y).sub}),
+    yTitle: Y => `${Y.year}년 · 조카의 닌텐도 3DS`,
+    MEDIA: {n3ds: "3DS", kr: "한글", eshop: "e숍"},
+    TAGS: {n3ds: "3DS 카드(일본·북미판)", kr: "한국 정발 한글판 카드", eshop: "닌텐도 e숍 다운로드"},
+    insert: () => "cart",
+    boot: (g) => ["", "Nintendo 3DS", "", "HOME 메뉴 ▸ " + g.ko],
+    tv: {brand: "Nintendo 3DS", model: "Nintendo", sub: "3D 800×240 · TOUCH 320×240", knob: "A", osd: "3D"},
+    padTitle: "엇갈림 통신 — 다른 3DS 와 스치면 초록 불",
+    rackTitle: "조카의 카드 케이스", noteTitle: "카드를 골라 보세요", noteHint: "왼쪽 케이스의 카드를 누르면 3DS 뒤쪽에 「딸깍」 꽂혀 아래 HOME 메뉴에 뜨고, 위 화면에 게임이 나옵니다. 아래 화면 아이콘을 눌러도 됩니다 · 뚜껑 오른쪽 「3D」 슬라이더를 올려 보세요.",
+    runList: ["실행판 없음", "영상으로만", "3DS 는 브라우저 에뮬레이터가 없어 영상으로 봅니다"],
+    ITEMS: {stylus: [2011, 2100], cradle: [2011, 2100], cardcase: [2011, 2100], card: [2011, 2100], ar: [2011, 2100], cpp: [2011, 2014], amiibo: [2014, 2100], mag: [2011, 2100]},
+    ITEM_TAG: {stylus: "터치 펜", cradle: "충전 받침대", cardcase: "카드 케이스", card: "카드", ar: "AR 카드", cpp: "확장 슬라이드 패드", amiibo: "아미보", mag: "게임 잡지"},
+    ITEM_TXT: {
+      stylus: "터치 펜 — 몸 뒤에 꽂혀 있다가 쭉 늘어나는 펜. 아래 화면을 톡톡.",
+      cradle: "충전 받침대 — 올려 두기만 하면 충전. 배터리가 서너 시간이라 늘 여기 있었다.",
+      cardcase: "카드 케이스 — 흰 케이스 위에 빨간 「NINTENDO 3DS」 띠. 한국판은 케이스도 한글.",
+      card: "카드 — DS 카드와 거의 같은 크기지만 한쪽 귀퉁이가 튀어나와 DS 에는 안 들어간다.",
+      ar: "AR 카드 — 본체에 들어 있던 카드. 카메라로 비추면 책상 위에 캐릭터가 서 있다.",
+      cpp: "확장 슬라이드 패드(2011.12) — 오른쪽에 슬라이드 패드를 하나 더 붙이는 덩치 큰 받침. 몬스터 헌터용.",
+      amiibo: "아미보(2014~) — New 3DS 아래 화면에 올리면 피규어 속 데이터를 읽는다.",
+      mag: "게임 잡지 — 3DS 한글판 발매 소식과 엇갈림 통신 이야기.",
+    },
+    intro: {
+      h1: "내집 오락실 · 닌텐도 3DS", h2: "NINTENDO 3DS · 3DS XL · New 3DS · 2DS · 2011 – 2019",
+      box: `<div class="side"><span>NINTENDO 3DS</span></div>
+        <div class="box"><span class="lg"><small>Nintendo</small>NINTENDO 3DS</span><i class="st"></i><span class="he">3D · 안경 없이 · 800×240 + 320×240</span><span class="jp">ニンテンドー3DS · 닌텐도 3DS</span>
+          <img class="ph" src="img/n3ds/3ds-open.jpg" alt="닌텐도 3DS 사진"><span class="nec">Nintendo</span><div class="band"><b>NINTENDO 3DS</b>2011 · 한국 2012</div>
+          <div class="label2">조카<br>것</div></div>
+        <div class="lid"><span>NINTENDO 3DS</span></div>`,
+      note2: "명절마다 조카가 들고 오던 3DS — 해마다 나온 게임이 펼친 3DS 의 위 화면(입체)에 나오고, 아래 터치 화면에서 카드를 고릅니다 · 실행판 없이 영상으로 · 문에서 3DS 박물관",
+      open: "상자 열기", go: "전원 켜기 ▶",
+    },
+    popSvg: () => window.N3DS_RENDER.hand("3ds"),
+    STORY: [
+      "2011년, 용산 전자상가 시연대 — 안경 없이 튀어나오는 화면이라기에 얼굴을 바싹 들이대 봤다. 「어, 겹쳐 보이는데?」",
+      "2012년 설, 평화반점 2층 — 서울 사는 조카가 들고 온 코발트 블루 3DS. 우리 집엔 여전히 MSX 뿐, 「고개 돌리지 말고 똑바로 봐야 돼!」",
+      "지하철에서도 반쯤 접은 3DS 를 들여다보는 사람들 — 이 방에서는 해마다 나온 카드를 한 장씩 꽂아 본다.",
+    ],
+    museum: {
+      title: "닌텐도 3DS 박물관", plate: "NINTENDO<br>3DS", sub: "기계·카드·입체 화면·연표",
+      sections: M => {
+        const KINDS = [
+          {y: 2011, go: 2011, t: "닌텐도 3DS", s: "CTR-001 · 2011.02.26 · 25,000엔(8월 15,000엔)", img: "3ds-open.jpg", p: "위 화면은 안경 없이 보는 입체, 아래는 DS 처럼 터치 화면. 슬라이드 패드와 자이로, 바깥 카메라 두 개로 입체 사진도 찍었다.",
+           li: ["CPU ARM11 두 개 268MHz · 그래픽 PICA200", "위 화면 3.53인치 800×240(왼눈 400 + 오른눈 400) · 아래 3.02인치 320×240 터치", "3D 슬라이더로 입체 깊이 조절 · 끄면 평면", "DS 카드도 돈다 · 지역 잠금(한국 기계엔 한국판)"]},
+          {y: 2011, t: "3DS 를 닫은 모습", s: "", img: "3ds-closed.jpg", p: "반으로 접히는 몸 — 접어 두면 엇갈림 통신을 기다린다."},
+          {y: 2012, go: 2012, t: "닌텐도 3DS XL(일본 LL)", s: "SPR-001 · 2012.07 일본 · 한국 2012.09", img: "3ds-xl.jpg", p: "화면이 90% 커진 큰 3DS. 한국에서 가장 많이 보이던 모양."},
+          {y: 2013, t: "닌텐도 2DS", s: "FTR-001 · 2013.10 북미·유럽", img: "2ds.jpg", p: "접히지도 않고 입체도 없는 한 판짜리 값싼 3DS — 어린이용."},
+          {y: 2014, go: 2014, t: "New 닌텐도 3DS XL", s: "RED-001 · 2014.10 일본 · 한국 2015.05.01", img: "new-3ds-xl.jpg", p: "안쪽 카메라가 얼굴을 따라가 입체가 덜 겹친다(「슈퍼 안정 3D」). C 스틱·ZL·ZR·아미보, 빨라진 CPU."},
+          {y: 2015, t: "New 닌텐도 3DS", s: "KTR-001 · 한국 2015.09.10 · 188,000원", img: "new-3ds.png", p: "작은 New 3DS — 슈퍼 패미컴 색 ABXY 와 갈아 끼우는 덮개."},
+          {y: 2017, go: 2017, t: "New 닌텐도 2DS XL", s: "JAN-001 · 2017.07", img: "new-2ds-xl.jpg", p: "New 3DS 의 힘에 입체만 뺀 가벼운 접이식 — 3DS 가족의 마지막 새 기계."},
+        ];
+        const STUFF = [
+          {t: "3DS 카드", s: "2011~", img: "card.jpg", p: "DS 카드와 같은 크기에 한쪽 귀퉁이가 튀어나온 탭 — DS 에 거꾸로 꽂히지 않게."},
+          {t: "3DS 카드와 DS 카드", s: "왼쪽 위 귀퉁이", img: "card-ds.jpg", p: "3DS 카드(위)는 귀퉁이에 작은 턱이 있어 DS 에는 들어가지 않는다. 거꾸로 3DS 에는 DS 카드가 들어간다."},
+          {t: "닌텐도 휴대용 팩 크기", s: "게임보이~스위치", img: "gba/carts-size.jpg", p: "게임보이·컬러·어드밴스·DS·3DS·스위치."},
+          {t: "CPU", s: "ARM11 두 개 · PICA200", img: "cpu.png", p: "CPU 와 그래픽이 한 덩어리 칩에."},
+          {t: "터치 펜", s: "늘어나는 펜", img: "stylus.jpg", p: "몸 뒤에 꽂아 두는 펜 — 늘이면 손에 맞는 길이."},
+          {t: "확장 슬라이드 패드", s: "2011.12", img: "circle-pad-pro.jpg", p: "오른쪽 슬라이드 패드와 ZL·ZR 을 붙이는 받침 — New 3DS 에서 C 스틱으로 들어갔다."},
+          {t: "충전 받침대", s: "", img: "cradle.jpg", p: "올려 두면 충전 — 처음 3DS 상자에 들어 있었다."},
+          {t: "3DS 받침", s: "", img: "stand.jpg", p: "「신 광신화 파르테나의 거울」 에 들어 있던 받침대 — 세워 두고 터치 펜으로 조준."},
+          {t: "NFC 리더·라이터", s: "2015 · 처음 3DS 용", img: "nfc.jpg", p: "New 3DS 가 아닌 3DS 에서 아미보를 읽으려고 붙이던 상자."},
+        ];
+        const TL = [["2001", "<a href=\"gba.html\">게임보이 어드밴스 — 앞 방에서</a>"], ["2004.12", "닌텐도 DS — 위아래 두 화면·터치 펜"], ["2010.06", "E3 에서 3DS 공개 — 안경 없는 입체"],
+          ["2011.02.26", "일본 발매(25,000엔) · 3월 북미·유럽"], ["2011.06", "닌텐도 e숍 열림 · 「시간의 오카리나 3D」"], ["2011.08", "15,000엔으로 값을 내림"], ["2011.11", "「슈퍼 마리오 3D 랜드」 · 12월 「마리오 카트 7」"],
+          ["2012.04.28", "한국 정식 발매(220,000원) — 「슈퍼 마리오 3D 랜드」 와 같은 날"], ["2012.07", "3DS LL(일본) · 9월 한국 3DS XL"], ["2013.10", "닌텐도 2DS(북미·유럽) · 「포켓몬스터 X·Y」 세계 동시 · 한글"],
+          ["2014.10", "New 3DS · New 3DS LL(일본) · 「대난투」"], ["2015.05.01", "한국 New 3DS XL · 9월 New 3DS"], ["2016.11", "「포켓몬스터 썬·문」"], ["2017.03", "닌텐도 스위치 · 7월 New 2DS LL"],
+          ["2020.09", "3DS 생산 끝 — 3DS 가족 약 7,594만 대"], ["2023.03", "닌텐도 e숍 판매 끝"], ["2024.04", "3DS 온라인 통신 끝"]];
+        const BARRIER = `<svg viewBox="0 0 420 200" style="max-width:520px;width:100%;background:#fffdf5;border-radius:8px" role="img" aria-label="시차 장벽 그림 — 왼눈과 오른눈에 다른 세로줄이 보인다">
+          ${[...Array(16)].map((_, i) => `<rect x="${130 + i * 10}" y="150" width="10" height="30" fill="${i % 2 ? "#3aa0ff" : "#ff5a5a"}"/>`).join("")}
+          <text x="210" y="196" text-anchor="middle" font-size="10" fill="#555">액정: 왼눈 줄(빨강)·오른눈 줄(파랑)이 번갈아 — 합쳐 800×240</text>
+          ${[...Array(8)].map((_, i) => `<rect x="${134 + i * 20}" y="118" width="12" height="6" fill="#222"/>`).join("")}
+          <text x="330" y="124" font-size="10" fill="#222">시차 장벽(세로 막)</text>
+          <circle cx="170" cy="28" r="10" fill="#fff" stroke="#c33" stroke-width="3"/><circle cx="250" cy="28" r="10" fill="#fff" stroke="#36c" stroke-width="3"/>
+          <text x="170" y="12" text-anchor="middle" font-size="10" fill="#c33">왼눈</text><text x="250" y="12" text-anchor="middle" font-size="10" fill="#36c">오른눈</text>
+          ${[0, 2, 4, 6].map(i => `<line x1="170" y1="38" x2="${135 + i * 20}" y2="150" stroke="#c33" stroke-width="1" opacity=".55"/>`).join("")}
+          ${[1, 3, 5, 7].map(i => `<line x1="250" y1="38" x2="${125 + i * 20 + 20}" y2="150" stroke="#36c" stroke-width="1" opacity=".55"/>`).join("")}</svg>`;
+        return [
+          ["kr", "한국의 3DS", () => `<p>닌텐도 3DS 는 일본보다 1년 2개월 늦은 <b>2012년 4월 28일</b> 한국닌텐도가 정식으로 내놓았습니다(220,000원, 코발트 블루·미스티 핑크·코스모 블랙). 같은 날 「슈퍼 마리오 3D 랜드」·「철권 3D 프라임 에디션」 이 나왔고, 그해 9월에 큰 3DS XL 이 따라왔습니다.</p>
+            <p>3DS 는 <b>지역 잠금</b>이 있어 한국 기계에서는 한국판 카드만 돌았습니다 — 그래서 이 방의 빨간 카드(한글)는 한국닌텐도가 우리말로 낸 게임이고, 흰 카드는 일본·북미판(그 나라 기계로만)입니다. 「포켓몬스터 X·Y」(2013)부터는 세계 동시 발매에 한국어가 같은 카드에 들어갔습니다.</p>
+            <div class="cases">${M.caseHtml(KINDS[0])}${M.caseHtml(KINDS[4])}</div>`],
+          ["d3", "맨눈 입체", () => `<p>3DS 의 위 화면은 안경 없이 입체로 보입니다. 액정 바로 앞에 아주 가는 세로 막(<b>시차 장벽</b>)이 있어, 왼눈에는 짝수 줄만, 오른눈에는 홀수 줄만 보이게 가립니다. 두 눈이 서로 조금 다른 그림을 보니 머리가 깊이를 느끼는 것입니다. 그래서 위 화면은 가로 800 점(한쪽 눈에 400 점씩)입니다.</p>
+            ${BARRIER}
+            <p>대신 <b>정면 한 자리</b>에서만 입체가 맞습니다. 고개를 돌리거나 기계를 기울이면 왼눈 그림이 오른눈에 들어가 겹쳐 보였습니다 — 시연대에서 다들 얼굴을 바싹 대던 까닭입니다. <b>New 3DS</b> 는 안쪽 카메라로 얼굴을 따라가 막을 옮겨 덜 겹치고(「슈퍼 안정 3D」), <b>2DS</b> 는 막을 아예 뺐습니다.</p>
+            <div class="cases">${M.caseHtml({t: "입체를 끈 화면", s: "3D 슬라이더 맨 아래", img: "screen-3d-off.png", p: "보통 평면 그림."})}${M.caseHtml({t: "입체를 가장 세게", s: "3D 슬라이더 맨 위 · 사진기로 찍으면", img: "screen-3d-on.png", p: "한 눈(사진기)으로 보면 왼눈·오른눈 그림이 겹쳐 보인다 — 두 눈으로 보면 이것이 깊이가 된다."})}</div>
+            <p>방의 3DS 뚜껑 오른쪽 「3D」 슬라이더를 올리면 화면이 깊어지고, 마우스를 옆으로 많이 옮기면 겹쳐 보입니다(New 3DS 는 덜 겹침, New 2DS XL 은 슬라이더 없음).</p>`],
+          ["kind", "기종 계보", () => `<div class="cases">${KINDS.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["stuff", "카드·주변기기", () => `<p>방에도 해마다 놓입니다(확장 슬라이드 패드 2011~2014, 아미보 2014~). 엇갈림 통신: 접어 둔 3DS 끼리 길에서 스치면 초록 불이 켜지고 Mii 가 서로의 광장에 놀러 왔습니다.</p><div class="cases">${STUFF.map(c => M.caseHtml(c)).join("")}</div>`],
+          ["box", "상자 그림 벽", () => `<p>이 방의 게임 상자 — 누르면 크게 봅니다. 한국 정발판은 한국판 상자입니다.</p>${M.boxWall()}`],
+          ["tl", "연표", () => M.timeline(TL)],
+        ];
+      },
+      foot: "기계 사진은 위키미디어 공용(사진마다 작가·라이선스 표기), 게임 상자는 libretro-thumbnails 스캔입니다. 3DS 는 브라우저 에뮬레이터가 없어 「실행하기」 없이 유튜브 영상으로 보여 줍니다. · <a href=\"gba.html\">← 앞 방: 게임보이 어드밴스</a>",
+    },
+  };
+})();
+</script>
+<script src="home_room.js"></script>
+<script>
+/* 3DS 만의 것: 아래 터치 화면 HOME 메뉴 · 3D 슬라이더(맨눈 입체 흉내) · 기종 이름 */
+(() => {
+  "use strict";
+  const $ = s => document.querySelector(s), tv = $("#tv"), body = document.body;
+  if (!tv) return;
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const safeGet = k => { try { return localStorage.getItem(k); } catch(e){ return null; } };
+  const safeSet = (k, v) => { try { localStorage.setItem(k, v); } catch(e){} };
+  const BRAND = {"3ds": "Nintendo 3DS", ll: "Nintendo 3DS XL", new: "New Nintendo 3DS XL", new2dsll: "New Nintendo 2DS XL"};
+  tv.insertAdjacentHTML("beforeend", `<i class="cam"></i><i class="d3led" title="3D 표시등"></i>
+    <div class="d3s" id="d3s" role="slider" tabindex="0" aria-label="3D 깊이" aria-valuemin="0" aria-valuemax="100" title="3D 슬라이더 — 올리면 입체가 깊어진다"><i></i><b>3D</b></div>`);
+  tv.querySelector(".scr").insertAdjacentHTML("beforeend", `<i class="bar3d"></i>`);
+  tv.querySelector(".ctrl").insertAdjacentHTML("beforeend", `<div class="scr2" id="scr2"><div class="top"><span>HOME</span><span><b id="hmClk"></b><i></i></span></div><div class="ban" id="hmBan"></div><div class="grid" id="hmGrid"></div></div>`);
+
+  /* ---- 3D 슬라이더 ---- */
+  const sl = $("#d3s");
+  let v = parseFloat(safeGet("n3ds.d3")); if (!(v >= 0 && v <= 1)) v = .6;
+  let px = 0, py = 0, warned = false;
+  const has3d = () => body.dataset.kind !== "new2dsll";
+  function apply(){
+    const d = has3d() ? v : 0, track = body.dataset.kind === "new";   // New 3DS 는 얼굴을 따라가 덜 겹친다
+    const g = Math.max(0, (Math.abs(px) - .45) / .55) * (track ? .25 : 1);
+    sl.style.setProperty("--v", v); sl.setAttribute("aria-valuenow", Math.round(v * 100));
+    tv.style.setProperty("--d", d.toFixed(3)); tv.style.setProperty("--px", px.toFixed(3)); tv.style.setProperty("--py", py.toFixed(3)); tv.style.setProperty("--g", g.toFixed(3));
+    tv.classList.toggle("d3on", d > .02);
+    if (g > .6 && d > .3 && !warned){ warned = true; toast(track ? "옆에서 봐도 New 3DS 는 얼굴을 따라가 덜 겹칩니다" : "옆에서 보면 겹쳐 보여요 — 3DS 입체는 정면 한 자리에서만"); }
+  }
+  function toast(t){ const el = $("#toast"); if (!el) return; el.textContent = t; el.classList.add("show"); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove("show"), 3200); }
+  function setV(n){ v = Math.min(1, Math.max(0, n)); safeSet("n3ds.d3", v.toFixed(2)); apply(); }
+  const fromY = e => { const r = sl.getBoundingClientRect(); return 1 - (e.clientY - r.top) / r.height; };
+  sl.addEventListener("pointerdown", e => { e.preventDefault(); e.stopPropagation(); sl.setPointerCapture(e.pointerId); setV(fromY(e)); });
+  sl.addEventListener("pointermove", e => { if (sl.hasPointerCapture(e.pointerId)) setV(fromY(e)); });
+  sl.addEventListener("click", e => e.stopPropagation());
+  sl.addEventListener("keydown", e => {
+    if (e.key === "ArrowUp" || e.key === "ArrowRight"){ setV(v + .1); e.preventDefault(); e.stopPropagation(); }
+    else if (e.key === "ArrowDown" || e.key === "ArrowLeft"){ setV(v - .1); e.preventDefault(); e.stopPropagation(); }
+  });
+  sl.addEventListener("wheel", e => { e.preventDefault(); setV(v - Math.sign(e.deltaY) * .1); }, {passive: false});
+  // 보는 자리: 마우스(손가락)가 3DS 가운데에서 얼마나 옆에 있나 — 화면이 장벽 뒤에서 조금 움직이고, 멀면 겹친다
+  const stage = $("#stage") || document;
+  stage.addEventListener("pointermove", e => {
+    const r = tv.getBoundingClientRect(); if (!r.width) return;
+    px = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width * .9)));
+    py = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height * .25)) / (r.height * .9)));
+    apply();
+  }, {passive: true});
+  stage.addEventListener("pointerleave", () => { px = 0; py = 0; apply(); });
+
+  /* ---- 아래 화면 HOME 메뉴: 꽂이(#rack)의 카드를 그대로 아이콘으로 ---- */
+  let raf = 0;
+  function home(){
+    raf = 0;
+    const roms = [...document.querySelectorAll("#rack .rom")];
+    const grid = $("#hmGrid"); grid.innerHTML = "";
+    roms.forEach(r => {
+      const b = document.createElement("button"), im = r.querySelector("img"), t = (r.querySelector(".t") || {}).textContent || "";
+      b.className = "ic" + (r.classList.contains("cur") ? " cur" : "");
+      b.innerHTML = im ? `<img src="${esc(im.getAttribute("src"))}" alt="" referrerpolicy="no-referrer" loading="lazy">` : `<span>${esc(t.slice(0, 3))}</span>`;
+      b.title = t; b.setAttribute("aria-label", t + " 고르기");
+      b.onclick = e => { e.stopPropagation(); r.click(); };
+      grid.appendChild(b);
+    });
+    const cur = roms.find(r => r.classList.contains("cur")), im = cur && cur.querySelector("img");
+    $("#hmBan").innerHTML = cur ? `${im ? `<img src="${esc(im.getAttribute("src"))}" alt="" referrerpolicy="no-referrer">` : ""}<span><b>${esc($("#nTitle").textContent)}</b><small>${esc($("#nEn").textContent)}</small></span>` : "<span><b>카드를 꽂아 주세요</b></span>";
+  }
+  const queue = () => { if (!raf) raf = requestAnimationFrame(home); };
+  new MutationObserver(queue).observe($("#rack"), {subtree: true, childList: true, attributes: true, attributeFilter: ["class"]});
+  queue();
+  const clk = () => { const d = new Date(); $("#hmClk").textContent = String(d.getHours()).padStart(2, "0") + ":" + String(d.getMinutes()).padStart(2, "0"); };
+  clk(); setInterval(clk, 20000);
+
+  /* ---- 기종이 바뀌면(해마다) 뚜껑 글자·입체 ---- */
+  const kindChanged = () => { const b = tv.querySelector(".sony"); if (b) b.textContent = BRAND[body.dataset.kind] || BRAND["3ds"]; apply(); };
+  new MutationObserver(kindChanged).observe(body, {attributes: true, attributeFilter: ["data-kind"]});
+  kindChanged();
+})();
+</script>
+<script src="screen_zoom.js"></script>
+<script src="rom_shelf.js"></script>
+<script src="timeline_photos.js"></script>
+<script src="clock.js"></script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 780 360" width="780" height="360">
+<rect x="0" y="0" width="780" height="360" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="390" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">strike.hi — 52바이트 (다중 바이트 수는 리틀 엔디언)</text>
+<rect x="60" y="70" width="88" height="40" fill="#fde2e4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="104.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">P S H I</text>
+<text x="62" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">0</text>
+<rect x="148" y="70" width="22" height="40" fill="#e2ece9" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="159.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">판 1</text>
+<text x="150" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">4</text>
+<rect x="170" y="70" width="22" height="40" fill="#e2ece9" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="181.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">수 5</text>
+<text x="172" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">5</text>
+<rect x="192" y="70" width="44" height="40" fill="#eeeeee" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="214.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">예약 0</text>
+<text x="194" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">6</text>
+<rect x="236" y="70" width="88" height="40" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="280.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름1</text>
+<text x="238" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">8</text>
+<rect x="324" y="70" width="88" height="40" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="368.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">점수1</text>
+<text x="326" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">12</text>
+<rect x="412" y="70" width="88" height="40" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="456.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름2</text>
+<text x="414" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">16</text>
+<rect x="500" y="70" width="88" height="40" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="544.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">점수2</text>
+<text x="502" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">20</text>
+<rect x="588" y="70" width="88" height="40" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="632.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름3</text>
+<text x="590" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">24</text>
+<rect x="676" y="70" width="88" height="40" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="720.0" y="95" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">점수3</text>
+<text x="678" y="66" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">28</text>
+<rect x="60" y="150" width="88" height="40" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="104" y="175" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름4</text>
+<text x="62" y="146" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">32</text>
+<rect x="148" y="150" width="88" height="40" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="192" y="175" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">점수4</text>
+<text x="150" y="146" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">36</text>
+<rect x="236" y="150" width="88" height="40" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="280" y="175" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름5</text>
+<text x="238" y="146" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">40</text>
+<rect x="324" y="150" width="88" height="40" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="368" y="175" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">점수5</text>
+<text x="326" y="146" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">44</text>
+<rect x="412" y="150" width="88" height="40" fill="#cde7ff" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="456" y="175" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">FNV-1a</text>
+<text x="414" y="146" font-size="10" text-anchor="start" fill="#777" font-family="Consolas, JetBrains Mono, monospace">48</text>
+<text x="60" y="230" font-size="14" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">기록 하나 = 8바이트: 이름 4(대문자 3글자 + '\0') + 점수 u32. 점수 큰 것부터 5개</text>
+<text x="60" y="256" font-size="14" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">체크섬 = 0~47 바이트의 FNV-1a 32비트 (h = 2166136261; 바이트마다 h ^= b; h *= 16777619)</text>
+<text x="60" y="282" font-size="14" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">예: 50000 = 0x0000C350 → 파일에는 50 C3 00 00 (낮은 바이트부터)</text>
+<text x="60" y="316" font-size="13" text-anchor="start" fill="#a00" font-family="Malgun Gothic, Noto Sans KR, sans-serif">구조체를 통째로 fwrite 하지 않고 바이트 하나하나 자리를 정해 쓴다 → 컴파일러·CPU 가 달라도 같은 파일</text>
+</svg>
