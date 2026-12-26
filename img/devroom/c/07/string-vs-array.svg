@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="330" viewBox="0 0 860 330" role="img" aria-label="char 배열과 문자열 리터럴을 가리키는 포인터">
+<title>char 배열과 문자열 리터럴을 가리키는 포인터</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="860" height="330" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">char arr[] = &quot;pixel&quot;;  와  const char *lit = &quot;strike&quot;;  는 메모리에서 전혀 다르다</text>
+<text x="40" y="72" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">스택(main 의 지역 변수)</text>
+<text x="40" y="98" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328">arr  (char[6], 고칠 수 있음)</text>
+<rect x="40" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="61" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">p</text>
+<rect x="86" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="107" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">i</text>
+<rect x="132" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="153" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">x</text>
+<rect x="178" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="199" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">e</text>
+<rect x="224" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="245" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">l</text>
+<rect x="270" y="106" width="42" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="291" y="132" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">\0</text>
+<text x="40" y="164" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 000000E4CC6FF774 — 리터럴의 글자를 &#x27;복사해 담은&#x27; 6칸</text>
+<text x="40" y="204" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328">lit  (const char*, 8바이트)</text>
+<rect x="40" y="212" width="276" height="40" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="178" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">00007FF7A71380B0</text>
+<text x="40" y="270" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 000000E4CC6FF798</text>
+<text x="470" y="72" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">실행 파일의 상수 구역(읽기 전용으로 두는 것이 원칙)</text>
+<rect x="470" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="491" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">s</text>
+<rect x="516" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="537" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">t</text>
+<rect x="562" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="583" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">r</text>
+<rect x="608" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="629" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">i</text>
+<rect x="654" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="675" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">k</text>
+<rect x="700" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="721" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">e</text>
+<rect x="746" y="212" width="42" height="40" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="767" y="238" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">\0</text>
+<text x="470" y="270" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">주소 00007FF7A71380B0 — 프로그램 이미지 안(스택과 멀리 떨어짐)</text>
+<polyline points="316,232 465,232" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="40" y="304" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#b3261e">arr[0] = &#x27;P&#x27;;  는 된다.   lit[0] = &#x27;S&#x27;;  는 const 라서 컴파일 오류, const 를 억지로 떼면 정의되지 않은 동작(13-5절)</text>
+</svg>

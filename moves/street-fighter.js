@@ -1,0 +1,2 @@
+/* tools/find_moves.py·sfmoves.py 가 만든 파일 — 직접 고치지 말 것. 출처: StrategyWiki·Tekken Wiki (CC BY-SA 3.0) */
+ARCADE_MOVES_ADD("Street Fighter",{"kind":"sf","series":"sf","src":"StrategyWiki","url":"https://strategywiki.org/wiki/Street_Fighter/Moves","chars":[{"n":"Ken Masters","m":[["필살기","Hadouken","↓↘→ + P",""],["필살기","Shoryuken","→↓↘ + P",""],["필살기","Tatsumaki Senpuukyaku","↓↙← + K",""]]},{"n":"Ryu","m":[["필살기","Hadouken","↓↘→ + P",""],["필살기","Shoryuken","→↓↘ + P",""],["필살기","Tatsumaki Senpuukyaku","↓↙← + K",""]]}]});

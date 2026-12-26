@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="230" viewBox="0 0 760 230">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
+<text x="380" y="28" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="17" text-anchor="middle" fill="#1f2328" font-weight="700">int hp[5] = { 30, 30, 50, 50, 120 };  — 메모리에 4바이트씩 붙어 있다</text>
+<rect x="70" y="70" width="120" height="50" rx="0" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="130.0" y="102" font-family="Consolas,'JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">30</text>
+<text x="130.0" y="60" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f5fa8">hp[0]</text>
+<text x="130.0" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" text-anchor="middle" fill="#5d6470">시작 + 0</text>
+<rect x="190" y="70" width="120" height="50" rx="0" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="250.0" y="102" font-family="Consolas,'JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">30</text>
+<text x="250.0" y="60" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f5fa8">hp[1]</text>
+<text x="250.0" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" text-anchor="middle" fill="#5d6470">시작 + 4</text>
+<rect x="310" y="70" width="120" height="50" rx="0" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="370.0" y="102" font-family="Consolas,'JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">50</text>
+<text x="370.0" y="60" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f5fa8">hp[2]</text>
+<text x="370.0" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" text-anchor="middle" fill="#5d6470">시작 + 8</text>
+<rect x="430" y="70" width="120" height="50" rx="0" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="490.0" y="102" font-family="Consolas,'JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">50</text>
+<text x="490.0" y="60" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f5fa8">hp[3]</text>
+<text x="490.0" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" text-anchor="middle" fill="#5d6470">시작 + 12</text>
+<rect x="550" y="70" width="120" height="50" rx="0" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="610.0" y="102" font-family="Consolas,'JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">120</text>
+<text x="610.0" y="60" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f5fa8">hp[4]</text>
+<text x="610.0" y="140" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="13" text-anchor="middle" fill="#5d6470">시작 + 16</text>
+<rect x="670" y="70" width="90" height="50" rx="0" fill="#f3f3f3" stroke="#b3261e" stroke-width="1.5" stroke-dasharray="5 4"/>
+<text x="715" y="92" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#b3261e">hp[5]?</text>
+<text x="715" y="110" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#b3261e">남의 자리</text>
+<text x="70" y="170" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" text-anchor="start" fill="#1f2328">• 원소 수 = sizeof(hp) / sizeof(hp[0]) = 20 / 4 = 5</text>
+<text x="70" y="194" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" text-anchor="start" fill="#1f2328">• 쓸 수 있는 인덱스는 0 ~ 4. hp[5] 는 배열 밖 — C 는 검사하지 않는다(정의되지 않은 동작)</text>
+<text x="70" y="218" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="14" text-anchor="start" fill="#1f2328">• hp[i] 의 주소 = 시작 주소 + i × 4  →  인덱스가 0 부터인 까닭</text>
+</svg>

@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 762 300" width="762" height="300">
+<rect x="0" y="0" width="762" height="300" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="380" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">고정 풀의 빈칸 목록: b(1번)를 돌려준 직후</text>
+<rect x="60" y="80" width="72" height="50" fill="#ffd166" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="96" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[0]</text>
+<text x="96" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">a</text>
+<rect x="144" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="180" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[1]</text>
+<text x="180" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="180" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=3</text>
+<rect x="228" y="80" width="72" height="50" fill="#ffd166" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="264" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[2]</text>
+<text x="264" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">c</text>
+<rect x="312" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="348" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[3]</text>
+<text x="348" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="348" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=4</text>
+<rect x="396" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="432" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[4]</text>
+<text x="432" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="432" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=5</text>
+<rect x="480" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="516" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[5]</text>
+<text x="516" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="516" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=6</text>
+<rect x="564" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="600" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[6]</text>
+<text x="600" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="600" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=7</text>
+<rect x="648" y="80" width="72" height="50" fill="#f4f4f4" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="684" y="70" font-size="13" text-anchor="middle" fill="#555" font-family="Consolas, JetBrains Mono, monospace">[7]</text>
+<text x="684" y="111" font-size="15" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">빈칸</text>
+<text x="684" y="160" font-size="12" text-anchor="middle" fill="#222" font-family="Consolas, JetBrains Mono, monospace">next=…</text>
+<text x="40" y="230" font-size="15" text-anchor="start" fill="#222" font-family="Consolas, JetBrains Mono, monospace" font-weight="bold">free_head = 1</text>
+<path d="M 150 225 Q 150 200 186 140" stroke="#333" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 180 168 Q 264.0 200 348 168" stroke="#06a" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 348 168 Q 390.0 200 432 168" stroke="#06a" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 432 168 Q 474.0 200 516 168" stroke="#06a" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 516 168 Q 558.0 200 600 168" stroke="#06a" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<path d="M 600 168 Q 642.0 200 684 168" stroke="#06a" stroke-width="1.5" fill="none" marker-end="url(#ar)"/>
+<text x="380" y="270" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">alloc = 목록 맨 앞(free_head)을 떼어 줌 · free = 돌려받은 칸을 맨 앞에 붙임 — 둘 다 O(1), malloc 없음</text>
+</svg>

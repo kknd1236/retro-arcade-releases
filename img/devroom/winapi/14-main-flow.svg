@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 560" width="760" height="560" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="13">
+  <title>PIXEL JUMP main.c 흐름 — 시작, 루프, 끝</title>
+  <rect width="760" height="560" fill="#fbfaf7"/>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/>
+    </marker>
+  </defs>
+  <g stroke="#5d6470" stroke-width="1.5" fill="none" marker-end="url(#a)">
+    <path d="M190 62 V84"/>
+    <path d="M190 122 V144"/>
+    <path d="M190 182 V204"/>
+    <path d="M190 242 V270"/>
+    <path d="M190 312 V336"/>
+    <path d="M190 378 V402"/>
+    <path d="M190 444 V466"/>
+    <path d="M290 158 H450"/>
+    <path d="M290 100 H450"/>
+    <path d="M100 422 H40 V290 H88"/>
+  </g>
+  <g fill="#ffffff" stroke="#b3261e" stroke-width="1.5">
+    <rect x="90" y="22" width="200" height="40" rx="8"/>
+    <rect x="90" y="84" width="200" height="38" rx="6"/>
+    <rect x="90" y="144" width="200" height="38" rx="6"/>
+    <rect x="90" y="204" width="200" height="38" rx="6"/>
+    <rect x="90" y="466" width="200" height="56" rx="8"/>
+  </g>
+  <g fill="#eef4fb" stroke="#1f5fa8" stroke-width="1.5">
+    <rect x="90" y="270" width="200" height="42" rx="6"/>
+    <rect x="90" y="336" width="200" height="42" rx="6"/>
+    <rect x="90" y="402" width="200" height="42" rx="6"/>
+  </g>
+  <g fill="#fff3c4" stroke="#8a6d00" stroke-width="1.2">
+    <rect x="450" y="80" width="280" height="40" rx="6"/>
+    <rect x="450" y="138" width="280" height="40" rx="6"/>
+    <rect x="330" y="262" width="400" height="190" rx="8"/>
+  </g>
+  <g fill="#1f2328" text-anchor="middle">
+    <text x="190" y="47" font-weight="700">wWinMain</text>
+    <text x="190" y="108">명령줄 · save_load(INI)</text>
+    <text x="190" y="168">render_init · game_init</text>
+    <text x="190" y="228">창 클래스 · CreateWindowExW</text>
+    <text x="190" y="296">① PeekMessage 로 다 꺼내기</text>
+    <text x="190" y="362">② tick: 갱신 n번 + 그리기</text>
+    <text x="190" y="428">③ 다음 1/60초까지 대기</text>
+    <text x="190" y="490" font-weight="700">끝: audio_shutdown</text>
+    <text x="190" y="510">save_store · render_free</text>
+    <text x="590" y="105">--wav → audio_render_wav 하고 끝</text>
+    <text x="590" y="163">--shot → run_shot(창 없음) 하고 끝</text>
+  </g>
+  <g fill="#1f2328" font-size="12.5">
+    <text x="346" y="286" font-weight="700">tick() 안에서</text>
+    <text x="346" y="308">QueryPerformanceCounter 로 dt, 0.25초 넘으면 자름</text>
+    <text x="346" y="328">acc += dt</text>
+    <text x="346" y="348">while (acc ≥ 1/60):</text>
+    <text x="366" y="368">입력 비트 = 키 표 | XInput  (또는 --demo 봇)</text>
+    <text x="366" y="388">game_step → handle_events(소리·기록)</text>
+    <text x="346" y="408">한 번이라도 돌았으면: render_frame → render_present</text>
+    <text x="346" y="428">대기: 고해상도 대기 타이머 + MsgWaitForMultipleObjectsEx</text>
+    <text x="346" y="444" fill="#5d6470">(키가 눌리면 타이머보다 먼저 깬다)</text>
+  </g>
+  <text x="34" y="360" fill="#5d6470" font-size="12" transform="rotate(-90 34 360)">running 인 동안</text>
+</svg>

@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330" role="img" aria-label="메모리 창: lives 와 포인터 p 의 바이트">
+<title>메모리 창: lives 와 포인터 p 의 바이트</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="820" height="330" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">메모리는 번호(주소)가 붙은 1바이트 칸의 줄 — 실행 한 번의 실제 주소</text>
+<text x="20" y="52" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">x64 윈도우, 리틀 엔디언: 여러 바이트 값은 낮은 자리 바이트가 낮은 주소에 온다</text>
+<text x="20" y="105" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">주소</text>
+<text x="20" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">000000F9E9CFFC64</text>
+<rect x="210" y="80" width="62" height="38" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="241.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">03</text>
+<text x="241.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+0</text>
+<rect x="276" y="80" width="62" height="38" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="307.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="307.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+1</text>
+<rect x="342" y="80" width="62" height="38" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="373.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="373.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+2</text>
+<rect x="408" y="80" width="62" height="38" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="439.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="439.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+3</text>
+<rect x="474" y="80" width="62" height="38" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="505.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328">CC</text>
+<text x="505.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+4</text>
+<rect x="540" y="80" width="62" height="38" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="571.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328">CC</text>
+<text x="571.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+5</text>
+<rect x="606" y="80" width="62" height="38" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="637.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328">CC</text>
+<text x="637.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+6</text>
+<rect x="672" y="80" width="62" height="38" fill="#e5e7eb" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="703.0" y="105" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328">CC</text>
+<text x="703.0" y="136" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+7</text>
+<text x="210" y="158" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="700">lives = 3 (int, 4바이트)</text>
+<text x="20" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">000000F9E9CFFCE8</text>
+<rect x="210" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="241.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">64</text>
+<text x="241.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+0</text>
+<rect x="276" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="307.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">FC</text>
+<text x="307.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+1</text>
+<rect x="342" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="373.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">CF</text>
+<text x="373.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+2</text>
+<rect x="408" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="439.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">E9</text>
+<text x="439.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+3</text>
+<rect x="474" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="505.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">F9</text>
+<text x="505.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+4</text>
+<rect x="540" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="571.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="571.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+5</text>
+<rect x="606" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="637.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="637.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+6</text>
+<rect x="672" y="190" width="62" height="38" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="703.0" y="215" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="16" text-anchor="middle" fill="#1f2328" font-weight="700">00</text>
+<text x="703.0" y="246" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="11" text-anchor="middle" fill="#6a737d">+7</text>
+<text x="210" y="268" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328" font-weight="700">p = &amp;lives (int*, 8바이트)</text>
+<text x="476" y="158" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="12" text-anchor="start" fill="#6a737d">CC = /RTC1 이 지역 변수 사이에 채운 &#x27;울타리&#x27; 바이트</text>
+<path d="M342,190 Q130,150 204,99" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="20" y="312" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#1f2328">p 의 8바이트 64 FC CF E9 F9 00 00 00 을 거꾸로 읽으면 000000F9E9CFFC64 = lives 의 주소</text>
+</svg>

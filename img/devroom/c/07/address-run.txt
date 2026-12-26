@@ -1,0 +1,16 @@
+== 변수 다섯 개의 주소 ==
+score  (전역 int)    주소 00007FF7600C8000  크기 4  값 1200
+lives  (지역 int)    주소 000000F9E9CFFC64  크기 4  값 3
+bombs  (지역 int)    주소 000000F9E9CFFC84  크기 4  값 2
+rank   (지역 char)   주소 000000F9E9CFFCA4  크기 1  값 'A'
+speed  (지역 double) 주소 000000F9E9CFFCC8  크기 8  값 1.5
+
+== 포인터 p = &lives ==
+p 의 값(가리키는 주소) 000000F9E9CFFC64
+p 자신의 주소          000000F9E9CFFCE8  (p 도 변수라서 자기 칸이 있다)
+sizeof p               8 바이트 (x64 의 주소 크기)
+*p (가리키는 칸의 값)  3
+*p = 5 뒤의 lives      5
+p = &bombs; *p += 1 뒤 bombs 3
+
+&lives 와 &bombs 의 차이: -32 바이트 (컴파일러·옵션마다 다름)

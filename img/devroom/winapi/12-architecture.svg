@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 400" width="760" height="400" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-size="14">
+  <rect width="760" height="400" fill="#fbfaf7"/>
+  <text x="380" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2328">PIXEL JUMP 의 두 층: 규칙 코어와 플랫폼</text>
+  <!-- 플랫폼 -->
+  <rect x="20" y="50" width="720" height="150" rx="10" fill="#e8f0fb" stroke="#1f5fa8" stroke-width="2"/>
+  <text x="36" y="74" font-weight="bold" fill="#1f5fa8">플랫폼 층 — &lt;windows.h&gt; 를 쓴다</text>
+  <rect x="40" y="90" width="150" height="90" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="115" y="115" text-anchor="middle" font-weight="bold">main.c</text>
+  <text x="115" y="137" text-anchor="middle" font-size="12">창·메시지 루프</text>
+  <text x="115" y="155" text-anchor="middle" font-size="12">QPC 60Hz·입력 모으기</text>
+  <text x="115" y="173" text-anchor="middle" font-size="12">전체 화면·DPI</text>
+  <rect x="210" y="90" width="150" height="90" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="285" y="115" text-anchor="middle" font-weight="bold">render.c</text>
+  <text x="285" y="137" text-anchor="middle" font-size="12">320×240 DIB 섹션</text>
+  <text x="285" y="155" text-anchor="middle" font-size="12">타일·스프라이트·글자</text>
+  <text x="285" y="173" text-anchor="middle" font-size="12">StretchDIBits</text>
+  <rect x="380" y="90" width="150" height="90" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="455" y="115" text-anchor="middle" font-weight="bold">audio.c</text>
+  <text x="455" y="137" text-anchor="middle" font-size="12">waveOut·오디오 스레드</text>
+  <text x="455" y="155" text-anchor="middle" font-size="12">사각파·삼각파·잡음</text>
+  <text x="455" y="173" text-anchor="middle" font-size="12">효과음·배경음</text>
+  <rect x="550" y="90" width="170" height="90" rx="6" fill="#fff" stroke="#1f5fa8"/>
+  <text x="635" y="115" text-anchor="middle" font-weight="bold">save.c · res/</text>
+  <text x="635" y="137" text-anchor="middle" font-size="12">%APPDATA% INI 기록</text>
+  <text x="635" y="155" text-anchor="middle" font-size="12">아이콘·art.bmp·버전</text>
+  <text x="635" y="173" text-anchor="middle" font-size="12">매니페스트</text>
+  <!-- 화살표 -->
+  <defs><marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker></defs>
+  <line x1="115" y1="180" x2="250" y2="262" stroke="#b3261e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="96" y="232" font-size="12" fill="#b3261e">game_step(g, 입력 비트)</text>
+  <line x1="420" y1="262" x2="285" y2="182" stroke="#b3261e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="372" y="226" font-size="12" fill="#b3261e">Game 을 읽어 그림</text>
+  <line x1="520" y1="262" x2="455" y2="182" stroke="#b3261e" stroke-width="2" marker-end="url(#a)"/>
+  <text x="500" y="240" font-size="12" fill="#b3261e">g-&gt;events · g-&gt;music</text>
+  <!-- 코어 -->
+  <rect x="160" y="262" width="440" height="110" rx="10" fill="#fff3c4" stroke="#b3261e" stroke-width="2"/>
+  <text x="176" y="286" font-weight="bold" fill="#b3261e">규칙 코어 — 표준 C 만, &lt;windows.h&gt; 를 모른다</text>
+  <text x="180" y="312" font-size="13">game.h · game.c — 물리·충돌·적·카메라·모드·해시·봇</text>
+  <text x="180" y="334" font-size="13">levels.c — 세 스테이지의 ASCII 맵</text>
+  <text x="180" y="356" font-size="13">같은 입력 → 언제나 같은 상태(정수·LFSR·시각을 안 읽음)</text>
+  <rect x="620" y="290" width="120" height="70" rx="6" fill="#fff" stroke="#5d6470" stroke-dasharray="5 3"/>
+  <text x="680" y="318" text-anchor="middle" font-weight="bold">test_game.c</text>
+  <text x="680" y="340" text-anchor="middle" font-size="12">창 없는 시험 13개</text>
+  <line x1="620" y1="325" x2="602" y2="325" stroke="#5d6470" stroke-width="2" marker-end="url(#a)"/>
+</svg>

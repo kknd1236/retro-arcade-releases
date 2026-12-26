@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<link rel="icon" href="img/icon/favicon.ico" sizes="48x48">
+<link rel="icon" type="image/png" sizes="16x16" href="img/icon/icon-16.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/icon/icon-32.png">
+<link rel="icon" type="image/png" sizes="192x192" href="img/icon/icon-192.png">
+<link rel="apple-touch-icon" href="img/icon/apple-touch-icon.png">
+<link rel="manifest" href="img/icon/manifest.webmanifest">
+<meta name="theme-color" content="#16121f">
+<script src="shell_boot.js"></script>
+<script src="touch_ui.js"></script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>역전 전자 오락실 — 개발사 뒷이야기</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Black+Han+Sans&family=Nanum+Pen+Script&family=Noto+Sans+KR:wght@400;700&display=swap" rel="stylesheet" media="print" onload="fontIn(this)" onerror="fontIn(this)">
+<!-- 개발사 뒷이야기(2026-12-25): 오락실 구석 잡지꽂이. 회사 하나 = 잡지 한 권 — 표지를 누르면 희비 곡선과 기사가 펼쳐진다.
+     데이터: stories.js(회사 · 이야기 · 옮겨 간 사람들, 손으로 고침) + stories_games.js(이야기에 딸린 게임의 방 · 해 · 영상, tools/build_stories_games.js 가 만듦).
+     주소: #sega = 그 회사, #sega/e3 = 그 이야기, #timeline = 연표, #people = 옮겨 간 사람들. -->
+<style>
+:root{--wall:#c9d6dc;--ink:#16121f;--ink2:#4c4858;--paper:#fff;--up:#d8261c;--dn:#1d56c4;--mix:#7a4aa8;--leg:#8a5a00}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--wall);color:var(--ink);font-family:"Noto Sans KR","Malgun Gothic",sans-serif}
+body{min-height:100vh;min-height:100dvh}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.wrap{max-width:1160px;margin:0 auto;padding:0 16px 110px}
+
+/* 위 단추줄 — 방들과 같은 자리 · 같은 색(room_nav.js 가 「⇄ 다른 방」 · 「게임 찾기」를 붙인다) */
+.hud{position:sticky;top:0;z-index:50;display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 16px;background:var(--ink)}
+.hud>a,.hud>button{min-height:40px;display:inline-flex;align-items:center;gap:5px;padding:0 14px;border-radius:999px;border:2px solid #6b4a2c;background:#2a1a0e;color:#f7efe0;
+  font:700 14px "Noto Sans KR",sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.hud>a:hover,.hud>button:hover{filter:brightness(1.2)}
+.hud a.out{background:#2a4a1e;border-color:#6fbf4a}
+.hud .sp{flex:1}
+.hud .where{font:700 14px "Noto Sans KR";color:#d9cfee;white-space:nowrap}
+.hud .where i{font-style:normal;color:#9a8cb8;margin:0 6px}
+@media (max-width:760px){.hud .where{display:none}.hud{padding:8px 10px;gap:6px}.hud>a,.hud>button{padding:0 11px;font-size:13px}}
+
+/* 머리 */
+.mast{padding:30px 0 0}
+.mast h1{margin:0;font:400 clamp(38px,7.4vw,76px)/1 "Black Han Sans",sans-serif;letter-spacing:-1px}
+.mast p{margin:12px 0 0;max-width:44em;font-size:16px;line-height:1.7;color:var(--ink2)}
+.tabs{display:flex;gap:0;margin:22px 0 0;border-bottom:4px solid var(--ink)}
+.tabs a{display:inline-flex;align-items:center;min-height:46px;padding:0 18px;font:700 16px "Noto Sans KR";text-decoration:none;white-space:nowrap}
+.tabs a:hover{background:#ffffff80}
+.tabs a[aria-current=page]{background:var(--ink);color:#fff}
+@media (max-width:560px){.mast{padding-top:20px}.mast p{font-size:15px}.tabs a{flex:1 1 auto;justify-content:center;padding:0 8px;font-size:15px}}
+body.reading .mast{display:none}
+.pane{display:none}.pane.on{display:block}
+
+/* ---------- 잡지꽂이 ---------- */
+.rack{display:grid;grid-template-columns:repeat(5,1fr);gap:0 20px}
+.cv{position:relative;display:flex;flex-direction:column;margin-top:26px;aspect-ratio:3/4;padding:10px 12px 20px;overflow:hidden;text-decoration:none;color:var(--k,#fff);background:var(--c);
+  border:3px solid var(--ink);box-shadow:5px 5px 0 #16121f40;transition:transform .16s cubic-bezier(.2,.8,.2,1),box-shadow .16s}
+/* 인쇄 망점 */
+.cv::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#0000002e 1.5px,#0000 1.8px) 0 0/7px 7px;-webkit-mask:linear-gradient(200deg,#000,#0000 62%);mask:linear-gradient(200deg,#000,#0000 62%)}
+.cv>*{position:relative}
+.cv:hover,.cv:focus-visible{transform:translateY(-10px);box-shadow:8px 14px 0 #16121f33}
+.cv .nm{font:400 clamp(26px,3.3vw,40px)/.95 "Black Han Sans",sans-serif;letter-spacing:-1px;white-space:nowrap}
+.cv .nm.lg{font-size:clamp(20px,2.4vw,29px);line-height:1.15}
+.cv .en{margin-top:5px;font:700 11px/1.2 "Noto Sans KR";letter-spacing:.5px;opacity:.86}
+.cv .shot{display:block;flex:1 1 0;min-height:0;margin:9px -12px 0;border-block:3px solid var(--ink);background:#000;overflow:hidden}
+.cv .shot img{display:block;width:100%;height:100%;object-fit:cover}
+.cv .hl{margin-top:9px;font:700 15px/1.35 "Noto Sans KR";text-wrap:balance}
+.cv .ct{margin-top:6px;font:700 12px/1 "Noto Sans KR";opacity:.9}
+/* 꽂이 턱: 줄마다 한 칸 앞에 걸친 받침 */
+.lip{grid-column:1/-1;height:18px;margin:-12px -10px 0;position:relative;z-index:2;background:#8fa3ad;border:3px solid var(--ink);box-shadow:0 6px 0 #16121f26;pointer-events:none}
+@media (max-width:1200px){.cv{aspect-ratio:auto}.cv .shot{flex:none;aspect-ratio:16/9}}@media (max-width:980px){.rack{grid-template-columns:repeat(4,1fr)}}
+@media (max-width:760px){.rack{grid-template-columns:repeat(3,1fr);gap:0 14px}}
+@media (max-width:560px){.rack{grid-template-columns:repeat(2,1fr);gap:0 12px}.cv{margin-top:18px}.cv .nm{font-size:34px}.cv .nm.lg{font-size:24px}.lip{margin-inline:-6px}}
+
+/* ---------- 펼친 잡지 ---------- */
+.book{margin-top:22px;background:var(--paper);border:3px solid var(--ink);box-shadow:8px 8px 0 #16121f33}
+.bkHd{position:relative;padding:24px 28px 22px;background:var(--c);color:var(--k,#fff);border-bottom:3px solid var(--ink);overflow:hidden}
+.bkHd::before{content:"";position:absolute;inset:0;background:radial-gradient(circle,#00000030 1.6px,#0000 1.9px) 0 0/8px 8px;-webkit-mask:linear-gradient(250deg,#000,#0000 55%);mask:linear-gradient(250deg,#000,#0000 55%)}
+.bkHd>*{position:relative}
+.bkHd h2{margin:0;font:400 clamp(40px,8vw,84px)/.95 "Black Han Sans",sans-serif;letter-spacing:-1px}
+.bkHd .tag{margin:10px 0 0;font:700 clamp(17px,2.2vw,21px)/1.45 "Noto Sans KR";max-width:32em}
+.bkHd dl{display:grid;grid-template-columns:auto 1fr;gap:5px 14px;margin:16px 0 0;font-size:14.5px;line-height:1.55;max-width:52em}
+.bkHd dt{font-weight:700;white-space:nowrap}.bkHd dd{margin:0}
+
+/* 희비 곡선: 이야기 하나 = 한 칸(고른 간격), 위 = 좋은 일 · 아래 = 나쁜 일 */
+.curve{padding:18px 28px 16px;border-bottom:3px solid var(--ink)}
+.curve h3{margin:0;font:700 14px "Noto Sans KR"}
+.curve h3 small{font-weight:400;color:var(--ink2);margin-left:6px;font-size:13px}
+.cvBox{position:relative;height:158px;margin-top:8px}
+.cvBox svg{position:absolute;left:0;top:0;width:100%;height:130px;overflow:visible}
+.cvBox .mid{stroke:#16121f33;stroke-width:1;vector-effect:non-scaling-stroke}
+.cvBox .ln{fill:none;stroke:var(--ink);stroke-width:3;vector-effect:non-scaling-stroke}
+.pts{position:absolute;inset:0;display:flex}
+.pts a{position:relative;flex:1 1 0;min-width:0;text-decoration:none}
+.pts a i{position:absolute;left:50%;top:var(--y);width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;display:grid;place-items:center;font:700 13px/1 "Noto Sans KR";font-style:normal;color:#fff;background:var(--m);border:3px solid var(--ink);transition:transform .12s}
+.pts a:hover i,.pts a:focus-visible i{transform:scale(1.22)}
+.pts a span{position:absolute;left:0;right:0;bottom:0;text-align:center;font:700 13px/1 "Noto Sans KR";font-variant-numeric:tabular-nums;white-space:nowrap}
+.u{--m:var(--up)}.d{--m:var(--dn)}.x{--m:var(--mix)}
+@media (max-width:560px){.pts a i{width:24px;height:24px;margin:-12px 0 0 -12px;font-size:11px;border-width:2px}.pts a span{font-size:11px;letter-spacing:-.4px}}
+
+/* 기사 */
+.arts{padding:0 28px}
+.art{display:grid;grid-template-columns:132px minmax(0,1fr);gap:0 28px;padding:30px 0 28px;border-top:1px solid #16121f2e;scroll-margin-top:66px}
+.art:first-child{border-top:0}
+.art .wh b{display:block;font:400 30px/1 "Black Han Sans",sans-serif;font-variant-numeric:tabular-nums}
+.art .wh b.r{font-size:22px;line-height:1.15;word-break:keep-all}
+.art .md{display:inline-block;margin-top:9px;padding:3px 9px 4px;font:700 13px/1.2 "Noto Sans KR";color:#fff;background:var(--m)}
+.art h4{margin:0;font:400 clamp(22px,3vw,29px)/1.25 "Black Han Sans",sans-serif;letter-spacing:-.3px;text-wrap:balance}
+.art p{margin:12px 0 0;max-width:40em;font-size:16.5px;line-height:1.82}
+.art .tr{margin:16px 0 0;max-width:47em;padding:11px 14px;font-size:14.5px;line-height:1.65;background:#fff3c4;border:2px solid var(--ink)}
+.art .tr b{display:block;margin-bottom:2px}
+.gms{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.gm{display:flex;align-items:stretch;min-height:54px;max-width:100%;border:2px solid var(--ink);background:#fff;text-decoration:none;transition:transform .12s,box-shadow .12s}
+.gm:hover{transform:translate(-2px,-2px);box-shadow:4px 4px 0 var(--ink)}
+.gm img{width:72px;height:auto;object-fit:cover;border-right:2px solid var(--ink);background:#000;flex:none}
+.gm span{padding:7px 12px;min-width:0;font:700 14.5px/1.35 "Noto Sans KR"}
+.gm small{display:block;font:400 12.5px/1.35 "Noto Sans KR";color:var(--ink2)}
+.art .sr{margin:14px 0 0;font-size:13px;line-height:1.7;color:var(--ink2);max-width:none}
+.art .sr b{color:var(--ink)}
+.sr a{text-underline-offset:3px;text-decoration-thickness:1px}
+.sr a:hover{color:var(--up)}
+.art.hit h4{background:linear-gradient(#ffe14d,#ffe14d) 0 88%/100% .42em no-repeat;display:inline}
+@media (max-width:760px){.arts,.curve{padding-left:16px;padding-right:16px}.bkHd{padding:20px 16px 18px}.art{grid-template-columns:1fr;gap:10px}.art .wh{display:flex;align-items:center;gap:10px}.art .md{margin:0}.art p{font-size:16px}}
+
+/* 넘기기 */
+.turn{display:grid;grid-template-columns:1fr auto 1fr;border-top:3px solid var(--ink)}
+.turn a{display:flex;align-items:center;min-height:62px;padding:8px 20px;font:700 16px/1.3 "Noto Sans KR";text-decoration:none}
+.turn a:hover{background:#ffe14d}
+.turn a:nth-child(2){border-inline:3px solid var(--ink)}
+.turn a:last-child{justify-content:flex-end;text-align:right}
+@media (max-width:560px){.turn a{padding:8px 12px;font-size:14.5px}}
+
+/* ---------- 연표 ---------- */
+.flt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:22px 0 14px}
+.flt button{min-height:42px;padding:0 14px;border:2px solid var(--ink);background:#fff;color:var(--ink);font:700 14.5px "Noto Sans KR";cursor:pointer}
+.flt button[aria-pressed=true]{background:var(--ink);color:#fff}
+.flt input{flex:1 1 220px;min-width:0;min-height:42px;padding:0 12px;border:2px solid var(--ink);border-radius:0;background:#fff;color:var(--ink);font:16px "Noto Sans KR"}
+.dec{margin:26px 0 8px;font:400 30px/1 "Black Han Sans",sans-serif}
+.rows{background:#fff;border:3px solid var(--ink)}
+.row{display:grid;grid-template-columns:92px 118px minmax(0,1fr) auto;gap:4px 14px;align-items:center;min-height:50px;padding:9px 14px;text-decoration:none;border-top:1px solid #16121f2e}
+.row:first-child{border-top:0}
+.row:hover{background:#ffe14d}
+/* 연도 칸은 가장 긴 연도에 맞춘다 — 92px 로 못박으니 안드로이드 글꼴 130% 에서 「1889~19 / 69」로 끊겼다(QA 25회차). subgrid 를 모르는 옛 웹뷰는 위 폭 그대로 */
+@supports (grid-template-columns:subgrid){@media (min-width:641px){.rows{display:grid;grid-template-columns:minmax(92px,max-content) minmax(118px,max-content) minmax(0,1fr) auto;column-gap:14px}.row{grid-column:1/-1;grid-template-columns:subgrid}}}
+.row .y{white-space:nowrap;font:700 15px "Noto Sans KR";font-variant-numeric:tabular-nums}
+.row .c{justify-self:start;padding:3px 9px 4px;font:700 13px/1.2 "Noto Sans KR";background:var(--c);color:var(--k,#fff)}
+.row .t{font:700 15.5px/1.4 "Noto Sans KR"}
+.row .e{font:700 12.5px/1 "Noto Sans KR";color:#fff;background:var(--m);padding:4px 7px 5px;white-space:nowrap}
+.none{padding:36px 16px;text-align:center;color:var(--ink2)}
+@media (max-width:640px){.row{grid-template-columns:auto auto 1fr;padding:11px 12px}.row .t{grid-column:1/-1;order:5}.row .e{justify-self:end}}
+
+/* ---------- 옮겨 간 사람들 ---------- */
+.lede{margin:22px 0 0;max-width:44em;font-size:16px;line-height:1.7}
+.per{margin-top:20px;padding:22px 26px 20px;background:#fff;border:3px solid var(--ink);scroll-margin-top:66px}
+.per h3{margin:0;font:400 28px/1.2 "Black Han Sans",sans-serif}
+.per h3 small{margin-left:8px;font:400 14px "Noto Sans KR";color:var(--ink2)}
+.per p{margin:10px 0 0;max-width:44em;font-size:16px;line-height:1.78}
+.path{list-style:none;display:flex;flex-wrap:wrap;gap:12px 0;margin:16px 0 0;padding:0}
+.path li{position:relative;flex:1 1 150px;max-width:260px;padding-right:22px}
+.path li::after{content:"";position:absolute;right:5px;top:14px;border:8px solid #0000;border-left-color:var(--ink);border-right:0}
+.path li:last-child::after{display:none}
+.path b{display:block;padding:7px 11px 8px;font:700 15px/1.3 "Noto Sans KR";background:var(--c,#e4e2ea);color:var(--k,var(--ink));border:2px solid var(--ink);text-decoration:none}
+.path a:hover b{filter:brightness(1.12)}
+.path a{text-decoration:none}
+.path span{display:block;margin-top:6px;font-size:14px;line-height:1.5;color:var(--ink2)}
+.path span em{font-style:normal;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums}
+@media (max-width:640px){.per{padding:18px 16px}.path{flex-direction:column;gap:22px}.path li{max-width:none;flex:none;padding:0;display:grid;grid-template-columns:118px 1fr;gap:12px;align-items:center}.path li::after{right:auto;left:50px;top:auto;bottom:-15px;border:8px solid #0000;border-top-color:var(--ink);border-bottom:0}.path span{margin:0}}
+
+.foot{margin-top:40px;padding-top:14px;border-top:3px solid var(--ink);font-size:13.5px;line-height:1.75;color:var(--ink2);max-width:none}
+.foot b{color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav class="hud" aria-label="코너 단추">
+  <a class="out" href="index.html" title="오락실 본관으로">← 오락실</a>
+  <span class="sp"></span>
+  <span class="where">역전 전자 오락실<i>›</i>잡지꽂이<i>›</i><b id="where">개발사 뒷이야기</b></span>
+</nav>
+
+<div class="wrap">
+  <header class="mast">
+    <h1>개발사 뒷이야기</h1>
+    <p>카운터 옆 잡지꽂이. 오락실 기계를 만든 회사들이 어떻게 떴고 어떻게 무너졌는지, 만든 사람들이 뒤늦게 털어놓은 이야기를 회사마다 한 권씩 꽂아 두었다.</p>
+    <nav class="tabs" aria-label="보는 방법">
+      <a href="#" data-t="rack">잡지꽂이</a><a href="#timeline" data-t="timeline">연표</a><a href="#people" data-t="people">옮겨 간 사람들</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="pane" id="p-rack" aria-label="회사 고르기"><div class="rack" id="rack"></div></section>
+    <section class="pane" id="p-book" aria-live="polite"></section>
+    <section class="pane" id="p-timeline" aria-label="연표">
+      <div class="flt" id="flt"><input id="q" type="search" placeholder="이야기 찾기 (예: 소송, 메탈슬러그)" aria-label="이야기 찾기"></div>
+      <div id="tl"></div>
+    </section>
+    <section class="pane" id="p-people" aria-label="옮겨 간 사람들">
+      <p class="lede">회사 이름은 바뀌어도 만든 사람은 같을 때가 많다. 경쟁사 게임인데 손맛이 닮았다면 대개 이런 까닭이다.</p>
+      <div id="ppl"></div>
+    </section>
+  </main>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<script src="stories.js"></script>
+<script src="stories_games.js"></script>
+<script>
+(() => {
+  "use strict";
+  const D = window.DEV_STORIES, GM = window.DEV_STORY_GAMES || {}, $ = s => document.querySelector(s);
+  const esc = s => String(s == null ? "" : s).replace(/[&<>"]/g, c => ({"&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;"}[c]));
+  const CO = Object.fromEntries(D.cos.map(c => [c.k, c]));
+  const MOOD = {u: ["희", "좋은 일", 14], d: ["비", "나쁜 일", 86], x: ["희비", "엇갈린 일", 50]};
+  const col = c => `--c:${c.c};--k:${c.ink || "#fff"}`;
+  const y0 = s => parseInt(s.y, 10);
+  const n = (c, m) => c.st.filter(s => s.m === m).length;
+  const src = a => (a || []).map(([t, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(t)}</a>`).join(" · ");
+
+  /* ---- 잡지꽂이: 줄마다 받침을 끼운다(칸 수는 화면 폭에 따라) ---- */
+  let cols = 0;
+  function rack(){
+    const el = $("#rack"), k = getComputedStyle(el).gridTemplateColumns.split(" ").length || 5;
+    if (k === cols) return;
+    cols = k;
+    el.innerHTML = D.cos.map((c, i) => `<a class="cv" href="#${c.k}" style="${col(c)}" title="${esc(c.ko)} 뒷이야기 ${c.st.length}편">
+        <span class="nm${c.ko.length > 4 ? " lg" : ""}">${esc(c.ko)}</span><span class="en">${esc(c.en)}</span>
+        <span class="shot"><img src="https://i.ytimg.com/vi/${esc((GM[c.cg] || {}).yt)}/hqdefault.jpg" alt="" loading="lazy" decoding="async"></span>
+        <span class="hl">${esc(c.cover)}</span><span class="ct">희 ${n(c, "u")} · 비 ${n(c, "d")}${n(c, "x") ? ` · 희비 ${n(c, "x")}` : ""}</span></a>`
+      + ((i + 1) % k === 0 || i === D.cos.length - 1 ? `<span class="lip" aria-hidden="true"></span>` : "")).join("");
+  }
+
+  /* ---- 게임 칸: 누르면 그 방 그해 그 게임으로(game_search.js 와 같은 방식) ---- */
+  const game = key => { const g = GM[key]; return !g ? "" : `<a class="gm" href="${esc(g.p)}#${g.y}" data-go="${esc(key)}" title="${esc(g.ko)} — ${esc(g.r)} ${g.y}년으로">
+      ${g.yt ? `<img src="https://i.ytimg.com/vi/${esc(g.yt)}/mqdefault.jpg" alt="" loading="lazy" decoding="async">` : ""}<span>${esc(g.ko)}<small>${esc(g.r)} · ${g.y}</small></span></a>`; };
+  document.addEventListener("click", e => {
+    const a = e.target.closest("a[data-go]"); if (!a || e.ctrlKey || e.metaKey || e.shiftKey) return;
+    const g = GM[a.dataset.go];
+    try { sessionStorage.setItem("arcade.goto", JSON.stringify({page: g.p, year: g.y, en: g.en})); } catch (er) {}
+  });
+
+  /* ---- 펼친 잡지 ---- */
+  function curve(c){
+    const N = c.st.length, X = i => (i + .5) / N * 100, Y = s => MOOD[s.m][2];
+    let d = `M${X(0)} ${Y(c.st[0])}`;
+    for (let i = 1; i < N; i++){ const h = (X(i) - X(i - 1)) / 2; d += ` C${X(i - 1) + h} ${Y(c.st[i - 1])} ${X(i) - h} ${Y(c.st[i])} ${X(i)} ${Y(c.st[i])}`; }
+    return `<div class="curve"><h3>희비 곡선<small>위는 좋은 일, 아래는 나쁜 일. 누르면 그 이야기로</small></h3><div class="cvBox">
+      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path class="mid" d="M0 50H100"/><path class="ln" d="${d}"/></svg>
+      <div class="pts">${c.st.map(s => `<a class="${s.m}" href="#${c.k}/${s.k}" style="--y:${(Y(s) * 1.3).toFixed(1)}px" title="${esc(s.y)} ${esc(s.t)}" aria-label="${esc(s.y)}년, ${MOOD[s.m][1]}: ${esc(s.t)}"><i>${MOOD[s.m][0] === "희비" ? "±" : MOOD[s.m][0]}</i><span>${y0(s)}</span></a>`).join("")}</div></div></div>`;
+  }
+  const KIND = {증언: "만든 사람이 직접 밝힘", 기록: "발표 · 판결 · 보도로 남은 기록", 전설: "떠도는 이야기"};
+  function art(c, s){
+    return `<article class="art" id="${c.k}-${s.k}"><div class="wh"><b${s.y.length > 4 ? ' class="r"' : ""}>${esc(s.y).replace("~", "~<wbr>")}</b><span class="md ${s.m}">${MOOD[s.m][0]}</span></div>
+      <div><h4>${esc(s.t)}</h4>${s.p.map(p => `<p>${esc(p)}</p>`).join("")}
+        ${s.fact ? `<div class="tr"><b>사실은</b>${esc(s.fact)}</div>` : ""}
+        ${s.g && s.g.length ? `<div class="gms">${s.g.map(game).join("")}</div>` : ""}
+        <p class="sr"><b>${KIND[s.s]}</b> — ${src(s.src)}</p></div></article>`;
+  }
+  let shown = "";
+  function book(k){
+    if (shown === k) return;
+    shown = k;
+    const c = CO[k], i = D.cos.indexOf(c), prev = D.cos[(i + D.cos.length - 1) % D.cos.length], next = D.cos[(i + 1) % D.cos.length];
+    $("#p-book").innerHTML = `<div class="book" style="${col(c)}"><header class="bkHd"><h2>${esc(c.ko)}</h2><p class="tag">${esc(c.line)}</p>
+        <dl><dt>시작</dt><dd>${esc(c.found)}</dd><dt>지금</dt><dd>${esc(c.now)}</dd></dl></header>
+      ${curve(c)}<div class="arts">${c.st.map(s => art(c, s)).join("")}</div>
+      <nav class="turn" aria-label="다른 회사"><a href="#${prev.k}">← ${esc(prev.ko)}</a><a href="#">잡지꽂이</a><a href="#${next.k}">${esc(next.ko)} →</a></nav></div>`;
+  }
+
+  /* ---- 연표 ---- */
+  const ALL = D.cos.flatMap(c => c.st.map(s => ({c, s, h: (c.ko + " " + c.en + " " + s.y + " " + s.t + " " + s.p.join(" ") + " " + (s.fact || "") + " " + (s.g || []).map(g => (GM[g] || {}).ko || "").join(" ")).toLowerCase().replace(/\s+/g, "")})))
+    .sort((a, b) => y0(a.s) - y0(b.s));
+  const FL = [["", "전체"], ["u", "희"], ["d", "비"], ["x", "희비"], ["l", "전설 바로잡기"]];
+  let fl = "";
+  function filters(){ $("#flt").insertAdjacentHTML("afterbegin", FL.map(([k, t]) => `<button type="button" data-f="${k}" aria-pressed="${k === fl}">${t}</button>`).join("")); }
+  function timeline(){
+    const w = $("#q").value.toLowerCase().replace(/\s+/g, "");
+    const rs = ALL.filter(r => (!fl || (fl === "l" ? r.s.s === "전설" : r.s.m === fl)) && (!w || r.h.includes(w)));
+    let html = "", dec = 0;
+    for (const {c, s} of rs){
+      const d = Math.floor(y0(s) / 10) * 10;
+      if (d !== dec){ html += (dec ? "</div>" : "") + `<h3 class="dec">${d}년대</h3><div class="rows">`; dec = d; }
+      html += `<a class="row" href="#${c.k}/${s.k}" style="${col(c)}"><span class="y">${esc(s.y)}</span><span class="c">${esc(c.ko)}</span><span class="t">${esc(s.t)}</span><span class="e ${s.m}">${MOOD[s.m][0]}</span></a>`;
+    }
+    $("#tl").innerHTML = rs.length ? html + "</div>" : `<p class="none">그런 이야기는 아직 꽂혀 있지 않아요. 다른 낱말로 찾아보세요.</p>`;
+  }
+  $("#flt").addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    fl = b.dataset.f; document.querySelectorAll("#flt button").forEach(x => x.setAttribute("aria-pressed", x === b)); timeline();
+  });
+  $("#q").addEventListener("input", timeline);
+
+  /* ---- 옮겨 간 사람들 ---- */
+  function people(){
+    $("#ppl").innerHTML = D.people.map(p => `<article class="per" id="who-${p.k}"><h3>${esc(p.ko)}<small>${esc(p.ja)}</small></h3>
+      <ol class="path">${p.path.map(s => { const c = CO[s.co], b = `<b${c ? ` style="${col(c)}"` : ""}>${esc(c ? c.ko : s.co)}</b>`;
+        return `<li>${c ? `<a href="#${c.k}" title="${esc(c.ko)} 뒷이야기">${b}</a>` : b}<span><em>${esc(s.y)}</em> ${esc(s.did)}</span></li>`; }).join("")}</ol>
+      ${p.p.map(t => `<p>${esc(t)}</p>`).join("")}<p class="sr"><b>출처</b> — ${src(p.src)}</p></article>`).join("");
+  }
+
+  /* ---- 주소(#)대로 보이기 ---- */
+  const POS = {};   // 잡지꽂이 · 연표에서 보던 자리(책을 덮으면 그 자리로)
+  let cur = "";
+  function show(){
+    const [k, s] = decodeURIComponent(location.hash.slice(1)).split("/"), pane = CO[k] ? "book" : k === "timeline" || k === "people" ? k : "rack";
+    if (cur && cur !== "book") POS[cur] = lastY;
+    const first = cur !== pane || shown !== k;
+    document.querySelectorAll(".pane").forEach(p => p.classList.toggle("on", p.id === "p-" + pane));
+    document.querySelectorAll(".tabs a").forEach(a => a.dataset.t === pane ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current"));
+    document.body.classList.toggle("reading", pane === "book");
+    if (pane === "rack"){ cols = 0; rack(); }
+    if (pane === "book") book(k);
+    $("#where").textContent = pane === "book" ? CO[k].ko : "개발사 뒷이야기";
+    document.title = `역전 전자 오락실 — ${pane === "book" ? CO[k].ko + " " : "개발사 "}뒷이야기`;
+    document.querySelectorAll(".art.hit").forEach(a => a.classList.remove("hit"));
+    const el = pane === "book" && s && document.getElementById(k + "-" + s);
+    if (el){ el.classList.add("hit"); el.scrollIntoView({block: "start"}); }
+    else if (first) scrollTo(0, pane === "book" ? 0 : POS[pane] || 0);
+    cur = pane;
+  }
+  let lastY = 0;
+  addEventListener("scroll", () => { lastY = scrollY; }, {passive: true});
+  addEventListener("hashchange", show);
+  addEventListener("resize", () => { if (cur === "rack") rack(); });
+  // Esc 로 책 덮기(안드로이드 「뒤로」도 이것을 부른다 — app_back.js), ← → 로 앞뒤 회사
+  addEventListener("keydown", e => {
+    if (cur !== "book" || e.defaultPrevented || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|TEXTAREA|SELECT)$/.test(e.target.tagName)) return;
+    if (document.querySelector("[role=dialog].show")) return;
+    if (e.key === "Escape") location.hash = "";
+    else if (e.key === "ArrowLeft" || e.key === "ArrowRight"){ const i = D.cos.indexOf(CO[shown]), m = D.cos.length; location.hash = D.cos[(i + (e.key === "ArrowLeft" ? m - 1 : 1)) % m].k; }
+  });
+
+  $("#foot").innerHTML = `회사 ${D.cos.length}곳, 이야기 ${ALL.length}편. 회사 색과 「희 · 비」는 이 코너에서 붙인 것입니다. 「<b>만든 사람이 직접 밝힘</b>」은 인터뷰 · 강연, 「<b>발표 · 판결 · 보도로 남은 기록</b>」은 문서로 확인되는 것, 「<b>떠도는 이야기</b>」는 확인되지 않았거나 사실과 다른 것입니다. 그림은 유튜브 영상 미리보기입니다. 마지막으로 고친 날 ${esc(D.date)}.`;
+  filters(); timeline(); people(); show();
+})();
+</script>
+<script src="music_borrow.js"></script>
+<script src="gilboard.js"></script>
+</body>
+</html>
