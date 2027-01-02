@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 300" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="14">
+  <rect width="880" height="300" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">C 표준이 동작을 나누는 네 칸 — 오른쪽으로 갈수록 위험하다</text>
+  <defs>
+    <linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#2e7d32"/><stop offset="0.55" stop-color="#b07d00"/><stop offset="1" stop-color="#b3261e"/></linearGradient>
+  </defs>
+  <rect x="20" y="44" width="840" height="10" rx="5" fill="url(#g)"/>
+  <g>
+    <rect x="20" y="70" width="200" height="210" rx="8" fill="#eef7ee" stroke="#2e7d32"/>
+    <text x="120" y="96" text-anchor="middle" font-weight="bold" fill="#2e7d32">정의된 동작</text>
+    <text x="34" y="124" font-size="12.5">표준이 결과를 정한다.</text>
+    <text x="34" y="146" font-size="12.5">어느 컴파일러든 같다.</text>
+    <g font-family="Consolas,monospace" font-size="12" fill="#1f2328">
+      <text x="34" y="180">-7 / 2 == -3</text>
+      <text x="34" y="200">UINT_MAX + 1u == 0</text>
+      <text x="34" y="220">free(NULL) 은 무해</text>
+    </g>
+  </g>
+  <g>
+    <rect x="230" y="70" width="200" height="210" rx="8" fill="#f6f8e8" stroke="#7c8a1b"/>
+    <text x="330" y="96" text-anchor="middle" font-weight="bold" fill="#5a6512">구현 정의</text>
+    <text x="244" y="124" font-size="12.5">컴파일러마다 다를 수 있지만</text>
+    <text x="244" y="146" font-size="12.5">어떻게 하는지 문서에 적는다.</text>
+    <g font-family="Consolas,monospace" font-size="12" fill="#1f2328">
+      <text x="244" y="180">sizeof(long) → 4 (MSVC)</text>
+      <text x="244" y="200">-16 &gt;&gt; 2 → -4</text>
+      <text x="244" y="220">(signed char)200 → -56</text>
+      <text x="244" y="240">char 의 부호 → 있음</text>
+    </g>
+  </g>
+  <g>
+    <rect x="440" y="70" width="200" height="210" rx="8" fill="#fff8e1" stroke="#b07d00"/>
+    <text x="540" y="96" text-anchor="middle" font-weight="bold" fill="#8a6100">미지정</text>
+    <text x="454" y="124" font-size="12.5">몇 가지 중 하나. 어느 것인지</text>
+    <text x="454" y="146" font-size="12.5">알릴 의무도, 매번 같을 의무도 없다.</text>
+    <g font-family="Consolas,monospace" font-size="12" fill="#1f2328">
+      <text x="454" y="180">f() + g() 의 계산 순서</text>
+      <text x="454" y="200">함수 인자 계산 순서</text>
+      <text x="454" y="220">같은 문자열 상수가</text>
+      <text x="454" y="240">  한 곳에 놓이나</text>
+    </g>
+  </g>
+  <g>
+    <rect x="650" y="70" width="210" height="210" rx="8" fill="#fdecea" stroke="#b3261e"/>
+    <text x="755" y="96" text-anchor="middle" font-weight="bold" fill="#b3261e">정의되지 않은 동작(UB)</text>
+    <text x="664" y="124" font-size="12.5">표준이 아무 약속도 안 한다.</text>
+    <text x="664" y="146" font-size="12.5">컴파일러는 '없다'고 가정한다.</text>
+    <g font-family="Consolas,monospace" font-size="12" fill="#1f2328">
+      <text x="664" y="180">INT_MAX + 1</text>
+      <text x="664" y="200">hp[4] (칸은 0~3)</text>
+      <text x="664" y="220">free 뒤 읽기, 두 번 free</text>
+      <text x="664" y="240">1u &lt;&lt; 32,  *NULL</text>
+      <text x="664" y="260">i = i++ + 1</text>
+    </g>
+  </g>
+</svg>

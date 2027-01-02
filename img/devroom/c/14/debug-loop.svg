@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 820 330" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="14">
+  <rect width="820" height="330" fill="#ffffff"/>
+  <defs>
+    <marker id="a3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/></marker>
+  </defs>
+  <text x="410" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">디버깅 네 걸음 — 확인이 틀리면 가설로 돌아간다</text>
+  <g>
+    <rect x="30" y="70" width="170" height="90" rx="10" fill="#e8f0fb" stroke="#1f5fa8"/>
+    <text x="115" y="100" text-anchor="middle" font-weight="bold">① 재현</text>
+    <text x="115" y="124" text-anchor="middle" font-size="12">언제나 같은 입력으로</text>
+    <text x="115" y="142" text-anchor="middle" font-size="12">버그가 다시 나게 (씨앗 고정)</text>
+    <rect x="230" y="70" width="170" height="90" rx="10" fill="#fff8e1" stroke="#b07d00"/>
+    <text x="315" y="100" text-anchor="middle" font-weight="bold">② 좁히기</text>
+    <text x="315" y="124" text-anchor="middle" font-size="12">몇 틱? 어느 함수?</text>
+    <text x="315" y="142" text-anchor="middle" font-size="12">이분 탐색·불변식·ASan</text>
+    <rect x="430" y="70" width="170" height="90" rx="10" fill="#fdecea" stroke="#b3261e"/>
+    <text x="515" y="100" text-anchor="middle" font-weight="bold">③ 가설</text>
+    <text x="515" y="124" text-anchor="middle" font-size="12">"맞힌 탄이 안 꺼진다"처럼</text>
+    <text x="515" y="142" text-anchor="middle" font-size="12">틀렸는지 알 수 있는 문장</text>
+    <rect x="630" y="70" width="170" height="90" rx="10" fill="#eef7ee" stroke="#2e7d32"/>
+    <text x="715" y="100" text-anchor="middle" font-weight="bold">④ 확인</text>
+    <text x="715" y="124" text-anchor="middle" font-size="12">중단점·덤프로 증거를 보고</text>
+    <text x="715" y="142" text-anchor="middle" font-size="12">고친 뒤 ① 의 입력으로 다시</text>
+  </g>
+  <g stroke="#5d6470" stroke-width="1.8" fill="none" marker-end="url(#a3)">
+    <line x1="200" y1="115" x2="228" y2="115"/>
+    <line x1="400" y1="115" x2="428" y2="115"/>
+    <line x1="600" y1="115" x2="628" y2="115"/>
+    <path d="M715,160 C715,230 515,230 515,162"/>
+  </g>
+  <text x="615" y="222" text-anchor="middle" font-size="12" fill="#b3261e">증거가 가설과 다르면</text>
+  <rect x="30" y="252" width="770" height="60" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+  <text x="46" y="276" font-size="13" fill="#1f2328">14 장 8절의 버그 3: ① shooter --ticks 600 이 언제나 같은 틀린 점수 → ② 해시 이분 탐색으로 72틱 → ③ "탄이 적을 맞히고도 산다"</text>
+  <text x="46" y="298" font-size="13" fill="#1f2328">→ ④ --dump 71 / --dump 72 를 고친 판과 나란히 보니 탄 [7] 만 남아 있다 → s-&gt;active = 0 을 넣고 시험 통과.</text>
+</svg>

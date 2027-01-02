@@ -1,0 +1,79 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 470" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="14">
+  <rect width="900" height="470" fill="#ffffff"/>
+  <text x="450" y="28" text-anchor="middle" font-size="18" font-weight="bold" fill="#1f2328">modgame.exe 가 만들어지는 길 — 번역 단위 넷, 목적 파일 넷, 링커 하나</text>
+  <defs>
+    <marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5d6470"/></marker>
+  </defs>
+  <!-- 열 제목 -->
+  <text x="95" y="62" text-anchor="middle" font-weight="bold" fill="#5d6470">.c (+ 넣은 .h)</text>
+  <text x="300" y="62" text-anchor="middle" font-weight="bold" fill="#5d6470">① 전처리기</text>
+  <text x="480" y="62" text-anchor="middle" font-weight="bold" fill="#5d6470">② 컴파일러</text>
+  <text x="640" y="62" text-anchor="middle" font-weight="bold" fill="#5d6470">.obj</text>
+  <text x="810" y="62" text-anchor="middle" font-weight="bold" fill="#5d6470">③ 링커</text>
+  <!-- 네 줄 -->
+  <g>
+    <rect x="20" y="80" width="150" height="56" rx="8" fill="#e8f0fb" stroke="#1f5fa8"/>
+    <text x="95" y="103" text-anchor="middle" font-weight="bold">main.c</text>
+    <text x="95" y="123" text-anchor="middle" font-size="12" fill="#5d6470">entity.h stats.h vec2.h</text>
+    <rect x="20" y="160" width="150" height="56" rx="8" fill="#e8f0fb" stroke="#1f5fa8"/>
+    <text x="95" y="183" text-anchor="middle" font-weight="bold">vec2.c</text>
+    <text x="95" y="203" text-anchor="middle" font-size="12" fill="#5d6470">vec2.h</text>
+    <rect x="20" y="240" width="150" height="56" rx="8" fill="#e8f0fb" stroke="#1f5fa8"/>
+    <text x="95" y="263" text-anchor="middle" font-weight="bold">entity.c</text>
+    <text x="95" y="283" text-anchor="middle" font-size="12" fill="#5d6470">entity.h stats.h enemy_kinds.h</text>
+    <rect x="20" y="320" width="150" height="56" rx="8" fill="#e8f0fb" stroke="#1f5fa8"/>
+    <text x="95" y="343" text-anchor="middle" font-weight="bold">stats.c</text>
+    <text x="95" y="363" text-anchor="middle" font-size="12" fill="#5d6470">stats.h</text>
+  </g>
+  <g fill="#fff8e1" stroke="#b07d00">
+    <rect x="235" y="88" width="130" height="40" rx="6"/><rect x="235" y="168" width="130" height="40" rx="6"/>
+    <rect x="235" y="248" width="130" height="40" rx="6"/><rect x="235" y="328" width="130" height="40" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#1f2328">
+    <text x="300" y="113">#include·#define 풀기</text><text x="300" y="193">#include·#define 풀기</text>
+    <text x="300" y="273">#include·#define 풀기</text><text x="300" y="353">#include·#define 풀기</text>
+  </g>
+  <g fill="#fdecea" stroke="#b3261e">
+    <rect x="420" y="88" width="120" height="40" rx="6"/><rect x="420" y="168" width="120" height="40" rx="6"/>
+    <rect x="420" y="248" width="120" height="40" rx="6"/><rect x="420" y="328" width="120" height="40" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="12" fill="#1f2328">
+    <text x="480" y="113">기계어 + 기호표</text><text x="480" y="193">기계어 + 기호표</text>
+    <text x="480" y="273">기계어 + 기호표</text><text x="480" y="353">기계어 + 기호표</text>
+  </g>
+  <g fill="#eef7ee" stroke="#2e7d32">
+    <rect x="590" y="84" width="100" height="48" rx="6"/><rect x="590" y="164" width="100" height="48" rx="6"/>
+    <rect x="590" y="244" width="100" height="48" rx="6"/><rect x="590" y="324" width="100" height="48" rx="6"/>
+  </g>
+  <g text-anchor="middle" font-size="13" fill="#1f2328" font-weight="bold">
+    <text x="640" y="104">main.obj</text><text x="640" y="184">vec2.obj</text><text x="640" y="264">entity.obj</text><text x="640" y="344">stats.obj</text>
+  </g>
+  <g text-anchor="middle" font-size="10.5" fill="#5d6470">
+    <text x="640" y="122">필요: ent_* vec2_make g_frame</text>
+    <text x="640" y="202">제공: vec2_make vec2_add …</text>
+    <text x="640" y="282">제공: ent_*  필요: vec2_* stats_add_kill</text>
+    <text x="640" y="362">제공: g_frame stats_*</text>
+  </g>
+  <g stroke="#5d6470" stroke-width="1.6" marker-end="url(#ar)">
+    <line x1="170" y1="108" x2="233" y2="108"/><line x1="170" y1="188" x2="233" y2="188"/>
+    <line x1="170" y1="268" x2="233" y2="268"/><line x1="170" y1="348" x2="233" y2="348"/>
+    <line x1="365" y1="108" x2="418" y2="108"/><line x1="365" y1="188" x2="418" y2="188"/>
+    <line x1="365" y1="268" x2="418" y2="268"/><line x1="365" y1="348" x2="418" y2="348"/>
+    <line x1="540" y1="108" x2="588" y2="108"/><line x1="540" y1="188" x2="588" y2="188"/>
+    <line x1="540" y1="268" x2="588" y2="268"/><line x1="540" y1="348" x2="588" y2="348"/>
+    <line x1="690" y1="108" x2="748" y2="220"/><line x1="690" y1="188" x2="748" y2="225"/>
+    <line x1="690" y1="268" x2="748" y2="232"/><line x1="690" y1="348" x2="748" y2="238"/>
+  </g>
+  <rect x="750" y="190" width="125" height="76" rx="8" fill="#ede7f6" stroke="#5e35b1"/>
+  <text x="812" y="215" text-anchor="middle" font-weight="bold">link.exe</text>
+  <text x="812" y="235" text-anchor="middle" font-size="12">'필요'와 '제공'을</text>
+  <text x="812" y="252" text-anchor="middle" font-size="12">이름으로 짝짓기</text>
+  <line x1="812" y1="266" x2="812" y2="318" stroke="#5d6470" stroke-width="1.6" marker-end="url(#ar)"/>
+  <text x="845" y="300" font-size="11" fill="#5d6470">+ CRT</text>
+  <rect x="745" y="320" width="135" height="44" rx="8" fill="#1f5fa8"/>
+  <text x="812" y="347" text-anchor="middle" font-weight="bold" fill="#ffffff">modgame.exe</text>
+  <!-- 아래 설명 -->
+  <rect x="20" y="398" width="860" height="58" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+  <text x="36" y="421" font-size="13" fill="#1f2328">번역 단위 = .c 하나 + 그 안에 #include 로 들어온 모든 것. ①② 는 번역 단위마다 따로, 서로를 모른 채 돈다(cl 이 파일마다 한 번씩).</text>
+  <text x="36" y="443" font-size="13" fill="#1f2328">③ 에서 '필요'가 어디에도 '제공'되지 않으면 LNK2019, 같은 이름이 두 곳에서 '제공'되면 LNK2005.</text>
+</svg>

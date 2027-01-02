@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 767 520" width="767" height="520">
+<rect x="0" y="0" width="767" height="520" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="360" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">실행 중인 프로그램의 메모리(개념도, 주소는 아래가 낮음)</text>
+<rect x="80" y="70" width="220" height="90" fill="#ffe0e0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="190" y="121.0" font-size="18" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">스택</text>
+<text x="320" y="100" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">자동 저장 기간: 지역 변수·매개변수·돌아갈 주소</text>
+<text x="320" y="122" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">함수가 끝나면 사라짐 · 보통 1MB(윈도우 기본)</text>
+<rect x="80" y="160" width="220" height="60" fill="#fafafa" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="190" y="196.0" font-size="18" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">(빈 주소 공간)</text>
+<rect x="80" y="220" width="220" height="90" fill="#e0f0ff" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="190" y="271.0" font-size="18" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">힙</text>
+<text x="320" y="250" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">동적 저장 기간: malloc 으로 받고 free 로 돌려줌</text>
+<text x="320" y="272" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">크기를 실행 중에 정함 · 내가 관리</text>
+<rect x="80" y="310" width="220" height="90" fill="#e8ffe0" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="190" y="361.0" font-size="18" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">정적 데이터</text>
+<text x="320" y="340" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">정적 저장 기간: 전역 변수·static 변수·문자열 상수</text>
+<text x="320" y="362" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">프로그램 시작~끝 · 초깃값 없으면 0</text>
+<rect x="80" y="400" width="220" height="70" fill="#f0e8ff" stroke="#333" stroke-width="1.2" rx="0"/>
+<text x="190" y="441.0" font-size="18" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">코드</text>
+<text x="320" y="430" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">기계어 명령: main, count_calls …</text>
+<text x="320" y="452" font-size="13" text-anchor="start" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">읽기·실행만 가능</text>
+<line x1="40" y1="75" x2="40" y2="140" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="48" y="110" font-size="12" text-anchor="start" fill="#a00" font-family="Malgun Gothic, Noto Sans KR, sans-serif">스택은 아래로 자람</text>
+<line x1="40" y1="300" x2="40" y2="230" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<text x="48" y="270" font-size="12" text-anchor="start" fill="#06a" font-family="Malgun Gothic, Noto Sans KR, sans-serif">힙은 위로(대략)</text>
+<text x="70" y="495" font-size="13" text-anchor="start" fill="#444" font-family="Malgun Gothic, Noto Sans KR, sans-serif">높은 주소 ↑ 위 / 낮은 주소 ↓ 아래. 실제 배치는 운영체제·ASLR 에 따라 다르다(storage.c 출력 참고)</text>
+</svg>

@@ -1,0 +1,8 @@
+$ ps1_debug.py debug-lab/bug2_crash --exec 80000080 --end 200 --max 1 -o img/debug/bug2-exception.txt
+(시간 초과로 에뮬레이터를 껐습니다 — 예외로 멈춘 경우 흔합니다)
+  예외 진입  EPC 80010000 = read_score_buggy debug-lab/bug2_crash/bug2.c:22
+            Cause 00000010 → ExcCode 4 AdEL(읽기 주소 오류)   BadVAddr 80012c69
+            예외 난 명령 주변:
+              80010000:	lw	v0,1(a0)
+              80010004:	jr	ra
+              80010008:	nop

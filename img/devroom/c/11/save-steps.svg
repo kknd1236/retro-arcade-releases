@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 794 300" width="794" height="300">
+<rect x="0" y="0" width="794" height="300" fill="#ffffff"/>
+<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<text x="390" y="28" font-size="17" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">hiscore_save: 임시 파일에 다 쓰고 나서 바꿔 단다</text>
+<rect x="30" y="60" width="230" height="150" fill="#fff1c1" stroke="#333" stroke-width="1.2" rx="8"/>
+<text x="145" y="90" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">1. strike.hi.tmp 에 쓰기</text>
+<text x="145" y="125" font-size="11" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">fopen "wb" → fwrite 52 → fflush → fclose</text>
+<text x="145" y="175" font-size="11" text-anchor="middle" fill="#a00" font-family="Malgun Gothic, Noto Sans KR, sans-serif">여기서 꺼져도 strike.hi 는 옛 그대로</text>
+<line x1="262" y1="135" x2="278" y2="135" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="280" y="60" width="230" height="150" fill="#fde2e4" stroke="#333" stroke-width="1.2" rx="8"/>
+<text x="395" y="90" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">2. remove(strike.hi)</text>
+<text x="395" y="125" font-size="11" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">MSVC 의 rename 은 대상이 있으면 실패</text>
+<text x="395" y="175" font-size="11" text-anchor="middle" fill="#a00" font-family="Malgun Gothic, Noto Sans KR, sans-serif">여기서 꺼지면 .tmp 만 남음(새 기록은 살아 있음)</text>
+<line x1="512" y1="135" x2="528" y2="135" stroke="#333" stroke-width="1.5" marker-end="url(#ar)"/>
+<rect x="530" y="60" width="230" height="150" fill="#d9f5d0" stroke="#333" stroke-width="1.2" rx="8"/>
+<text x="645" y="90" font-size="14" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif" font-weight="bold">3. rename(.tmp → strike.hi)</text>
+<text x="645" y="125" font-size="11" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">이름만 바꿈 — 내용 복사 없음</text>
+<text x="645" y="175" font-size="11" text-anchor="middle" fill="#a00" font-family="Malgun Gothic, Noto Sans KR, sans-serif">끝: 새 파일 52바이트</text>
+<text x="390" y="250" font-size="13" text-anchor="middle" fill="#222" font-family="Malgun Gothic, Noto Sans KR, sans-serif">그냥 fopen("strike.hi", "wb") 로 덮어쓰면 '파일을 비운 순간'과 '다 쓴 순간' 사이에 꺼질 때 기록이 모두 사라진다</text>
+</svg>

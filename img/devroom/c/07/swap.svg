@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="400" viewBox="0 0 880 400" role="img" aria-label="swap(&amp;hi, &amp;lo) 전후의 스택">
+<title>swap(&amp;hi, &amp;lo) 전후의 스택</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="880" height="400" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">swap(&amp;hi, &amp;lo): 주소를 넘기면 함수가 호출한 쪽의 칸을 직접 바꾼다</text>
+<rect x="30" y="56" width="380" height="290" fill="#f8fafc" stroke="#8c959f" stroke-width="1.2" rx="8"/>
+<text x="44" y="82" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">① swap 이 시작될 때</text>
+<text x="44" y="112" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">main 의 칸</text>
+<rect x="44" y="120" width="150" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="119" y="146" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hi = 100</text>
+<text x="204" y="146" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F7B4</text>
+<rect x="44" y="168" width="150" height="40" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="119" y="194" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">lo = 900</text>
+<text x="204" y="194" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F7D4</text>
+<text x="44" y="242" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">swap 의 칸(매개변수)</text>
+<rect x="44" y="250" width="150" height="36" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="119" y="274" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">a = …F7B4</text>
+<text x="204" y="274" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F6E0</text>
+<rect x="44" y="294" width="150" height="36" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="119" y="318" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">b = …F7D4</text>
+<text x="204" y="318" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F6E8</text>
+<polyline points="44,268 32,268 32,140 40,140" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="194,312 280,312 280,188 198,188" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<rect x="470" y="56" width="380" height="290" fill="#f8fafc" stroke="#8c959f" stroke-width="1.2" rx="8"/>
+<text x="484" y="82" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">② swap 이 끝나기 직전 (*a 와 *b 를 바꿈)</text>
+<text x="484" y="112" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">main 의 칸</text>
+<rect x="484" y="120" width="150" height="40" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="559" y="146" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">hi = 900</text>
+<text x="644" y="146" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F7B4</text>
+<rect x="484" y="168" width="150" height="40" fill="#bbf7d0" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="559" y="194" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="15" text-anchor="middle" fill="#1f2328" font-weight="700">lo = 100</text>
+<text x="644" y="194" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F7D4</text>
+<text x="484" y="242" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">swap 의 칸(매개변수)</text>
+<rect x="484" y="250" width="150" height="36" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="559" y="274" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">a = …F7B4</text>
+<text x="644" y="274" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F6E0</text>
+<rect x="484" y="294" width="150" height="36" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="559" y="318" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">b = …F7D4</text>
+<text x="644" y="318" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="12" text-anchor="start" fill="#6a737d">…F6E8</text>
+<polyline points="484,268 472,268 472,140 480,140" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<polyline points="634,312 720,312 720,188 638,188" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="30" y="376" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="start" fill="#6a737d">a·b 는 주소의 &#x27;복사본&#x27;이지만, 같은 주소를 따라가면 같은 칸 hi·lo 에 닿는다. 주소는 addrmap.c 의 한 번 실행 값(뒤 4자리)</text>
+</svg>

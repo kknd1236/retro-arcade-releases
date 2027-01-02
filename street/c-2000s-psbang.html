@@ -1,0 +1,1665 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<script>if (new URLSearchParams(location.search).get('embed') === '1') document.documentElement.classList.add('embed');</script>
+<title>시안 C · 2000년대 초 2층 플스방 입구</title>
+<style>
+  *{box-sizing:border-box}
+  body{margin:0;background:#131417;color:#e9e6df;font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif}
+  header{max-width:1600px;margin:0 auto;padding:14px 18px 10px}
+  h1{font-size:20px;margin:0 0 6px;letter-spacing:-.3px}
+  h1 small{font-size:13px;color:#9a948a;font-weight:400;margin-left:8px}
+  header ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6;color:#cfc9bd}
+  .bar{display:flex;gap:22px;flex-wrap:wrap;align-items:center;margin-top:10px}
+  .grp{display:flex;gap:6px;align-items:center}
+  .grp>span{font-size:12.5px;color:#958f84;margin-right:2px}
+  button{font:inherit;font-size:13.5px;padding:5px 12px;border-radius:6px;border:1px solid #45464d;background:#222329;color:#e9e6df;cursor:pointer}
+  button:hover{border-color:#6d6f78}
+  button.on{background:#2c66c9;border-color:#5a92ef;color:#fff}
+  .stage{position:relative;margin:0 auto 6px;width:min(1600px,calc(100vw - 20px),calc((100vh - var(--hdr, 212px) - 24px)*16/9));aspect-ratio:16/9;overflow:hidden;background:#000;border-radius:4px}
+  /* 카메라: 그림 층을 모두 한 판(16:9)에 담아, 세로 화면에서도 같이 움직이게 */
+  .cam{position:absolute;inset:0}
+  .cam>svg,.cam>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+  #grain{pointer-events:none}
+  #lx{mix-blend-mode:screen;pointer-events:none} #sx{pointer-events:none}
+  /* 사진처럼: 시간마다 살짝 다른 색 보정은 SVG 맨 위 #grade 판(soft-light)으로 — 정지 그림이라 매 장면 다시 계산 안 함 */
+  #grade{mix-blend-mode:soft-light;pointer-events:none}
+  .tex{mix-blend-mode:overlay;pointer-events:none}
+  .credit{max-width:1600px;margin:0 auto 18px;padding:0 12px;font-size:11px;line-height:1.5;color:#7d786f}
+  .credit a{color:#9a958b}
+  /* 휴대폰 세로: 정사각 무대에 2층 플스방을 가운데로 */
+  @media (max-aspect-ratio:1/1){
+    header{padding:10px 10px 8px} h1{font-size:16px} h1 small{display:block;margin:2px 0 0}
+    header ol{font-size:12px;line-height:1.5;padding-left:16px} .bar{gap:8px 14px} button{font-size:12.5px;padding:4px 9px}
+    .stage{width:calc(100vw - 12px);aspect-ratio:1/1}
+    .cam{inset:0 auto 0 50%;height:100%;width:auto;aspect-ratio:16/9;transform:translateX(-39.8%)}
+  }
+  @media (max-aspect-ratio:1/1) and (max-width:600px){ header ol{display:none} }
+  .k{font-family:'Malgun Gothic','맑은 고딕','Apple SD Gothic Neo','Noto Sans KR',sans-serif;font-weight:700}
+
+  /* 계절·시간 보이기 */
+  .s{display:none}
+  [data-season=spring] .s.spring,[data-season=summer] .s.summer,[data-season=autumn] .s.autumn,[data-season=winter] .s.winter{display:inline}
+  [data-season=spring] .no-spring,[data-season=summer] .no-summer,[data-season=autumn] .no-autumn,[data-season=winter] .no-winter{display:none}
+  .t{display:none}
+  [data-time=day] .t.day,[data-time=dusk] .t.dusk,[data-time=night] .t.night{display:inline}
+  [data-time=day] .lit{display:none}
+
+  /* 시간에 따른 빛 */
+  .stage[data-time=day]  {--shade:#ffffff;--glow:0;   --refl:.62;--bulb:.55}
+  .stage[data-time=dusk] {--shade:#d4b1ab;--glow:.42; --refl:.30;--bulb:.9}
+  .stage[data-time=night]{--shade:#39436c;--glow:.62; --refl:.07;--bulb:1}
+  #shade{fill:var(--shade);mix-blend-mode:multiply}
+  #bloom{mix-blend-mode:screen;opacity:var(--glow)}
+  .refl{opacity:var(--refl)}
+  .bulbs{opacity:var(--bulb)}
+  .bulbGlow{opacity:var(--glow)}
+  .nref{opacity:var(--glow)}
+  .focusDim{opacity:.12} [data-time=dusk] .focusDim{opacity:.2} [data-time=night] .focusDim{opacity:.3}
+  /* 2026-12-12 차분하게: 화면 빛·전구·네온이 깜빡이지 않고 고르게(눈부심·다시 그리기 줄임), keyframes 는 남겨만 둠 */
+  #fx .flick{opacity:.14}
+  @keyframes flick{0%{opacity:0}20%{opacity:.35}35%{opacity:.08}55%{opacity:.4}70%{opacity:.1}100%{opacity:0}}
+  .tw{opacity:.8}
+  @keyframes tw{0%,100%{opacity:1}50%{opacity:.25}}
+  .neon{}
+  @keyframes neon{0%,92%,100%{opacity:1}93%{opacity:.4}95%{opacity:1}96%{opacity:.5}}
+
+  /* ── ?embed=1 : 앱 첫 화면(street.html) 안 배경. 머리말·단추·설명을 숨기고 장면이 창 전체를 덮음(cover) ── */
+  html.embed,html.embed body{height:100%;overflow:hidden;background:#000}
+  html.embed header,html.embed .credit{display:none}
+  html.embed .stage{position:fixed;inset:0;width:auto;height:auto;margin:0;border-radius:0;aspect-ratio:auto}
+  html.embed .cam{inset:auto;transform:none;aspect-ratio:auto}   /* 크기·자리는 JS fitCam 이 계단 입구를 기준으로 */
+  #hit,#srcBtn,#srcBox{display:none}
+  html.embed #hit{display:block;pointer-events:none;mix-blend-mode:screen}
+  html.embed #hit .door{pointer-events:all;cursor:pointer;fill:#fff1d2;fill-opacity:0;transition:fill-opacity .25s}
+  html.embed #hit:hover .door{fill-opacity:.1}
+  html.embed #srcBtn{display:block;position:fixed;right:6px;bottom:62px;z-index:5;font-size:10px;line-height:1.4;padding:1px 6px;border:0;border-radius:3px;background:rgba(0,0,0,.35);color:rgba(255,255,255,.55)}
+  html.embed #srcBtn:hover{color:#fff}
+  html.embed #srcBox.open{display:block;position:fixed;right:6px;bottom:82px;z-index:5;max-width:min(440px,calc(100vw - 12px));margin:0;padding:8px 10px;border-radius:5px;background:rgba(10,10,12,.88);color:#d8d3c8;font-size:11px;line-height:1.55}
+  ::view-transition-old(root),::view-transition-new(root){animation-duration:1.1s}
+  @media (prefers-reduced-motion:reduce){
+    #fx .flick,.tw,.neon{animation:none}
+    html.embed #hit .door{transition:none}
+  }
+</style>
+</head>
+<body>
+<header>
+  <h1>시안 C · 2000년대 초 「2층 플스방」 입구 <small>목포 구도심 · 1층 24시 마트와 비디오 가게 사이 좁은 계단 → 2층 게임나라 플스방</small></h1>
+  <ol>
+    <li>2000년대 플스방은 세가 싼 2층에 많았다 — 1층 마트와 비디오 가게 사이 좁은 계단, 형광등 흰 계단참, 전단지가 덕지덕지 붙은 철문을 지나 올라가는 구조를 그대로 옮겼다.</li>
+    <li>2층 통창은 파란 시트지 글씨(「플스방」「1시간 2,000원」)로 덮였고, 그 틈으로 줄지은 브라운관 TV 파란 불빛과 소파 위 뒤통수만 보인다 — 바깥에서 보던 바로 그 모습.</li>
+    <li>전봇대 전선 뭉치·실외기 녹물·불법 전단·철가방 오토바이·옥상 물탱크를 엇갈리게 놓고 벽은 얼룩진 칠로 처리해, 깨끗한 타일과 대칭(목욕탕 느낌)을 일부러 피했다.</li>
+    <li>실사 쪽으로 — 외벽·화강석 기둥·보도에 실제 사진 질감(자유 이용 허락)을 입히고, 건물 뒤로 본관과 같은 목포 유달산 사진 능선을 세웠다. 그 위에 코드로 움직이는 층: 지나가는 차 불빛이 벽을 훑고, 계단 형광등이 가끔 떨리고, 겨울엔 마트 앞 호빵 찜기에서 김이 오르고, 화면 전체에 필름 입자가 흐른다.</li>
+    <li>오른쪽은 실제 기억대로 — 붉은 벽돌 3층 건물 한 채가 통째로 「40년 정통의 평화반점」(1층 정면 간판 + 옆으로 튀어나온 세로 사이드 간판, 옥상 옥탑방이 내 방), 그 옆 「호남꽃가게」, 그 옆 빵집 「석빙고」가 나란히. 앞의 철가방 오토바이도 평화반점 것.</li>
+  </ol>
+  <div class="bar">
+    <div class="grp" id="seasonBtns"><span>계절</span>
+      <button data-v="now">지금</button><button data-v="spring">봄</button><button data-v="summer">여름</button><button data-v="autumn">가을</button><button data-v="winter">겨울</button>
+    </div>
+    <div class="grp" id="timeBtns"><span>시간</span>
+      <button data-v="now">지금</button><button data-v="day">낮</button><button data-v="dusk">해질녘</button><button data-v="night">밤</button>
+    </div>
+  </div>
+</header>
+
+<div class="stage" id="stage" data-season="winter" data-time="night">
+<div class="cam">
+<svg id="scene" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+<defs>
+  <!--
+    실사 질감 사진(모두 위키미디어 공용, 1280px 축소본을 받아 c/ 에 webp 로 둠)
+    · 외벽 c/wall-tan · wall-grey · wall-brown · wall-grubby — Sisters.seamless 의 「seamless concrete building wall texture」 넷, CC0
+        https://commons.wikimedia.org/wiki/File:Tan_rough_slightly_worn_marked_seamless_concrete_building_wall_texture.jpg
+        https://commons.wikimedia.org/wiki/File:Grey_speckled_moderately_cracked_grubby_grungy_seamless_concrete_building_wall_texture.jpg
+        https://commons.wikimedia.org/wiki/File:Brown_brushed_painted_slightly_worn_aged_seamless_concrete_building_wall_texture.jpg
+        https://commons.wikimedia.org/wiki/File:Dark_tan_taupe_rough_moderately_worn_grubby_seamless_concrete_building_wall_texture.jpg
+      → 흑백으로 바꾸고 큰 얼룩(저주파)을 빼 「결」만 남김(128 = 그대로). overlay 로 얹어 바탕 색은 SVG 가 정한다.
+    · 보도 c/asphalt — John Harvey, 「Asphalt high resolution texture」, 퍼블릭 도메인(같은 방식으로 결만)
+        https://commons.wikimedia.org/wiki/File:Asphalt_high_resolution_texture.jpg
+    · 1층 기둥 화강석 c/granite — James St. John, 「Granite (cut & polished surface)」, CC BY 2.0(가운데를 정사각으로 자름)
+        https://commons.wikimedia.org/wiki/File:Granite_(cut_%26_polished_surface).jpg
+    · 뒷산 c/yudalsan — 본관 입구(docs/arcade/img/entry/yudalsan.webp)와 같은 그림.
+        Matt872000, 「Yudalsan 20180415 171946」, CC BY-SA 4.0(하늘을 오려 냄)
+        https://commons.wikimedia.org/wiki/File:Yudalsan_20180415_171946.jpg
+  -->
+  <pattern id="tTan" width="256" height="256" patternUnits="userSpaceOnUse"><image href="c/wall-tan.webp" width="256" height="256"/></pattern>
+  <pattern id="tGrub" width="330" height="330" patternUnits="userSpaceOnUse" patternTransform="translate(40 70)"><image href="c/wall-grubby.webp" width="330" height="330"/></pattern>
+  <pattern id="tGrey" width="240" height="240" patternUnits="userSpaceOnUse"><image href="c/wall-grey.webp" width="240" height="240"/></pattern>
+  <pattern id="tBrown" width="260" height="260" patternUnits="userSpaceOnUse"><image href="c/wall-brown.webp" width="260" height="260"/></pattern>
+  <pattern id="tAsph" width="200" height="200" patternUnits="userSpaceOnUse"><image href="c/asphalt.webp" width="200" height="200"/></pattern>
+  <linearGradient id="gGraniteShade" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#000" stop-opacity=".55"/><stop offset=".45" stop-color="#000" stop-opacity=".2"/><stop offset="1" stop-color="#000" stop-opacity=".6"/>
+  </linearGradient>
+  <!-- 아크릴 간판 윤 · 오토바이 몸통 그늘 -->
+  <linearGradient id="gGloss" x1="0" y1="0" x2=".5" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".26"/><stop offset=".42" stop-color="#fff" stop-opacity=".06"/><stop offset=".48" stop-color="#fff" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".12"/>
+  </linearGradient>
+  <linearGradient id="gBodyShade" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#fff" stop-opacity=".18"/><stop offset=".35" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+  </linearGradient>
+  <!-- 색 보정(soft-light): 낮은 살짝 바랜 필름, 해질녘은 위 주황·아래 보라, 밤은 그림자 청록 -->
+  <linearGradient id="gGradeDay" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fa3b8" stop-opacity=".5"/><stop offset="1" stop-color="#c9a27a" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="gGradeDusk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff9a5a" stop-opacity=".45"/><stop offset="1" stop-color="#5a4a8a" stop-opacity=".5"/></linearGradient>
+  <linearGradient id="gGradeNight" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1e3a5a" stop-opacity=".5"/><stop offset="1" stop-color="#2a4a5a" stop-opacity=".45"/></linearGradient>
+  <linearGradient id="gHaze" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#b9c6d4" stop-opacity=".32"/><stop offset="1" stop-color="#b9c6d4" stop-opacity=".55"/>
+  </linearGradient>
+  <!-- 하늘: 밤·해질녘은 위에 곱하기 그늘이 덮이므로 그만큼 밝게 칠해 둔다 -->
+  <linearGradient id="gSkyDay" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#6b9ccb"/><stop offset=".5" stop-color="#a6c2d8"/><stop offset="1" stop-color="#dde2da"/>
+  </linearGradient>
+  <linearGradient id="gSkyDusk" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3f5aa6"/><stop offset=".35" stop-color="#9a86c8"/><stop offset=".6" stop-color="#f3a98c"/><stop offset="1" stop-color="#ffe0a0"/>
+  </linearGradient>
+  <linearGradient id="gSkyNight" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3554"/><stop offset=".55" stop-color="#4e5378"/><stop offset="1" stop-color="#b48f95"/>
+  </linearGradient>
+  <linearGradient id="gWall" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#cfc5ae"/><stop offset=".55" stop-color="#c3b89f"/><stop offset="1" stop-color="#ab9f88"/>
+  </linearGradient>
+  <linearGradient id="gWallR" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#aab1b0"/><stop offset="1" stop-color="#8e9493"/>
+  </linearGradient>
+  <linearGradient id="gWallL" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#6d554b"/><stop offset="1" stop-color="#8d7064"/>
+  </linearGradient>
+  <!-- 화강석: 사진 + 둥근 기둥처럼 양끝 그늘 -->
+  <pattern id="gGranite" width="150" height="150" patternUnits="userSpaceOnUse">
+    <image href="c/granite.webp" width="150" height="150"/>
+    <rect width="150" height="150" fill="#4a4440" opacity=".42"/>
+  </pattern>
+  <linearGradient id="gPole" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#7c7a74"/><stop offset=".35" stop-color="#c7c3ba"/><stop offset=".7" stop-color="#9a968e"/><stop offset="1" stop-color="#65625d"/>
+  </linearGradient>
+  <linearGradient id="gFilm" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2c6fd6"/><stop offset="1" stop-color="#1a4ca6"/>
+  </linearGradient>
+  <linearGradient id="gRoom" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a3352"/><stop offset=".6" stop-color="#1b2238"/><stop offset="1" stop-color="#10131f"/>
+  </linearGradient>
+  <linearGradient id="gRefl" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#ffffff" stop-opacity=".55"/>
+    <stop offset=".22" stop-color="#cfdeea" stop-opacity=".35"/>
+    <stop offset=".3" stop-color="#ffffff" stop-opacity=".75"/>
+    <stop offset=".38" stop-color="#b9cbd9" stop-opacity=".3"/>
+    <stop offset=".66" stop-color="#e9f1f6" stop-opacity=".5"/>
+    <stop offset="1" stop-color="#9fb4c6" stop-opacity=".6"/>
+  </linearGradient>
+  <linearGradient id="gFrost" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f1f7f2"/><stop offset="1" stop-color="#cfdcd6"/>
+  </linearGradient>
+  <linearGradient id="gMart" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f4f7f4"/><stop offset="1" stop-color="#d4dbd6"/>
+  </linearGradient>
+  <linearGradient id="gVideo" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#f6e3b6"/><stop offset="1" stop-color="#c9a873"/>
+  </linearGradient>
+  <linearGradient id="gPool" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#4c3a2a"/><stop offset="1" stop-color="#2a2018"/>
+  </linearGradient>
+  <linearGradient id="gStudy" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef4f7"/><stop offset="1" stop-color="#bccbd4"/>
+  </linearGradient>
+  <linearGradient id="gSign2F" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#2a68d8"/><stop offset="1" stop-color="#123c8f"/>
+  </linearGradient>
+  <linearGradient id="gAwn" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".28"/>
+  </linearGradient>
+  <linearGradient id="gCone" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffcf7a" stop-opacity=".8"/><stop offset="1" stop-color="#ff9a3a" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gSpill" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#eef8ff" stop-opacity=".75"/><stop offset="1" stop-color="#eef8ff" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gSpillW" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ffd890" stop-opacity=".6"/><stop offset="1" stop-color="#ffd890" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gWet" x1="0" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#3a4250" stop-opacity=".25"/><stop offset="1" stop-color="#20252e" stop-opacity=".45"/>
+  </linearGradient>
+  <linearGradient id="gDusk" x1="1" y1="0" x2="0" y2="1">
+    <stop offset="0" stop-color="#ff9a52" stop-opacity=".55"/><stop offset=".6" stop-color="#ff7a52" stop-opacity=".12"/><stop offset="1" stop-color="#ff7a52" stop-opacity="0"/>
+  </linearGradient>
+  <linearGradient id="gTank" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4f8b80"/><stop offset=".4" stop-color="#8cc2b5"/><stop offset="1" stop-color="#3f7468"/>
+  </linearGradient>
+  <linearGradient id="gSteel" x1="0" y1="0" x2="1" y2="0">
+    <stop offset="0" stop-color="#4e5a55"/><stop offset="1" stop-color="#6c7972"/>
+  </linearGradient>
+  <radialGradient id="gScrBlue" cx=".45" cy=".4" r=".75">
+    <stop offset="0" stop-color="#bfe9ff"/><stop offset=".45" stop-color="#4aa6ff"/><stop offset="1" stop-color="#123a8a"/>
+  </radialGradient>
+  <radialGradient id="gScrSoc" cx=".5" cy=".45" r=".75">
+    <stop offset="0" stop-color="#b6f59a"/><stop offset=".5" stop-color="#4cb252"/><stop offset="1" stop-color="#14502a"/>
+  </radialGradient>
+  <radialGradient id="gScrFight" cx=".5" cy=".45" r=".75">
+    <stop offset="0" stop-color="#d6b8ff"/><stop offset=".5" stop-color="#6c4ad6"/><stop offset="1" stop-color="#1f1456"/>
+  </radialGradient>
+  <radialGradient id="gScrRace" cx=".5" cy=".35" r=".8">
+    <stop offset="0" stop-color="#e3f6ff"/><stop offset=".5" stop-color="#76c3f2"/><stop offset="1" stop-color="#1d5a9c"/>
+  </radialGradient>
+  <radialGradient id="gVignette" cx=".5" cy=".5" r=".75">
+    <stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".45"/>
+  </radialGradient>
+  <pattern id="pScan" width="4" height="3" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="#000" opacity=".5"/></pattern>
+  <pattern id="pWire" width="9" height="9" patternUnits="userSpaceOnUse"><path d="M0 0L9 9M9 0L0 9" stroke="#8a9a92" stroke-width=".5" fill="none"/></pattern>
+  <pattern id="pBars" width="14" height="10" patternUnits="userSpaceOnUse"><rect x="0" width="2.4" height="10" fill="#3b3e3f"/></pattern>
+  <pattern id="pShutter" width="8" height="6" patternUnits="userSpaceOnUse"><rect width="8" height="6" fill="#9aa0a2"/><rect y="4" width="8" height="2" fill="#73797b"/></pattern>
+  <pattern id="pBrick" width="26" height="12" patternUnits="userSpaceOnUse"><path d="M0 .5H26 M0 6.5H26 M.5 0V6 M13.5 6V12" stroke="#c4a690" stroke-width="1" opacity=".55" fill="none"/><rect x="2" y="1.5" width="9" height="4" fill="#6e3428" opacity=".25"/><rect x="16" y="7.5" width="8" height="4" fill="#a2584a" opacity=".25"/></pattern>
+  <pattern id="pAwn" width="44" height="10" patternUnits="userSpaceOnUse"><rect width="22" height="10" fill="#8e2532"/><rect x="22" width="22" height="10" fill="#e9ddc6"/></pattern>
+
+  <!-- 질감·빛 필터 -->
+  <filter id="fGrime" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.006 0.035" numOctaves="4" seed="7"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .24  0 0 0 0 .2  0 0 0 0 .15  2.6 0 0 0 -1.12"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fStreak" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06 0.006" numOctaves="3" seed="11"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .2  0 0 0 0 .17  0 0 0 0 .13  3.2 0 0 0 -1.55"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fLeaf" x="-5%" y="-5%" width="110%" height="110%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.09" numOctaves="2" seed="11" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="9" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feTurbulence type="fractalNoise" baseFrequency="0.35" numOctaves="2" seed="5" result="n2"/>
+    <feColorMatrix in="n2" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -4 2.8" result="holes"/>
+    <feComposite in="d" in2="holes" operator="in" result="leafy"/>
+    <feGaussianBlur in="leafy" stdDeviation=".5"/>
+  </filter>
+  <!-- 가장자리를 손으로 붙인 것처럼 살짝 울퉁불퉁 -->
+  <filter id="fRough" x="-2%" y="-2%" width="104%" height="104%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.06" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="2.2" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <linearGradient id="gStain" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a2015" stop-opacity=".38"/><stop offset="1" stop-color="#2a2015" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gFade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".22"/><stop offset=".5" stop-color="#fff" stop-opacity=".04"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient>
+  <filter id="fGrain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" seed="3"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .1  0 0 0 0 .09  0 0 0 0 .08  1.6 0 0 0 -.6"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fSpeck" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.5" numOctaves="1" seed="5"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .85  0 0 0 0 .82  0 0 0 0 .78  4 0 0 0 -2.4"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+  </filter>
+  <filter id="fFog" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency="0.018 0.03" numOctaves="3" seed="21"/>
+    <feColorMatrix type="matrix" values="0 0 0 0 .95  0 0 0 0 .97  0 0 0 0 1  1.1 0 0 0 .1"/>
+    <feComposite in2="SourceGraphic" operator="in"/>
+    <feGaussianBlur stdDeviation="1.4"/>
+  </filter>
+  <filter id="fB1" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="1"/></filter>
+  <filter id="fB2" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter>
+  <filter id="fB4" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4"/></filter>
+  <filter id="fB8" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
+  <filter id="fB16" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="16"/></filter>
+  <filter id="fB30" x="-80%" y="-80%" width="260%" height="260%"><feGaussianBlur stdDeviation="30"/></filter>
+  <filter id="fDrop" x="-10%" y="-10%" width="130%" height="170%"><feDropShadow dx="2" dy="5" stdDeviation="3" flood-color="#1a140c" flood-opacity=".45"/></filter>
+  <filter id="fToBlack"><feColorMatrix type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 1 0"/></filter>
+  <filter id="fToWhite"><feColorMatrix type="matrix" values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 1 0"/></filter>
+
+  <clipPath id="cp2F"><rect x="188" y="390" width="322" height="198"/><rect x="662" y="390" width="424" height="198"/></clipPath>
+  <clipPath id="cpMart"><rect x="180" y="662" width="336" height="150"/></clipPath>
+  <clipPath id="cpVideo"><rect x="656" y="662" width="434" height="150"/></clipPath>
+  <clipPath id="cpPool"><rect x="664" y="160" width="420" height="152"/></clipPath>
+  <clipPath id="cpStudy"><rect x="192" y="160" width="316" height="152"/></clipPath>
+  <clipPath id="cpMain"><rect x="170" y="92" width="934" height="720"/></clipPath>
+
+  <!-- 김 서린 유리에 손가락으로 그린 자국 -->
+  <mask id="mFogMart" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+    <rect x="0" y="0" width="1600" height="900" fill="#fff"/>
+    <g fill="none" stroke="#000" stroke-width="3.2" stroke-linecap="round">
+      <circle cx="262" cy="712" r="16"/><circle cx="256" cy="707" r="1.5"/><circle cx="268" cy="707" r="1.5"/>
+      <path d="M254 717 Q262 724 270 717"/>
+      <path d="M290 700 l2 18 M300 700 l-1 18"/>
+    </g>
+  </mask>
+  <mask id="mFog2F" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+    <rect x="0" y="0" width="1600" height="900" fill="#fff"/>
+    <path d="M930 470 q30 -14 70 4 q30 14 64 -2 l2 26 q-36 12 -66 0 q-36 -14 -70 4 z" fill="#000" opacity=".8" filter="url(#fB2)"/>
+    <!-- 손으로 크게 닦아 둔 자리(위쪽은 맑고 아래로 갈수록 서림) -->
+    <g fill="#000" filter="url(#fB8)"><ellipse cx="360" cy="494" rx="120" ry="30" opacity=".75"/><ellipse cx="820" cy="492" rx="150" ry="30" opacity=".75"/></g>
+    <g fill="none" stroke="#000" stroke-width="3" stroke-linecap="round"><path d="M240 470 q8 -10 14 0 q6 -10 14 0 q-4 12 -14 18 q-10 -6 -14 -18z"/></g>
+  </mask>
+
+  <!-- 그늘(밤·해질녘)이 덮지 않는 곳: 불 켜진 창·간판 -->
+  <mask id="mFocus" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+    <rect width="1600" height="900" fill="#fff"/>
+    <g fill="#000" filter="url(#fB30)"><rect x="200" y="350" width="880" height="250" rx="40"/><rect x="520" y="560" width="160" height="300"/><rect x="440" y="680" width="100" height="160"/></g>
+  </mask>
+  <mask id="mShade" maskUnits="userSpaceOnUse" x="0" y="0" width="1600" height="900">
+    <rect x="0" y="0" width="1600" height="900" fill="#fff"/>
+    <g id="litRects" fill="#000" filter="url(#fB2)">
+      <rect x="192" y="160" width="316" height="152"/>
+      <rect x="664" y="160" width="420" height="152"/>
+      <rect x="186" y="108" width="284" height="40"/>
+      <rect x="668" y="108" width="412" height="40"/>
+      <rect x="592" y="188" width="44" height="112"/>
+      <rect x="592" y="420" width="44" height="128"/>
+      <rect x="528" y="345" width="58" height="256"/>
+      <rect x="664" y="334" width="420" height="50"/>
+      <rect x="188" y="390" width="322" height="198"/>
+      <rect x="662" y="390" width="424" height="198"/>
+      <rect x="178" y="612" width="340" height="50"/>
+      <rect x="182" y="664" width="332" height="148"/>
+      <rect x="522" y="612" width="126" height="50"/>
+      <rect x="548" y="668" width="88" height="144"/>
+      <rect x="652" y="612" width="440" height="50"/>
+      <rect x="658" y="712" width="430" height="100"/>
+      <rect x="1140" y="640" width="200" height="45"/>
+      <rect x="1142" y="692" width="186" height="120"/>
+      <rect x="1332" y="472" width="106" height="106"/>
+      <rect x="18" y="54" width="112" height="84"/>
+      <rect x="0" y="640" width="140" height="160"/>
+      <rect x="1500" y="58" width="80" height="80"/>
+    </g>
+    <!-- 여기 뒤에 스크립트가 먼 창 불빛·달(검게), 앞쪽 소품(희게), 입간판·가로등(검게)을 붙인다 -->
+  </mask>
+</defs>
+
+<!-- ───────── 하늘 ───────── -->
+<g id="sky">
+  <rect class="t day" width="1600" height="900" fill="url(#gSkyDay)"/>
+  <rect class="t dusk" width="1600" height="900" fill="url(#gSkyDusk)"/>
+  <rect class="t night" width="1600" height="900" fill="url(#gSkyNight)"/>
+  <g class="t day" fill="#fff" opacity=".75" filter="url(#fB8)">
+    <ellipse cx="360" cy="40" rx="170" ry="18"/><ellipse cx="520" cy="26" rx="110" ry="12"/>
+    <ellipse cx="1230" cy="70" rx="200" ry="22"/><ellipse cx="1420" cy="44" rx="120" ry="14"/>
+  </g>
+  <g class="t dusk" fill="#ffc7a8" opacity=".7" filter="url(#fB4)">
+    <ellipse cx="420" cy="52" rx="220" ry="7"/><ellipse cx="1260" cy="96" rx="260" ry="8"/><ellipse cx="1330" cy="120" rx="160" ry="5"/>
+  </g>
+  <g class="s summer"><rect width="1600" height="520" fill="#7d8792" opacity=".55"/>
+    <g fill="#5f6873" opacity=".6" filter="url(#fB16)"><ellipse cx="300" cy="40" rx="320" ry="50"/><ellipse cx="1200" cy="60" rx="380" ry="60"/></g></g>
+  <g class="s winter"><rect width="1600" height="520" fill="#c7ccd2" opacity=".35"/></g>
+  <g id="moonStars" class="lit no-summer">
+    <g class="t night">
+      <circle cx="1040" cy="44" r="15" fill="#fff6dc"/><circle cx="1040" cy="44" r="30" fill="#fff6dc" opacity=".18"/>
+      <g fill="#fff" opacity=".8"><circle cx="420" cy="22" r="1.1"/><circle cx="720" cy="40" r=".9"/><circle cx="1290" cy="18" r="1.2"/><circle cx="1180" cy="70" r=".8"/><circle cx="250" cy="14" r=".8"/></g>
+    </g>
+  </g>
+</g>
+
+<!-- ───────── 뒷산: 목포 유달산(실사, 본관 입구와 같은 사진) ───────── -->
+<g id="mountain" filter="url(#fB1)">
+  <image href="c/yudalsan.webp" x="-60" y="58" width="1760" height="423" preserveAspectRatio="none"/>
+  <rect x="-60" y="58" width="1760" height="423" fill="url(#gHaze)" class="t day"/>
+  <rect x="-60" y="58" width="1760" height="423" fill="#f0a27a" opacity=".22" class="t dusk" style="mix-blend-mode:soft-light"/>
+  <rect x="-60" y="58" width="1760" height="423" fill="#9a86c8" opacity=".35" class="t dusk"/>
+  <rect x="-60" y="58" width="1760" height="423" fill="#3e4670" opacity=".5" class="t night"/>
+</g>
+
+<!-- ───────── 먼 배경: 아파트·오른쪽 끝 건물·교회 십자가 ───────── -->
+<g id="far" filter="url(#fB1)">
+  <rect x="1140" y="196" width="330" height="300" fill="#8f9aa6"/>
+  <rect x="1140" y="196" width="330" height="10" fill="#7d8894"/>
+  <text x="1300" y="232" class="k" font-size="22" fill="#6c7784" text-anchor="middle">107</text>
+  <g id="aptWin"></g>
+  <g id="aptLit" class="lit"></g>
+  <rect class="tex" x="1140" y="196" width="330" height="300" fill="url(#tGrey)"/>
+  <rect x="1140" y="196" width="330" height="300" fill="#b7c2cc" opacity=".35"/>
+  <rect class="t night" x="1140" y="196" width="330" height="300" fill="#4a5888" opacity=".28"/>
+  <!-- 오른쪽 끝 건물 -->
+  <rect x="1470" y="138" width="140" height="680" fill="#b39f86"/>
+  <rect x="1470" y="138" width="140" height="680" fill="#000" filter="url(#fGrime)" opacity=".55"/>
+  <rect class="tex" x="1470" y="138" width="140" height="680" fill="url(#tGrub)"/>
+  <rect x="1466" y="132" width="150" height="10" fill="#c7b59d"/>
+  <g fill="#5c6570"><rect x="1490" y="170" width="90" height="70"/><rect x="1490" y="290" width="90" height="70"/><rect x="1490" y="410" width="90" height="70"/><rect x="1490" y="530" width="90" height="70"/></g>
+  <g class="lit" fill="#ffe3a6"><rect x="1490" y="290" width="90" height="70"/><rect x="1490" y="530" width="90" height="70" fill="#dff1ff"/></g>
+  <!-- 교회 십자가 -->
+  <g id="cross">
+    <rect x="1536" y="70" width="6" height="62" fill="#5a2a2a"/><rect x="1522" y="86" width="34" height="6" fill="#5a2a2a"/>
+    <g class="lit neon"><rect x="1536" y="70" width="6" height="62" fill="#ff3a3a"/><rect x="1522" y="86" width="34" height="6" fill="#ff3a3a"/></g>
+  </g>
+</g>
+
+<!-- ───────── 왼쪽 이웃 건물 ───────── -->
+<g id="leftBldg">
+  <rect x="-10" y="30" width="178" height="790" fill="url(#gWallL)"/>
+  <rect x="-10" y="30" width="178" height="790" fill="#000" filter="url(#fStreak)" opacity=".5"/>
+  <rect class="tex" x="-10" y="30" width="178" height="790" fill="url(#tBrown)"/>
+  <rect x="-14" y="24" width="186" height="10" fill="#a2877a"/>
+  <!-- 5층 노래방 -->
+  <rect x="18" y="54" width="112" height="84" fill="#3d2448"/>
+  <rect x="18" y="54" width="112" height="84" fill="#c04fa8" opacity=".85"/>
+  <text x="74" y="92" class="k" font-size="24" fill="#fff" text-anchor="middle">노래방</text>
+  <!-- 4층 학원 -->
+  <rect x="18" y="196" width="112" height="84" fill="#5d6c78"/><rect x="18" y="196" width="112" height="84" fill="url(#gRefl)" class="refl"/>
+  <text x="74" y="236" class="k" font-size="17" fill="#1f4fa3" text-anchor="middle">영수 단과</text>
+  <rect x="18" y="340" width="112" height="84" fill="#5a6670"/><rect x="18" y="340" width="112" height="84" fill="url(#gRefl)" class="refl"/>
+  <rect x="18" y="484" width="112" height="84" fill="#56626c"/><rect x="18" y="484" width="112" height="84" fill="url(#gRefl)" class="refl"/>
+  <text x="74" y="532" class="k" font-size="18" fill="#fff" text-anchor="middle" opacity=".85">미소치과</text>
+  <g fill="#cbb8a8"><rect x="14" y="138" width="120" height="5"/><rect x="14" y="280" width="120" height="5"/><rect x="14" y="424" width="120" height="5"/><rect x="14" y="568" width="120" height="5"/></g>
+  <!-- 1층 약국 -->
+  <rect x="-10" y="600" width="176" height="40" fill="#1d7a4a"/>
+  <text x="70" y="629" class="k" font-size="24" fill="#fff" text-anchor="middle">건강약국</text>
+  <rect x="0" y="640" width="140" height="172" fill="#dfe9e2"/>
+  <g fill="#9bb7a6"><rect x="6" y="660" width="128" height="4"/><rect x="6" y="700" width="128" height="4"/><rect x="6" y="740" width="128" height="4"/></g>
+  <g id="pharmGoods"></g>
+  <rect x="0" y="640" width="140" height="172" fill="url(#gRefl)" class="refl"/>
+  <rect x="140" y="600" width="28" height="212" fill="url(#gGranite)"/>
+</g>
+
+<!-- ───────── 오른쪽 블록: 40년 정통의 평화반점(3층 건물 한 채 + 옥탑방) → 호남꽃가게 → 빵집 석빙고 ─────────
+     사용자 기억: 평화반점은 건물 전체가 중국집, 1층 정면 간판 + 옆으로 튀어나온 사이드 간판, 옥상 옥탑방이 내 방.
+     바로 옆이 꽃가게 「호남꽃가게」(사용자 기억, 정확하지 않을 수 있음), 그 옆이 빵집 「석빙고」. -->
+<g id="rightBldg">
+  <rect x="1098" y="296" width="36" height="524" fill="#2b2a28"/>
+  <path d="M1112 306 V812 M1122 336 V812" stroke="#4a4844" stroke-width="3"/>
+
+  <!-- 평화반점: 붉은 벽돌 3층 -->
+  <rect x="1130" y="304" width="222" height="508" fill="#8a4a39"/>
+  <rect x="1130" y="304" width="222" height="508" fill="url(#pBrick)"/>
+  <rect x="1130" y="304" width="222" height="508" fill="#000" filter="url(#fGrime)" opacity=".5"/>
+  <rect class="tex" x="1130" y="304" width="222" height="508" fill="url(#tGrub)"/>
+  <rect x="1126" y="296" width="230" height="10" fill="#b8a58e"/><rect x="1126" y="305" width="230" height="3" fill="#5a3a2c" opacity=".6"/>
+  <g fill="#a99a86"><rect x="1130" y="466" width="222" height="7"/><rect x="1130" y="632" width="222" height="7"/></g>
+  <g fill="url(#gStain)" filter="url(#fB2)"><rect x="1196" y="435" width="10" height="50"/><rect x="1300" y="435" width="8" height="40"/><rect x="1240" y="607" width="12" height="30"/></g>
+  <!-- 옥상: 옥탑방(내 방)·장독대·스티로폼 텃밭·빨랫줄·위성 안테나 -->
+  <g id="rooftop">
+    <rect x="1186" y="236" width="114" height="62" fill="#d6cfbd"/>
+    <rect class="tex" x="1186" y="236" width="114" height="62" fill="url(#tTan)"/>
+    <rect x="1180" y="228" width="126" height="9" fill="#4f7a6a"/><rect x="1180" y="236" width="126" height="3" fill="#2e4a40" opacity=".6"/>
+    <rect x="1194" y="252" width="26" height="46" fill="#62707a"/><rect x="1194" y="252" width="26" height="46" fill="url(#gRefl)" opacity=".25"/><circle cx="1215" cy="277" r="1.8" fill="#ddd"/>
+    <rect x="1232" y="250" width="56" height="30" fill="#4d5862"/>
+    <g class="lit"><rect x="1232" y="250" width="56" height="30" fill="#ffd88a"/><path d="M1232 250 h56 v9 q-28 7 -56 0z" fill="#7a9ad0" opacity=".7"/></g>
+    <rect x="1232" y="250" width="56" height="30" fill="url(#gRefl)" class="refl"/>
+    <rect x="1229" y="247" width="62" height="36" fill="url(#pBars)"/><rect x="1229" y="247" width="62" height="36" fill="none" stroke="#3b3e3f" stroke-width="2.5"/>
+    <path d="M1268 228 l8 -20" stroke="#666" stroke-width="2.5"/><ellipse cx="1280" cy="206" rx="11" ry="13" fill="#dcdcd6" transform="rotate(-25 1280 206)"/>
+    <ellipse cx="1146" cy="290" rx="10" ry="8" fill="#5a3a25"/><ellipse cx="1146" cy="283" rx="6" ry="2" fill="#3f281a"/>
+    <ellipse cx="1166" cy="292" rx="8" ry="6" fill="#62402a"/><ellipse cx="1166" cy="287" rx="5" ry="1.6" fill="#3f281a"/>
+    <rect x="1306" y="282" width="34" height="14" fill="#f2f2ee"/>
+    <path d="M1310 282 l-2 -12 M1317 282 l1 -15 M1324 282 l-1 -11 M1331 282 l2 -13" stroke="#4e8a3a" stroke-width="2.5" class="no-winter"/>
+    <g class="s spring" fill="#ffd21f"><circle cx="1309" cy="270" r="2.2"/><circle cx="1318" cy="267" r="2.2"/><circle cx="1330" cy="269" r="2.2"/></g>
+    <path d="M1346 296 V248" stroke="#777" stroke-width="2"/>
+    <g id="laundry" transform="translate(1051.9 101.6) scale(.22)"></g>
+  </g>
+  <!-- 3층·2층 창 (붉은 커튼, 2층은 단체석) -->
+  <g id="pwWin">
+    <rect x="1182" y="328" width="78" height="102" fill="#4a3a3a"/><rect x="1270" y="328" width="70" height="102" fill="#4a3a3a"/>
+    <rect x="1182" y="490" width="78" height="112" fill="#4a3434"/><rect x="1270" y="490" width="70" height="112" fill="#4a3434"/>
+    <g class="lit"><rect x="1182" y="328" width="78" height="102" fill="#ffcf8a"/><rect x="1270" y="328" width="70" height="102" fill="#ffcf8a"/>
+      <rect x="1182" y="490" width="78" height="112" fill="#ffb878"/><rect x="1270" y="490" width="70" height="112" fill="#ffb878"/></g>
+    <g fill="#b3202a" opacity=".92">
+      <path d="M1182 328 h22 q-6 50 4 102 h-26z"/><path d="M1260 328 h-20 q6 50 -4 102 h24z"/>
+      <path d="M1270 328 h18 q-5 50 3 102 h-21z"/><path d="M1340 328 h-18 q5 50 -3 102 h21z"/>
+      <path d="M1182 490 h78 v16 q-39 8 -78 0z"/><path d="M1270 490 h70 v16 q-35 8 -70 0z"/>
+    </g>
+    <!-- 2층 안: 둥근 상과 홍등 -->
+    <g fill="#2a1a18"><ellipse cx="1221" cy="590" rx="30" ry="6"/><ellipse cx="1305" cy="590" rx="27" ry="6"/></g>
+    <g fill="#d22a2a"><ellipse cx="1221" cy="526" rx="9" ry="11"/><ellipse cx="1305" cy="526" rx="9" ry="11"/></g>
+    <g fill="#ffd84a"><rect x="1218" y="513" width="6" height="3"/><rect x="1302" y="513" width="6" height="3"/><path d="M1221 537 v10 M1305 537 v10" stroke="#ffd84a" stroke-width="1.5"/></g>
+    <text x="1261" y="580" class="k" font-size="13" fill="#ffd84a" text-anchor="middle" opacity=".9">단체석 · 연회</text>
+    <g class="refl"><rect x="1182" y="328" width="78" height="102" fill="url(#gRefl)"/><rect x="1270" y="328" width="70" height="102" fill="url(#gRefl)"/><rect x="1182" y="490" width="78" height="112" fill="url(#gRefl)"/><rect x="1270" y="490" width="70" height="112" fill="url(#gRefl)"/></g>
+    <path d="M1182 328h78v102h-78z M1270 328h70v102h-70z M1182 490h78v112h-78z M1270 490h70v112h-70z M1221 328v102 M1305 328v102" fill="none" stroke="#c9c2b2" stroke-width="4"/>
+    <g fill="#bfb3a0"><rect x="1178" y="430" width="86" height="5"/><rect x="1266" y="430" width="78" height="5"/><rect x="1178" y="602" width="86" height="5"/><rect x="1266" y="602" width="78" height="5"/></g>
+  </g>
+  <!-- 사이드 간판: 옆으로 튀어나온 세로 간판 -->
+  <g id="pwSide">
+    <path d="M1130 336 h8 M1130 540 h8" stroke="#444" stroke-width="4"/>
+    <polygon points="1170,322 1178,316 1178,556 1170,560" fill="#7a1418"/>
+    <rect x="1138" y="322" width="32" height="238" fill="#c8202a" stroke="#5a1014" stroke-width="2"/>
+    <rect x="1141" y="326" width="26" height="22" fill="#ffd84a"/>
+    <text x="1154" y="341" class="k" font-size="9" fill="#a01418" text-anchor="middle">중화</text>
+    <g class="k" font-size="25" fill="#fff" text-anchor="middle"><text x="1154" y="384">평</text><text x="1154" y="430">화</text><text x="1154" y="476">반</text><text x="1154" y="522">점</text></g>
+    <rect x="1138" y="322" width="32" height="238" fill="url(#gGloss)"/>
+  </g>
+  <!-- 1층 정면 간판 -->
+  <g id="pwSign">
+    <rect x="1130" y="640" width="222" height="52" fill="#3b2a22"/>
+    <rect x="1133" y="643" width="216" height="46" fill="#fbf3e2"/>
+    <rect x="1133" y="643" width="216" height="5" fill="#c8202a"/><rect x="1133" y="684" width="216" height="5" fill="#c8202a"/>
+    <text x="1241" y="661" class="k" font-size="11" fill="#7a1418" text-anchor="middle" letter-spacing="1">40년 정통의</text>
+    <text x="1241" y="683" class="k" font-size="23" fill="#d11f26" text-anchor="middle" letter-spacing="3">평화반점</text>
+    <rect x="1133" y="643" width="216" height="46" fill="url(#gGloss)"/>
+  </g>
+  <!-- 1층 가게: 유리문·홀·차림표 -->
+  <rect x="1136" y="694" width="210" height="118" fill="#f0dcc0"/>
+  <g class="lit"><rect x="1136" y="694" width="210" height="118" fill="#ffd9a8"/></g>
+  <g fill="#7a1f1f"><ellipse cx="1176" cy="772" rx="22" ry="5"/><ellipse cx="1300" cy="772" rx="22" ry="5"/></g>
+  <path d="M1176 772 v30 M1300 772 v30" stroke="#5a1a1a" stroke-width="3"/>
+  <rect x="1218" y="700" width="50" height="112" fill="#d8c8a8"/><rect x="1218" y="700" width="50" height="112" fill="url(#gRefl)" opacity=".5"/>
+  <rect x="1150" y="702" width="56" height="44" fill="#fffaf0"/>
+  <text x="1178" y="714" class="k" font-size="7.5" fill="#c8202a" text-anchor="middle">짜장면 2,500</text>
+  <text x="1178" y="726" class="k" font-size="7.5" fill="#333" text-anchor="middle">짬뽕 3,000</text>
+  <text x="1178" y="738" class="k" font-size="7.5" fill="#333" text-anchor="middle">탕수육 8,000</text>
+  <text x="1306" y="716" class="k" font-size="10" fill="#c8202a" text-anchor="middle">배달 환영</text>
+  <rect x="1136" y="694" width="210" height="118" fill="url(#gRefl)" class="refl"/>
+  <path d="M1136 694 h210 v118 h-210z M1218 694 v118 M1268 694 v118" fill="none" stroke="#8c7a62" stroke-width="4"/>
+  <circle cx="1263" cy="758" r="2" fill="#c9b27a"/>
+  <!-- 문 앞 홍등 둘 -->
+  <g id="pwLantern"><path d="M1146 692 v8 M1338 692 v8" stroke="#333" stroke-width="1.5"/>
+    <ellipse cx="1146" cy="710" rx="8" ry="10" fill="#d22a2a"/><ellipse cx="1338" cy="710" rx="8" ry="10" fill="#d22a2a"/>
+    <path d="M1146 720 v8 M1338 720 v8" stroke="#ffd84a" stroke-width="1.5"/></g>
+
+  <!-- 호남꽃가게: 2층 건물 1층 -->
+  <rect x="1352" y="430" width="120" height="382" fill="url(#gWallR)"/>
+  <rect x="1352" y="430" width="120" height="382" fill="#000" filter="url(#fGrime)" opacity=".6"/>
+  <rect class="tex" x="1352" y="430" width="120" height="382" fill="url(#tGrey)"/>
+  <rect x="1348" y="424" width="128" height="10" fill="#bfc4c2"/>
+  <rect x="1368" y="470" width="88" height="96" fill="#4c5560"/>
+  <rect x="1368" y="470" width="88" height="96" fill="#e8c9cf" opacity=".5"/>
+  <g class="lit"><rect x="1368" y="470" width="88" height="96" fill="#ffe2a8"/><path d="M1368 470 h88 v26 q-44 16 -88 0z" fill="#d98aa0" opacity=".8"/></g>
+  <rect x="1368" y="470" width="88" height="96" fill="url(#gRefl)" class="refl"/>
+  <rect x="1364" y="466" width="96" height="104" fill="url(#pBars)"/><rect x="1364" y="466" width="96" height="104" fill="none" stroke="#3b3e3f" stroke-width="3"/>
+  <rect x="1404" y="586" width="36" height="28" fill="#d8d6cf"/><circle cx="1416" cy="600" r="9" fill="#7d7d78"/><path d="M1407 614 l3 10 M1437 614 l-3 10" stroke="#555" stroke-width="2"/>
+  <g id="flowerSign">
+    <rect x="1356" y="640" width="112" height="42" fill="#2f2f2f"/><rect x="1358" y="642" width="108" height="38" fill="#2f7d4f"/>
+    <text x="1412" y="668" class="k" font-size="18" fill="#fff" text-anchor="middle">호남꽃가게</text>
+    <rect x="1358" y="642" width="108" height="38" fill="url(#gGloss)"/>
+  </g>
+  <rect x="1358" y="686" width="108" height="126" fill="#e9f0e2"/>
+  <g class="lit"><rect x="1358" y="686" width="108" height="126" fill="#f6fbe8"/></g>
+  <g id="flowersIn"></g>
+  <text x="1412" y="704" class="k" font-size="9" fill="#2f7d4f" text-anchor="middle">화환 · 꽃바구니</text>
+  <rect x="1358" y="686" width="108" height="126" fill="url(#gRefl)" class="refl"/>
+  <path d="M1358 686 h108 v126 h-108z M1412 686 v126" fill="none" stroke="#8c9396" stroke-width="4"/>
+
+  <!-- 빵집 석빙고: 오른쪽 끝 건물 1층(화면 밖으로 이어짐) -->
+  <g id="breadSign">
+    <rect x="1474" y="640" width="140" height="42" fill="#2a1c12"/><rect x="1476" y="642" width="136" height="38" fill="#f4ead6"/>
+    <text x="1516" y="669" class="k" font-size="22" fill="#6a3a1c" text-anchor="middle">석빙고</text>
+    <text x="1554" y="668" class="k" font-size="9" fill="#a0522d">빵집</text>
+    <rect x="1476" y="642" width="136" height="38" fill="url(#gGloss)"/>
+  </g>
+  <rect x="1478" y="686" width="130" height="126" fill="#f3e2c0"/>
+  <g class="lit"><rect x="1478" y="686" width="130" height="126" fill="#ffe0a8"/></g>
+  <g id="breadIn"></g>
+  <rect x="1478" y="686" width="130" height="126" fill="url(#gRefl)" class="refl"/>
+  <path d="M1478 686 h130 v126 h-130z M1540 686 v126" fill="none" stroke="#9a8a72" stroke-width="4"/>
+</g>
+
+<!-- ───────── 본 건물(3층 상가) ───────── -->
+<g id="main">
+  <!-- 옥탑·물탱크·안테나 -->
+  <rect x="538" y="44" width="112" height="54" fill="#bdb29b"/>
+  <rect x="534" y="40" width="120" height="7" fill="#d2c8b2"/>
+  <rect x="604" y="58" width="26" height="40" fill="#5b6a6e"/><rect x="552" y="58" width="30" height="18" fill="#56606a"/>
+  <g id="tank">
+    <path d="M876 92 v-8 M960 92 v-8 M884 92 l10 -10 M952 92 l-10 -10" stroke="#555" stroke-width="3"/>
+    <rect x="870" y="30" width="96" height="56" rx="10" fill="url(#gTank)"/>
+    <path d="M870 46 H966 M870 62 H966" stroke="#3f6e64" stroke-width="2" opacity=".6"/>
+    <rect x="906" y="24" width="24" height="8" rx="2" fill="#3f6e64"/>
+  </g>
+  <g id="antenna" stroke="#3a3a3a" fill="none">
+    <path d="M318 96 V6" stroke-width="2.5"/>
+    <path d="M296 14 H340 M300 24 H336 M304 34 H332 M300 44 H336" stroke-width="1.6"/>
+    <path d="M318 40 L290 92 M318 40 L348 92" stroke-width="1" opacity=".6"/>
+  </g>
+  <!-- 외벽(얼룩진 칠) -->
+  <rect x="170" y="96" width="930" height="716" fill="url(#gWall)"/>
+  <rect x="520" y="96" width="132" height="516" fill="#b9b098"/>
+  <rect x="186" y="318" width="214" height="70" fill="#d3cab6" opacity=".7"/>
+  <rect x="170" y="96" width="930" height="716" fill="#000" filter="url(#fGrime)" opacity=".75"/>
+  <rect x="170" y="96" width="930" height="716" fill="#000" filter="url(#fStreak)" opacity=".7"/>
+  <rect x="170" y="96" width="930" height="716" fill="#000" filter="url(#fGrain)" opacity=".35"/>
+  <rect class="tex" x="170" y="96" width="930" height="716" fill="url(#tTan)"/>
+  <rect class="tex" x="170" y="96" width="930" height="716" fill="url(#tGrub)" opacity=".7"/>
+  <rect class="tex" x="538" y="44" width="112" height="54" fill="url(#tTan)"/>
+  <!-- 처마·창턱 아래로 고이는 그늘(사진처럼 위가 어둡게) -->
+  <rect x="170" y="105" width="930" height="22" fill="#2b2418" opacity=".18" filter="url(#fB4)"/>
+  <rect x="166" y="90" width="938" height="12" fill="#d8cfbb"/><rect x="166" y="101" width="938" height="4" fill="#8d846f" opacity=".7"/>
+  <!-- 금·보수 자국 -->
+  <path d="M232 330 l14 22 l-6 14 l18 20 M1006 96 l-8 30 l10 18 M476 560 l-10 16 l6 12" stroke="#7d7462" stroke-width="1.3" fill="none"/>
+  <!-- 3층 간판 -->
+  <g id="signs3F">
+  <rect x="186" y="108" width="284" height="40" fill="#f4f2ea" stroke="#77736a" stroke-width="2"/>
+  <text x="200" y="137" class="k" font-size="24" fill="#1d3570">명문독서실</text>
+  <rect x="668" y="108" width="412" height="40" fill="#f6f4ee" stroke="#77736a" stroke-width="2"/>
+  <circle cx="694" cy="128" r="13" fill="#d42222"/><circle cx="724" cy="128" r="13" fill="#fafafa" stroke="#888" stroke-width="1.5"/>
+  <text x="748" y="140" class="k" font-size="28" fill="#c81d1d">큐 당구장</text>
+  <text x="900" y="134" class="k" font-size="14" fill="#333">4구 · 3구 · 포켓</text>
+  </g>
+  <!-- 3층 독서실 창(블라인드) -->
+  <g clip-path="url(#cpStudy)">
+    <rect x="192" y="160" width="316" height="152" fill="url(#gStudy)"/>
+    <g fill="#5a6570"><rect x="200" y="282" width="40" height="30"/><rect x="250" y="286" width="40" height="26"/><rect x="310" y="282" width="40" height="30"/><rect x="420" y="284" width="40" height="28"/><rect x="470" y="282" width="36" height="30"/></g>
+    <g id="blinds"></g>
+  </g>
+  <rect x="192" y="160" width="316" height="152" fill="url(#gRefl)" class="refl"/>
+  <path d="M192 160 h316 v152 h-316z M297 160 v152 M403 160 v152" fill="none" stroke="#9aa0a3" stroke-width="5"/>
+  <!-- 3층 당구장 창 -->
+  <g clip-path="url(#cpPool)">
+    <rect x="664" y="160" width="420" height="152" fill="url(#gPool)"/>
+    <rect x="664" y="160" width="420" height="18" fill="#1e1712"/>
+    <rect x="980" y="196" width="60" height="34" fill="#22351f" stroke="#7a6a4a" stroke-width="2"/>
+    <path d="M988 206h44M988 214h30M988 222h38" stroke="#e8e2c8" stroke-width="1.4"/>
+    <g fill="#ffe7a8" opacity=".35"><path d="M730 232 L700 290 H830 L800 232Z"/><path d="M930 232 L900 290 H1030 L1000 232Z"/></g>
+    <g fill="#2b4b2b"><path d="M742 222 h46 l10 12 h-66z"/><path d="M942 222 h46 l10 12 h-66z"/></g>
+    <path d="M765 178 V222 M965 178 V222" stroke="#111" stroke-width="1.5"/>
+    <rect x="696" y="268" width="138" height="28" rx="3" fill="#5a3a20"/><rect x="702" y="271" width="126" height="20" fill="#1f8a49"/>
+    <rect x="896" y="268" width="138" height="28" rx="3" fill="#5a3a20"/><rect x="902" y="271" width="126" height="20" fill="#1f8a49"/>
+    <circle cx="740" cy="279" r="3" fill="#fff"/><circle cx="790" cy="283" r="3" fill="#e22"/><circle cx="950" cy="282" r="3" fill="#fff"/><circle cx="1004" cy="277" r="3" fill="#e8c400"/>
+    <!-- 큐 든 사람 -->
+    <path d="M868 312 v-40 q0 -14 10 -22 q6 -4 14 4 l30 26 l-6 6 l-24 -16 v42z" fill="#1a1512"/><circle cx="883" cy="242" r="9" fill="#1a1512"/>
+    <path d="M900 268 L992 286" stroke="#c9a46a" stroke-width="2.2"/>
+  </g>
+  <rect x="664" y="160" width="420" height="152" fill="url(#gRefl)" class="refl"/>
+  <path d="M664 160 h420 v152 h-420z M769 160 v152 M874 160 v152 M979 160 v152" fill="none" stroke="#9aa0a3" stroke-width="5"/>
+  <g fill="#c81d1d"><rect x="1040" y="250" width="40" height="18" rx="2" fill="#fff" opacity=".9"/><text x="1060" y="263" class="k" font-size="10" text-anchor="middle">시간제</text></g>
+  <!-- 창턱 -->
+  <g fill="#d6cdb9"><rect x="186" y="312" width="326" height="7"/><rect x="658" y="312" width="430" height="7"/><rect x="184" y="588" width="330" height="7"/><rect x="656" y="588" width="436" height="7"/></g>
+  <g fill="#6b6152" opacity=".35"><rect x="186" y="319" width="326" height="4"/><rect x="658" y="319" width="430" height="4"/><rect x="184" y="595" width="330" height="3"/><rect x="656" y="595" width="436" height="3"/></g>
+
+  <!-- 창턱·간판 아래로 흘러내린 빗물 얼룩 -->
+  <g fill="url(#gStain)" filter="url(#fB2)">
+    <rect x="214" y="323" width="10" height="60"/><rect x="300" y="323" width="6" height="40"/><rect x="452" y="323" width="14" height="66"/>
+    <rect x="700" y="323" width="8" height="54"/><rect x="842" y="323" width="12" height="70"/><rect x="1030" y="323" width="9" height="48"/>
+    <rect x="236" y="598" width="8" height="14"/><rect x="980" y="598" width="12" height="14"/>
+    <rect x="190" y="148" width="16" height="10"/><rect x="1060" y="148" width="12" height="10"/>
+  </g>
+  <!-- 계단실 기둥: 망입유리 계단창 -->
+  <g id="stairWin">
+    <rect x="592" y="188" width="44" height="112" fill="url(#gFrost)"/><rect x="592" y="188" width="44" height="112" fill="url(#pWire)"/>
+    <rect x="596" y="196" width="36" height="4" fill="#fff" opacity=".9"/>
+    <rect x="592" y="420" width="44" height="128" fill="url(#gFrost)"/><rect x="592" y="420" width="44" height="128" fill="url(#pWire)"/>
+    <rect x="596" y="428" width="36" height="4" fill="#fff" opacity=".9"/>
+    <path d="M592 188h44v112h-44z M592 244h44 M592 420h44v128h-44z M592 484h44" fill="none" stroke="#7c8487" stroke-width="3"/>
+    <rect x="596" y="300" width="8" height="70" fill="#7a5038" opacity=".3"/>
+  </g>
+
+  <!-- 2층 플스방 실내(창 안쪽) -->
+  <g clip-path="url(#cp2F)">
+    <rect x="185" y="390" width="905" height="200" fill="url(#gRoom)"/>
+    <rect x="185" y="452" width="905" height="4" fill="#9cc0ee" opacity=".55"/>
+    <g fill="#5aa8ff" opacity=".35" filter="url(#fB8)"><ellipse cx="300" cy="462" rx="120" ry="10"/><ellipse cx="780" cy="462" rx="130" ry="10"/><ellipse cx="980" cy="462" rx="110" ry="10"/></g>
+    <g id="psRoom"></g>
+  </g>
+  <!-- 겨울: 2층 김 서림 -->
+  <g class="s winter" mask="url(#mFog2F)">
+    <rect x="188" y="452" width="322" height="96" fill="#fff" filter="url(#fFog)" opacity=".55"/>
+    <rect x="662" y="452" width="424" height="96" fill="#fff" filter="url(#fFog)" opacity=".55"/>
+  </g>
+  <!-- 파란 시트지 -->
+  <g id="film" filter="url(#fRough)">
+    <rect x="188" y="390" width="322" height="62" fill="url(#gFilm)" opacity=".96"/>
+    <rect x="188" y="548" width="322" height="40" fill="url(#gFilm)" opacity=".96"/>
+    <rect x="662" y="390" width="424" height="62" fill="url(#gFilm)" opacity=".96"/>
+    <rect x="662" y="548" width="424" height="40" fill="url(#gFilm)" opacity=".96"/>
+    <text x="349" y="434" class="k" font-size="33" fill="#ffe04a" text-anchor="middle" letter-spacing="1">1시간 2,000원</text>
+    <text x="349" y="575" class="k" font-size="18" fill="#fff" text-anchor="middle">2인 대전 환영 · 컵라면 판매</text>
+    <text x="712" y="434" class="k" font-size="22" fill="#ffe04a" text-anchor="middle">플스2</text>
+    <text x="900" y="443" class="k" font-size="52" fill="#fff" text-anchor="middle" letter-spacing="22">플스방</text>
+    <text x="874" y="575" class="k" font-size="20" fill="#fff" text-anchor="middle">위닝 · 철권 태그 · 그란투리스모 · 킹오파</text>
+    <path d="M188 390 l26 0 l-26 18z" fill="#cfe0f5" opacity=".9"/>
+    <path d="M1086 588 l-18 0 l18 -12z" fill="#cfe0f5" opacity=".8"/>
+    <!-- 햇빛에 바랜 위쪽, 들뜬 모서리와 말린 끝, 기포 -->
+    <g fill="url(#gFade)"><rect x="188" y="390" width="322" height="62"/><rect x="662" y="390" width="424" height="62"/></g>
+    <path d="M510 452 l-22 0 q10 -6 22 -18z" fill="#cfe0f5" opacity=".85"/><path d="M488 452 q10 -6 22 -18" stroke="#0a2a66" stroke-width="1.2" fill="none" opacity=".5"/>
+    <path d="M662 548 l20 0 q-8 6 -20 16z" fill="#cfe0f5" opacity=".75"/>
+    <path d="M1086 390 l0 14 q-8 -2 -14 -14z" fill="#cfe0f5" opacity=".7"/>
+    <path d="M294 548 l-3 40 M402 390 l-2 62" stroke="#cfe0f5" stroke-width="1.2" opacity=".5"/>
+    <g fill="#fff" opacity=".35"><circle cx="240" cy="410" r="2"/><circle cx="246" cy="416" r="1.4"/><circle cx="760" cy="440" r="2.2"/><circle cx="1020" cy="566" r="1.8"/><circle cx="455" cy="575" r="1.6"/></g>
+    <g class="s summer"><circle cx="1050" cy="474" r="15" fill="#fff"/><text x="1050" y="471" class="k" font-size="8" fill="#1a4ca6" text-anchor="middle">❄</text><text x="1050" y="482" class="k" font-size="8" fill="#1a4ca6" text-anchor="middle">냉방중</text></g>
+    <g class="s winter"><circle cx="1050" cy="474" r="15" fill="#fff"/><text x="1050" y="478" class="k" font-size="8" fill="#c22" text-anchor="middle">난방중</text></g>
+  </g>
+  <rect x="188" y="390" width="322" height="198" fill="url(#gRefl)" class="refl"/>
+  <rect x="662" y="390" width="424" height="198" fill="url(#gRefl)" class="refl"/>
+  <!-- 유리 너머 느낌: 길 건너(보는 사람 뒤) 가로등·간판이 유리에 흐리게 비침 -->
+  <g class="nref" clip-path="url(#cp2F)" style="mix-blend-mode:screen">
+    <g filter="url(#fB4)">
+      <ellipse cx="236" cy="468" rx="16" ry="9" fill="#ffd27a" opacity=".55"/><rect x="230" y="476" width="3" height="70" fill="#ffd27a" opacity=".18"/>
+      <ellipse cx="1012" cy="470" rx="14" ry="8" fill="#ffd27a" opacity=".45"/>
+      <rect x="430" y="462" width="70" height="20" fill="#ff4a5a" opacity=".3"/>
+      <rect x="676" y="500" width="64" height="18" fill="#3aff9a" opacity=".22"/>
+      <rect x="902" y="456" width="40" height="60" fill="#ff9a3a" opacity=".2"/>
+    </g>
+    <g class="k" font-size="15" fill="#ffb0b8" opacity=".22" filter="url(#fB1)" transform="translate(930 0) scale(-1 1)"><text x="-500" y="477">노래연습장</text></g>
+    <path d="M190 548 L330 392 M210 548 L350 392 M664 548 L804 392 M684 548 L824 392" stroke="#fff" stroke-width="10" opacity=".05"/>
+  </g>
+  <path d="M188 390h322v198h-322z M295 390v198 M403 390v198 M662 390h424v198h-424z M768 390v198 M874 390v198 M980 390v198" fill="none" stroke="#a5abae" stroke-width="5"/>
+  <path d="M188 452h322 M662 452h424 M188 548h322 M662 548h424" stroke="#8c9396" stroke-width="2"/>
+
+  <!-- 2층 가로 간판 -->
+  <g id="sign2F">
+  <rect x="664" y="334" width="420" height="50" fill="#3a3a3e"/>
+  <rect x="668" y="337" width="412" height="44" fill="url(#gSign2F)"/>
+  <rect x="676" y="343" width="58" height="32" rx="6" fill="#fff"/>
+  <text x="705" y="365" class="k" font-size="17" fill="#1a4ca6" text-anchor="middle">플스2</text>
+  <text x="746" y="371" class="k" font-size="29" fill="#fff">게임나라</text>
+  <text x="878" y="371" class="k" font-size="29" fill="#ffe04a">플스방</text>
+  <text x="986" y="356" class="k" font-size="11" fill="#cfe1ff">2층 · 연중무휴</text>
+  <text x="986" y="373" class="k" font-size="12" fill="#fff">☎ 912-2002</text>
+  </g>
+  <!-- 2층 실외기 + 녹물 -->
+  <g id="acUnit">
+    <path d="M402 388 h100 M410 388 l-6 -10 M494 388 l6 -10" stroke="#5a5048" stroke-width="3" fill="none"/>
+    <rect x="404" y="326" width="96" height="60" fill="#dedbd2"/>
+    <rect x="404" y="326" width="96" height="60" fill="#000" filter="url(#fGrain)" opacity=".5"/>
+    <circle cx="434" cy="356" r="23" fill="#7e7d78"/><circle cx="434" cy="356" r="23" fill="none" stroke="#5c5b56" stroke-width="2"/>
+    <path d="M434 333 V379 M411 356 H457 M418 340 L450 372 M450 340 L418 372" stroke="#5c5b56" stroke-width="1.4"/>
+    <g stroke="#a9a69d" stroke-width="2"><path d="M466 336h28M466 344h28M466 352h28M466 360h28M466 368h28M466 376h28"/></g>
+    <path d="M500 342 q14 0 14 14 v40 q0 14 -6 26" stroke="#e9e6dc" stroke-width="7" fill="none"/>
+    <path d="M500 342 q14 0 14 14 v40 q0 14 -6 26" stroke="#b9b5aa" stroke-width="7" fill="none" stroke-dasharray="3 5"/>
+    <rect x="404" y="388" width="4" height="70" fill="#7a4a2a" opacity=".35" filter="url(#fB1)"/>
+    <rect x="490" y="388" width="5" height="120" fill="#7a4a2a" opacity=".3" filter="url(#fB1)"/>
+  </g>
+  <!-- 전선 뭉치(벽 타고 내려감) -->
+  <path d="M176 280 C178 330 180 380 178 420 V812" stroke="#1d1d1d" stroke-width="3" fill="none"/>
+  <path d="M182 300 C190 320 200 322 214 322 H398" stroke="#262626" stroke-width="2" fill="none"/>
+  <path d="M1092 100 V812" stroke="#8d918f" stroke-width="9"/><path d="M1092 100 V812" stroke="#b5b9b6" stroke-width="3"/>
+  <g fill="#6b6f6d"><rect x="1086" y="200" width="12" height="4"/><rect x="1086" y="380" width="12" height="4"/><rect x="1086" y="560" width="12" height="4"/><rect x="1086" y="740" width="12" height="4"/></g>
+
+  <!-- 세로 간판(계단 기둥) -->
+  <g id="vsign">
+    <path d="M524 366 h8 M524 588 h8" stroke="#444" stroke-width="4"/>
+    <polygon points="572,349 586,343 586,603 572,599" fill="#9a9a96"/>
+    <rect x="528" y="345" width="44" height="256" fill="#fbfbf6" stroke="#666" stroke-width="2"/>
+    <rect x="528" y="345" width="44" height="14" fill="#d42222"/>
+    <circle cx="550" cy="384" r="17" fill="#d42222"/>
+    <text x="550" y="392" class="k" font-size="19" fill="#fff" text-anchor="middle">2F</text>
+    <g class="k" font-size="32" fill="#1a4ca6" text-anchor="middle">
+      <text x="550" y="440">플</text><text x="550" y="478">스</text><text x="550" y="516">방</text>
+    </g>
+    <text x="550" y="545" class="k" font-size="12" fill="#d42222" text-anchor="middle">플스2</text>
+    <text x="550" y="566" class="k" font-size="10" fill="#555" text-anchor="middle">게임나라</text>
+    <text x="550" y="590" class="k" font-size="13" fill="#d42222" text-anchor="middle">▼</text>
+  </g>
+
+  <!-- 1층 간판 띠 -->
+  <rect x="170" y="604" width="930" height="8" fill="#8d846f"/>
+  <g id="martSign">
+    <rect x="178" y="612" width="340" height="50" fill="#3b3b3b"/>
+    <rect x="181" y="615" width="334" height="44" fill="#fbfbf7"/>
+    <rect x="181" y="615" width="334" height="7" fill="#f08a1c"/><rect x="181" y="652" width="334" height="7" fill="#1f8a49"/>
+    <circle cx="214" cy="637" r="15" fill="#1f8a49"/><text x="214" y="643" class="k" font-size="15" fill="#fff" text-anchor="middle">24</text>
+    <text x="238" y="648" class="k" font-size="30" fill="#d11f26">행복마트</text>
+    <text x="372" y="650" class="k" font-size="11" fill="#1f8a49">연중무휴 24시간</text>
+  </g>
+  <g id="stairSign">
+    <rect x="522" y="612" width="126" height="50" fill="#26292d"/>
+    <text x="585" y="632" class="k" font-size="13" fill="#e9e6dc" text-anchor="middle">행운빌딩</text>
+    <text x="585" y="652" class="k" font-size="11" fill="#ffe04a" text-anchor="middle">2F 플스방 · 3F 당구장</text>
+  </g>
+  <g id="videoSign">
+    <rect x="652" y="612" width="440" height="50" fill="#3b3b3b"/>
+    <rect x="655" y="615" width="434" height="44" fill="#7a1f2b"/>
+    <text x="690" y="650" class="k" font-size="31" fill="#ffd84a">★ 별빛비디오</text>
+    <text x="930" y="634" class="k" font-size="13" fill="#fff">VIDEO · DVD 대여</text>
+  </g>
+
+  <!-- 아크릴 간판 윤(위는 번들, 아래는 살짝 어둡게) -->
+  <g fill="url(#gGloss)" pointer-events="none">
+    <rect x="181" y="615" width="334" height="44"/><rect x="522" y="612" width="126" height="50"/><rect x="655" y="615" width="434" height="44"/>
+    <rect x="668" y="337" width="412" height="44"/><rect x="528" y="345" width="44" height="256"/>
+    <rect x="186" y="108" width="284" height="40"/><rect x="668" y="108" width="412" height="40"/>
+  </g>
+  <!-- 아크릴 누렇게 바램 + 손때 -->
+  <g pointer-events="none">
+    <g fill="#d8be72" style="mix-blend-mode:multiply" opacity=".3">
+      <rect x="181" y="615" width="334" height="44"/><rect x="655" y="615" width="434" height="44"/><rect x="528" y="345" width="44" height="256"/>
+      <rect x="186" y="108" width="284" height="40"/><rect x="668" y="108" width="412" height="40"/>
+    </g>
+    <g class="tex" fill="url(#tGrub)">
+      <rect x="181" y="615" width="334" height="44"/><rect x="655" y="615" width="434" height="44"/><rect x="186" y="108" width="284" height="40"/><rect x="668" y="108" width="412" height="40"/><rect x="528" y="345" width="44" height="256"/>
+    </g>
+  </g>
+  <!-- 1층 마트 실내 -->
+  <g clip-path="url(#cpMart)">
+    <rect x="180" y="662" width="336" height="150" fill="url(#gMart)"/>
+    <rect x="180" y="662" width="336" height="24" fill="#f9fbf9"/>
+    <rect x="200" y="668" width="120" height="4" fill="#fff"/><rect x="340" y="668" width="120" height="4" fill="#fff"/>
+    <rect x="186" y="690" width="62" height="114" fill="#e2f6ff"/>
+    <g id="fridge"></g>
+    <path d="M186 690h62v114h-62z M217 690v114" fill="none" stroke="#9aa6ab" stroke-width="2"/>
+    <g id="martGoods"></g>
+    <rect x="440" y="744" width="76" height="68" fill="#c9c2b2"/><rect x="452" y="730" width="30" height="16" fill="#333"/>
+    <circle cx="492" cy="716" r="11" fill="#2a2a2a"/><path d="M476 744 q16 -26 34 0z" fill="#2a2a2a"/>
+    <rect x="180" y="800" width="336" height="12" fill="#a8aca8"/>
+  </g>
+  <!-- 마트 유리에 붙은 종이 -->
+  <g>
+    <rect x="312" y="694" width="54" height="40" fill="#ffe94a" transform="rotate(-2 339 714)"/>
+    <text x="339" y="712" class="k" font-size="12" fill="#d11f26" text-anchor="middle" transform="rotate(-2 339 714)">생수</text>
+    <text x="339" y="728" class="k" font-size="13" fill="#d11f26" text-anchor="middle" transform="rotate(-2 339 714)">2+1</text>
+    <rect x="372" y="700" width="54" height="40" fill="#ffc7dc" transform="rotate(3 399 720)"/>
+    <text x="399" y="717" class="k" font-size="10" fill="#1f4fa3" text-anchor="middle" transform="rotate(3 399 720)">아이스크림</text>
+    <text x="399" y="733" class="k" font-size="14" fill="#d11f26" text-anchor="middle" transform="rotate(3 399 720)">50%</text>
+  </g>
+  <g class="s winter" mask="url(#mFogMart)"><rect x="182" y="664" width="332" height="148" fill="#fff" filter="url(#fFog)" opacity=".75"/></g>
+  <rect x="180" y="662" width="336" height="150" fill="url(#gRefl)" class="refl"/>
+  <path d="M182 664h332v148h-332z M300 664v148 M430 664v148" fill="none" stroke="#a9aeb1" stroke-width="5"/>
+  <rect x="437" y="726" width="4" height="42" fill="#d9dcde"/>
+
+  <!-- 계단 입구 -->
+  <g id="stairs">
+    <rect x="548" y="668" width="88" height="144" fill="#e6e2d0"/>
+    <polygon points="548,668 636,668 612,684 572,684" fill="#f4f3ec"/>
+    <rect x="574" y="672" width="36" height="4" fill="#fff"/>
+    <polygon points="572,684 612,684 612,716 572,716" fill="#f1eedc"/>
+    <polygon points="548,668 572,684 572,716 548,812" fill="#dcd8c4"/>
+    <polygon points="636,668 612,684 612,716 636,812" fill="#d2cdb8"/>
+    <polygon points="548,770 572,700 572,716 548,812" fill="#4f8a6a"/>
+    <polygon points="636,770 612,700 612,716 636,812" fill="#467c5f"/>
+    <path d="M548 770 L572 700 M636 770 L612 700" stroke="#2f5a45" stroke-width="1.5"/>
+    <g id="steps"></g>
+    <path d="M632 760 L612 694" stroke="#5a4a3a" stroke-width="3"/>
+    <rect x="551" y="700" width="12" height="16" fill="#fff" transform="rotate(-6 557 708)"/><rect x="620" y="706" width="10" height="13" fill="#ffd84a" transform="rotate(5 625 712)"/>
+  </g>
+  <rect x="540" y="664" width="104" height="6" fill="#4c4f52"/>
+  <rect x="540" y="664" width="8" height="148" fill="#55595b"/><rect x="636" y="664" width="8" height="148" fill="#55595b"/>
+  <!-- 층별 안내판·가스관 -->
+  <rect x="524" y="688" width="14" height="56" fill="#1d4a8a"/>
+  <g class="k" font-size="7" fill="#fff" text-anchor="middle"><text x="531" y="700">3F</text><text x="531" y="716">2F</text><text x="531" y="732">1F</text></g>
+  <path d="M521 664 V812" stroke="#e2b81c" stroke-width="4"/><rect x="516" y="758" width="12" height="16" fill="#c9c9c0" stroke="#777"/>
+  <!-- 기둥 화강석 -->
+  <rect x="168" y="612" width="12" height="200" fill="url(#gGranite)"/>
+  <rect x="516" y="662" width="8" height="150" fill="url(#gGranite)"/>
+  <rect x="644" y="612" width="12" height="200" fill="url(#gGranite)"/>
+  <rect x="1088" y="612" width="12" height="200" fill="url(#gGranite)"/>
+  <g fill="url(#gGraniteShade)"><rect x="168" y="612" width="12" height="200"/><rect x="516" y="662" width="8" height="150"/><rect x="644" y="612" width="12" height="200"/><rect x="1088" y="612" width="12" height="200"/><rect x="140" y="600" width="28" height="212"/></g>
+  <rect x="168" y="612" width="932" height="200" fill="#fff" filter="url(#fSpeck)" opacity=".18" clip-path="url(#cpMain)"/>
+
+  <!-- 1층 비디오 가게 -->
+  <g clip-path="url(#cpVideo)">
+    <rect x="656" y="662" width="434" height="150" fill="url(#gVideo)"/>
+    <g id="vhs"></g>
+    <rect x="880" y="760" width="90" height="52" fill="#7a5a3a"/><rect x="900" y="738" width="40" height="24" fill="#222"/><rect x="903" y="741" width="34" height="18" fill="#4a8ad8"/>
+    <rect x="656" y="800" width="434" height="12" fill="#8a7a62"/>
+  </g>
+  <g id="posters">
+    <rect x="668" y="716" width="56" height="78" fill="#1b2433"/><path d="M668 770 l28 -30 l28 30v24h-56z" fill="#c2452e"/><circle cx="706" cy="736" r="8" fill="#ffcf5a"/>
+    <text x="696" y="730" class="k" font-size="9" fill="#fff" text-anchor="middle">이번 주</text><text x="696" y="788" class="k" font-size="12" fill="#fff" text-anchor="middle">신작</text>
+    <rect x="732" y="712" width="56" height="80" fill="#2b4a3b"/><path d="M732 792 l14 -40 l10 18 l12 -30 l18 52z" fill="#0e1712"/>
+    <text x="760" y="726" class="k" font-size="10" fill="#ffd84a" text-anchor="middle">액션 대작</text><text x="760" y="786" class="k" font-size="9" fill="#fff" text-anchor="middle">절찬 대여중</text>
+    <rect x="796" y="718" width="54" height="74" fill="#e8e0cc"/><circle cx="823" cy="750" r="18" fill="#d88a9a"/><text x="823" y="785" class="k" font-size="9" fill="#7a1f2b" text-anchor="middle">로맨스 코미디</text>
+    <rect x="990" y="700" width="62" height="112" fill="#ccd6dc" opacity=".55"/>
+    <rect x="1000" y="748" width="30" height="16" fill="#fff"/><text x="1015" y="760" class="k" font-size="8" fill="#c22" text-anchor="middle">당기세요</text>
+    <rect x="1058" y="742" width="28" height="52" fill="#b8282e"/><rect x="1062" y="750" width="20" height="4" fill="#222"/><text x="1072" y="774" class="k" font-size="8" fill="#fff" text-anchor="middle">반납</text>
+  </g>
+  <g class="s winter">
+    <text x="922" y="740" class="k" font-size="17" fill="#fff" text-anchor="middle" font-style="italic" opacity=".92" filter="url(#fB1)">Merry</text>
+    <text x="922" y="760" class="k" font-size="17" fill="#fff" text-anchor="middle" font-style="italic" opacity=".92" filter="url(#fB1)">Christmas</text>
+    <g fill="#fff" opacity=".85" filter="url(#fB1)"><circle cx="680" cy="800" r="9"/><circle cx="700" cy="804" r="6"/><circle cx="1040" cy="800" r="8"/><circle cx="1060" cy="806" r="5"/></g>
+  </g>
+  <rect x="656" y="662" width="434" height="150" fill="url(#gRefl)" class="refl"/>
+  <path d="M658 664h430v148h-430z M862 712v100 M990 700v112 M1052 700v112" fill="none" stroke="#a9aeb1" stroke-width="5"/>
+  <!-- 차양 -->
+  <g id="awning">
+    <polygon points="656,662 1092,662 1102,704 646,704" fill="url(#pAwn)"/>
+    <polygon points="656,662 1092,662 1102,704 646,704" fill="url(#gAwn)"/>
+    <path id="valance" d="" fill="#7a1f2b"/>
+    <rect x="646" y="704" width="456" height="6" fill="#000" opacity=".18" filter="url(#fB2)"/>
+  </g>
+  <rect x="170" y="800" width="930" height="12" fill="#3d3a35" opacity=".35"/>
+
+  <!-- 계단 철문(바깥으로 열림, 전단지) -->
+  <g id="door">
+    <polygon points="644,666 692,654 692,830 644,812" fill="url(#gSteel)"/>
+    <polygon points="644,666 692,654 692,830 644,812" fill="#000" filter="url(#fGrime)" opacity=".7"/>
+    <polygon points="644,666 650,664 650,814 644,812" fill="#2c3330"/>
+    <g id="doorFlyers"></g>
+    <rect x="682" y="736" width="5" height="22" fill="#c8c8c0"/>
+  </g>
+  <!-- 계절 안내문(철문) -->
+  <g transform="matrix(1,-.25,0,1,0,172)">
+    <g class="s spring"><rect x="653" y="790" width="32" height="40" fill="#fff"/><text x="669" y="805" class="k" font-size="7" fill="#c22" text-anchor="middle">새학기</text><text x="669" y="818" class="k" font-size="7" fill="#123" text-anchor="middle">이벤트</text></g>
+    <g class="s summer"><rect x="653" y="790" width="32" height="40" fill="#fff"/><text x="669" y="805" class="k" font-size="7" fill="#c22" text-anchor="middle">월드컵</text><text x="669" y="818" class="k" font-size="7" fill="#123" text-anchor="middle">단체관람</text></g>
+    <g class="s autumn"><rect x="653" y="790" width="32" height="40" fill="#fff"/><text x="669" y="805" class="k" font-size="7" fill="#c22" text-anchor="middle">수험생</text><text x="669" y="818" class="k" font-size="7" fill="#123" text-anchor="middle">1시간 무료</text></g>
+    <g class="s winter"><rect x="653" y="790" width="32" height="40" fill="#fff"/><text x="669" y="805" class="k" font-size="7" fill="#c22" text-anchor="middle">방학특가</text><text x="669" y="818" class="k" font-size="7" fill="#123" text-anchor="middle">1,500원</text></g>
+  </g>
+
+  <!-- 낮: 전봇대 그림자 / 해질녘: 노을빛 -->
+  <polygon class="t day" points="168,812 196,812 470,96 444,96" fill="#2b2418" opacity=".13" filter="url(#fB4)" clip-path="url(#cpMain)"/>
+  <rect class="t dusk" x="170" y="40" width="930" height="772" fill="url(#gDusk)" style="mix-blend-mode:screen"/>
+</g>
+
+<!-- ───────── 계절: 건물에 붙는 것 ───────── -->
+<g id="seasonWall">
+  <!-- 여름: 월드컵 거리응원 현수막 -->
+  <g class="s summer">
+    <path d="M186 326 l-8 -8 M398 326 l8 -8 M186 382 l-8 8 M398 382 l8 8" stroke="#ddd" stroke-width="1.5"/>
+    <rect x="186" y="326" width="212" height="56" fill="#d8202a"/>
+    <rect x="186" y="326" width="212" height="56" fill="#000" filter="url(#fGrain)" opacity=".25"/>
+    <text x="292" y="357" class="k" font-size="27" fill="#fff" text-anchor="middle">대~한민국!</text>
+    <text x="292" y="375" class="k" font-size="11" fill="#ffe04a" text-anchor="middle">2002 월드컵 · 2층 단체 응원</text>
+  </g>
+  <!-- 겨울: 쌓인 눈 -->
+  <g class="s winter" fill="#f7f9fc">
+    <path d="M166 90 q20 -7 40 -3 q30 -6 60 -1 q40 -6 80 0 q50 -7 100 -1 q60 -6 120 0 q50 -7 110 -1 q60 -6 120 0 q40 -6 80 -1 q40 -5 62 1 v4 h-772z"/>
+    <path d="M534 40 q30 -8 60 -2 q30 -6 60 0 v3 h-120z"/>
+    <path d="M870 34 q24 -12 48 -10 q26 -2 48 10 v4 h-96z"/>
+    <path d="M186 108 q20 -6 50 -2 q60 -5 130 -1 q50 -4 104 1 v2 h-284z"/>
+    <path d="M668 108 q40 -6 100 -2 q90 -5 160 0 q80 -5 152 1 v2 h-412z"/>
+    <path d="M186 312 q30 -5 80 -2 q80 -4 160 0 q50 -4 86 2 v2 h-326z"/>
+    <path d="M658 312 q60 -5 140 -1 q100 -5 200 0 q50 -3 90 2 v2 h-430z"/>
+    <path d="M184 588 q60 -5 160 -1 q100 -5 170 1 v2 h-330z"/>
+    <path d="M656 588 q80 -5 200 -1 q140 -5 236 1 v2 h-436z"/>
+    <path d="M404 326 q24 -8 48 -3 q24 -6 48 3 v2 h-96z"/>
+    <path d="M664 334 q60 -6 150 -2 q120 -5 270 1 v2 h-420z"/>
+    <path d="M528 345 q10 -6 22 -3 q14 -5 36 1 v3 h-58z"/>
+    <path d="M656 662 q80 -5 200 -2 q140 -4 236 2 l2 4 h-440z"/>
+    <path d="M1126 296 q50 -7 110 -2 q70 -6 120 1 v3 h-230z M1180 228 q30 -9 64 -3 q34 -6 62 2 v3 h-126z"/>
+    <path d="M1136 282 q10 -6 20 0z M1158 286 q8 -5 16 0z M1306 282 q17 -6 34 0z"/>
+    <path d="M1348 424 q40 -7 80 -2 q30 -4 48 2 v2 h-128z M1364 466 q48 -5 96 0 v2 h-96z M1404 586 q18 -6 36 0 v2 h-36z"/>
+    <path d="M1138 322 q8 -6 16 -2 q8 -4 16 2 v2 h-32z M1130 640 q60 -6 120 -2 q60 -4 102 2 v2 h-222z M1356 640 q56 -6 112 0 v2 h-112z M1474 640 q70 -6 140 0 v2 h-140z"/>
+    <path d="M1466 132 q70 -8 150 0 v2 h-150z"/>
+    <path d="M-14 24 q90 -8 186 0 v2 h-186z"/>
+  </g>
+</g>
+
+<!-- ───────── 보도 ───────── -->
+<g id="walk">
+  <g id="blocks"></g>
+  <rect x="0" y="812" width="1600" height="74" fill="#000" filter="url(#fGrain)" opacity=".35"/>
+  <rect class="tex" x="0" y="812" width="1600" height="88" fill="url(#tAsph)"/>
+  <rect x="0" y="812" width="1600" height="74" fill="#000" filter="url(#fGrime)" opacity=".35"/>
+  <rect x="0" y="812" width="1600" height="6" fill="#2a2724" opacity=".35"/>
+  <rect x="0" y="886" width="1600" height="6" fill="#cfcac0"/><rect x="0" y="892" width="1600" height="8" fill="#7f7b74"/>
+  <g class="s summer"><rect x="0" y="812" width="1600" height="88" fill="url(#gWet)"/>
+    <g fill="#44505e" opacity=".5"><ellipse cx="610" cy="858" rx="70" ry="8"/><ellipse cx="300" cy="874" rx="90" ry="7"/><ellipse cx="1180" cy="866" rx="80" ry="7"/></g></g>
+  <g class="s winter"><rect x="0" y="812" width="1600" height="88" fill="#eef2f8" opacity=".55"/>
+    <rect x="0" y="812" width="1600" height="74" fill="#fff" filter="url(#fGrime)" opacity=".9"/>
+    <path d="M0 886 q200 -10 400 -4 q300 -9 600 -2 q300 -8 600 -3 v8 h-1600z" fill="#f7f9fc"/>
+    <path d="M170 812 q100 6 200 2 q150 6 300 1 q200 6 430 0 v6 h-930z" fill="#f2f5fa" opacity=".9"/></g>
+  <g class="s spring" id="petalsGround" fill="#f6c9d6"></g>
+  <g class="s autumn" id="leavesGround"></g>
+</g>
+
+<!-- ───────── 앞쪽 소품(그늘 마스크에서 다시 덮음) ───────── -->
+<g id="props">
+  <!-- 그림자 -->
+  <g fill="#000" opacity=".25" filter="url(#fB4)">
+    <ellipse cx="248" cy="830" rx="66" ry="6"/><ellipse cx="333" cy="832" rx="30" ry="5"/><ellipse cx="490" cy="848" rx="44" ry="6"/>
+    <ellipse cx="928" cy="880" rx="112" ry="8"/><ellipse cx="152" cy="886" rx="40" ry="5"/><ellipse cx="1600" cy="886" rx="44" ry="6"/>
+  </g>
+  <!-- 겨울: 호빵 찜기(김은 캔버스 층에서 피어오름) -->
+  <g id="steamer" class="s winter">
+    <rect x="200" y="734" width="96" height="7" rx="2" fill="#a7adb0"/>
+    <rect x="204" y="740" width="88" height="88" rx="2" fill="#c3c8ca"/>
+    <rect x="204" y="740" width="10" height="88" fill="#fff" opacity=".25"/><rect x="282" y="740" width="10" height="88" fill="#000" opacity=".15"/>
+    <rect x="210" y="750" width="76" height="46" fill="#f3dfb4"/>
+    <g fill="#fbf6ea"><ellipse cx="222" cy="770" rx="9" ry="6"/><ellipse cx="241" cy="771" rx="9" ry="6"/><ellipse cx="260" cy="770" rx="9" ry="6"/><ellipse cx="277" cy="771" rx="8" ry="6"/></g>
+    <g fill="#e9c98a"><ellipse cx="222" cy="788" rx="9" ry="6"/><ellipse cx="241" cy="789" rx="9" ry="6"/></g>
+    <g fill="#d88a5a"><ellipse cx="260" cy="788" rx="9" ry="6"/><ellipse cx="277" cy="789" rx="8" ry="6"/></g>
+    <path d="M210 778 h76" stroke="#8d8f88" stroke-width="1.4"/>
+    <rect x="210" y="750" width="76" height="46" fill="#fff" opacity=".38" filter="url(#fB2)"/>
+    <path d="M210 750 h76 v46 h-76z M248 750 v46" fill="none" stroke="#8a9093" stroke-width="2"/>
+    <rect x="204" y="802" width="88" height="16" fill="#c8202a"/>
+    <text x="248" y="814" class="k" font-size="10.5" fill="#fff" text-anchor="middle">호빵 · 찐빵 700원</text>
+    <rect x="208" y="826" width="6" height="4" fill="#333"/><rect x="282" y="826" width="6" height="4" fill="#333"/>
+  </g>
+  <!-- 아이스크림 냉동고(겨울엔 치움) -->
+  <g id="freezer" class="no-winter">
+    <polygon points="196,770 298,770 292,760 202,760" fill="#a9c9d6"/>
+    <polygon points="196,770 298,770 292,760 202,760" fill="url(#gRefl)"/>
+    <rect x="192" y="770" width="108" height="58" rx="3" fill="#eceeeb"/>
+    <rect x="192" y="782" width="108" height="16" fill="#1f5fb8"/>
+    <text x="246" y="794" class="k" font-size="11" fill="#fff" text-anchor="middle">아이스크림</text>
+    <rect x="192" y="770" width="108" height="58" fill="#000" filter="url(#fGrain)" opacity=".35"/>
+    <rect x="196" y="826" width="8" height="4" fill="#333"/><rect x="288" y="826" width="8" height="4" fill="#333"/>
+  </g>
+  <!-- 음료 상자 -->
+  <g id="crates">
+    <rect x="308" y="798" width="50" height="32" fill="#b8322b"/><path d="M312 806h42M312 814h42M312 822h42M320 798v32M332 798v32M344 798v32" stroke="#8a221d" stroke-width="2"/>
+    <rect x="310" y="770" width="46" height="28" fill="#d9a521"/><path d="M314 778h38M314 786h38M326 770v28M340 770v28" stroke="#a87e12" stroke-width="2"/>
+    <g fill="#2f7d3a"><circle cx="318" cy="767" r="3.5"/><circle cx="328" cy="767" r="3.5"/><circle cx="338" cy="767" r="3.5"/><circle cx="348" cy="767" r="3.5"/></g>
+  </g>
+  <!-- 여름: 파라솔·플라스틱 탁자 -->
+  <g class="s summer">
+    <path d="M402 712 V840" stroke="#ddd" stroke-width="3"/>
+    <path d="M336 726 Q402 684 468 726 Z" fill="#2f7d4f"/>
+    <path d="M358 712 Q402 690 446 712 L436 726 H368z" fill="#e9e7df" opacity=".9"/>
+    <path d="M336 726 h132" stroke="#1d5a36" stroke-width="2"/>
+    <ellipse cx="402" cy="808" rx="34" ry="5" fill="#f1f1ec"/><path d="M374 808 l-4 32 M430 808 l4 32 M392 810 l-2 28 M414 810 l2 28" stroke="#e2e2dc" stroke-width="3"/>
+    <path d="M440 806 h22 v28 M440 820 h22" stroke="#c8352e" stroke-width="3" fill="none"/>
+  </g>
+  <!-- 입간판: 위닝 리그전 -->
+  <g id="standSign">
+    <rect x="456" y="836" width="68" height="6" fill="#333"/><circle cx="462" cy="846" r="4" fill="#222"/><circle cx="518" cy="846" r="4" fill="#222"/>
+    <polygon points="524,692 532,688 532,834 524,838" fill="#585858"/>
+    <rect x="452" y="692" width="72" height="146" fill="#2f2f33"/>
+    <rect x="456" y="696" width="64" height="138" fill="#fdfcf6"/>
+    <rect x="456" y="696" width="64" height="16" fill="#1a4ca6"/>
+    <text x="488" y="708" class="k" font-size="10" fill="#fff" text-anchor="middle">2F 플스방</text>
+    <text x="488" y="738" class="k" font-size="23" fill="#1a4ca6" text-anchor="middle">위닝</text>
+    <text x="488" y="758" class="k" font-size="16" fill="#d42222" text-anchor="middle">리그전</text>
+    <rect x="460" y="766" width="56" height="1.5" fill="#999"/>
+    <text x="488" y="784" class="k" font-size="13" fill="#222" text-anchor="middle">매주</text>
+    <text x="488" y="801" class="k" font-size="15" fill="#222" text-anchor="middle">토요일</text>
+    <text x="488" y="816" class="k" font-size="10" fill="#555" text-anchor="middle">오후 2시</text>
+    <text x="488" y="829" class="k" font-size="9" fill="#d42222" text-anchor="middle">우승 문화상품권</text>
+  </g>
+  <!-- 철가방 오토바이 -->
+  <g id="scooter" transform="translate(930 877) scale(1.22) translate(-930 -877)">
+    <!-- 바퀴 -->
+    <circle cx="876" cy="857" r="20" fill="#151515"/><circle cx="876" cy="857" r="10" fill="#7d7f80"/><circle cx="876" cy="857" r="3" fill="#333"/>
+    <circle cx="990" cy="857" r="20" fill="#151515"/><circle cx="990" cy="857" r="10" fill="#7d7f80"/><circle cx="990" cy="857" r="3" fill="#333"/>
+    <path d="M968 838 q22 -6 40 10" stroke="#a01e24" stroke-width="7" fill="none"/>
+    <path d="M990 857 L972 790" stroke="#4a4a4a" stroke-width="5"/>
+    <!-- 머플러·뒷몸통 -->
+    <path d="M868 846 h40" stroke="#6b6b6b" stroke-width="6" stroke-linecap="round"/>
+    <path d="M858 842 C860 816 874 806 900 805 H946 L956 836 Q930 848 900 848 H872z" fill="#b4232a"/>
+    <path d="M866 822 C880 812 900 812 940 812" stroke="#e0565a" stroke-width="2" fill="none" opacity=".7"/>
+    <!-- 발판·앞 가리개 -->
+    <path d="M936 846 H968 L974 836 H940z" fill="#2a2a2a"/>
+    <path d="M944 812 L966 764 Q976 758 984 764 L978 812 Q974 836 966 842 H950z" fill="#c9272f"/>
+    <path d="M966 768 L976 806" stroke="#e0565a" stroke-width="2" opacity=".6"/>
+    <!-- 안장 -->
+    <path d="M888 806 Q890 794 902 794 H944 Q952 796 950 806z" fill="#1d1d1d"/>
+    <!-- 핸들·전조등·거울 -->
+    <path d="M958 760 L992 752" stroke="#2d2d2d" stroke-width="4" stroke-linecap="round"/>
+    <path d="M970 756 l-8 -18 M984 754 l4 -18" stroke="#2d2d2d" stroke-width="2"/><ellipse cx="961" cy="736" rx="5" ry="4" fill="#bfc3c4"/><ellipse cx="989" cy="734" rx="5" ry="4" fill="#bfc3c4"/>
+    <ellipse cx="988" cy="768" rx="6" ry="6" fill="#f6f0cc" stroke="#555" stroke-width="1.5"/>
+    <!-- 짐받이 + 철가방(고무줄로 묶음) -->
+    <path d="M852 794 H900 M856 794 L866 806 M896 794 L890 806" stroke="#3a3a3a" stroke-width="3" fill="none"/>
+    <rect x="850" y="750" width="54" height="44" rx="2" fill="#c3c7c8" stroke="#6f7476" stroke-width="1.5"/>
+    <rect x="850" y="750" width="54" height="44" rx="2" fill="url(#gRefl)" opacity=".8"/>
+    <rect x="850" y="762" width="54" height="1.5" fill="#868b8d"/><rect x="871" y="744" width="12" height="7" rx="2" fill="none" stroke="#6f7476" stroke-width="2.5"/>
+    <path d="M858 750 V794 M896 750 V794" stroke="#1d1d1d" stroke-width="2.2"/>
+    <text x="877" y="773" class="k" font-size="6.5" fill="#3a3a3a" text-anchor="middle">40년 정통의</text>
+    <text x="877" y="787" class="k" font-size="10" fill="#c3161c" text-anchor="middle">평화반점</text>
+    <!-- 몸통 명암·반짝임 -->
+    <path d="M858 842 C860 816 874 806 900 805 H946 L956 836 Q930 848 900 848 H872z" fill="url(#gBodyShade)"/>
+    <path d="M944 812 L966 764 Q976 758 984 764 L978 812 Q974 836 966 842 H950z" fill="url(#gBodyShade)"/>
+    <path d="M872 816 Q890 808 920 808" stroke="#fff" stroke-width="2" opacity=".45" fill="none" stroke-linecap="round"/>
+    <path d="M970 770 L974 790" stroke="#fff" stroke-width="2" opacity=".5" stroke-linecap="round"/>
+    <path d="M852 752 h50" stroke="#fff" stroke-width="1.5" opacity=".6"/>
+  </g>
+  <!-- 쓰레기 봉투 -->
+  <g id="bags">
+    <path d="M168 884 q-6 -26 14 -34 q-2 -8 6 -10 q8 2 6 10 q22 8 16 34z" fill="#e9ecef" opacity=".92"/>
+    <path d="M200 886 q-4 -22 14 -28 q-2 -6 5 -8 q7 2 5 8 q18 6 14 28z" fill="#f0f2f4" opacity=".92"/>
+    <path d="M110 886 q-6 -20 10 -26 q0 -6 6 -6 q6 2 4 7 q16 6 12 25z" fill="#2d3a63" opacity=".9"/>
+    <path d="M176 860 q10 6 20 0 M210 868 q8 4 16 0" stroke="#b8bec4" fill="none"/>
+  </g>
+  <!-- 전봇대 -->
+  <g id="pole">
+    <polygon points="141,16 157,16 162,886 136,886" fill="url(#gPole)"/>
+    <polygon points="141,16 157,16 162,886 136,886" fill="#000" filter="url(#fStreak)" opacity=".5"/>
+    <rect x="88" y="62" width="122" height="7" fill="#4a4a48"/><rect x="104" y="110" width="92" height="6" fill="#4a4a48"/>
+    <g fill="#d9d4c6"><rect x="92" y="54" width="6" height="9"/><rect x="200" y="54" width="6" height="9"/><rect x="118" y="102" width="6" height="9"/><rect x="186" y="102" width="6" height="9"/></g>
+    <rect x="162" y="124" width="34" height="70" rx="5" fill="#8b9294"/><rect x="162" y="124" width="34" height="8" fill="#6d7476"/><path d="M168 140v46M174 140v46M180 140v46M186 140v46" stroke="#737a7c" stroke-width="1.5"/>
+    <circle cx="150" cy="300" r="16" fill="none" stroke="#1d1d1d" stroke-width="3"/><circle cx="150" cy="300" r="11" fill="none" stroke="#2a2a2a" stroke-width="2"/>
+    <rect x="137" y="230" width="24" height="10" fill="#e8e5dc"/><text x="149" y="238" class="k" font-size="6" fill="#333" text-anchor="middle">평화 32</text>
+    <g id="poleFlyers"></g>
+    <rect x="136" y="720" width="26" height="36" fill="#ffd90f"/><path d="M136 726 l26 8 M136 738 l26 8 M136 750 l26 6" stroke="#222" stroke-width="3"/>
+  </g>
+  <!-- 가로등 -->
+  <g id="lamp">
+    <path d="M152 244 Q206 212 266 214" stroke="#5c5e60" stroke-width="5" fill="none"/>
+    <ellipse cx="282" cy="217" rx="28" ry="8" fill="#6a6d70"/>
+    <ellipse cx="282" cy="222" rx="19" ry="4" fill="#c9ccc8"/>
+  </g>
+  <!-- 전선 -->
+  <g id="wires" fill="none" stroke="#1c1c1c">
+    <path d="M95 58 Q700 150 1610 98" stroke-width="1.6"/>
+    <path d="M203 58 Q820 176 1610 128" stroke-width="1.6"/>
+    <path d="M121 106 Q760 218 1610 176" stroke-width="1.4"/>
+    <path d="M189 106 Q860 236 1610 206" stroke-width="1.4"/>
+    <path d="M95 58 Q40 84 -10 76 M121 106 Q50 132 -10 128" stroke-width="1.5"/>
+    <path d="M150 270 Q360 332 598 318" stroke-width="3.2"/>
+    <path d="M150 284 Q300 360 520 330" stroke-width="2.6"/>
+    <path d="M150 292 Q140 360 112 420 Q80 470 -10 480" stroke-width="3"/>
+    <path d="M196 150 Q240 176 300 160" stroke-width="1.6"/>
+    <path d="M160 280 Q190 286 176 300" stroke-width="2.5"/>
+    <path d="M650 312 Q880 350 1130 420 Q1300 440 1610 430" stroke-width="2" opacity=".9"/>
+  </g>
+  <!-- 가로수(계절마다 잎이 바뀜) -->
+  <g id="tree" transform="translate(300 0)">
+    <ellipse cx="1300" cy="884" rx="42" ry="6" fill="#3a3a38"/><path d="M1262 884 h76" stroke="#555" stroke-width="2"/>
+    <path d="M1289 886 C1292 800 1288 700 1296 600 L1308 600 C1312 700 1308 800 1314 886Z" fill="#4b3a2e"/>
+    <path d="M1302 886 C1304 800 1302 700 1306 600 L1308 600 C1312 700 1308 800 1314 886Z" fill="#2c221b" opacity=".7"/>
+    <g id="branches" stroke="#4b3a2e" fill="none" stroke-linecap="round"></g>
+    <g id="crownSpring" class="s spring" filter="url(#fLeaf)"></g>
+    <g id="crownSummer" class="s summer" filter="url(#fLeaf)"></g>
+    <g id="crownAutumn" class="s autumn" filter="url(#fLeaf)"></g>
+    <g class="s winter" id="branchSnow"></g>
+  </g>
+  <!-- 겨울: 소품 위 눈 -->
+  <g class="s winter" fill="#f7f9fc">
+    <path d="M310 768 q23 -5 46 0 v2 h-46z"/>
+    <path d="M452 692 q36 -8 80 -4 v4 h-80z"/>
+    <path d="M850 748 q27 -7 54 0 v2 h-54z"/><path d="M896 796 q28 -6 56 0 v2 h-56z"/>
+    <path d="M88 62 q60 -6 122 0 v1 h-122z"/><path d="M104 110 q46 -5 92 0 v1 h-92z"/><path d="M162 124 q17 -6 34 0z"/>
+    <path d="M256 213 q26 -8 52 0z"/>
+    <path d="M168 852 q16 -8 30 -2 q14 -4 26 6 q10 -4 18 6z" opacity=".95"/>
+    <path d="M141 16 q8 -6 16 0z"/>
+  </g>
+</g>
+
+<!-- ───────── 그늘(해질녘·밤) ───────── -->
+<rect id="shade" x="0" y="0" width="1600" height="900" mask="url(#mShade)"/>
+
+<!-- ───────── 빛 번짐 ───────── -->
+<g id="bloom">
+  <g filter="url(#fB16)">
+    <rect x="180" y="384" width="338" height="210" fill="#2f7bff" opacity=".55"/>
+    <rect x="654" y="384" width="440" height="210" fill="#2f7bff" opacity=".55"/>
+    <rect x="664" y="334" width="420" height="50" fill="#3d7dff" opacity=".6"/>
+    <rect x="528" y="345" width="44" height="256" fill="#ffffff" opacity=".45"/>
+    <rect x="178" y="612" width="340" height="50" fill="#fff" opacity=".35"/>
+    <rect x="652" y="612" width="440" height="50" fill="#ff6a5a" opacity=".3"/>
+    <rect x="182" y="664" width="332" height="148" fill="#dff3ff" opacity=".35"/>
+    <rect x="548" y="668" width="88" height="144" fill="#f2fbff" opacity=".6"/>
+    <rect x="658" y="712" width="430" height="100" fill="#ffd27a" opacity=".3"/>
+    <rect x="664" y="160" width="420" height="152" fill="#ffcf7a" opacity=".22"/>
+    <rect x="192" y="160" width="316" height="152" fill="#e6f2ff" opacity=".25"/>
+    <rect x="452" y="692" width="72" height="146" fill="#fff" opacity=".35"/>
+    <rect x="1136" y="694" width="210" height="118" fill="#ffc070" opacity=".35"/>
+    <rect x="1182" y="328" width="158" height="274" fill="#ffb070" opacity=".22"/>
+    <rect x="1232" y="250" width="56" height="30" fill="#ffd88a" opacity=".5"/>
+    <rect x="1138" y="322" width="32" height="238" fill="#ff3030" opacity=".3"/>
+    <rect x="1358" y="686" width="108" height="126" fill="#f4ffe0" opacity=".25"/>
+    <rect x="1478" y="686" width="130" height="126" fill="#ffd090" opacity=".35"/>
+    <rect x="18" y="54" width="112" height="84" fill="#ff5ad0" opacity=".45"/>
+    <rect x="1368" y="470" width="88" height="96" fill="#ffc870" opacity=".3"/>
+    <rect class="s winter" x="206" y="746" width="84" height="54" fill="#ffd590" opacity=".55"/>
+  </g>
+  <g filter="url(#fB8)">
+    <polygon points="182,812 514,812 548,890 140,890" fill="url(#gSpill)" opacity=".45"/>
+    <polygon points="548,812 636,812 676,890 512,890" fill="url(#gSpill)" opacity=".7"/>
+    <ellipse cx="592" cy="826" rx="58" ry="11" fill="#f4fbff" opacity=".55"/>
+    <polygon points="658,812 1088,812 1130,890 640,890" fill="url(#gSpillW)" opacity=".35"/>
+    <polygon points="264,226 300,226 430,890 120,890" fill="url(#gCone)" opacity=".5"/>
+    <ellipse cx="282" cy="866" rx="150" ry="18" fill="#ffb65e" opacity=".45"/>
+    <ellipse cx="282" cy="222" rx="30" ry="12" fill="#ffd590"/>
+    <rect x="1520" y="66" width="40" height="70" fill="#ff2a2a" opacity=".8"/>
+  </g>
+  <g filter="url(#fB30)">
+    <ellipse cx="640" cy="490" rx="500" ry="140" fill="#1f5cff" opacity=".35"/>
+    <circle cx="1539" cy="100" r="40" fill="#ff2a2a" opacity=".55"/>
+  </g>
+  <!-- 여름: 젖은 보도에 비친 불빛 -->
+  <g class="s summer" filter="url(#fB4)">
+    <rect x="200" y="816" width="300" height="66" fill="#e8f6ff" opacity=".22"/>
+    <rect x="560" y="816" width="66" height="70" fill="#f0fbff" opacity=".5"/>
+    <rect x="470" y="842" width="40" height="44" fill="#fff" opacity=".35"/>
+    <rect x="670" y="816" width="400" height="60" fill="#ffcf7a" opacity=".22"/>
+    <rect x="262" y="840" width="40" height="46" fill="#ffb65e" opacity=".5"/>
+    <rect x="690" y="830" width="300" height="10" fill="#7a1f2b" opacity=".35"/>
+  </g>
+  <g id="tvGlows" filter="url(#fB8)"></g>
+  <!-- 겨울: 쌓인 눈에 간판·창 빛이 물듦 -->
+  <g class="s winter" filter="url(#fB8)">
+    <ellipse cx="350" cy="826" rx="170" ry="14" fill="#d8f4ff" opacity=".35"/>
+    <ellipse cx="870" cy="828" rx="210" ry="14" fill="#ff8a6a" opacity=".3"/>
+    <ellipse cx="1240" cy="828" rx="110" ry="12" fill="#ff5a4a" opacity=".32"/>
+    <ellipse cx="1540" cy="828" rx="80" ry="12" fill="#ffc070" opacity=".3"/>
+    <rect x="184" y="584" width="330" height="8" fill="#3a8aff" opacity=".7"/><rect x="656" y="584" width="436" height="8" fill="#3a8aff" opacity=".7"/>
+    <rect x="664" y="330" width="420" height="8" fill="#3a8aff" opacity=".6"/><rect x="646" y="700" width="456" height="8" fill="#ff6a5a" opacity=".45"/>
+  </g>
+</g>
+
+<!-- 시선 정리: 초점(2층 플스방·계단 입구) 밖을 누름 -->
+<g id="focus" mask="url(#mFocus)" pointer-events="none">
+  <rect width="1600" height="900" fill="#808080" style="mix-blend-mode:saturation" opacity=".28"/>
+  <rect width="1600" height="900" fill="#0b0d16" class="focusDim"/>
+</g>
+<!-- 필름 질감·가장자리 어둡게 -->
+<rect x="0" y="0" width="1600" height="900" fill="#000" filter="url(#fGrain)" opacity=".07" pointer-events="none"/>
+<g id="grade">
+  <rect class="t day" width="1600" height="900" fill="url(#gGradeDay)"/>
+  <rect class="t dusk" width="1600" height="900" fill="url(#gGradeDusk)"/>
+  <rect class="t night" width="1600" height="900" fill="url(#gGradeNight)"/>
+</g>
+<rect x="0" y="0" width="1600" height="900" fill="url(#gVignette)" pointer-events="none"/>
+</svg>
+
+<!-- 반짝이는 것들(크리스마스 전구·TV 깜빡임) -->
+<svg id="fx" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <filter id="xB3" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="3"/></filter>
+    <filter id="xB6" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="6"/></filter>
+  </defs>
+  <g id="flicks" style="mix-blend-mode:screen" filter="url(#xB3)"></g>
+  <g class="s winter" id="xmas"></g>
+</svg>
+
+<canvas id="lx" width="1600" height="900"></canvas>
+<canvas id="sx" width="1600" height="900"></canvas>
+<canvas id="wx" width="1600" height="900"></canvas>
+<canvas id="grain" width="800" height="450"></canvas>
+<!-- embed: 가게 입구(계단 입구·2층 창) 누름 판 -->
+<svg id="hit" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+  <rect class="door" x="546" y="664" width="92" height="150" rx="2"/>
+  <rect class="door" x="182" y="386" width="334" height="206" rx="2"/>
+  <rect class="door" x="656" y="386" width="436" height="206" rx="2"/>
+</svg>
+</div>
+</div>
+<button id="srcBtn" type="button">사진 출처</button>
+<p id="srcBox"></p>
+<p class="credit">사진 질감(위키미디어 공용): 외벽 — Sisters.seamless 콘크리트 벽 넷, CC0 · 보도 — John Harvey, 퍼블릭 도메인 · 기둥 화강석 — James St. John, CC BY 2.0 · 유달산 — Matt872000, CC BY-SA 4.0(하늘을 오려 냄). 질감은 흑백 결만 남겨 얹음. 평화반점·호남꽃가게·석빙고는 실제 기억 속 이름, 나머지 가게 이름·전화번호는 지어낸 것.</p>
+
+<script src="pan.js"></script>
+<script>
+(() => {
+  const NS = 'http://www.w3.org/2000/svg';
+  const stage = document.getElementById('stage');
+  // 머리글 높이만큼 빼고 무대가 한 화면에 들어오게
+  const fitHdr = () => document.documentElement.style.setProperty('--hdr', document.querySelector('header').offsetHeight + 'px');
+  fitHdr(); addEventListener('resize', fitHdr);
+  const $ = id => document.getElementById(id);
+  const EMBED = document.documentElement.classList.contains('embed');
+  const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;   // 움직임 줄이기
+  // embed: 16:9 판이 창 전체를 덮도록(cover), 잘릴 때는 계단 입구가 가운데에 오게
+  if (EMBED) {
+    const cam = document.querySelector('.cam'), AX = 592 / 1600, AY = 690 / 900;
+    const fitCam = () => {
+      const vw = innerWidth, vh = innerHeight, W = Math.max(vw, vh * 16 / 9), H = W * 9 / 16;
+      const L = Math.min(0, Math.max(vw - W, vw / 2 - AX * W)), T = Math.min(0, Math.max(vh - H, vh / 2 - AY * H));
+      Object.assign(cam.style, { left: L + 'px', top: T + 'px', width: W + 'px', height: H + 'px', transform: '', willChange: 'transform' });
+      return { k: W / 1600, home: -L / (W / 1600), vw: vw / (W / 1600) };
+    };
+    fitCam(); addEventListener('resize', fitCam);
+    // 좁은 화면에서 화면 밖인 평화반점·호남꽃가게 쪽으로 — 끌거나 저절로 둘러봄(pan.js)
+    let CV = fitCam();
+    if (window.StreetPan) StreetPan({ view: () => { CV = fitCam(); return { vw: CV.vw, home: CV.home, max: 1600 - CV.vw, k: CV.k, tour: 1260 }; }, set: x => { cam.style.transform = `translate3d(${(CV.home - x) * CV.k}px,0,0)`; } });   // 2026-12-12: left 대신 transform(다시 그리지 않음)
+    $('hit').addEventListener('click', e => { if (e.target.classList.contains('door')) parent.postMessage({ type: 'street-enter', scene: 'c' }, '*'); });
+    $('srcBox').innerHTML = document.querySelector('.credit').innerHTML;
+    $('srcBtn').onclick = () => $('srcBox').classList.toggle('open');
+  }
+
+  // 늘 같은 그림이 나오도록 씨앗 있는 난수
+  function rng(seed){ return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+  const R = rng(2002);
+  const pick = a => a[Math.floor(R() * a.length)];
+  const f1 = n => Math.round(n * 10) / 10;
+
+  // ── 먼 아파트 창 ──
+  { let w = '', lit = '';
+    for (let y = 244; y < 490; y += 19) for (let x = 1152; x < 1460; x += 26) {
+      const day = R() < .25 ? '#b9c6d1' : '#66727f';
+      w += `<rect x="${x}" y="${y}" width="18" height="10" fill="${day}"/>`;
+      if (R() < .38) lit += `<rect x="${x}" y="${y}" width="18" height="10" fill="${R() < .7 ? '#ffd98a' : '#dceaff'}"/>`;
+    }
+    $('aptWin').innerHTML = w; $('aptLit').innerHTML = lit; }
+
+  // ── 약국 진열·옥상 빨랫줄 옷(평화반점 옥탑, 작게 줄여 그림) ──
+  { let s = '';
+    for (const y of [646, 686, 726, 766]) for (let x = 8; x < 132; x += 8 + R() * 6) s += `<rect x="${f1(x)}" y="${y}" width="6" height="${f1(8 + R() * 6)}" fill="${pick(['#e05a4a','#4a7ad8','#f2c94c','#7ac27a','#fff'])}"/>`;
+    $('pharmGoods').innerHTML = s;
+    let l = '<path d="M1146 702 H1324" stroke="#777" stroke-width="2"/>';
+    for (let x = 1150; x < 1320; x += 11 + R() * 5) { const h = 50 + R() * 40; l += `<path d="M${f1(x)} 702 l-6 10 v${f1(h)} h13 v-${f1(h)} z" fill="${pick(['#2a2f3a','#6b5a4a','#d8d6cf','#3f4f6a','#8a2a2a'])}"/><path d="M${f1(x)} 702 l-7 11 v${f1(h)} h15 v-${f1(h)} z" fill="#fff" opacity=".35"/>`; }
+    $('laundry').innerHTML = l; }
+
+  // ── 호남꽃가게 진열·문 앞 꽃통, 석빙고 빵 진열 ──
+  { const R2 = rng(1998), pk = a => a[Math.floor(R2() * a.length)];
+    let s = '';
+    for (const y of [732, 772]) { s += `<rect x="1362" y="${y + 14}" width="100" height="3" fill="#8a7a62"/>`;
+      for (let x = 1366; x < 1458; x += 9 + R2() * 4) { s += `<path d="M${f1(x)} ${y + 14} v-10" stroke="#3f7a3a" stroke-width="1.5"/>`;
+        for (let k = 0; k < 3; k++) s += `<circle cx="${f1(x + R2() * 6 - 3)}" cy="${f1(y + 2 + R2() * 6)}" r="${f1(2 + R2() * 1.6)}" fill="${pk(['#e0304a','#ff7aa8','#ffd23a','#ffffff','#b04ad8','#ff8a2a'])}"/>`; } }
+    // 문 앞 꽃통(겨울엔 포인세티아 빨강 위주)
+    for (let i = 0; i < 6; i++) { const x = 1360 + i * 17, h = 16 + R2() * 6;
+      s += `<path d="M${x} ${812 + 0} h13 l-2 ${f1(h)} h-9z" fill="${pk(['#3a5a8a','#8a8a86','#2a6a4a'])}" transform="translate(0,${f1(8 - h)})"/>`;
+      for (let k = 0; k < 6; k++) s += `<circle cx="${f1(x + 6.5 + R2() * 12 - 6)}" cy="${f1(812 - h + 6 - R2() * 10)}" r="${f1(2.2 + R2() * 1.8)}" fill="${pk(['#e0304a','#ff7aa8','#ffd23a','#fff','#ff8a2a'])}"/>`;
+      s += `<path d="M${x + 3} ${f1(812 - h + 6)} q3 -6 7 0" stroke="#3f7a3a" stroke-width="1.6" fill="none"/>`; }
+    $('flowersIn').innerHTML = s;
+    let b = '';
+    for (const y of [716, 750, 784]) { b += `<rect x="1482" y="${y + 16}" width="122" height="3" fill="#a08a6a"/>`;
+      for (let x = 1486; x < 1600; x += 12 + R2() * 4) { const w = 9 + R2() * 4; b += `<ellipse cx="${f1(x + w / 2)}" cy="${y + 11}" rx="${f1(w / 2)}" ry="${f1(4 + R2() * 2)}" fill="${pk(['#c98a3a','#a8642a','#e0b060','#d89a4a','#7a4a22'])}"/>`; } }
+    b += '<rect x="1546" y="696" width="54" height="16" fill="#fff"/><text x="1573" y="708" class="k" font-size="8.5" fill="#a0522d" text-anchor="middle">갓 구운 빵</text>';
+    $('breadIn').innerHTML = b; }
+
+  // ── 독서실 블라인드 ──
+  { let s = ''; const ends = [[192, 297, 268], [297, 403, 312], [403, 508, 238]];
+    for (const [x0, x1, yEnd] of ends) for (let y = 160; y < yEnd; y += 5) s += `<rect x="${x0}" y="${y}" width="${x1 - x0}" height="3.6" fill="#d8d3c2"/>`;
+    s += '<rect x="192" y="266" width="105" height="5" fill="#b9b3a0"/><rect x="403" y="236" width="105" height="5" fill="#b9b3a0"/>';
+    $('blinds').innerHTML = s; }
+
+  // ── 2층 플스방: 브라운관 TV·칸막이·소파·뒤통수 ──
+  const TVS = [ [247,'soc',2], [343,'menu',1], [460,'fight',0], [712,'soc',2], [826,'race',2], [920,'fight',1], [1036,'soc',2] ];
+  { let s = '', glow = '', fl = '';
+    // 칸막이
+    for (const x of [295, 403, 768, 874, 980]) s += `<rect x="${x - 4 + (R() * 6 - 3)}" y="456" width="7" height="100" fill="#141720"/><rect x="${x - 4}" y="456" width="7" height="2" fill="#3a4466"/>`;
+    // 벽 포스터·요금표
+    s += '<rect x="196" y="456" width="40" height="16" fill="#e8e3d0" opacity=".5"/><rect x="560" y="456" width="0" height="0"/><rect x="1060" y="456" width="22" height="30" fill="#c94040" opacity=".5"/>';
+    for (const [cx, kind, ppl] of TVS) {
+      const w = 66, h = 50, x = cx - w / 2, top = 455;
+      const gc = kind === 'soc' ? '#5fd07a' : kind === 'fight' ? '#8a6aff' : '#4aa8ff';
+      s += `<ellipse cx="${cx}" cy="${top + h / 2}" rx="60" ry="44" fill="${gc}" opacity=".16"/>`;
+      s += `<rect x="${x - 6}" y="${top + h}" width="${w + 12}" height="50" fill="#0f1118"/>`;
+      s += `<ellipse cx="${cx}" cy="${top + h + 14}" rx="${w / 2 + 6}" ry="14" fill="${gc}" opacity=".22"/>`;
+      s += `<rect x="${x}" y="${top}" width="${w}" height="${h}" rx="5" fill="#2a2c33" stroke="#0a0b0f" stroke-width="1.2"/>`;
+      const sx = x + 5, sy = top + 4, sw = w - 10, sh = h - 13;
+      const g = { soc: 'gScrSoc', menu: 'gScrBlue', fight: 'gScrFight', race: 'gScrRace' }[kind];
+      s += `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="url(#${g})"/>`;
+      if (kind === 'soc') {
+        // 중계 화면처럼 비스듬한 잔디 줄무늬 + 터치라인 + 선수 점
+        for (let k = 0; k < 5; k++) s += `<rect x="${sx}" y="${f1(sy + 6 + k * 7)}" width="${sw}" height="3.5" fill="#1f6a2c" opacity=".35"/>`;
+        s += `<path d="M${sx + 2} ${sy + sh - 6} L${sx + sw - 2} ${sy + sh - 11}" stroke="#eaffea" stroke-width="1" opacity=".8"/>`;
+        s += `<rect x="${sx + 3}" y="${sy + 2}" width="20" height="5" fill="#0b2a12" opacity=".85"/><rect x="${sx + 5}" y="${sy + 3.5}" width="10" height="2" fill="#fff" opacity=".8"/>`;
+        for (let i = 0; i < 7; i++) s += `<rect x="${f1(sx + 8 + R() * (sw - 16))}" y="${f1(sy + 11 + R() * (sh - 20))}" width="1.6" height="3" fill="${i % 2 ? '#ff4a4a' : '#ffffff'}"/>`;
+      } else if (kind === 'race') {
+        s += `<polygon points="${cx + 6},${sy + 15} ${cx + 12},${sy + 15} ${sx + sw - 2},${sy + sh} ${sx + 8},${sy + sh}" fill="#596068"/><path d="M${cx + 9} ${sy + 17} L${cx + 4} ${sy + sh}" stroke="#fff" stroke-dasharray="3 3"/><rect x="${cx - 2}" y="${sy + sh - 10}" width="13" height="7" rx="2" fill="#d22"/><rect x="${sx}" y="${sy + 13}" width="${sw}" height="2" fill="#3a6a3a" opacity=".6"/>`;
+      } else if (kind === 'fight') {
+        // 노을 무대 + 작은 두 사람(가운데 비켜서, 자세 다르게) — 얼굴처럼 안 보이게
+        s += `<rect x="${sx}" y="${sy + sh - 9}" width="${sw}" height="9" fill="#2a1a3a" opacity=".8"/><rect x="${sx}" y="${sy + sh - 14}" width="${sw}" height="5" fill="#ff9a5a" opacity=".35"/>`;
+        s += `<rect x="${sx + 3}" y="${sy + 3}" width="20" height="2.5" fill="#ffd84a"/><rect x="${sx + sw - 23}" y="${sy + 3}" width="13" height="2.5" fill="#ffd84a"/><rect x="${sx + sw - 10}" y="${sy + 3}" width="7" height="2.5" fill="#d33"/>`;
+        const fx1 = sx + sw * .28, fx2 = sx + sw * .72, fy = sy + sh - 9;
+        s += `<g fill="#120a20" stroke="#120a20" stroke-width="1.3" stroke-linecap="round"><circle cx="${f1(fx1)}" cy="${f1(fy - 13)}" r="2.2"/><path d="M${f1(fx1)} ${f1(fy - 11)} l1 6 M${f1(fx1 + 1)} ${f1(fy - 5)} l-3 5 M${f1(fx1 + 1)} ${f1(fy - 5)} l3 5 M${f1(fx1)} ${f1(fy - 9)} l6 -1" fill="none"/>`;
+        s += `<circle cx="${f1(fx2)}" cy="${f1(fy - 12)}" r="2.2"/><path d="M${f1(fx2)} ${f1(fy - 10)} l-1 5 M${f1(fx2 - 1)} ${f1(fy - 5)} l-4 5 M${f1(fx2 - 1)} ${f1(fy - 5)} l2 5 M${f1(fx2)} ${f1(fy - 8)} l-4 2" fill="none"/></g>`;
+      } else {
+        s += `<rect x="${sx + 8}" y="${sy + 9}" width="${sw - 16}" height="4" fill="#fff" opacity=".85"/><rect x="${sx + 8}" y="${sy + 16}" width="${sw - 16}" height="4" fill="#fff" opacity=".5"/><rect x="${sx + 8}" y="${sy + 23}" width="${sw - 16}" height="4" fill="#fff" opacity=".5"/>`;
+      }
+      s += `<rect x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="url(#pScan)" opacity=".35"/>`;
+      s += `<path d="M${sx + 4} ${sy + 10} Q${sx + 6} ${sy + 3} ${sx + 18} ${sy + 3}" stroke="#fff" stroke-width="2" fill="none" opacity=".35"/>`;
+      s += `<circle cx="${x + w - 7}" cy="${top + h - 4.5}" r="1.3" fill="#ff3a3a"/>`;
+      // 소파와 사람
+      const sofa = pick(['#4a1f24', '#3a2a22', '#24324a']);
+      // TV 받침 위 게임기(검은 상자 + 파란 불)
+      s += `<rect x="${cx - 13}" y="${top + h + 3}" width="26" height="6" rx="1" fill="#23262f"/><rect x="${cx - 13}" y="${top + h + 3}" width="26" height="1" fill="#4a5068"/><circle cx="${cx + 9}" cy="${top + h + 6}" r="1" fill="#4ab0ff"/>`;
+      let ti = 0;
+      for (let i = 0; i < ppl; i++) {
+        // 뒤통수: 둘이면 일부러 높이·간격·기울기를 다르게
+        const hx = cx + (ppl === 2 ? (i ? 21 : -12) : 9) + (R() * 6 - 3), hy = 503 + R() * 5 + (i ? 3 : 0);
+        const tilt = f1(R() * 16 - 8), hw = f1(7.6 + R() * 1.6);
+        // 게임기에서 손님 손까지 늘어진 패드 줄
+        s += `<path d="M${cx + (i ? 5 : -5)} ${top + h + 9} Q${f1((cx + hx) / 2)} ${top + h + 30} ${f1(hx)} 527" stroke="#05060a" stroke-width="1" fill="none" opacity=".85"/>`;
+        s += `<g transform="rotate(${tilt} ${f1(hx)} ${f1(hy + 14)})">`;
+        s += `<path d="M${f1(hx - 19)} 552 C${f1(hx - 18)} 538 ${f1(hx - 10)} ${f1(hy + 9)} ${f1(hx)} ${f1(hy + 9)} C${f1(hx + 10)} ${f1(hy + 9)} ${f1(hx + 18)} 538 ${f1(hx + 19)} 552z" fill="#08090e"/>`;
+        s += `<rect x="${f1(hx - 3.5)}" y="${f1(hy + 4)}" width="7" height="7" fill="#08090e"/>`;
+        s += `<ellipse cx="${f1(hx)}" cy="${f1(hy)}" rx="${hw}" ry="9.6" fill="#08090e"/>`;
+        if (R() < .3) s += `<path d="M${f1(hx - 8)} ${f1(hy - 3)} q8 -9 16 0 l5 2 h-21z" fill="#141826"/>`;
+        s += `<path d="M${f1(hx - hw + 1)} ${f1(hy - 3)} Q${f1(hx - 2)} ${f1(hy - 11)} ${f1(hx + 5)} ${f1(hy - 8)}" stroke="${gc}" stroke-width="1.3" fill="none" opacity=".75"/>`;
+        s += `</g>`;
+        // 축구 화면 앞 한 사람은 골 넣고 패드 든 손을 번쩍
+        if (cx === 712 && i === 1) s += `<path d="M${f1(hx + 12)} ${f1(hy + 16)} q8 -10 9 -30" stroke="#08090e" stroke-width="6" stroke-linecap="round" fill="none"/><rect x="${f1(hx + 13)}" y="${f1(hy - 24)}" width="15" height="8" rx="3.5" fill="#08090e" transform="rotate(-12 ${f1(hx + 20)} ${f1(hy - 20)})"/><path d="M${f1(hx + 14)} ${f1(hy - 23)} h12" stroke="${gc}" stroke-width="1" opacity=".7"/>`;
+      }
+      s += `<rect x="${cx - 40}" y="526" width="80" height="30" rx="7" fill="${sofa}"/><rect x="${cx - 40}" y="526" width="80" height="2.5" rx="1.2" fill="${gc}" opacity=".4"/>`;
+      s += `<rect x="${cx - 45}" y="532" width="9" height="24" rx="3" fill="${sofa}"/><rect x="${cx + 36}" y="532" width="9" height="24" rx="3" fill="${sofa}"/>`;
+      glow += `<ellipse cx="${cx}" cy="${top + 20}" rx="38" ry="26" fill="${kind === 'soc' ? '#6cff8a' : kind === 'fight' ? '#9a7aff' : '#5cc0ff'}" opacity=".45"/>`;
+      fl += `<rect class="flick" style="animation-delay:${f1(R() * 2.4)}s;animation-duration:${f1(1.6 + R() * 2)}s" x="${sx}" y="${sy}" width="${sw}" height="${sh}" rx="6" fill="#9fd8ff"/>`;
+    }
+    // 카운터 쪽: 컵라면 김
+    s += '<rect x="196" y="520" width="34" height="34" fill="#2a2620"/><path d="M206 520 q-4 -8 2 -14 q6 -6 0 -12" stroke="#cfd8e8" stroke-width="2" fill="none" opacity=".4"/>';
+    $('psRoom').innerHTML = s; $('tvGlows').innerHTML = glow; $('flicks').innerHTML = fl; }
+
+  // ── 마트 상품·음료 냉장고 ──
+  { let s = '';
+    for (const y of [700, 724, 748, 772]) {
+      s += `<rect x="252" y="${y + 18}" width="186" height="3" fill="#9aa3a0"/>`;
+      for (let x = 254; x < 434;) { const w = 5 + R() * 8, h = 9 + R() * 8; s += `<rect x="${f1(x)}" y="${f1(y + 18 - h)}" width="${f1(w)}" height="${f1(h)}" fill="${pick(['#d63a2f','#f2b31c','#2f6fd6','#3a9a4a','#f7f2e6','#8a3ab0','#ff7a2a','#1f2a44'])}"/>`; x += w + 1.2; }
+    }
+    $('martGoods').innerHTML = s;
+    let b = '';
+    for (const y of [700, 728, 756, 784]) for (let x = 190; x < 246; x += 7) b += `<rect x="${x}" y="${y}" width="4.5" height="16" rx="1.5" fill="${pick(['#3a9a4a','#d63a2f','#f2b31c','#9fd0ef','#7a3a1f'])}"/>`;
+    $('fridge').innerHTML = b; }
+
+  // ── 비디오 테이프 진열 ──
+  { let s = '';
+    for (const y of [668, 706, 744]) {
+      s += `<rect x="660" y="${y + 30}" width="420" height="4" fill="#6a4a2a"/>`;
+      for (let x = 662; x < 1080;) { const w = 6 + R() * 4; s += `<rect x="${f1(x)}" y="${y + 6}" width="${f1(w)}" height="24" fill="${pick(['#141414','#1f2f5a','#7a1a1a','#e9e3d3','#2a4a2a','#3a3a3a','#c9a21c'])}"/><rect x="${f1(x)}" y="${y + 10}" width="${f1(w)}" height="4" fill="#fff" opacity=".55"/>`; x += w + 1; }
+    }
+    $('vhs').innerHTML = s;
+    let v = 'M646 704'; for (let x = 646; x < 1102; x += 19) v += ` q9.5 14 19 0`; v += ' V704 Z';
+    $('valance').setAttribute('d', v); }
+
+  // ── 계단 디딤판 ──
+  { let s = ''; const N = 10;
+    for (let i = 0; i < N; i++) {
+      const t0 = i / N, t1 = (i + 1) / N;
+      const y0 = 812 - t0 * 96, y1 = 812 - t1 * 96;
+      const l0 = 548 + t0 * 24, r0 = 636 - t0 * 24, l1 = 548 + t1 * 24, r1 = 636 - t1 * 24;
+      const ym = y0 - (y0 - y1) * .45;
+      s += `<polygon points="${f1(l0)},${f1(y0)} ${f1(r0)},${f1(y0)} ${f1(r1)},${f1(ym)} ${f1(l1)},${f1(ym)}" fill="#8a8578"/>`;
+      s += `<polygon points="${f1(l1)},${f1(ym)} ${f1(r1)},${f1(ym)} ${f1(r1)},${f1(y1)} ${f1(l1)},${f1(y1)}" fill="#c9c4b4"/>`;
+      s += `<rect x="${f1(l1)}" y="${f1(ym)}" width="${f1(r1 - l1)}" height="1.5" fill="#3a3a36"/>`;
+    }
+    $('steps').innerHTML = s; }
+
+  // ── 전단지(철문·전봇대) ──
+  const FLY = [['원룸','월세'],['급구','알바'],['대출','당일'],['피아노','교습'],['이사','용달'],['분실','강아지'],['PC방','알바'],['과외','수학']];
+  { let s = '';
+    const cols = ['#fff', '#fff6a8', '#ffd6e2', '#d8f0ff', '#fff'];
+    for (let i = 0; i < 9; i++) {
+      const x = 650 + R() * 30, y = 676 + i * 15 + R() * 6, w = 14 + R() * 6, h = 18 + R() * 8;
+      const [a, b] = FLY[i % FLY.length];
+      s += `<g transform="matrix(1,-.25,0,1,0,${f1(x * .25)}) rotate(${f1(R() * 10 - 5)} ${f1(x + w / 2)} ${f1(y + h / 2)})"><rect x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" fill="${pick(cols)}"/><text x="${f1(x + w / 2)}" y="${f1(y + 8)}" font-size="5" class="k" fill="#c22" text-anchor="middle">${a}</text><text x="${f1(x + w / 2)}" y="${f1(y + 15)}" font-size="4.5" class="k" fill="#222" text-anchor="middle">${b}</text></g>`;
+    }
+    s += '<rect x="660" y="720" width="20" height="8" fill="#c22" transform="matrix(1,-.25,0,1,0,167)"/>';
+    $('doorFlyers').innerHTML = s;
+    let p = '<rect x="137" y="560" width="24" height="4" fill="#c9c9c0"/><rect x="137" y="690" width="24" height="4" fill="#c9c9c0"/>';
+    for (let i = 0; i < 8; i++) { const y = 566 + i * 15, [a, b] = FLY[(i + 3) % FLY.length]; p += `<g transform="rotate(${f1(R() * 14 - 7)} 149 ${y + 9})"><rect x="${f1(136 + R() * 4)}" y="${y}" width="22" height="18" fill="${pick(cols)}"/><text x="149" y="${y + 8}" class="k" font-size="6" fill="#c22" text-anchor="middle">${a}</text><text x="149" y="${y + 15}" class="k" font-size="5" fill="#222" text-anchor="middle">${b}</text></g>`; }
+    $('poleFlyers').innerHTML = p; }
+
+  // ── 보도블록(원근) ──
+  { let s = ''; const ys = [812, 819, 828, 839, 852, 868, 886];
+    for (let r = 0; r < ys.length - 1; r++) {
+      const y0 = ys[r], y1 = ys[r + 1], k0 = 1 + (y0 - 812) / 74 * .4, k1 = 1 + (y1 - 812) / 74 * .4, w = 44, off = (r % 2) * w / 2;
+      for (let x = -120 + off; x < 1720; x += w) {
+        const P = (xx, k) => f1(592 + (xx - 592) * k);   // 소실 방향을 계단 입구 쪽으로
+        const c = pick(['#b1a89c', '#a89f94', '#9d958b', '#b8afa2', '#a88a7e', '#a2998e']);
+        s += `<polygon points="${P(x, k0)},${y0} ${P(x + w, k0)},${y0} ${P(x + w, k1)},${y1} ${P(x, k1)},${y1}" fill="${c}" stroke="#7a736b" stroke-width=".8"/>`;
+      }
+    }
+    $('blocks').innerHTML = s; }
+
+  // ── 가로수: 가지·계절 잎 ──
+  { const br = [
+      'M1302 610 C1290 560 1250 520 1196 488', 'M1302 600 C1318 540 1360 500 1408 470', 'M1300 620 C1296 540 1300 480 1296 400',
+      'M1250 524 C1230 500 1220 470 1214 440', 'M1350 512 C1372 480 1380 450 1386 420', 'M1298 470 C1270 440 1250 420 1236 380',
+      'M1298 450 C1320 420 1338 400 1352 370', 'M1212 500 L1176 470', 'M1394 470 L1430 452', 'M1296 410 L1290 360'];
+    $('branches').innerHTML = br.map((d, i) => `<path d="${d}" stroke-width="${i < 3 ? 7 : 3.5}"/>`).join('');
+    $('branchSnow').innerHTML = br.map((d, i) => `<path d="${d}" stroke="#f7f9fc" stroke-width="${i < 3 ? 2.5 : 1.6}" fill="none" transform="translate(0,-3)"/>`).join('');
+    // 잎 덩어리(로브) 여러 개를 엇갈리게 놓아 막대사탕 모양을 피함. 아래쪽은 그늘 색.
+    const LOBES = [[1196,486,46],[1236,430,56],[1300,392,62],[1366,424,56],[1410,474,44],[1262,494,50],[1338,486,52],[1290,452,58],[1176,452,30],[1432,430,30],[1300,336,36],[1240,372,34],[1360,360,32]];
+    const crown = (lite, dark, n, rr) => { let s = '';
+      for (let i = 0; i < n; i++) { const [lx, ly, lr] = LOBES[Math.floor(R() * LOBES.length)];
+        const a = R() * Math.PI * 2, d = Math.sqrt(R()), cx = lx + Math.cos(a) * d * lr, cy = ly + Math.sin(a) * d * lr * .85;
+        const under = Math.sin(a) * d > .35 || cy > 500;
+        s += `<circle cx="${f1(cx)}" cy="${f1(cy)}" r="${f1(rr[0] + R() * rr[1])}" fill="${pick(under ? dark : lite)}" opacity="${f1(.65 + R() * .35)}"/>`; }
+      return s; };
+    $('crownSpring').innerHTML = crown(['#f9d3df', '#f4bccd', '#fde6ec', '#fff3f6'], ['#d99aae', '#c98aa0', '#e3a9bb'], 1300, [2.5, 4]);
+    $('crownSummer').innerHTML = crown(['#3f8a3e', '#4f9a46', '#5aa64e', '#3a7f3a'], ['#244f27', '#1d4222', '#2c5e2e'], 1100, [3.5, 5]);
+    $('crownAutumn').innerHTML = crown(['#f6cf3a', '#f2c12e', '#f9df6a', '#e8b21c'], ['#c98a10', '#b87a0c', '#d99a14'], 1200, [3, 4.2]);
+    let pg = '', lg = '';
+    for (let i = 0; i < 90; i++) pg += `<ellipse cx="${f1(R() * 1600)}" cy="${f1(816 + R() * 70)}" rx="2.2" ry="1.3" opacity="${f1(.6 + R() * .4)}"/>`;
+    for (let i = 0; i < 110; i++) { const x = R() < .5 ? 1100 + R() * 450 : R() * 1600, y = R() < .5 ? 876 + R() * 10 : 816 + R() * 60;
+      lg += `<ellipse cx="${f1(x)}" cy="${f1(y)}" rx="4.5" ry="2.4" fill="${pick(['#f2c12e','#e8a21c','#d9741e','#c9a020'])}" transform="rotate(${f1(R() * 180)} ${f1(x)} ${f1(y)})"/>`; }
+    lg += '<g fill="#e8b21c"><ellipse cx="760" cy="664" rx="5" ry="2"/><ellipse cx="900" cy="666" rx="5" ry="2"/><ellipse cx="1010" cy="663" rx="5" ry="2"/></g>';
+    $('petalsGround').innerHTML = pg; $('leavesGround').innerHTML = lg; }
+
+  // ── 크리스마스 전구 줄(2층 창 위·차양 끝) ──
+  { const runs = [[188, 1086, 392, 9], [646, 1102, 712, 6]]; let s = '', glow = '';
+    const cols = ['#ff3b3b', '#3bff6a', '#ffd43b', '#3b9cff', '#ff7af0'];
+    for (const [x0, x1, y, sag] of runs) {
+      const seg = 104; let path = `M${x0} ${y}`;
+      for (let x = x0; x < x1; x += seg) { const xe = Math.min(x + seg, x1); path += ` Q${(x + xe) / 2} ${y + sag * 2} ${xe} ${y}`; }
+      s += `<path d="${path}" stroke="#1d2a1d" stroke-width="1.2" fill="none"/>`;
+      let i = 0;
+      for (let x = x0 + 8; x < x1; x += 15, i++) {
+        const segStart = x0 + Math.floor((x - x0) / seg) * seg, segEnd = Math.min(segStart + seg, x1), t = (x - segStart) / (segEnd - segStart);
+        const yy = y + sag * 4 * t * (1 - t) + 3, c = cols[i % cols.length], d = f1((i * .37) % 1.6);
+        glow += `<circle class="tw" style="animation-delay:${d}s" cx="${f1(x)}" cy="${f1(yy)}" r="7" fill="${c}" opacity=".9"/>`;
+        s += `<circle class="tw" style="animation-delay:${d}s" cx="${f1(x)}" cy="${f1(yy)}" r="2.6" fill="${c}"/>`;
+      }
+    }
+    $('xmas').innerHTML = `<g class="bulbGlow" filter="url(#xB6)">${glow}</g><g class="bulbs">${s}</g>`; }
+
+  // ── 그늘 마스크: 먼 창 불빛·달은 밝게, 앞쪽 소품은 다시 그늘지게 ──
+  { const mask = $('mShade');
+    const strip = n => { n.removeAttribute && n.removeAttribute('id'); n.querySelectorAll && n.querySelectorAll('[id]').forEach(e => e.removeAttribute('id')); return n; };
+    for (const id of ['aptLit', 'moonStars']) { const c = strip($(id).cloneNode(true)); const g = document.createElementNS(NS, 'g'); g.setAttribute('filter', 'url(#fToBlack)'); g.appendChild(c); mask.appendChild(g); }
+    // 앞 건물(평화반점·호남꽃가게)이 먼 아파트 불빛 구멍을 다시 덮음
+    const occ2 = document.createElementNS(NS, 'g'); occ2.setAttribute('fill', '#fff');
+    occ2.innerHTML = '<rect x="1126" y="296" width="230" height="516"/><rect x="1180" y="228" width="126" height="70"/><rect x="1348" y="424" width="128" height="388"/>';
+    mask.appendChild(occ2);
+    const lp = strip($('cross').cloneNode(true)); const gl = document.createElementNS(NS, 'g'); gl.setAttribute('filter', 'url(#fToBlack)'); gl.setAttribute('class', 'lit'); gl.appendChild(lp); mask.appendChild(gl);
+    const occ = strip($('props').cloneNode(true)); const go = document.createElementNS(NS, 'g'); go.setAttribute('filter', 'url(#fToWhite)'); go.appendChild(occ); mask.appendChild(go);
+    const after = document.createElementNS(NS, 'g'); after.setAttribute('fill', '#000');
+    after.innerHTML = '<rect x="1232" y="250" width="56" height="30"/><rect x="1138" y="322" width="32" height="238" fill="#3a3a3a"/><g fill="#5a5a5a"><rect x="1182" y="328" width="78" height="102"/><rect x="1270" y="328" width="70" height="102"/><rect x="1182" y="490" width="78" height="112"/><rect x="1270" y="490" width="70" height="112"/><rect x="1136" y="694" width="210" height="118"/><rect x="1478" y="686" width="130" height="126"/></g><rect x="210" y="750" width="76" height="46" class="s winter"/><rect x="456" y="696" width="64" height="138"/><ellipse cx="282" cy="222" rx="19" ry="4"/><rect x="984" y="768" width="0" height="0"/>';
+    mask.appendChild(after); }
+  // 간판·소품 그림자, 창 안쪽으로 들어간 깊이
+  ['martSign', 'videoSign', 'stairSign', 'vsign', 'acUnit', 'sign2F', 'signs3F', 'standSign', 'freezer', 'crates', 'tank', 'pwSide', 'pwSign', 'flowerSign', 'breadSign'].forEach(id => $(id).setAttribute('filter', 'url(#fDrop)'));
+  // 간판 테두리를 한 겹 감싸 거칠게(그림자는 그대로)
+  ['martSign', 'videoSign', 'sign2F', 'signs3F', 'vsign'].forEach(id => { const n = $(id), w = document.createElementNS(NS, 'g'); w.setAttribute('filter', 'url(#fRough)'); n.parentNode.insertBefore(w, n); w.appendChild(n); });
+  { const W = [[192,160,316,152],[664,160,420,152],[592,188,44,112],[592,420,44,128],[188,390,322,198],[662,390,424,198],[182,664,332,148],[658,704,430,108],[1182,328,78,102],[1270,328,70,102],[1182,490,78,112],[1270,490,70,112],[1232,250,56,30],[1368,470,88,96],[1136,694,210,118],[1358,686,108,126],[1478,686,130,126]];
+    const g = document.createElementNS(NS, 'g'); g.setAttribute('fill', '#120e08');
+    g.innerHTML = W.map(([x, y, w, h]) => `<polygon points="${x},${y} ${x + w},${y} ${x + w - 6},${y + 8} ${x + 6},${y + 8}" opacity=".32"/><polygon points="${x},${y} ${x + 6},${y + 8} ${x + 6},${y + h} ${x},${y + h}" opacity=".2"/>`).join('');
+    $('main').appendChild(g); }
+  // 가로등 불(해질녘·밤)
+  { const g = document.createElementNS(NS, 'ellipse'); g.setAttribute('cx', 282); g.setAttribute('cy', 222); g.setAttribute('rx', 19); g.setAttribute('ry', 4); g.setAttribute('fill', '#ffd27a'); g.setAttribute('class', 'lit'); $('lamp').appendChild(g); }
+
+  // ── 날씨(캔버스) ──
+  const cv = $('wx'), ctx = cv.getContext('2d');
+  let season = 'winter', time = 'night', parts = [], drips = [], splashes = [];
+  const rnd = (a, b) => a + Math.random() * (b - a);
+  function spawn(init) {
+    const p = { x: rnd(-100, 1650), y: init ? rnd(-20, 900) : rnd(-60, -10) };
+    if (season === 'spring') Object.assign(p, { vx: rnd(.3, 1.1), vy: rnd(.5, 1.1), r: rnd(2.6, 4.8), a: rnd(0, 6.28), va: rnd(-.05, .05), ph: rnd(0, 6.28), c: Math.random() < .6 ? '#f8c8d6' : '#fde6ee' });
+    if (season === 'summer') { const z = rnd(.5, 1); Object.assign(p, { z, vy: 15 * z + 6, vx: 2.6 * z, len: 14 + 18 * z, ground: rnd(818, 898) }); }
+    if (season === 'autumn') Object.assign(p, { vx: rnd(-.2, 1.2), vy: rnd(.8, 1.6), r: rnd(5, 8), a: rnd(0, 6.28), va: rnd(-.08, .08), ph: rnd(0, 6.28), c: ['#f2c12e', '#e8a21c', '#d9741e', '#e6b422'][Math.floor(Math.random() * 4)] });
+    if (season === 'winter') { const z = rnd(.3, 1); Object.assign(p, { z, r: 1 + 2.6 * z, vy: .4 + 1.3 * z, vx: rnd(-.2, .4), ph: rnd(0, 6.28) }); }
+    return p;
+  }
+  function resetParts() {
+    const n = Math.round({ spring: 80, summer: 380, autumn: 46, winter: 260 }[season] * (RM ? .4 : 1));
+    parts = Array.from({ length: n }, () => spawn(true)); drips = []; splashes = [];
+  }
+  let last = performance.now();
+  function frame(now) {
+    if (now - last < 30) { requestAnimationFrame(frame); return; }   // 2026-12-12: 초당 30장이면 충분
+    const dt = Math.max(0, Math.min(2.5, (now - last) / 16.7)) * (RM ? .35 : 1); last = now;   // 첫 장면 시각이 last 보다 앞설 수 있어 0 아래로 안 내려가게
+    ctx.clearRect(0, 0, 1600, 900);
+    const B = { day: 1, dusk: .82, night: .62 }[time];
+    for (const p of parts) {
+      if (season === 'summer') {
+        p.x += p.vx * dt; p.y += p.vy * dt;
+        ctx.strokeStyle = `rgba(205,218,235,${(.18 + .3 * p.z) * (time === 'night' ? 1.1 : 1)})`; ctx.lineWidth = .7 + p.z;
+        ctx.beginPath(); ctx.moveTo(p.x, p.y); ctx.lineTo(p.x - p.vx * 2.2, p.y - p.len); ctx.stroke();
+        if (p.y > p.ground) { if (p.z > .75 && splashes.length < 80) splashes.push({ x: p.x, y: p.ground, t: 0 }); Object.assign(p, spawn(false)); }
+      } else {
+        p.ph += .02 * dt; p.y += p.vy * dt; p.x += (p.vx + Math.sin(p.ph) * (season === 'winter' ? .35 : .9)) * dt;
+        if (season === 'winter') {
+          ctx.fillStyle = time === 'night' ? `rgba(225,232,250,${.5 + .4 * p.z})` : `rgba(255,255,255,${.55 + .4 * p.z})`;
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.283); ctx.fill();
+        } else {
+          p.a += p.va * dt; ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.a); ctx.scale(1, Math.abs(Math.cos(p.ph * 2)) * .8 + .2);
+          ctx.globalAlpha = B; ctx.fillStyle = p.c; ctx.beginPath();
+          if (season === 'spring') ctx.ellipse(0, 0, p.r, p.r * .6, 0, 0, 6.283);
+          else { ctx.moveTo(0, -p.r); ctx.quadraticCurveTo(p.r, -p.r * .2, 0, p.r); ctx.quadraticCurveTo(-p.r, -p.r * .2, 0, -p.r); }
+          ctx.fill(); ctx.restore(); ctx.globalAlpha = 1;
+        }
+        if (p.y > 905 || p.x > 1660) Object.assign(p, spawn(false));
+      }
+    }
+    if (season === 'summer') {
+      // 실외기·차양 끝 물방울
+      if (Math.random() < .06 * dt) drips.push({ x: rnd(412, 494), y: 388, vy: 0, end: 610 });
+      if (Math.random() < .18 * dt) drips.push({ x: rnd(650, 1100), y: 714, vy: 1, end: rnd(820, 860) });
+      ctx.fillStyle = 'rgba(215,228,242,.85)';
+      drips = drips.filter(d => { d.vy += .35 * dt; d.y += d.vy * dt; ctx.beginPath(); ctx.ellipse(d.x, d.y, 1.6, 3.2, 0, 0, 6.283); ctx.fill();
+        if (d.y > d.end) { splashes.push({ x: d.x, y: d.end, t: 0 }); return false; } return true; });
+      ctx.strokeStyle = 'rgba(215,228,242,.6)'; ctx.lineWidth = 1;
+      splashes = splashes.filter(s => { s.t += dt; ctx.beginPath(); ctx.ellipse(s.x, s.y, 2 + s.t * .8, .8 + s.t * .25, 0, 0, 6.283); ctx.stroke(); return s.t < 8; });
+    }
+    requestAnimationFrame(frame);
+  }
+
+  // ── 빛 층(캔버스 lx, screen 섞기): 지나가는 차 불빛 · 호빵 김 · 가로등 날벌레 ──
+  //    계단 형광등 떨림은 #fx 의 검은 판(stairDim)으로 잠깐씩 어둡게
+  const lv = $('lx'), lc = lv.getContext('2d'), sc = $('sx').getContext('2d');
+  { const g = document.createElementNS(NS, 'g'); g.innerHTML = '<rect id="stairDim" x="548" y="668" width="88" height="144" fill="#000" opacity="0"/><polygon id="stairDim2" points="548,812 636,812 680,900 500,900" fill="#000" opacity="0" filter="url(#xB6)"/>'; $('fx').appendChild(g); }
+  const car = { next: performance.now() + 2500, t0: 0, dur: 0, dir: 1, on: false };
+  let steam = [], bugs = Array.from({ length: 7 }, () => ({ a: rnd(0, 6.28), r: rnd(10, 34), w: rnd(.04, .09), y: rnd(-8, 14) }));
+  let flick = { next: performance.now() + 4000, until: 0 };
+  let lightDirty = true, lastL = 0;
+  function light(now) {
+    const dark0 = time === 'night' ? 1 : time === 'dusk' ? .6 : 0;
+    const active = car.on || (!RM && now > car.next && dark0 > 0) || season === 'winter' || steam.length || (dark0 > .5 && (season === 'summer' || season === 'autumn'));
+    // 2026-12-12: 그릴 것이 없으면 두 캔버스를 매 장마다 지우지 않음, 그릴 땐 초당 30장
+    if (!active && !lightDirty) { requestAnimationFrame(light); return; }
+    if (now - lastL < 30) { requestAnimationFrame(light); return; }
+    lastL = now; lightDirty = active;
+    lc.clearRect(0, 0, 1600, 900); sc.clearRect(0, 0, 1600, 900);
+    const dark = time === 'night' ? 1 : time === 'dusk' ? .6 : 0;
+    // 지나가는 차: 화면 앞(보는 사람 뒤)을 지나는 전조등이 벽·보도를 훑는다
+    if (!RM && !car.on && now > car.next && dark > 0) Object.assign(car, { on: true, t0: now, dur: rnd(2200, 3400), dir: Math.random() < .5 ? 1 : -1 });
+    if (car.on) {
+      const k = (now - car.t0) / car.dur;
+      if (k >= 1) { car.on = false; car.next = now + rnd(6000, 14000); }
+      else {
+        const e = k * k * (3 - 2 * k), x = car.dir > 0 ? -400 + e * 2400 : 2000 - e * 2400;
+        const fade = Math.sin(Math.PI * k) * dark;
+        for (const [dx, sy, ry, a] of [[0, 760, 150, .26], [120, 735, 120, .18], [60, 856, 60, .42]]) {
+          const g = lc.createRadialGradient(x + dx, sy, 0, x + dx, sy, ry * 2.2);
+          g.addColorStop(0, `rgba(255,236,200,${a * fade})`); g.addColorStop(1, 'rgba(255,236,200,0)');
+          lc.save(); lc.translate(x + dx, sy); lc.scale(1, ry / (ry * 2.2) * 1.4); lc.translate(-(x + dx), -sy);
+          lc.fillStyle = g; lc.fillRect(x + dx - ry * 2.2, sy - ry * 2.2, ry * 4.4, ry * 4.4); lc.restore();
+        }
+        // 유리창 위로 스치는 반사 한 줄
+        for (const [x0, x1, y0, y1] of [[180, 516, 664, 812], [656, 1090, 704, 812], [188, 510, 390, 588], [662, 1086, 390, 588]]) {
+          const rx = x - (y0 < 600 ? 120 : 0) * car.dir;   // 위층 창은 각도 때문에 조금 늦게
+          if (rx < x0 - 30 || rx > x1 + 30) continue;
+          lc.save(); lc.beginPath(); lc.rect(x0, y0, x1 - x0, y1 - y0); lc.clip();
+          lc.globalAlpha = .35 * fade; lc.fillStyle = '#fff6e0';
+          lc.fillRect(rx - 6, y0, 12, y1 - y0); lc.fillRect(rx + 16, y0, 4, y1 - y0);
+          lc.restore();
+        }
+      }
+    }
+    // 계단 형광등 떨림은 2026-12-12 에 뺌(깜빡임 없이 고르게)
+    // 겨울: 호빵 찜기 김
+    if (season === 'winter') {
+      if (steam.length < 46 && Math.random() < .5) steam.push({ x: rnd(212, 284), y: 738, vx: rnd(-.1, .3), vy: rnd(-.7, -.45), r: rnd(6, 11), life: 0, max: rnd(140, 220) });
+      steam = steam.filter(p => {
+        p.life++; p.x += p.vx + Math.sin((p.life + p.r * 9) * .04) * .25; p.y += p.vy; p.r += .16;
+        const a = Math.sin(Math.PI * p.life / p.max) * (time === 'day' ? .5 : .42);
+        const g = sc.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r);
+        g.addColorStop(0, `rgba(242,245,250,${a})`); g.addColorStop(1, 'rgba(242,245,250,0)');
+        sc.fillStyle = g; sc.beginPath(); sc.arc(p.x, p.y, p.r, 0, 6.283); sc.fill();
+        return p.life < p.max;
+      });
+    } else steam.length = 0;
+    // 여름·가을 밤: 가로등 아래 날벌레
+    if (dark > .5 && (season === 'summer' || season === 'autumn')) {
+      lc.fillStyle = 'rgba(255,230,170,.75)';
+      for (const b of bugs) { b.a += b.w; const bx = 282 + Math.cos(b.a) * b.r, by = 236 + b.y + Math.sin(b.a * 1.7) * b.r * .45; lc.fillRect(bx, by, 1.6, 1.6); }
+    }
+    lv.style.visibility = car.on || (dark > .5 && (season === 'summer' || season === 'autumn')) ? 'visible' : 'hidden';
+    requestAnimationFrame(light);
+  }
+  requestAnimationFrame(light);
+
+  // ── 필름 입자(캔버스 grain): 흰·검은 점을 옅게, 미리 만든 넉 장을 돌려 씀 ──
+  { const gv = $('grain'), gc = gv.getContext('2d'), frames = [];
+    for (let f = 0; f < 1; f++) { const d = gc.createImageData(800, 450);
+      for (let i = 0; i < d.data.length; i += 4) { const n = Math.random() + Math.random() - 1; d.data[i] = d.data[i + 1] = d.data[i + 2] = n > 0 ? 255 : 0; d.data[i + 3] = Math.abs(n) * 34; }
+      frames.push(d); }
+    gc.putImageData(frames[0], 0, 0); }   // 2026-12-12: 화면 전체 입자를 초당 12번 바꾸던 것을 한 장으로
+
+  // ── 단추 ──
+  const KO = { spring: '봄', summer: '여름', autumn: '가을', winter: '겨울', day: '낮', dusk: '해질녘', night: '밤' };
+  const seasonNow = d => { const m = d.getMonth() + 1; return m >= 3 && m <= 5 ? 'spring' : m <= 8 && m >= 6 ? 'summer' : m >= 9 && m <= 11 ? 'autumn' : 'winter'; };
+  const timeNow = d => { const h = d.getHours() + d.getMinutes() / 60; return h >= 7 && h < 17 ? 'day' : h >= 17 && h < 19.5 ? 'dusk' : 'night'; };
+  let selS = 'now', selT = 'now';
+  function apply() {
+    const now = new Date();
+    season = selS === 'now' ? seasonNow(now) : selS;
+    time = selT === 'now' ? timeNow(now) : selT;
+    stage.dataset.season = season; stage.dataset.time = time;
+    document.querySelectorAll('#seasonBtns button').forEach(b => { b.classList.toggle('on', b.dataset.v === selS); if (b.dataset.v === 'now') b.textContent = `지금(${KO[seasonNow(now)]})`; });
+    document.querySelectorAll('#timeBtns button').forEach(b => { b.classList.toggle('on', b.dataset.v === selT); if (b.dataset.v === 'now') b.textContent = `지금(${KO[timeNow(now)]})`; });
+    resetParts();
+  }
+  document.querySelectorAll('#seasonBtns button').forEach(b => b.onclick = () => { selS = b.dataset.v; apply(); });
+  document.querySelectorAll('#timeBtns button').forEach(b => b.onclick = () => { selT = b.dataset.v; apply(); });
+  // 주소 뒤에 ?s=summer&t=dusk 처럼 붙이면 그 장면으로 시작
+  const SS = ['spring', 'summer', 'autumn', 'winter'], TT = ['day', 'dusk', 'night'];
+  const q = new URLSearchParams(location.search);
+  if (SS.includes(q.get('s'))) selS = q.get('s');
+  if (TT.includes(q.get('t'))) selT = q.get('t');
+  apply();
+  // 바깥 틀(street.html)이 새로 고침 없이 장면을 바꿈: postMessage({type:'street-set', s, t})
+  addEventListener('message', e => {
+    const d = e.data;
+    if (!d || d.type !== 'street-set') return;
+    const ns = SS.includes(d.s) ? d.s : selS, nt = TT.includes(d.t) ? d.t : selT;
+    if (ns === selS && nt === selT) return;
+    selS = ns; selT = nt;
+    if (document.startViewTransition && !RM) document.startViewTransition(apply); else apply();   // 부드럽게 겹쳐 바뀜
+  });
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

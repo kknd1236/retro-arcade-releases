@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>오락실 입구 시안 4종 한눈에</title>
+<style>
+  body{margin:0;background:#111;color:#eee;font:15px/1.5 "Noto Sans KR",sans-serif}
+  header{padding:14px 20px;border-bottom:1px solid #333}
+  h1{margin:0;font-size:20px}
+  header p{margin:4px 0 0;color:#aaa;font-size:13px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:14px}
+  figure{margin:0;background:#1b1b1b;border:1px solid #333;border-radius:8px;overflow:hidden}
+  figcaption{display:flex;justify-content:space-between;align-items:center;padding:8px 12px;font-weight:700}
+  figcaption a{color:#7cc4ff;font-weight:400;font-size:13px}
+  /* 각 시안은 1600×900 무대 + 위쪽 단추·설명이 있어 높이를 넉넉히 */
+  .frame{position:relative;width:100%;aspect-ratio:16/11;overflow:hidden;background:#000}
+  .frame iframe{position:absolute;left:0;top:0;width:1600px;height:1100px;border:0;transform-origin:0 0}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header>
+  <h1>오락실 입구 시안 4종 — 시대별 한눈에</h1>
+  <p>칸마다 계절·시간 단추가 그대로 살아 있어요. 크게 보려면 「따로 열기」.</p>
+</header>
+<main class="grid">
+  <figure><figcaption>A · 1980년대 문방구 옆 전자오락실 <a href="a-1980s-orakshil.html" target="_blank">따로 열기 ↗</a></figcaption><div class="frame"><iframe src="a-1980s-orakshil.html" title="시안 A"></iframe></div></figure>
+  <figure><figcaption>B · 1990년대 지하 역전 전자 오락실 <a href="b-1990s-underground.html" target="_blank">따로 열기 ↗</a></figcaption><div class="frame"><iframe src="b-1990s-underground.html" title="시안 B"></iframe></div></figure>
+  <figure><figcaption>C · 2000년대 초 2층 플스방 <a href="c-2000s-psbang.html" target="_blank">따로 열기 ↗</a></figcaption><div class="frame"><iframe src="c-2000s-psbang.html" title="시안 C"></iframe></div></figure>
+  <figure><figcaption>D · 2000년대 블리자드 PC방 + 1층 역전 전자 오락실 <a href="d-2000s-pcbang-gamecenter.html" target="_blank">따로 열기 ↗</a></figcaption><div class="frame"><iframe src="d-2000s-pcbang-gamecenter.html" title="시안 D"></iframe></div></figure>
+</main>
+<script>
+  // 칸 너비에 맞춰 1600px 짜리 시안을 줄여 보인다
+  function fit(){document.querySelectorAll('.frame').forEach(f=>{f.querySelector('iframe').style.transform='scale('+(f.clientWidth/1600)+')'})}
+  addEventListener('resize',fit);fit();
+</script>
+</body>
+</html>

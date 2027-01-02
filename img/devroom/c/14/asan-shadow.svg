@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 360" font-family="'Malgun Gothic','Noto Sans KR',sans-serif" font-size="14">
+  <rect width="880" height="360" fill="#ffffff"/>
+  <text x="440" y="28" text-anchor="middle" font-size="17" font-weight="bold" fill="#1f2328">ASan 의 그림자 메모리 — 8바이트마다 1바이트로 "써도 되나"를 적어 둔다</text>
+  <!-- 실제 메모리 -->
+  <text x="20" y="72" font-weight="bold" fill="#5d6470">실제 메모리</text>
+  <g font-size="11" text-anchor="middle">
+    <rect x="130" y="52" width="60" height="30" fill="#fdecea" stroke="#b3261e"/><text x="160" y="72">빨간 띠</text>
+    <rect x="190" y="52" width="80" height="30" fill="#e8f0fb" stroke="#1f5fa8"/><text x="230" y="72">shots[0]</text>
+    <rect x="270" y="52" width="80" height="30" fill="#e8f0fb" stroke="#1f5fa8"/><text x="310" y="72">shots[1]</text>
+    <rect x="350" y="52" width="140" height="30" fill="#e8f0fb" stroke="#1f5fa8"/><text x="420" y="72">… shots[2]~[6] …</text>
+    <rect x="490" y="52" width="80" height="30" fill="#e8f0fb" stroke="#1f5fa8"/><text x="530" y="72">shots[7]</text>
+    <rect x="570" y="52" width="130" height="30" fill="#fdecea" stroke="#b3261e"/><text x="635" y="72">빨간 띠 (redzone)</text>
+  </g>
+  <text x="440" y="104" text-anchor="middle" font-size="12" fill="#5d6470">calloc(8, sizeof(Shot)) = 128바이트 [0x02601fc0, 0x02602040) — 앞뒤에 ASan 이 '건드리면 안 되는 띠'를 붙인다</text>
+  <!-- 그림자 -->
+  <text x="20" y="148" font-weight="bold" fill="#5d6470">그림자</text>
+  <g font-family="Consolas,monospace" font-size="13" text-anchor="middle">
+    <rect x="130" y="128" width="60" height="30" fill="#fdecea" stroke="#b3261e"/><text x="160" y="148">fa</text>
+    <rect x="190" y="128" width="380" height="30" fill="#e8f0fb" stroke="#1f5fa8"/><text x="380" y="148">00 00 00 00 00 00 00 00 00 00 00 00 00 00 00 00</text>
+    <rect x="570" y="128" width="130" height="30" fill="#fdecea" stroke="#b3261e"/><text x="635" y="148">[fa] fa fa fa</text>
+  </g>
+  <text x="440" y="180" text-anchor="middle" font-size="12" fill="#5d6470">00 = 8바이트 모두 써도 됨 · fa = 힙 빨간 띠 · fd = 해제된 힙 · f1/f2/f3 = 스택 빨간 띠</text>
+  <!-- 화살표: shots[8] -->
+  <path d="M600,232 L600,164" stroke="#b3261e" stroke-width="2" fill="none"/>
+  <polygon points="594,170 606,170 600,160" fill="#b3261e"/>
+  <rect x="470" y="232" width="380" height="52" rx="8" fill="#fdecea" stroke="#b3261e"/>
+  <text x="485" y="254" font-size="13" fill="#1f2328">clear_shots 의 i == 8: shots[8].active = 0 → 주소 0x02602040</text>
+  <text x="485" y="274" font-size="13" fill="#b3261e" font-weight="bold">그림자가 fa → 즉시 멈추고 heap-buffer-overflow 보고</text>
+  <rect x="20" y="232" width="430" height="110" rx="8" fill="#f3f1ec" stroke="#e3e0d8"/>
+  <text x="34" y="256" font-size="13" fill="#1f2328">컴파일러(/fsanitize=address)가 모든 읽기·쓰기 앞에</text>
+  <text x="34" y="278" font-size="13" fill="#1f2328">"이 주소의 그림자가 00 인가?" 검사를 끼워 넣는다.</text>
+  <text x="34" y="300" font-size="13" fill="#1f2328">디버그 힙(0xFD 무늬)은 free 할 때야 넘친 걸 알지만,</text>
+  <text x="34" y="322" font-size="13" fill="#1f2328">ASan 은 넘친 바로 그 줄(shooter.c:135)에서 잡는다.</text>
+</svg>

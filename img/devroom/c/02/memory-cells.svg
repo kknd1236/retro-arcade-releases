@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 300" width="720" height="300" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif">
+  <rect x="0" y="0" width="720" height="300" fill="#ffffff"/>
+  <text x="20" y="30" font-size="18" font-weight="bold" fill="#1f2328">변수 = 이름이 붙은 메모리 칸 (한 칸 = 1바이트)</text>
+  <!-- 주소 줄 -->
+  <g font-family="Consolas,'JetBrains Mono',monospace" font-size="12" fill="#5d6470">
+    <text x="40" y="70">…100</text><text x="100" y="70">…101</text><text x="160" y="70">…102</text><text x="220" y="70">…103</text>
+    <text x="280" y="70">…104</text><text x="340" y="70">…105</text><text x="400" y="70">…106</text><text x="460" y="70">…107</text>
+    <text x="520" y="70">…108</text><text x="580" y="70">…109</text><text x="640" y="70">…10A</text>
+  </g>
+  <!-- 칸 -->
+  <g stroke="#1f2328" stroke-width="1.5">
+    <rect x="30" y="80" width="240" height="60" fill="#fde2e0"/>
+    <rect x="270" y="80" width="240" height="60" fill="#e0ecfb"/>
+    <rect x="510" y="80" width="60" height="60" fill="#e3f4e1"/>
+    <rect x="570" y="80" width="120" height="60" fill="#fff3c4"/>
+  </g>
+  <g stroke="#1f2328" stroke-width="0.6" stroke-dasharray="3 3">
+    <line x1="90" y1="80" x2="90" y2="140"/><line x1="150" y1="80" x2="150" y2="140"/><line x1="210" y1="80" x2="210" y2="140"/>
+    <line x1="330" y1="80" x2="330" y2="140"/><line x1="390" y1="80" x2="390" y2="140"/><line x1="450" y1="80" x2="450" y2="140"/>
+    <line x1="630" y1="80" x2="630" y2="140"/>
+  </g>
+  <g font-family="Consolas,'JetBrains Mono',monospace" font-size="15" fill="#1f2328" text-anchor="middle">
+    <text x="60" y="116">03</text><text x="120" y="116">00</text><text x="180" y="116">00</text><text x="240" y="116">00</text>
+    <text x="300" y="116">C8</text><text x="360" y="116">00</text><text x="420" y="116">00</text><text x="480" y="116">00</text>
+    <text x="540" y="116">C8</text>
+    <text x="600" y="116">FD</text><text x="660" y="116">FF</text>
+  </g>
+  <!-- 이름표 -->
+  <g font-size="14" fill="#1f2328" text-anchor="middle">
+    <text x="150" y="168" font-weight="bold">int lives = 3</text>
+    <text x="150" y="188">4바이트</text>
+    <text x="390" y="168" font-weight="bold">int score = 200</text>
+    <text x="390" y="188">4바이트 (0xC8 = 200)</text>
+    <text x="540" y="168" font-weight="bold">uint8_t hp</text>
+    <text x="540" y="188">= 200, 1바이트</text>
+    <text x="630" y="168" font-weight="bold">int16_t dx</text>
+    <text x="630" y="188">= -3, 2바이트</text>
+  </g>
+  <text x="20" y="232" font-size="13" fill="#5d6470">· 칸 안의 수는 16진수 바이트. 인텔·AMD x64 는 작은 자리 바이트를 낮은 주소에 둔다(리틀 엔디언, 09 장).</text>
+  <text x="20" y="254" font-size="13" fill="#5d6470">· 주소(…100 같은 번호)는 실행할 때마다 달라질 수 있다. 칸을 어떤 순서로 둘지도 컴파일러가 정한다 — 그림은 한 예.</text>
+  <text x="20" y="276" font-size="13" fill="#5d6470">· -3 은 2의 보수로 0xFFFD → 바이트로는 FD FF (4절).</text>
+</svg>

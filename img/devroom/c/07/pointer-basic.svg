@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="300" viewBox="0 0 820 300" role="img" aria-label="포인터 p 가 lives 를 가리킨다">
+<title>포인터 p 가 lives 를 가리킨다</title>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b3261e"/></marker><pattern id="hatch" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width="6" height="6" fill="#fecaca"/><line x1="0" y1="0" x2="0" y2="6" stroke="#f87171" stroke-width="2"/></pattern></defs>
+<rect x="0" y="0" width="820" height="300" fill="#ffffff" rx="8"/>
+<text x="20" y="30" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="16" text-anchor="start" fill="#1f2328" font-weight="700">int *p = &amp;lives;  —  p 는 &#x27;주소를 담는 변수&#x27;, *p 는 &#x27;그 주소의 칸&#x27;</text>
+<text x="40" y="70" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">p  (int*)</text>
+<rect x="40" y="80" width="240" height="54" fill="#fde68a" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="160" y="114" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">000000F9E9CFFC64</text>
+<text x="40" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#6a737d">주소 000000F9E9CFFCE8</text>
+<text x="520" y="70" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="14" text-anchor="start" fill="#1f2328" font-weight="700">lives  (int)</text>
+<rect x="520" y="80" width="240" height="54" fill="#dbeafe" stroke="#8c959f" stroke-width="1.2" rx="3"/>
+<text x="640" y="114" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">3</text>
+<text x="520" y="156" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="13" text-anchor="start" fill="#6a737d">주소 000000F9E9CFFC64</text>
+<polyline points="280,107 515,107" fill="none" stroke="#b3261e" stroke-width="2" marker-end="url(#ah)"/>
+<text x="398" y="98" font-family="'Malgun Gothic','Apple SD Gothic Neo','Noto Sans KR',sans-serif" font-size="13" text-anchor="middle" fill="#b3261e" font-weight="700">가리킨다</text>
+<text x="40" y="200" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">&amp;lives  → 000000F9E9CFFC64   (lives 가 사는 곳의 번호)</text>
+<text x="40" y="226" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">p       → 000000F9E9CFFC64   (p 에 담긴 값)</text>
+<text x="40" y="252" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">*p      → 3                  (그 번호의 칸에 든 값 — 역참조)</text>
+<text x="40" y="278" font-family="Consolas,'D2Coding','JetBrains Mono',monospace" font-size="14" text-anchor="start" fill="#1f2328">*p = 5; → lives 가 5 가 된다  (p 를 거쳐 lives 의 칸에 쓴다)</text>
+</svg>

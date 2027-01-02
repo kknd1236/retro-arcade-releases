@@ -1,0 +1,13 @@
+$ ng_debug.py debug-lab/bug2_crash --addr-error --seconds 3 -o img/debug/bug2-addr-error.txt
+중단점: 주소 오류 처리기 0xC0040E
+  주소 오류: 접근 주소 0x100011 (홀수!)  명령 낱말 0x3028  SR 2004
+            디버거 실행 기록(history) — 예외 직전에 실행한 명령들:
+              000756: moveq   #$3c, D0
+              000758: cmp.l   D2, D0
+              00075A: bne     $702
+              00075C: pea     $100010.l
+              000762: jsr     (A5)
+              00065C: movea.l ($4,A7), A0
+              000660: move.w  ($1,A0), D0
+              C0040E: jmp     $c04300.l
+            문제 명령 0x000660 = read_score debug-lab/bug2_crash/bug2.c:15

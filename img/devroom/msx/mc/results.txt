@@ -1,0 +1,56 @@
+# mc.py all (검사·롬·BASIC 로더)
+mc1_char.hex: 7줄 검사, 틀린 줄 0
+  → mc1_char.rom (16KB, 쓴 바이트 26)
+mc2_string.hex: 16줄 검사, 틀린 줄 0
+  → mc2_string.rom (16KB, 쓴 바이트 68)
+mc3_sum.hex: 36줄 검사, 틀린 줄 0
+  → mc3_sum.rom (16KB, 쓴 바이트 84)
+mc4_echo.hex: 16줄 검사, 틀린 줄 0
+  → mc4_echo.rom (16KB, 쓴 바이트 46)
+mc5_vram.hex: 29줄 검사, 틀린 줄 0
+  → mc5_vram.rom (16KB, 쓴 바이트 61)
+mc6_sprite.hex: 40줄 검사, 틀린 줄 0
+  → mc6_sprite.rom (16KB, 쓴 바이트 119)
+mc7_sound.hex: 36줄 검사, 틀린 줄 0
+  → mc7_sound.rom (16KB, 쓴 바이트 93)
+mc8_ram.hex: 9줄 검사, 틀린 줄 0
+  → mc8_ram.bas (DATA 4줄)
+# mc1_char.rom --shot 4:mc1-char --tcl 4:reg pc --tcl 4:debug read {VDP regs} 7
+shot mc1-char
+tcl reg pc = 16408
+tcl debug read {VDP regs} 7 = 247
+# mc2_string.rom --shot 4:mc2-string --tcl 4:reg pc
+shot mc2-string
+tcl reg pc = 16416
+# mc3_sum.rom --shot 4:mc3-sum --tcl 4:reg pc
+shot mc3-sum
+tcl reg pc = 16423
+# mc4_echo.rom --type 4:hello msx\rKikaigo 123!\r --shot 6:mc4-echo
+shot mc4-echo
+# mc5_vram.rom --shot 4:mc5-vram --tcl 4:reg pc
+shot mc5-vram
+tcl reg pc = 16443
+# mc6_sprite.rom --shot 2.9:mc6-start --peek 2.9:C000,5 --key 3-4:8,7 --key 4-4.5:8,6 --peek 5:C000,5 --shot 5:mc6-moved
+shot mc6-start
+peek C000: 60 70 00 0F D0
+shot mc6-moved
+peek C000: 9C E8 00 0F D0
+# mc7_sound.rom --wav 2-6:mc7-scale --psg 3 --shot 6:mc7-sound
+psg 3: 7D 01 00 00 00 00 00 B8 0F 00 00 00 00 00
+shot mc7-sound
+# mc8_ram.hex --ram --shot 4:mc8-ram --tcl 4:reg pc --peek 4:D000,12
+ram 32 bytes at D000
+shot mc8-ram
+peek D000: 21 0C D0 7E B7 C8 CD A2 00 23 18 F7 4B 49 4B 41 49 47
+tcl reg pc = 52998
+# mc7 녹음 음높이
+소리 구간 0.36~3.06초 (길이 2.69초, 한 음 20.2프레임)
+  도 주기 1ABh → 계산  261.97Hz, 녹음  261.93Hz
+  레 주기 17Dh → 계산  293.60Hz, 녹음  293.56Hz
+  미 주기 153h → 계산  329.97Hz, 녹음  329.90Hz
+  파 주기 140h → 계산  349.56Hz, 녹음  349.58Hz
+  솔 주기 11Dh → 계산  392.49Hz, 녹음  392.48Hz
+  라 주기 0FEh → 계산  440.40Hz, 녹음  440.42Hz
+  시 주기 0E2h → 계산  494.96Hz, 녹음  494.93Hz
+  도 주기 0D6h → 계산  522.71Hz, 녹음  522.68Hz
+# mc8_ram.bas: DATA 32바이트, 체크섬 틀린 줄 0, .hex 와 같음 True

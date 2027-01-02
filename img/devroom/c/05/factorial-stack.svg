@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="330" viewBox="0 0 820 330">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#333"/></marker></defs>
+<rect x="0" y="0" width="100%" height="100%" fill="#ffffff"/>
+<text x="410" y="28" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="18" text-anchor="middle" fill="#1f2328" font-weight="700">factorial(4) — 시간에 따라 스택이 쌓였다가 풀린다</text>
+<rect x="30" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="67.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<text x="67.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#1f5fa8"></text>
+<text x="67.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">0</text>
+<rect x="118" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="155.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="118" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="155.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<text x="155.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#1f5fa8">부름</text>
+<text x="155.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">1</text>
+<rect x="206" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="243.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="206" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="243.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<rect x="206" y="128" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="243.0" y="148" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(3)</text>
+<text x="243.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#1f5fa8">부름</text>
+<text x="243.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">2</text>
+<rect x="294" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="331.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="294" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="331.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<rect x="294" y="128" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="331.0" y="148" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(3)</text>
+<rect x="294" y="162" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="331.0" y="182" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(2)</text>
+<text x="331.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#1f5fa8">부름</text>
+<text x="331.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">3</text>
+<rect x="382" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="419.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="382" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="419.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<rect x="382" y="128" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="419.0" y="148" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(3)</text>
+<rect x="382" y="162" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="419.0" y="182" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(2)</text>
+<rect x="382" y="196" width="74" height="30" rx="4" fill="#fde2e1" stroke="#333" stroke-width="1.5"/>
+<text x="419.0" y="216" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(1)</text>
+<text x="419.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#1f5fa8">기저 사례</text>
+<text x="419.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">4</text>
+<rect x="470" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="507.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="470" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="507.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<rect x="470" y="128" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="507.0" y="148" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(3)</text>
+<rect x="470" y="162" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="507.0" y="182" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(2)</text>
+<text x="507.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#b3261e">1 반환</text>
+<text x="507.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">5</text>
+<rect x="558" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="595.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="558" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="595.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<rect x="558" y="128" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="595.0" y="148" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(3)</text>
+<text x="595.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#b3261e">2 반환</text>
+<text x="595.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">6</text>
+<rect x="646" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="683.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<rect x="646" y="94" width="74" height="30" rx="4" fill="#fff4d6" stroke="#333" stroke-width="1.5"/>
+<text x="683.0" y="114" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">f(4)</text>
+<text x="683.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#b3261e">6 반환</text>
+<text x="683.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">7</text>
+<rect x="734" y="60" width="74" height="30" rx="4" fill="#e8f1fb" stroke="#333" stroke-width="1.5"/>
+<text x="771.0" y="80" font-family="Consolas,'JetBrains Mono',monospace" font-size="14" text-anchor="middle" fill="#1f2328">main</text>
+<text x="771.0" y="252" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#b3261e">24 반환</text>
+<text x="771.0" y="272" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="11" text-anchor="middle" fill="#777">8</text>
+<line x1="30" y1="300" x2="790" y2="300" stroke="#333" stroke-width="1.5" marker-end="url(#arr)"/>
+<text x="410" y="320" font-family="'Noto Sans KR','Malgun Gothic',sans-serif" font-size="12" text-anchor="middle" fill="#5d6470">시간 →  (아래로 내려갈수록 나중에 부른 함수 — 가장 나중에 부른 것이 가장 먼저 끝난다: 후입선출 LIFO)</text>
+</svg>

@@ -1,0 +1,293 @@
+# 03 문서 검증 기록 — apple2js(Apple //e enhanced ROM), 헤드리스 Chrome
+
+## 실습 1: mc1_char
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 3개, 다른 곳 0
+  [화면 run]
+    | 0300-   A9 C1       LDA   #$C1
+    | 0302-   20 ED FD    JSR   $FDED
+    | 0305-   60          RTS
+    | 0306-   00          BRK
+    | 0307-   00          BRK
+    | 0308-   FF          ???
+    | 0309-   FF          ???
+    | 030A-   00          BRK
+    | 030B-   00          BRK
+    | 030C-   FF          ???
+    | 030D-   FF          ???
+    | 030E-   00          BRK
+    | 030F-   00          BRK
+    | 0310-   FF          ???
+    | 0311-   FF          ???
+    | 0312-   00          BRK
+    | 0313-   00          BRK
+    | 0314-   FF          ???
+    | 0315-   FF          ???
+    | 0316-   00          BRK
+    | *300G
+    | A
+    | *
+  peek zp FA,FB: 00 00
+  regs: PC=C28E A=0D X=00 Y=01 SP=EC cycles=12263442
+
+## 실습 2: mc2_string
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 7개, 다른 곳 0
+  [화면 run]
+    | 0302-   BD 10 03    LDA   $0310,X
+    | 0305-   F0 06       BEQ   $030D
+    | 0307-   20 ED FD    JSR   $FDED
+    | 030A-   E8          INX
+    | 030B-   D0 F5       BNE   $0302
+    | 030D-   60          RTS
+    | 030E-   00          BRK
+    | 030F-   00          BRK
+    | 0310-   C8          INY
+    | 0311-   C5 CC       CMP   $CC
+    | 0313-   CC CF AC    CPY   $ACCF
+    | 0316-   A0 C1       LDY   #$C1
+    | 0318-   D0 D0       BNE   $02EA
+    | 031A-   CC C5 A0    CPY   $A0C5
+    | 031D-   C9 C9       CMP   #$C9
+    | 031F-   8D B6 B5    STA   $B5B6
+    | 0322-   B0 B2       BCS   $02D6
+    | 0324-   A0 CD       LDY   #$CD
+    | 0326-   C1 C3       CMP   ($C3,X)
+    | *300G
+    | HELLO, APPLE II
+    | 6502 MACHINE CODE
+    | *
+  peek zp FA,FB: 00 00
+  regs: PC=C27D A=0D X=00 Y=01 SP=EC cycles=24518953
+
+## 실습 3: mc3_sum
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 37개, 다른 곳 0
+  [화면 run]
+    | 0330-   48          PHA
+    | 0331-   4A          LSR
+    | 0332-   4A          LSR
+    | 0333-   4A          LSR
+    | 0334-   4A          LSR
+    | 0335-   20 39 03    JSR   $0339
+    | 0338-   68          PLA
+    | 0339-   29 0F       AND   #$0F
+    | 033B-   09 B0       ORA   #$B0
+    | 033D-   C9 BA       CMP   #$BA
+    | 033F-   90 02       BCC   $0343
+    | 0341-   69 06       ADC   #$06
+    | 0343-   4C ED FD    JMP   $FDED
+    | 0346-   00          BRK
+    | 0347-   00          BRK
+    | 0348-   FF          ???
+    | 0349-   FF          ???
+    | 034A-   00          BRK
+    | 034B-   00          BRK
+    | 034C-   FF          ???
+    | *300G
+    | 1+2+...+100 = $13BA
+    | *
+  peek zp FA,FB: BA 13
+  regs: PC=C28E A=0D X=00 Y=01 SP=EC cycles=95053590
+
+## 실습 4: mc4_echo
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 13개, 다른 곳 0
+  [화면 run]
+    | 0300-   AD 00 C0    LDA   $C000
+    | 0303-   10 FB       BPL   $0300
+    | 0305-   8D 10 C0    STA   $C010
+    | 0308-   C9 9B       CMP   #$9B
+    | 030A-   F0 10       BEQ   $031C
+    | 030C-   C9 E1       CMP   #$E1
+    | 030E-   90 06       BCC   $0316
+    | 0310-   C9 FB       CMP   #$FB
+    | 0312-   B0 02       BCS   $0316
+    | 0314-   29 DF       AND   #$DF
+    | 0316-   20 ED FD    JSR   $FDED
+    | 0319-   4C 00 03    JMP   $0300
+    | 031C-   60          RTS
+    | 031D-   FF          ???
+    | 031E-   00          BRK
+    | 031F-   00          BRK
+    | 0320-   FF          ???
+    | 0321-   FF          ???
+    | 0322-   00          BRK
+    | 0323-   00          BRK
+    | *300G
+    | HELLO APPLE II
+    | KEY 123 ZEBRA!
+  [화면 after-esc]
+    | 0300-   AD 00 C0    LDA   $C000
+    | 0303-   10 FB       BPL   $0300
+    | 0305-   8D 10 C0    STA   $C010
+    | 0308-   C9 9B       CMP   #$9B
+    | 030A-   F0 10       BEQ   $031C
+    | 030C-   C9 E1       CMP   #$E1
+    | 030E-   90 06       BCC   $0316
+    | 0310-   C9 FB       CMP   #$FB
+    | 0312-   B0 02       BCS   $0316
+    | 0314-   29 DF       AND   #$DF
+    | 0316-   20 ED FD    JSR   $FDED
+    | 0319-   4C 00 03    JMP   $0300
+    | 031C-   60          RTS
+    | 031D-   FF          ???
+    | 031E-   00          BRK
+    | 031F-   00          BRK
+    | 0320-   FF          ???
+    | 0321-   FF          ???
+    | 0322-   00          BRK
+    | 0323-   00          BRK
+    | *300G
+    | HELLO APPLE II
+    | KEY 123 ZEBRA!
+    | *
+  regs: PC=C28E A=1B X=00 Y=01 SP=EC cycles=33832948
+
+## 실습 5: mc5_textmem
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 18개, 다른 곳 0
+  대각선 칸의 값: $0400=C1 $0481=C2 $0502=C3 $0583=C4 $0604=C5 $0685=C6 $0706=C7 $0787=C8 $0430=C9 $04B1=CA $0460=D1 $04E1=D2
+  [화면 after]
+    | A
+    | *
+    |   C
+    |    D
+    |     E
+    |      F
+    |       G
+    |        H
+    |         I
+    |          J
+    |           K
+    |            L
+    |             M
+    |              N
+    |               O
+    |                P
+    |                 Q
+    |                  R
+    |                   S
+    |                    T
+    |                     U
+    |                      V
+    |                       W
+    |                        X
+
+## 실습 6: mc6_speaker
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 17개, 다른 곳 0
+  스피커 딸깍(C030 접근) 2040번 기록
+  음 8개 (한 음 = 같은 간격이 이어지는 구간)
+   음   n   계산 5n+11   잰 반주기(사이클)   잰 Hz   목표 Hz   딸깍 수   길이(초)
+   C5  $C1      976          976           522.79    523.25    255     0.244
+   D5  $AC      871          871           585.81    587.33    255     0.218
+   E5  $99      776          776           657.53    659.25    255     0.194
+   F5  $90      731          731           698.01    698.46    255     0.183
+   G5  $80      651          651           783.78    783.99    255     0.163
+   A5  $72      581          581           878.21    880.00    255     0.145
+   B5  $65      516          516           988.84    987.77    255     0.129
+   C6  $5F      486          486          1049.88   1046.50    255     0.121
+  [화면 run]
+    | 0300-   A9 00       LDA   #$00
+    | 0302-   85 FA       STA   $FA
+    | 0304-   A6 FA       LDX   $FA
+    | 0306-   BD 40 03    LDA   $0340,X
+    | 0309-   85 FB       STA   $FB
+    | 030B-   A0 FF       LDY   #$FF
+    | 030D-   AD 30 C0    LDA   $C030
+    | 0310-   A6 FB       LDX   $FB
+    | 0312-   CA          DEX
+    | 0313-   D0 FD       BNE   $0312
+    | 0315-   88          DEY
+    | 0316-   D0 F5       BNE   $030D
+    | 0318-   E6 FA       INC   $FA
+    | 031A-   A5 FA       LDA   $FA
+    | 031C-   C9 08       CMP   #$08
+    | 031E-   D0 E4       BNE   $0304
+    | 0320-   60          RTS
+    | 0321-   FF          ???
+    | 0322-   00          BRK
+    | 0323-   00          BRK
+    | *300G
+    | *
+
+## 실습 7: mc7_lores
+  ROM 역어셈블(L 명령)과 mc.py 역어셈블 비교: 명령 33개, 다른 곳 0
+  peek row0 ($0400~): 0F F0 00 00 00 00 00 00
+  [화면 after]
+    | @@Op@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    | @@@@Op@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    | @@@@@@Op@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@@
+    | @@@@@@QQ/r33DDUUffwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""?sDDUUffwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33OtUUffwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DD_uffwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUovwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwOxYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHH_y**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY/z;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**?{LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;O|]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;LL_}nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;LL]]o~@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;LL]]nn@@@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;LL]]nnOp@@
+    | @@@@@@QQ""33DDUUffwwHHYY**;;LL]]nn@@Op
+    | 0345-   FF          ???
+    | 0346-   00          BRK
+    | *300G
+    | *
+
+## 실습 8: mc8_basic
+  [BASIC 로더 RUN]
+    | ]90 CALL 768
+    | ]100 DATA 8,162,5,138,9,176,32,237,253,2
+    | 44
+    | ]110 DATA 8,169,160,32,237,253,202,208,2
+    | 42,223
+    | ]120 DATA 8,162,0,189,32,3,240,6,32,152
+    | ]130 DATA 8,237,253,232,208,245,96,0,0,2
+    | 47
+    | ]140 DATA 8,204,201,198,212,207,198,198,
+    | 161,43
+    | ]150 DATA 2,141,0,141
+    | ]160 DATA -1
+    | ]RUN
+    | 5 4 3 2 1 LIFTOFF!
+    | ]
+  $0300~ 10바이트: A2 05 8A 09 B0 20 ED FD A9 A0
+  [DATA 한 곳을 일부러 틀리게(242→243)]
+    | ]90 CALL 768
+    | ]100 DATA 8,162,5,138,9,176,32,237,253,2
+    | 44
+    | ]110 DATA 8,169,160,32,237,253,202,208,2
+    | 43,223
+    | ]120 DATA 8,162,0,189,32,3,240,6,32,152
+    | ]130 DATA 8,237,253,232,208,245,96,0,0,2
+    | 47
+    | ]140 DATA 8,204,201,198,212,207,198,198,
+    | 161,43
+    | ]150 DATA 2,141,0,141
+    | ]160 DATA -1
+    | ]RUN
+    | DATA ERROR IN LINE 110
+    | ]
+  [DOS 3.3 cat]
+    | ]CALL -151
+    | *300: A2 05 8A 09 B0 20 ED FD
+    | *308: A9 A0 20 ED FD CA D0 F2
+    | *310: A2 00 BD 20 03 F0 06 20
+    | *318: ED FD E8 D0 F5 60
+    | *320: CC C9 C6 D4 CF C6 C6 A1
+    | *328: 8D 00
+    | *3D0G
+    | ]BSAVE MC8,A$300,L$2A,D2
+    | ]CATALOG,D2
+    | DISK VOLUME 254
+    |  B 002 MC8
+    | ]
+  [DOS 3.3 bload]
+    | 0 0
+    | ]BLOAD MC8,D2
+    | ]PRINT PEEK(768);" ";PEEK(809):CALL 768
+    | 162 0
+    | 5 4 3 2 1 LIFTOFF!
+    | ]
+
+모든 실습 ROM 비교에서 다른 곳 합계: 0

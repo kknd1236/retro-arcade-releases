@@ -1,0 +1,2 @@
+/* tools/ffmoves.py 가 만든 파일 — 아랑전설 방(garou.html)의 새 기술집 색인. 본관 홀의 moves/index.js 는 그대로 둔다 */
+window.FF_MOVES_INDEX = {"Fatal Fury: City of the Wolves":"moves/fatal-fury-city-of-the-wolves.js","Fatal Fury: Wild Ambition":"moves/fatal-fury-wild-ambition.js","Fatal Fury: First Contact":"moves/fatal-fury-first-contact.js","Real Bout Fatal Fury Special: Dominated Mind":"moves/real-bout-fatal-fury-special-dominated-mind.js"};
